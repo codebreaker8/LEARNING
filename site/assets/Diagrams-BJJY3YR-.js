@@ -1,5 +1,5 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./html2canvas-BFWWy2TI.js","./index-BeRlZckZ.js","./index-Il_a4xNU.css","./index.es-BtsyaOkW.js"])))=>i.map(i=>d[i]);
-import { h as __toESM, t as __vitePreload } from "./index-BeRlZckZ.js";
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./html2canvas-Dag32wsG.js","./index-xi65Lsw6.js","./index-BRZRpXH9.css","./index.es-C-tprJBZ.js"])))=>i.map(i=>d[i]);
+import { g as require_react, o as require_jsx_runtime, t as __vitePreload, v as __toESM } from "./index-xi65Lsw6.js";
 // node_modules/@babel/runtime/helpers/esm/typeof.js
 function _typeof(o) {
 	"@babel/helpers - typeof";
@@ -19304,7 +19304,7 @@ function(t) {
 	}, t.allowFsRead = void 0, t.loadImageFile = t.loadFile;
 }(E.API), function(e) {
 	function r() {
-		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-BFWWy2TI.js").then((m) => /* @__PURE__ */ __toESM(m.default)), __vite__mapDeps([0,1,2]), import.meta.url)).catch(function(t) {
+		return (i.html2canvas ? Promise.resolve(i.html2canvas) : __vitePreload(() => import("./html2canvas-Dag32wsG.js").then((m) => /* @__PURE__ */ __toESM(m.default)), __vite__mapDeps([0,1,2]), import.meta.url)).catch(function(t) {
 			return Promise.reject(/* @__PURE__ */ new Error("Could not load html2canvas: " + t));
 		}).then(function(t) {
 			return t.default ? t.default : t;
@@ -20476,7 +20476,7 @@ function(t) {
 		ignoreAnimation: !0,
 		ignoreDimensions: !0
 	}, d = this;
-	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-BtsyaOkW.js"), __vite__mapDeps([3,1,2]), import.meta.url)).catch(function(t) {
+	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-C-tprJBZ.js"), __vite__mapDeps([3,1,2]), import.meta.url)).catch(function(t) {
 		return Promise.reject(/* @__PURE__ */ new Error("Could not load canvg: " + t));
 	}).then(function(t) {
 		return t.default ? t.default : t;
@@ -23649,4 +23649,54 @@ E.API.PDFObject = function() {
 		return "" + r;
 	}, e;
 }();
-export { _typeof as n, E as t };
+require_react();
+require_jsx_runtime();
+/**
+* Serializes an already-rendered SVG element inside the DOM into a crisp 3x PNG data URL
+* so jsPDF embeds the exact same vector diagram pixel-sharply at 300+ DPI.
+*/
+async function rasterizeSvgElement(svgEl, scale = 3) {
+	try {
+		const vb = svgEl.viewBox.baseVal;
+		const width = vb && vb.width ? vb.width : 280;
+		const height = vb && vb.height ? vb.height : 145;
+		const clone = svgEl.cloneNode(true);
+		clone.setAttribute("width", String(width * scale));
+		clone.setAttribute("height", String(height * scale));
+		clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+		const svgData = new XMLSerializer().serializeToString(clone);
+		const svgBlob = new Blob([svgData], { type: "image/svg+xml;charset=utf-8" });
+		const url = URL.createObjectURL(svgBlob);
+		return await new Promise((resolve) => {
+			const img = new Image();
+			img.onload = () => {
+				const canvas = document.createElement("canvas");
+				canvas.width = width * scale;
+				canvas.height = height * scale;
+				const ctx = canvas.getContext("2d");
+				if (!ctx) {
+					URL.revokeObjectURL(url);
+					resolve(null);
+					return;
+				}
+				ctx.fillStyle = "#ffffff";
+				ctx.fillRect(0, 0, canvas.width, canvas.height);
+				ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+				URL.revokeObjectURL(url);
+				resolve({
+					dataUrl: canvas.toDataURL("image/png"),
+					width,
+					height
+				});
+			};
+			img.onerror = () => {
+				URL.revokeObjectURL(url);
+				resolve(null);
+			};
+			img.src = url;
+		});
+	} catch {
+		return null;
+	}
+}
+export { E as n, _typeof as r, rasterizeSvgElement as t };

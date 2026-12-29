@@ -1,17 +1,24 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Download, Printer, BookmarkCheck, BookOpen, PenTool, X } from 'lucide-react';
-import { CHAPTERS, HANDBOOK_META } from './data/handbook';
-import { ChapterId, DiagramId, OptionKey } from './types/handbook';
-import { ChapterView } from './components/ChapterView';
-import { PhysicsDiagram } from './components/Diagrams';
-import { MathText } from './components/MathText';
 import { OrganicView } from './components/OrganicView';
 import { MoleculeGlyph, ReactionDiagramSvg } from './components/BondLineSvg';
+import { PhysicsTutorView } from './components/PhysicsTutorView';
+import { TutorSubjectView } from './components/TutorSubjectView';
+import { TutorDiagram } from './components/TutorDiagrams';
 import { ATLAS_CARDS, ORGANIC_QUESTIONS } from './data/organic';
 import { OrganicOptionKey, OrganicSection } from './types/organic';
+import { TutorOptionKey } from './types/tutor';
+import {
+  MATHEMATICS_CHAPTERS,
+  MATHS_META,
+  PHYSICAL_CHEM_CHAPTERS,
+  PHYSICS_TUTOR_CHAPTERS,
+  PHYS_CHEM_META,
+  collectPhysicsDiagramIds,
+  collectSubjectDiagramIds,
+} from './data/tutor';
 
-type Subject = 'physics' | 'chemistry';
-type ActiveSection = 'overview' | ChapterId | 'all';
+type Subject = 'physics' | 'organic' | 'phys_chem' | 'maths';
 
 const ORGANIC_NAV: { id: OrganicSection; label: string }[] = [
   { id: 'overview', label: 'Overview' },
@@ -21,162 +28,155 @@ const ORGANIC_NAV: { id: OrganicSection; label: string }[] = [
   { id: 'solutions', label: 'Solutions' },
 ];
 
-const ORG_OPT_KEYS: OrganicOptionKey[] = ['A', 'B', 'C', 'D'];
-
-const ALL_DIAGRAM_IDS: DiagramId[] = [
-  'mp_map_photoelectric',
-  'mp_q3_stopping_graph',
-  'mp_q5_binding_curve',
-  'mp_q10_bohr_levels',
-  'emi_map_motional',
-  'emi_q2_flux_graph',
-  'emi_q4_rotating_rod',
-  'emi_q9_lr_circuit',
-  'emi_q13_loop_entry',
-  'ce_map_wheatstone',
-  'ce_q4_metre_bridge',
-  'ce_q7_cube_bridge',
-  'ce_q11_vi_graph',
-  'ce_q14_ammeter_conv',
-  'es_map_shell_graph',
-  'es_q3_field_graph',
-  'es_q6_concentric_shells',
-  'es_q10_dielectric_cap',
-  'es_q15_rc_steady',
+const SUBJECT_TABS: { id: Subject; label: string; brand: string; viewAllLabel: string }[] = [
+  { id: 'physics', label: 'Physics (120Q)', brand: 'JEE Physics Handbook', viewAllLabel: 'View All 8 Units' },
+  { id: 'organic', label: 'Organic (80Q)', brand: 'JEE Organic Atlas', viewAllLabel: 'View All Sections' },
+  { id: 'phys_chem', label: 'Physical Chem (45Q)', brand: 'JEE Physical Chem', viewAllLabel: 'View All 3 Units' },
+  { id: 'maths', label: 'Maths (60Q)', brand: 'JEE Maths Handbook', viewAllLabel: 'View All 4 Units' },
 ];
 
-const STORAGE_ANSWERS_KEY = 'jee_handbook_answers_v1';
-const STORAGE_FLAGS_KEY = 'jee_handbook_flags_v1';
-const STORAGE_ORG_ANSWERS_KEY = 'jee_org_answers_v1';
-const STORAGE_ORG_INTEGERS_KEY = 'jee_org_integers_v1';
-const STORAGE_ORG_FLAGS_KEY = 'jee_org_flags_v1';
+const ORG_OPT_KEYS: OrganicOptionKey[] = ['A', 'B', 'C', 'D'];
+
+const PHYSICS_DIAG_IDS = collectPhysicsDiagramIds(PHYSICS_TUTOR_CHAPTERS);
+const PHYS_CHEM_DIAG_IDS = collectSubjectDiagramIds(PHYSICAL_CHEM_CHAPTERS);
+const MATHS_DIAG_IDS = collectSubjectDiagramIds(MATHEMATICS_CHAPTERS);
+
 const STORAGE_SUBJECT_KEY = 'jee_active_subject_v1';
+
+const STORAGE_KEYS = {
+  phy8Ans: 'jee_phy8_answers_v1',
+  phy8Num: 'jee_phy8_integers_v1',
+  phy8Flags: 'jee_phy8_flags_v1',
+  orgAns: 'jee_org_answers_v1',
+  orgNum: 'jee_org_integers_v1',
+  orgFlags: 'jee_org_flags_v1',
+  pcAns: 'jee_pc_answers_v1',
+  pcNum: 'jee_pc_integers_v1',
+  pcFlags: 'jee_pc_flags_v1',
+  maAns: 'jee_ma_answers_v1',
+  maNum: 'jee_ma_integers_v1',
+  maFlags: 'jee_ma_flags_v1',
+};
+
+function readStorage<T>(key: string, fallback: T): T {
+  try {
+    const saved = localStorage.getItem(key);
+    return saved ? (JSON.parse(saved) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeStorage(key: string, value: unknown) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
 
 export default function App() {
   const [subject, setSubject] = useState<Subject>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_SUBJECT_KEY);
-      return saved === 'chemistry' ? 'chemistry' : 'physics';
+      if (saved === 'chemistry' || saved === 'organic') return 'organic';
+      if (saved === 'phys_chem' || saved === 'maths' || saved === 'physics') return saved;
+      return 'physics';
     } catch {
       return 'physics';
     }
   });
-  const [activeSection, setActiveSection] = useState<ActiveSection>('overview');
+
+  const [phySection, setPhySection] = useState<string>('overview');
   const [organicSection, setOrganicSection] = useState<OrganicSection>('overview');
+  const [pcSection, setPcSection] = useState<string>('overview');
+  const [maSection, setMaSection] = useState<string>('overview');
+
   const [mode, setMode] = useState<'study' | 'practice'>('study');
   const [showSolutionsInPractice, setShowSolutionsInPractice] = useState(false);
   const [showErrorLog, setShowErrorLog] = useState(false);
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
   const [pdfStatus, setPdfStatus] = useState<string | null>(null);
 
-  const [selectedAnswers, setSelectedAnswers] = useState<Record<string, OptionKey>>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_ANSWERS_KEY);
-      return saved ? JSON.parse(saved) : {};
-    } catch {
-      return {};
-    }
-  });
-
-  const [flaggedQuestions, setFlaggedQuestions] = useState<Record<string, boolean>>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_FLAGS_KEY);
-      return saved ? JSON.parse(saved) : {};
-    } catch {
-      return {};
-    }
-  });
-
-  const [orgAnswers, setOrgAnswers] = useState<Record<number, OrganicOptionKey>>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_ORG_ANSWERS_KEY);
-      return saved ? JSON.parse(saved) : {};
-    } catch {
-      return {};
-    }
-  });
-
-  const [orgIntegers, setOrgIntegers] = useState<Record<number, string>>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_ORG_INTEGERS_KEY);
-      return saved ? JSON.parse(saved) : {};
-    } catch {
-      return {};
-    }
-  });
-
-  const [orgFlags, setOrgFlags] = useState<Record<number, boolean>>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_ORG_FLAGS_KEY);
-      return saved ? JSON.parse(saved) : {};
-    } catch {
-      return {};
-    }
-  });
-
-  const svgRefs = useRef<Record<DiagramId, SVGSVGElement | null>>(
-    ALL_DIAGRAM_IDS.reduce((acc, id) => {
-      acc[id] = null;
-      return acc;
-    }, {} as Record<DiagramId, SVGSVGElement | null>)
+  // Physics 8-Unit state
+  const [phyAnswers, setPhyAnswers] = useState<Record<string, TutorOptionKey>>(() =>
+    readStorage(STORAGE_KEYS.phy8Ans, {})
+  );
+  const [phyIntegers, setPhyIntegers] = useState<Record<string, string>>(() =>
+    readStorage(STORAGE_KEYS.phy8Num, {})
+  );
+  const [phyFlags, setPhyFlags] = useState<Record<string, boolean>>(() =>
+    readStorage(STORAGE_KEYS.phy8Flags, {})
   );
 
+  // Organic Chemistry state (preserved keys)
+  const [orgAnswers, setOrgAnswers] = useState<Record<number, OrganicOptionKey>>(() =>
+    readStorage(STORAGE_KEYS.orgAns, {})
+  );
+  const [orgIntegers, setOrgIntegers] = useState<Record<number, string>>(() =>
+    readStorage(STORAGE_KEYS.orgNum, {})
+  );
+  const [orgFlags, setOrgFlags] = useState<Record<number, boolean>>(() =>
+    readStorage(STORAGE_KEYS.orgFlags, {})
+  );
+
+  // Physical Chemistry state
+  const [pcAnswers, setPcAnswers] = useState<Record<string, TutorOptionKey>>(() =>
+    readStorage(STORAGE_KEYS.pcAns, {})
+  );
+  const [pcIntegers, setPcIntegers] = useState<Record<string, string>>(() =>
+    readStorage(STORAGE_KEYS.pcNum, {})
+  );
+  const [pcFlags, setPcFlags] = useState<Record<string, boolean>>(() =>
+    readStorage(STORAGE_KEYS.pcFlags, {})
+  );
+
+  // Mathematics state
+  const [maAnswers, setMaAnswers] = useState<Record<string, TutorOptionKey>>(() =>
+    readStorage(STORAGE_KEYS.maAns, {})
+  );
+  const [maIntegers, setMaIntegers] = useState<Record<string, string>>(() =>
+    readStorage(STORAGE_KEYS.maNum, {})
+  );
+  const [maFlags, setMaFlags] = useState<Record<string, boolean>>(() =>
+    readStorage(STORAGE_KEYS.maFlags, {})
+  );
+
+  // Separate SVG render pools per subject
+  const phySvgRefs = useRef<Record<string, SVGSVGElement | null>>({});
   const orgSvgRefs = useRef<Record<string, SVGSVGElement | null>>({});
+  const pcSvgRefs = useRef<Record<string, SVGSVGElement | null>>({});
+  const maSvgRefs = useRef<Record<string, SVGSVGElement | null>>({});
 
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_SUBJECT_KEY, subject);
     } catch {
-      // Ignore storage quota errors
+      // ignore
     }
   }, [subject]);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_ANSWERS_KEY, JSON.stringify(selectedAnswers));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [selectedAnswers]);
+  useEffect(() => writeStorage(STORAGE_KEYS.phy8Ans, phyAnswers), [phyAnswers]);
+  useEffect(() => writeStorage(STORAGE_KEYS.phy8Num, phyIntegers), [phyIntegers]);
+  useEffect(() => writeStorage(STORAGE_KEYS.phy8Flags, phyFlags), [phyFlags]);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_FLAGS_KEY, JSON.stringify(flaggedQuestions));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [flaggedQuestions]);
+  useEffect(() => writeStorage(STORAGE_KEYS.orgAns, orgAnswers), [orgAnswers]);
+  useEffect(() => writeStorage(STORAGE_KEYS.orgNum, orgIntegers), [orgIntegers]);
+  useEffect(() => writeStorage(STORAGE_KEYS.orgFlags, orgFlags), [orgFlags]);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_ORG_ANSWERS_KEY, JSON.stringify(orgAnswers));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [orgAnswers]);
+  useEffect(() => writeStorage(STORAGE_KEYS.pcAns, pcAnswers), [pcAnswers]);
+  useEffect(() => writeStorage(STORAGE_KEYS.pcNum, pcIntegers), [pcIntegers]);
+  useEffect(() => writeStorage(STORAGE_KEYS.pcFlags, pcFlags), [pcFlags]);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_ORG_INTEGERS_KEY, JSON.stringify(orgIntegers));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [orgIntegers]);
+  useEffect(() => writeStorage(STORAGE_KEYS.maAns, maAnswers), [maAnswers]);
+  useEffect(() => writeStorage(STORAGE_KEYS.maNum, maIntegers), [maIntegers]);
+  useEffect(() => writeStorage(STORAGE_KEYS.maFlags, maFlags), [maFlags]);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_ORG_FLAGS_KEY, JSON.stringify(orgFlags));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [orgFlags]);
-
-  const handleSelectAnswer = (qKey: string, option: OptionKey) => {
-    setSelectedAnswers((prev) => ({ ...prev, [qKey]: option }));
-  };
-
-  const handleToggleFlag = (qKey: string) => {
-    setFlaggedQuestions((prev) => {
+  const toggleFlag = (
+    setter: React.Dispatch<React.SetStateAction<Record<string, boolean>>>,
+    qKey: string
+  ) => {
+    setter((prev) => {
       const next = { ...prev };
       if (next[qKey]) delete next[qKey];
       else next[qKey] = true;
@@ -184,22 +184,25 @@ export default function App() {
     });
   };
 
-  const handleResetChapter = (chapterId: string) => {
-    setSelectedAnswers((prev) => {
+  const resetChapterPrefix = (
+    ansSetter: React.Dispatch<React.SetStateAction<Record<string, TutorOptionKey>>>,
+    numSetter: React.Dispatch<React.SetStateAction<Record<string, string>>>,
+    chapterId: string
+  ) => {
+    ansSetter((prev) => {
       const next = { ...prev };
       Object.keys(next).forEach((k) => {
         if (k.startsWith(`${chapterId}-`)) delete next[k];
       });
       return next;
     });
-  };
-
-  const handleSelectOrgAnswer = (qNum: number, option: OrganicOptionKey) => {
-    setOrgAnswers((prev) => ({ ...prev, [qNum]: option }));
-  };
-
-  const handleChangeOrgInteger = (qNum: number, value: string) => {
-    setOrgIntegers((prev) => ({ ...prev, [qNum]: value }));
+    numSetter((prev) => {
+      const next = { ...prev };
+      Object.keys(next).forEach((k) => {
+        if (k.startsWith(`${chapterId}-`)) delete next[k];
+      });
+      return next;
+    });
   };
 
   const handleToggleOrgFlag = (qNum: number) => {
@@ -211,18 +214,14 @@ export default function App() {
     });
   };
 
-  const handleResetOrgBank = () => {
-    setOrgAnswers({});
-    setOrgIntegers({});
-  };
-
+  // Lazy PDF downloads per subject
   const handleDownloadPhysicsPdf = async () => {
     if (isGeneratingPdf) return;
     setIsGeneratingPdf(true);
-    setPdfStatus('Loading Physics PDF engine…');
+    setPdfStatus('Loading 8-unit Physics PDF engine…');
     try {
-      const { generateHandbookPdf } = await import('./utils/generatePdf');
-      await generateHandbookPdf(svgRefs.current, (msg) => setPdfStatus(msg));
+      const { generatePhysicsTutorPdf } = await import('./utils/generatePhysicsTutorPdf');
+      await generatePhysicsTutorPdf(phySvgRefs.current, (msg) => setPdfStatus(msg));
       setPdfStatus(null);
     } catch {
       setPdfStatus('PDF generation failed. Use Print View to save a vector PDF.');
@@ -248,58 +247,100 @@ export default function App() {
     }
   };
 
-  const handleDownloadPdf = () => {
-    if (subject === 'chemistry') {
-      handleDownloadOrganicPdf();
-    } else {
-      handleDownloadPhysicsPdf();
+  const handleDownloadPhysChemPdf = async () => {
+    if (isGeneratingPdf) return;
+    setIsGeneratingPdf(true);
+    setPdfStatus('Loading Physical Chemistry PDF engine…');
+    try {
+      const { generateTutorSubjectPdf } = await import('./utils/generateTutorSubjectPdf');
+      await generateTutorSubjectPdf(
+        PHYS_CHEM_META,
+        PHYSICAL_CHEM_CHAPTERS,
+        pcSvgRefs.current,
+        (msg) => setPdfStatus(msg)
+      );
+      setPdfStatus(null);
+    } catch {
+      setPdfStatus('PDF generation failed. Use Print View to save a vector PDF.');
+      setTimeout(() => setPdfStatus(null), 3500);
+    } finally {
+      setIsGeneratingPdf(false);
     }
   };
 
-  const handlePrintPdf = () => {
-    if (subject === 'chemistry') {
-      if (organicSection === 'overview') {
-        setOrganicSection('all');
-        setTimeout(() => window.print(), 180);
-      } else {
-        window.print();
-      }
-      return;
+  const handleDownloadMathsPdf = async () => {
+    if (isGeneratingPdf) return;
+    setIsGeneratingPdf(true);
+    setPdfStatus('Loading Mathematics PDF engine…');
+    try {
+      const { generateTutorSubjectPdf } = await import('./utils/generateTutorSubjectPdf');
+      await generateTutorSubjectPdf(
+        MATHS_META,
+        MATHEMATICS_CHAPTERS,
+        maSvgRefs.current,
+        (msg) => setPdfStatus(msg)
+      );
+      setPdfStatus(null);
+    } catch {
+      setPdfStatus('PDF generation failed. Use Print View to save a vector PDF.');
+      setTimeout(() => setPdfStatus(null), 3500);
+    } finally {
+      setIsGeneratingPdf(false);
     }
-    if (activeSection === 'overview') {
-      setActiveSection('all');
-      setTimeout(() => {
-        window.print();
-      }, 150);
+  };
+
+  const handleDownloadPdf = () => {
+    if (subject === 'physics') handleDownloadPhysicsPdf();
+    else if (subject === 'organic') handleDownloadOrganicPdf();
+    else if (subject === 'phys_chem') handleDownloadPhysChemPdf();
+    else handleDownloadMathsPdf();
+  };
+
+  const handlePrintPdf = () => {
+    if (subject === 'physics' && phySection === 'overview') {
+      setPhySection('all');
+      setTimeout(() => window.print(), 180);
+    } else if (subject === 'organic' && organicSection === 'overview') {
+      setOrganicSection('all');
+      setTimeout(() => window.print(), 180);
+    } else if (subject === 'phys_chem' && pcSection === 'overview') {
+      setPcSection('all');
+      setTimeout(() => window.print(), 180);
+    } else if (subject === 'maths' && maSection === 'overview') {
+      setMaSection('all');
+      setTimeout(() => window.print(), 180);
     } else {
       window.print();
     }
   };
 
+  // Unified Cross-Subject Error Log
   const flaggedEntries = useMemo(() => {
     const list: {
       subject: Subject;
       key: string;
+      rawKey: string;
       label: string;
       detail: string;
-      chapterId?: ChapterId;
+      targetSection: string;
       orgNum?: number;
       answer: string;
       picked?: string;
     }[] = [];
 
-    CHAPTERS.forEach((ch) => {
+    PHYSICS_TUTOR_CHAPTERS.forEach((ch) => {
       ch.questions.forEach((q) => {
-        const key = `${ch.id}-${q.number}`;
-        if (flaggedQuestions[key]) {
+        const k = `${ch.id}-${q.number}`;
+        if (phyFlags[k]) {
           list.push({
             subject: 'physics',
-            key: `phy-${key}`,
+            key: `phy-${k}`,
+            rawKey: k,
             label: `Physics · ${ch.shortTitle} · Q${q.number}`,
-            detail: q.subtopic,
-            chapterId: ch.id,
+            detail: q.typeTag,
+            targetSection: ch.id,
             answer: q.answer,
-            picked: selectedAnswers[key],
+            picked: q.category === 'numerical' ? phyIntegers[k]?.trim() || undefined : phyAnswers[k],
           });
         }
       });
@@ -309,10 +350,12 @@ export default function App() {
       if (orgFlags[q.number]) {
         const rawPick = q.section === 'B' ? (orgIntegers[q.number] ?? '').trim() : orgAnswers[q.number];
         list.push({
-          subject: 'chemistry',
+          subject: 'organic',
           key: `org-${q.number}`,
+          rawKey: String(q.number),
           label: `Organic · ${q.unit} · Q${q.number}`,
           detail: q.typeTag,
+          targetSection: 'bank',
           orgNum: q.number,
           answer: q.answer,
           picked: rawPick || undefined,
@@ -320,90 +363,150 @@ export default function App() {
       }
     });
 
+    PHYSICAL_CHEM_CHAPTERS.forEach((ch) => {
+      ch.questions.forEach((q) => {
+        const k = `${ch.id}-${q.number}`;
+        if (pcFlags[k]) {
+          list.push({
+            subject: 'phys_chem',
+            key: `pc-${k}`,
+            rawKey: k,
+            label: `Physical Chem · ${ch.shortTitle} · Q${q.number}`,
+            detail: q.typeTag,
+            targetSection: ch.id,
+            answer: q.answer,
+            picked: q.isNumerical ? pcIntegers[k]?.trim() || undefined : pcAnswers[k],
+          });
+        }
+      });
+    });
+
+    MATHEMATICS_CHAPTERS.forEach((ch) => {
+      ch.questions.forEach((q) => {
+        const k = `${ch.id}-${q.number}`;
+        if (maFlags[k]) {
+          list.push({
+            subject: 'maths',
+            key: `ma-${k}`,
+            rawKey: k,
+            label: `Maths · ${ch.shortTitle} · Q${q.number}`,
+            detail: q.typeTag,
+            targetSection: ch.id,
+            answer: q.answer,
+            picked: q.isNumerical ? maIntegers[k]?.trim() || undefined : maAnswers[k],
+          });
+        }
+      });
+    });
+
     return list;
-  }, [flaggedQuestions, selectedAnswers, orgFlags, orgAnswers, orgIntegers]);
+  }, [
+    phyFlags,
+    phyAnswers,
+    phyIntegers,
+    orgFlags,
+    orgAnswers,
+    orgIntegers,
+    pcFlags,
+    pcAnswers,
+    pcIntegers,
+    maFlags,
+    maAnswers,
+    maIntegers,
+  ]);
 
-  const chaptersToRender = useMemo(() => {
-    if (activeSection === 'all') return CHAPTERS;
-    if (activeSection === 'overview') return [];
-    const found = CHAPTERS.find((c) => c.id === activeSection);
-    return found ? [found] : [];
-  }, [activeSection]);
+  const activeMeta = SUBJECT_TABS.find((t) => t.id === subject)!;
 
-  const totalAttempted = Object.keys(selectedAnswers).length;
-  const totalFlagged = flaggedEntries.length;
+  // Concise 4–5 single-line top bar nav items per subject
+  const topNavItems = useMemo(() => {
+    if (subject === 'physics') {
+      const in1to4 = ['u1-units', 'u2-electrostatics', 'u3-current', 'u4-magnetism'].includes(phySection);
+      const in5to8 = ['u5-emi', 'u6-emwaves', 'u7-modern', 'u8-semiconductors'].includes(phySection);
+      return [
+        { label: 'Overview', active: phySection === 'overview', onClick: () => setPhySection('overview') },
+        { label: 'Units 1–4', active: in1to4, onClick: () => setPhySection('u1-units') },
+        { label: 'Units 5–8', active: in5to8, onClick: () => setPhySection('u5-emi') },
+        { label: 'All 8 Units', active: phySection === 'all', onClick: () => setPhySection('all') },
+      ];
+    }
+    if (subject === 'organic') {
+      return ORGANIC_NAV.map((item) => ({
+        label: item.label,
+        active: organicSection === item.id,
+        onClick: () => setOrganicSection(item.id),
+      }));
+    }
+    if (subject === 'phys_chem') {
+      return [
+        { label: 'Overview', active: pcSection === 'overview', onClick: () => setPcSection('overview') },
+        ...PHYSICAL_CHEM_CHAPTERS.map((ch) => ({
+          label: ch.shortTitle,
+          active: pcSection === ch.id,
+          onClick: () => setPcSection(ch.id),
+        })),
+      ];
+    }
+    return [
+      { label: 'Overview', active: maSection === 'overview', onClick: () => setMaSection('overview') },
+      ...MATHEMATICS_CHAPTERS.map((ch) => ({
+        label: ch.shortTitle,
+        active: maSection === ch.id,
+        onClick: () => setMaSection(ch.id),
+      })),
+    ];
+  }, [subject, phySection, organicSection, pcSection, maSection]);
+
+  const isViewingAll =
+    (subject === 'physics' && phySection === 'all') ||
+    (subject === 'organic' && organicSection === 'all') ||
+    (subject === 'phys_chem' && pcSection === 'all') ||
+    (subject === 'maths' && maSection === 'all');
+
+  const handleViewAll = () => {
+    if (subject === 'physics') setPhySection('all');
+    else if (subject === 'organic') setOrganicSection('all');
+    else if (subject === 'phys_chem') setPcSection('all');
+    else setMaSection('all');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
     <div className="min-h-screen bg-[#F3F4F6] text-slate-900">
-      {/* Top Bar Contract: exactly 3 zones separated by gap-8 */}
+      {/* Top Bar Contract: strictly 3 zones */}
       <header className="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
         <div className="max-w-[1060px] mx-auto px-5 h-16 flex items-center justify-between gap-8">
           <button
             type="button"
             onClick={() => {
-              if (subject === 'chemistry') setOrganicSection('overview');
-              else setActiveSection('overview');
+              if (subject === 'physics') setPhySection('overview');
+              else if (subject === 'organic') setOrganicSection('overview');
+              else if (subject === 'phys_chem') setPcSection('overview');
+              else setMaSection('overview');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             className="font-display text-lg font-semibold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            {subject === 'chemistry' ? 'JEE Organic Atlas' : 'JEE Physics Handbook'}
+            {activeMeta.brand}
           </button>
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
-            {subject === 'physics' ? (
-              <>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveSection('overview');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className={`whitespace-nowrap shrink-0 pb-0.5 transition-colors cursor-pointer ${
-                    activeSection === 'overview'
-                      ? 'text-[#1E3A8A] border-b border-[#1E3A8A]'
-                      : 'hover:text-slate-900'
-                  }`}
-                >
-                  Overview
-                </button>
-                {CHAPTERS.map((ch) => (
-                  <button
-                    key={ch.id}
-                    type="button"
-                    onClick={() => {
-                      setActiveSection(ch.id);
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    className={`whitespace-nowrap shrink-0 pb-0.5 transition-colors cursor-pointer ${
-                      activeSection === ch.id
-                        ? 'text-[#1E3A8A] border-b border-[#1E3A8A]'
-                        : 'hover:text-slate-900'
-                    }`}
-                  >
-                    {ch.shortTitle}
-                  </button>
-                ))}
-              </>
-            ) : (
-              ORGANIC_NAV.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => {
-                    setOrganicSection(item.id);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className={`whitespace-nowrap shrink-0 pb-0.5 transition-colors cursor-pointer ${
-                    organicSection === item.id
-                      ? 'text-[#1E3A8A] border-b border-[#1E3A8A]'
-                      : 'hover:text-slate-900'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))
-            )}
+            {topNavItems.map((item) => (
+              <button
+                key={item.label}
+                type="button"
+                onClick={() => {
+                  item.onClick();
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className={`whitespace-nowrap shrink-0 pb-0.5 transition-colors cursor-pointer ${
+                  item.active
+                    ? 'text-[#1E3A8A] border-b border-[#1E3A8A]'
+                    : 'hover:text-slate-900'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
           </nav>
 
           <button
@@ -420,39 +523,28 @@ export default function App() {
 
       {/* Main Content Workspace */}
       <main className="print-container max-w-[960px] mx-auto px-4 md:px-6 py-7 space-y-6">
-        {/* Workspace Utility Toolbar (below header, outside top bar contract) */}
+        {/* Workspace Utility Toolbar (below header) */}
         <div className="no-print flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            {/* Subject Switcher */}
-            <div className="flex items-center gap-1 p-1 bg-slate-200/80 rounded-lg">
-              <button
-                type="button"
-                onClick={() => {
-                  setSubject('physics');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  subject === 'physics'
-                    ? 'bg-[#1E3A8A] text-white shadow-sm'
-                    : 'text-slate-700 hover:text-slate-900'
-                }`}
-              >
-                Physics (60Q)
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setSubject('chemistry');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  subject === 'chemistry'
-                    ? 'bg-[#1E3A8A] text-white shadow-sm'
-                    : 'text-slate-700 hover:text-slate-900'
-                }`}
-              >
-                Organic Chemistry (80Q)
-              </button>
+            {/* 4-Subject Switcher */}
+            <div className="flex items-center gap-1 p-1 bg-slate-200/80 rounded-lg overflow-x-auto max-w-full">
+              {SUBJECT_TABS.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => {
+                    setSubject(tab.id);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    subject === tab.id
+                      ? 'bg-[#1E3A8A] text-white shadow-sm'
+                      : 'text-slate-700 hover:text-slate-900'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
             </div>
 
             {/* Study / Practice Toggle */}
@@ -487,17 +579,14 @@ export default function App() {
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => {
-                if (subject === 'chemistry') setOrganicSection('all');
-                else setActiveSection('all');
-              }}
+              onClick={handleViewAll}
               className={`px-3 py-1.5 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                (subject === 'physics' ? activeSection === 'all' : organicSection === 'all')
+                isViewingAll
                   ? 'border-[#1E3A8A] bg-blue-50 text-[#1E3A8A]'
                   : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
               }`}
             >
-              {subject === 'chemistry' ? 'View All Sections' : 'View All 4 Chapters'}
+              {activeMeta.viewAllLabel}
             </button>
             <button
               type="button"
@@ -509,7 +598,7 @@ export default function App() {
               }`}
             >
               <BookmarkCheck className="w-3.5 h-3.5" />
-              Error Log ({totalFlagged})
+              Error Log ({flaggedEntries.length})
             </button>
             <button
               type="button"
@@ -525,50 +614,23 @@ export default function App() {
 
         {/* Mobile section switcher */}
         <div className="no-print flex md:hidden items-center gap-2 overflow-x-auto pb-1">
-          {subject === 'physics' ? (
-            <>
-              <button
-                type="button"
-                onClick={() => setActiveSection('overview')}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md border whitespace-nowrap shrink-0 ${
-                  activeSection === 'overview'
-                    ? 'border-[#1E3A8A] bg-[#1E3A8A] text-white'
-                    : 'border-slate-300 bg-white text-slate-700'
-                }`}
-              >
-                Overview
-              </button>
-              {CHAPTERS.map((ch) => (
-                <button
-                  key={ch.id}
-                  type="button"
-                  onClick={() => setActiveSection(ch.id)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-md border whitespace-nowrap shrink-0 ${
-                    activeSection === ch.id
-                      ? 'border-[#1E3A8A] bg-[#1E3A8A] text-white'
-                      : 'border-slate-300 bg-white text-slate-700'
-                  }`}
-                >
-                  {ch.shortTitle}
-                </button>
-              ))}
-            </>
-          ) : (
-            ORGANIC_NAV.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setOrganicSection(item.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md border whitespace-nowrap shrink-0 ${
-                  organicSection === item.id
-                    ? 'border-[#1E3A8A] bg-[#1E3A8A] text-white'
-                    : 'border-slate-300 bg-white text-slate-700'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))
-          )}
+          {topNavItems.map((item) => (
+            <button
+              key={item.label}
+              type="button"
+              onClick={() => {
+                item.onClick();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className={`px-3 py-1.5 text-xs font-medium rounded-md border whitespace-nowrap shrink-0 ${
+                item.active
+                  ? 'border-[#1E3A8A] bg-[#1E3A8A] text-white'
+                  : 'border-slate-300 bg-white text-slate-700'
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
         </div>
 
         {pdfStatus && (
@@ -577,16 +639,16 @@ export default function App() {
           </div>
         )}
 
-        {/* Collapsible Error Log Drawer */}
+        {/* Unified Cross-Subject Error Log */}
         {showErrorLog && (
           <section className="no-print bg-white border border-amber-200 rounded-lg p-5">
             <div className="flex items-center justify-between gap-4 mb-3">
               <div>
                 <h3 className="text-sm font-semibold text-slate-900">
-                  Your Saved Error Log ({totalFlagged} flagged)
+                  Unified Error Log ({flaggedEntries.length} flagged across 4 subjects)
                 </h3>
                 <p className="text-xs text-slate-500">
-                  Flag tricky or missed questions in any chapter to build your rapid-revision queue.
+                  Click any item to jump straight back to that subject and chapter.
                 </p>
               </div>
               <button
@@ -600,7 +662,7 @@ export default function App() {
             </div>
             {flaggedEntries.length === 0 ? (
               <p className="text-xs text-slate-500 py-4 text-center border border-dashed border-slate-200 rounded">
-                No questions flagged yet. Click “Flag” on any MCQ to log it here.
+                No questions flagged yet. Click “Flag” on any question to build your revision queue.
               </p>
             ) : (
               <div className="divide-y divide-slate-200 text-xs">
@@ -609,14 +671,13 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => {
-                        if (entry.subject === 'physics' && entry.chapterId) {
-                          setSubject('physics');
-                          setActiveSection(entry.chapterId);
-                        } else if (entry.subject === 'chemistry') {
-                          setSubject('chemistry');
-                          setOrganicSection('bank');
-                        }
+                        setSubject(entry.subject);
+                        if (entry.subject === 'physics') setPhySection(entry.targetSection);
+                        else if (entry.subject === 'organic') setOrganicSection('bank');
+                        else if (entry.subject === 'phys_chem') setPcSection(entry.targetSection);
+                        else setMaSection(entry.targetSection);
                         setShowErrorLog(false);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
                       }}
                       className="text-left hover:underline cursor-pointer"
                     >
@@ -625,7 +686,11 @@ export default function App() {
                     </button>
                     <div className="flex items-center gap-3 shrink-0 tabular-nums">
                       {entry.picked && (
-                        <span className={entry.picked === entry.answer ? 'text-emerald-700' : 'text-red-700'}>
+                        <span
+                          className={
+                            entry.picked === entry.answer ? 'text-emerald-700' : 'text-red-700'
+                          }
+                        >
                           Picked ({entry.picked})
                         </span>
                       )}
@@ -633,11 +698,12 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => {
-                          if (entry.subject === 'physics') {
-                            handleToggleFlag(entry.key.replace(/^phy-/, ''));
-                          } else if (entry.orgNum !== undefined) {
+                          if (entry.subject === 'physics') toggleFlag(setPhyFlags, entry.rawKey);
+                          else if (entry.subject === 'organic' && entry.orgNum !== undefined)
                             handleToggleOrgFlag(entry.orgNum);
-                          }
+                          else if (entry.subject === 'phys_chem')
+                            toggleFlag(setPcFlags, entry.rawKey);
+                          else toggleFlag(setMaFlags, entry.rawKey);
                         }}
                         className="text-slate-400 hover:text-red-600 cursor-pointer"
                       >
@@ -651,18 +717,44 @@ export default function App() {
           </section>
         )}
 
-        {/* ORGANIC CHEMISTRY ATLAS & 80-Q BANK */}
-        {subject === 'chemistry' && (
+        {/* PHYSICS 8-UNIT HANDBOOK (120Q) */}
+        {subject === 'physics' && (
+          <PhysicsTutorView
+            activeSection={phySection}
+            mode={mode}
+            selectedAnswers={phyAnswers}
+            integerAnswers={phyIntegers}
+            flaggedQuestions={phyFlags}
+            onSelectAnswer={(qKey, opt) => setPhyAnswers((p) => ({ ...p, [qKey]: opt }))}
+            onChangeInteger={(qKey, value) => setPhyIntegers((p) => ({ ...p, [qKey]: value }))}
+            onToggleFlag={(qKey) => toggleFlag(setPhyFlags, qKey)}
+            onResetChapter={(chId) => resetChapterPrefix(setPhyAnswers, setPhyIntegers, chId)}
+            onNavigateSection={(sec) => {
+              setPhySection(sec);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onDownloadPdf={handleDownloadPhysicsPdf}
+            isGeneratingPdf={isGeneratingPdf}
+            showSolutionsInPractice={showSolutionsInPractice}
+            onToggleShowSolutions={() => setShowSolutionsInPractice((v) => !v)}
+          />
+        )}
+
+        {/* ORGANIC CHEMISTRY ATLAS & 80-Q BANK (PRESERVED) */}
+        {subject === 'organic' && (
           <OrganicView
             activeSection={organicSection}
             mode={mode}
             selectedAnswers={orgAnswers}
             integerAnswers={orgIntegers}
             flaggedQuestions={orgFlags}
-            onSelectAnswer={handleSelectOrgAnswer}
-            onChangeInteger={handleChangeOrgInteger}
+            onSelectAnswer={(qNum, opt) => setOrgAnswers((p) => ({ ...p, [qNum]: opt }))}
+            onChangeInteger={(qNum, value) => setOrgIntegers((p) => ({ ...p, [qNum]: value }))}
             onToggleFlag={handleToggleOrgFlag}
-            onResetBank={handleResetOrgBank}
+            onResetBank={() => {
+              setOrgAnswers({});
+              setOrgIntegers({});
+            }}
             onNavigateSection={(sec) => {
               setOrganicSection(sec);
               window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -674,191 +766,65 @@ export default function App() {
           />
         )}
 
-        {/* PHYSICS COVER PAGE & EXECUTION PLAN */}
-        {subject === 'physics' && (activeSection === 'overview' || activeSection === 'all') && (
-          <section className="paper-sheet rounded-lg overflow-hidden page-break-after">
-            <div className="h-1.5 bg-[#1E3A8A]" />
-            <div className="p-7 md:p-12">
-              <p className="text-xs font-medium text-[#1E3A8A] mb-3">
-                {HANDBOOK_META.edition}
-              </p>
-              <h1
-                className="font-display text-4xl md:text-5xl font-semibold text-slate-900 tracking-tight leading-[1.1] max-w-2xl"
-                style={{ textWrap: 'balance' }}
-              >
-                JEE Main Physics Study & Practice Handbook
-              </h1>
-              <p className="text-base text-slate-600 mt-4 max-w-2xl leading-relaxed">
-                Exam-ready revision maps, Hinglish trap notes, vector circuit schematics, and 60
-                calibrated single-correct MCQs across Modern Physics, EMI, Current Electricity, and
-                Electrostatics — strictly aligned with the rationalized NTA syllabus.
-              </p>
-
-              {/* Single-row spec strip */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 border-y border-slate-200 py-5 my-8">
-                <div>
-                  <div className="font-display text-3xl font-semibold text-[#1E3A8A] tabular-nums">
-                    4
-                  </div>
-                  <div className="text-xs text-slate-500 mt-0.5">High-yield chapters</div>
-                </div>
-                <div>
-                  <div className="font-display text-3xl font-semibold text-[#1E3A8A] tabular-nums">
-                    60
-                  </div>
-                  <div className="text-xs text-slate-500 mt-0.5">2022–2026 level MCQs</div>
-                </div>
-                <div>
-                  <div className="font-display text-3xl font-semibold text-[#1E3A8A] tabular-nums">
-                    19
-                  </div>
-                  <div className="text-xs text-slate-500 mt-0.5">Vector graphs & circuits</div>
-                </div>
-                <div>
-                  <div className="font-display text-3xl font-semibold text-[#1E3A8A] tabular-nums">
-                    {totalAttempted}/60
-                  </div>
-                  <div className="text-xs text-slate-500 mt-0.5">Your practice progress</div>
-                </div>
-              </div>
-
-              {/* Chapter Directory */}
-              <div className="mb-9">
-                <h2 className="text-sm font-semibold text-slate-900 mb-3">
-                  Chapter Directory & Approach Tags
-                </h2>
-                <div className="divide-y divide-slate-200 border border-slate-200 rounded-md overflow-hidden">
-                  {CHAPTERS.map((ch) => (
-                    <button
-                      key={ch.id}
-                      type="button"
-                      onClick={() => {
-                        setActiveSection(ch.id);
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }}
-                      className="w-full text-left px-5 py-4 bg-white hover:bg-slate-50 transition-colors flex flex-wrap items-center justify-between gap-3 cursor-pointer"
-                    >
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2.5">
-                          <span className="font-mono-num text-xs font-semibold text-[#1E3A8A]">
-                            {ch.index}.
-                          </span>
-                          <span className="font-semibold text-slate-900 text-[15px]">
-                            {ch.title}
-                          </span>
-                        </div>
-                        <p className="text-xs text-slate-500 mt-1 pl-6">
-                          {ch.tag} · {ch.weightageNote} · {ch.studyTime}
-                        </p>
-                      </div>
-                      <span className="text-xs font-medium text-[#1E3A8A] whitespace-nowrap shrink-0">
-                        Open chapter →
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Compact 4-Step Execution Plan */}
-              <div className="mb-9">
-                <h2 className="text-sm font-semibold text-slate-900 mb-3">
-                  Execution Workflow
-                </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-                  {HANDBOOK_META.workflow.map((item) => (
-                    <div
-                      key={item.step}
-                      className="border border-slate-200 rounded-md p-4 bg-slate-50/60"
-                    >
-                      <div className="font-mono-num text-xs font-semibold text-[#1E3A8A] mb-1">
-                        Step {item.step}
-                      </div>
-                      <div className="text-sm font-semibold text-slate-900 mb-1">
-                        {item.title}
-                      </div>
-                      <p className="text-xs text-slate-600 leading-relaxed">{item.detail}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Difficulty Calibration & NTA Deleted Audit */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div className="border border-blue-200 bg-blue-50/50 rounded-md p-5">
-                  <h3 className="text-xs font-semibold text-[#1E3A8A] mb-2.5">
-                    Difficulty Calibration (Per Chapter)
-                  </h3>
-                  <ul className="space-y-1.5 text-xs text-slate-700 leading-relaxed">
-                    <li>
-                      <strong className="text-slate-900">Q1–Q5 (5 Qs):</strong> Direct formula, scaling & graph-reading questions.
-                    </li>
-                    <li>
-                      <strong className="text-slate-900">Q6–Q11 (6 Qs):</strong> Multi-concept, ratio comparisons & NTA Statement I/II.
-                    </li>
-                    <li>
-                      <strong className="text-slate-900">Q12–Q15 (4 Qs):</strong> Tricky unit conversions, limiting cases & Assertion–Reason.
-                    </li>
-                  </ul>
-                </div>
-
-                <div className="border border-slate-200 bg-slate-50/60 rounded-md p-5">
-                  <h3 className="text-xs font-semibold text-slate-900 mb-2.5">
-                    Strictly Excluded (Deleted by NTA)
-                  </h3>
-                  <dl className="space-y-1.5 text-xs">
-                    {HANDBOOK_META.excludedSummary.map((row) => (
-                      <div key={row.chapter} className="flex gap-2">
-                        <dt className="font-semibold text-slate-800 shrink-0">{row.chapter}:</dt>
-                        <dd className="text-slate-600">{row.excluded}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              </div>
-
-              <div className="no-print mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-                <p className="text-xs text-slate-500 max-w-xl">
-                  <MathText text={HANDBOOK_META.syllabusNote} />
-                </p>
-                <button
-                  type="button"
-                  onClick={handleDownloadPdf}
-                  disabled={isGeneratingPdf}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-medium text-white bg-[#1E3A8A] rounded-md hover:bg-[#1e3070] disabled:opacity-60 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <Download className="w-4 h-4" />
-                  {isGeneratingPdf ? 'Generating PDF…' : 'Download Complete PDF Handbook'}
-                </button>
-              </div>
-            </div>
-          </section>
+        {/* PHYSICAL CHEMISTRY HANDBOOK (45Q) */}
+        {subject === 'phys_chem' && (
+          <TutorSubjectView
+            meta={PHYS_CHEM_META}
+            chapters={PHYSICAL_CHEM_CHAPTERS}
+            activeSection={pcSection}
+            mode={mode}
+            selectedAnswers={pcAnswers}
+            integerAnswers={pcIntegers}
+            flaggedQuestions={pcFlags}
+            onSelectAnswer={(qKey, opt) => setPcAnswers((p) => ({ ...p, [qKey]: opt }))}
+            onChangeInteger={(qKey, value) => setPcIntegers((p) => ({ ...p, [qKey]: value }))}
+            onToggleFlag={(qKey) => toggleFlag(setPcFlags, qKey)}
+            onResetChapter={(chId) => resetChapterPrefix(setPcAnswers, setPcIntegers, chId)}
+            onNavigateSection={(sec) => {
+              setPcSection(sec);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onDownloadPdf={handleDownloadPhysChemPdf}
+            isGeneratingPdf={isGeneratingPdf}
+            showSolutionsInPractice={showSolutionsInPractice}
+            onToggleShowSolutions={() => setShowSolutionsInPractice((v) => !v)}
+          />
         )}
 
-        {/* PHYSICS CHAPTER CONTENT SHEETS */}
-        {subject === 'physics' &&
-          chaptersToRender.map((ch) => (
-            <ChapterView
-              key={ch.id}
-              chapter={ch}
-              mode={mode}
-              selectedAnswers={selectedAnswers}
-              flaggedQuestions={flaggedQuestions}
-              onSelectAnswer={handleSelectAnswer}
-              onToggleFlag={handleToggleFlag}
-              onResetChapter={handleResetChapter}
-              showSolutionsInPractice={showSolutionsInPractice}
-              onToggleShowSolutions={() => setShowSolutionsInPractice((v) => !v)}
-            />
-          ))}
+        {/* MATHEMATICS HANDBOOK (60Q) */}
+        {subject === 'maths' && (
+          <TutorSubjectView
+            meta={MATHS_META}
+            chapters={MATHEMATICS_CHAPTERS}
+            activeSection={maSection}
+            mode={mode}
+            selectedAnswers={maAnswers}
+            integerAnswers={maIntegers}
+            flaggedQuestions={maFlags}
+            onSelectAnswer={(qKey, opt) => setMaAnswers((p) => ({ ...p, [qKey]: opt }))}
+            onChangeInteger={(qKey, value) => setMaIntegers((p) => ({ ...p, [qKey]: value }))}
+            onToggleFlag={(qKey) => toggleFlag(setMaFlags, qKey)}
+            onResetChapter={(chId) => resetChapterPrefix(setMaAnswers, setMaIntegers, chId)}
+            onNavigateSection={(sec) => {
+              setMaSection(sec);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onDownloadPdf={handleDownloadMathsPdf}
+            isGeneratingPdf={isGeneratingPdf}
+            showSolutionsInPractice={showSolutionsInPractice}
+            onToggleShowSolutions={() => setShowSolutionsInPractice((v) => !v)}
+          />
+        )}
       </main>
 
       {/* Quiet Footer */}
       <footer className="no-print border-t border-slate-200 bg-white mt-12">
         <div className="max-w-[960px] mx-auto px-5 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
           <span>
-            {subject === 'chemistry'
-              ? 'JEE Main Organic Chemistry · Bond-Line Reaction Atlas & 80-Q Bank (Units 13–20)'
-              : 'JEE Main Physics Study & Practice Handbook · Latest NTA Syllabus'}
+            {subject === 'physics' && 'JEE Main Physics · 8-Unit Handbook & 120-Q Bank'}
+            {subject === 'organic' && 'JEE Main Organic Chemistry · Bond-Line Reaction Atlas & 80-Q Bank (Units 13–20)'}
+            {subject === 'phys_chem' && 'JEE Main Physical Chemistry · 3-Unit Handbook & 45-Q Bank'}
+            {subject === 'maths' && 'JEE Main Mathematics · 4-Unit Handbook & 60-Q Bank'}
           </span>
           <div className="flex items-center gap-4">
             <button
@@ -879,27 +845,26 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Off-screen SVG render pool so Physics PDF always embeds all 19 razor-sharp diagrams */}
+      {/* Conditional Off-Screen SVG Pools per Active Subject (fast & lightweight PDF export) */}
       {subject === 'physics' && (
         <div
           aria-hidden="true"
-          className="no-print pointer-events-none fixed -left-[9999px] top-0 w-[300px] opacity-0"
+          className="no-print pointer-events-none fixed -left-[9999px] top-0 w-[340px] opacity-0"
         >
-          {ALL_DIAGRAM_IDS.map((id) => (
+          {PHYSICS_DIAG_IDS.map((id) => (
             <div
               key={id}
               ref={(node) => {
-                svgRefs.current[id] = node ? node.querySelector('svg') : null;
+                phySvgRefs.current[id] = node ? node.querySelector('svg') : null;
               }}
             >
-              <PhysicsDiagram id={id} />
+              <TutorDiagram id={id} />
             </div>
           ))}
         </div>
       )}
 
-      {/* Off-screen SVG render pool for Organic Chemistry bond-line PDF embedding */}
-      {subject === 'chemistry' && (
+      {subject === 'organic' && (
         <div
           aria-hidden="true"
           className="no-print pointer-events-none fixed -left-[9999px] top-0 w-[640px] opacity-0"
@@ -946,6 +911,42 @@ export default function App() {
                   </div>
                 ))}
             </React.Fragment>
+          ))}
+        </div>
+      )}
+
+      {subject === 'phys_chem' && (
+        <div
+          aria-hidden="true"
+          className="no-print pointer-events-none fixed -left-[9999px] top-0 w-[340px] opacity-0"
+        >
+          {PHYS_CHEM_DIAG_IDS.map((id) => (
+            <div
+              key={id}
+              ref={(node) => {
+                pcSvgRefs.current[id] = node ? node.querySelector('svg') : null;
+              }}
+            >
+              <TutorDiagram id={id} />
+            </div>
+          ))}
+        </div>
+      )}
+
+      {subject === 'maths' && (
+        <div
+          aria-hidden="true"
+          className="no-print pointer-events-none fixed -left-[9999px] top-0 w-[340px] opacity-0"
+        >
+          {MATHS_DIAG_IDS.map((id) => (
+            <div
+              key={id}
+              ref={(node) => {
+                maSvgRefs.current[id] = node ? node.querySelector('svg') : null;
+              }}
+            >
+              <TutorDiagram id={id} />
+            </div>
           ))}
         </div>
       )}
