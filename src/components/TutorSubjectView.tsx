@@ -15,6 +15,7 @@ import { FormulaCardBox } from './FormulaBlock';
 import { RichMathText } from './RichMathText';
 import { DeepTheorySection } from './DeepTheorySection';
 import { TutorDiagram } from './TutorDiagrams';
+import { ZoomableFrame } from './ZoomLightbox';
 
 const OPT_KEYS: TutorOptionKey[] = ['A', 'B', 'C', 'D'];
 
@@ -337,7 +338,14 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
 
                         {f.diagramId && (
                           <div className="lg:col-span-5 border border-slate-200 rounded-md p-3 bg-slate-50/40">
-                            <TutorDiagram id={f.diagramId} />
+                            <ZoomableFrame
+                              title={f.title}
+                              caption={f.diagramCaption}
+                              keyTakeaway={f.ntaTrap}
+                              className="rounded bg-white border border-slate-200/80 p-1.5"
+                            >
+                              <TutorDiagram id={f.diagramId} />
+                            </ZoomableFrame>
                             {f.diagramCaption && (
                               <p className="text-[11px] text-slate-500 mt-2 text-center leading-snug">
                                 <RichMathText text={f.diagramCaption} />
@@ -519,9 +527,13 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                         )}
 
                         {q.diagramId && (
-                          <div className="max-w-sm border border-slate-200 rounded-md p-2.5 bg-white">
+                          <ZoomableFrame
+                            title={`${chapter.shortTitle} · Q${q.number} Diagram`}
+                            caption={q.typeTag}
+                            className="max-w-sm border border-slate-200 rounded-md p-2.5 bg-white"
+                          >
                             <TutorDiagram id={q.diagramId} />
-                          </div>
+                          </ZoomableFrame>
                         )}
 
                         {!q.isNumerical && q.options ? (

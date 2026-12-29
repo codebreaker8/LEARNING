@@ -29,6 +29,7 @@ import {
   OrganicSection,
 } from '../types/organic';
 import { MoleculeGlyph, ReactionDiagramSvg } from './BondLineSvg';
+import { ZoomableFrame } from './ZoomLightbox';
 import { RichMathText } from './RichMathText';
 
 interface OrganicViewProps {
@@ -91,9 +92,14 @@ const AtlasCardBlock: React.FC<{ card: AtlasCard; index: number }> = ({ card, in
 
     {/* Vector bond-line scheme */}
     <div className="px-4 py-4 border-b border-slate-100 bg-white">
-      <div className="max-w-[680px] mx-auto">
+      <ZoomableFrame
+        title={card.title}
+        caption={card.unit}
+        keyTakeaway={card.ntaTrap}
+        className="max-w-[680px] mx-auto rounded-md border border-slate-200/80 p-1.5 bg-white"
+      >
         <ReactionDiagramSvg spec={card.reaction} />
-      </div>
+      </ZoomableFrame>
       {'caption' in card.reaction && card.reaction.caption && card.reaction.kind !== 'scheme' && (
         <p className="text-[11px] italic text-slate-500 text-center mt-2">{card.reaction.caption}</p>
       )}
@@ -289,7 +295,13 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
         {/* Vector Bond-Line Starting Substrate / Reagent Graphic (NO leaked products) */}
         {q.reaction && (
           <div className="border border-slate-200 rounded bg-white p-3 mb-3.5 max-w-[640px]">
-            <ReactionDiagramSvg spec={q.reaction} />
+            <ZoomableFrame
+              title={`Organic Q${q.number} · ${q.typeTag}`}
+              caption={q.unit}
+              className="rounded"
+            >
+              <ReactionDiagramSvg spec={q.reaction} />
+            </ZoomableFrame>
             {'caption' in q.reaction && q.reaction.caption && q.reaction.kind !== 'scheme' && (
               <p className="text-[11px] italic text-slate-500 text-center mt-1.5">
                 {q.reaction.caption}

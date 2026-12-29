@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./generatePhysicsTutorPdf-CWdEebKy.js","./Diagrams-Cvkm3FCA.js","./pdfShared-BgsqFKSP.js","./generateOrganicPdf-BGuYSpyK.js","./generateTutorSubjectPdf-CxQHoCVr.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./generatePhysicsTutorPdf-D6Qo_s7g.js","./Diagrams-DnFEPYFb.js","./pdfShared-CY0lVnZ3.js","./generateOrganicPdf-Cz4I7UhR.js","./generateTutorSubjectPdf-CFBekgVH.js"])))=>i.map(i=>d[i]);
 // \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -11324,6 +11324,19 @@ var Bookmark = createLucideIcon("bookmark", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ChartLine = createLucideIcon("chart-line", [["path", {
+	d: "M3 3v16a2 2 0 0 0 2 2h16",
+	key: "c24i48"
+}], ["path", {
+	d: "m19 9-5 5-4-4-3 3",
+	key: "2osh9i"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var CircleAlert = createLucideIcon("circle-alert", [
 	["circle", {
 		cx: "12",
@@ -11458,6 +11471,40 @@ var Flag = createLucideIcon("flag", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Maximize2 = createLucideIcon("maximize-2", [
+	["path", {
+		d: "M15 3h6v6",
+		key: "1q9fwt"
+	}],
+	["path", {
+		d: "m21 3-7 7",
+		key: "1l2asr"
+	}],
+	["path", {
+		d: "m3 21 7-7",
+		key: "tjx5ai"
+	}],
+	["path", {
+		d: "M9 21H3v-6",
+		key: "wtvkvv"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Minus = createLucideIcon("minus", [["path", {
+	d: "M5 12h14",
+	key: "1ays0h"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var PenTool = createLucideIcon("pen-tool", [
 	["path", {
 		d: "M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z",
@@ -11478,6 +11525,19 @@ var PenTool = createLucideIcon("pen-tool", [
 		key: "xmgehs"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Plus = createLucideIcon("plus", [["path", {
+	d: "M5 12h14",
+	key: "1ays0h"
+}], ["path", {
+	d: "M12 5v14",
+	key: "s699le"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -11521,6 +11581,32 @@ var RotateCcw = createLucideIcon("rotate-ccw", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Sparkles = createLucideIcon("sparkles", [
+	["path", {
+		d: "M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z",
+		key: "1s2grr"
+	}],
+	["path", {
+		d: "M20 2v4",
+		key: "1rf3ol"
+	}],
+	["path", {
+		d: "M22 4h-4",
+		key: "gwowj6"
+	}],
+	["circle", {
+		cx: "4",
+		cy: "20",
+		r: "2",
+		key: "6kqj1y"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var TriangleAlert = createLucideIcon("triangle-alert", [
 	["path", {
 		d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3",
@@ -11558,6 +11644,41 @@ var Zap = createLucideIcon("zap", [["path", {
 	d: "M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z",
 	key: "1xq2db"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ZoomIn = createLucideIcon("zoom-in", [
+	["circle", {
+		cx: "11",
+		cy: "11",
+		r: "8",
+		key: "4ej97u"
+	}],
+	["line", {
+		x1: "21",
+		x2: "16.65",
+		y1: "21",
+		y2: "16.65",
+		key: "13gj7c"
+	}],
+	["line", {
+		x1: "11",
+		x2: "11",
+		y1: "8",
+		y2: "14",
+		key: "1vmskp"
+	}],
+	["line", {
+		x1: "8",
+		x2: "14",
+		y1: "11",
+		y2: "11",
+		key: "durymu"
+	}]
+]);
 // src/data/organic/atlas.ts
 var import_client = require_client();
 var ORGANIC_META = {
@@ -15108,21 +15229,21 @@ var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 // src/components/BondLineSvg.tsx
 var import_jsx_runtime = require_jsx_runtime();
-var INK$1 = "#0f172a";
-var MUTED$1 = "#475569";
-var BLUE$1 = "#1e3a8a";
-var RED$1 = "#991b1b";
-var GREEN$1 = "#166534";
-var AMBER$1 = "#b45309";
-var FONT$1 = "Plus Jakarta Sans, DejaVu Sans, sans-serif";
+var INK$3 = "#0f172a";
+var MUTED$3 = "#475569";
+var BLUE$3 = "#1e3a8a";
+var RED$3 = "#991b1b";
+var GREEN$3 = "#166534";
+var AMBER$3 = "#b45309";
+var FONT$3 = "Plus Jakarta Sans, DejaVu Sans, sans-serif";
 /** Color atom labels subtly by heteroatom for effortless scanning */
 function atomColor(lbl) {
 	const s = lbl.replace(/[₀₁₂₃₄₅₆₇₈₉⁺⁻⊕⊖*δ·]/g, "");
-	if (s.includes("N") && !s.includes("Na")) return BLUE$1;
-	if (s.includes("O")) return RED$1;
-	if (s.includes("Cl") || s.includes("Br") || s.includes("I") || s.includes("F")) return GREEN$1;
-	if (s.includes("S")) return AMBER$1;
-	return INK$1;
+	if (s.includes("N") && !s.includes("Na")) return BLUE$3;
+	if (s.includes("O")) return RED$3;
+	if (s.includes("Cl") || s.includes("Br") || s.includes("I") || s.includes("F")) return GREEN$3;
+	if (s.includes("S")) return AMBER$3;
+	return INK$3;
 }
 /**
 * Draw a bond line between (x1,y1) and (x2,y2) supporting single, double, triple, wedge, dash.
@@ -15138,7 +15259,7 @@ var Bond = ({ x1, y1, x2, y2, order = 1, offset = 3.1 }) => {
 		y1,
 		x2,
 		y2,
-		stroke: INK$1,
+		stroke: INK$3,
 		strokeWidth: 1.5,
 		strokeLinecap: "round"
 	}), /* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -15146,7 +15267,7 @@ var Bond = ({ x1, y1, x2, y2, order = 1, offset = 3.1 }) => {
 		y1: y1 + ny * 1.1,
 		x2: x2 + nx * 1.1,
 		y2: y2 + ny * 1.1,
-		stroke: INK$1,
+		stroke: INK$3,
 		strokeWidth: 1.5,
 		strokeLinecap: "round"
 	})] });
@@ -15156,7 +15277,7 @@ var Bond = ({ x1, y1, x2, y2, order = 1, offset = 3.1 }) => {
 			y1,
 			x2,
 			y2,
-			stroke: INK$1,
+			stroke: INK$3,
 			strokeWidth: 1.4,
 			strokeLinecap: "round"
 		}),
@@ -15165,7 +15286,7 @@ var Bond = ({ x1, y1, x2, y2, order = 1, offset = 3.1 }) => {
 			y1: y1 + ny,
 			x2: x2 + nx,
 			y2: y2 + ny,
-			stroke: INK$1,
+			stroke: INK$3,
 			strokeWidth: 1.4,
 			strokeLinecap: "round"
 		}),
@@ -15174,7 +15295,7 @@ var Bond = ({ x1, y1, x2, y2, order = 1, offset = 3.1 }) => {
 			y1: y1 - ny,
 			x2: x2 - nx,
 			y2: y2 - ny,
-			stroke: INK$1,
+			stroke: INK$3,
 			strokeWidth: 1.4,
 			strokeLinecap: "round"
 		})
@@ -15184,7 +15305,7 @@ var Bond = ({ x1, y1, x2, y2, order = 1, offset = 3.1 }) => {
 		const wy = dx / len * 3.4;
 		return /* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
 			points: `${x1},${y1} ${x2 + wx},${y2 + wy} ${x2 - wx},${y2 - wy}`,
-			fill: INK$1
+			fill: INK$3
 		});
 	}
 	if (order === "dash") {
@@ -15201,7 +15322,7 @@ var Bond = ({ x1, y1, x2, y2, order = 1, offset = 3.1 }) => {
 				y1: py + wy,
 				x2: px - wx,
 				y2: py - wy,
-				stroke: INK$1,
+				stroke: INK$3,
 				strokeWidth: 1.2
 			}, i);
 		}) });
@@ -15211,7 +15332,7 @@ var Bond = ({ x1, y1, x2, y2, order = 1, offset = 3.1 }) => {
 		y1,
 		x2,
 		y2,
-		stroke: INK$1,
+		stroke: INK$3,
 		strokeWidth: 1.55,
 		strokeLinecap: "round"
 	});
@@ -15234,7 +15355,7 @@ var AtomLabel = ({ x, y, text, anchor = "middle", size = 9.2, bg = true, color }
 		fontSize: size,
 		fontWeight: "600",
 		fill,
-		fontFamily: FONT$1,
+		fontFamily: FONT$3,
 		children: text
 	})] });
 };
@@ -15269,7 +15390,7 @@ var Ring = ({ cx = 50, cy = 44, r = 18, n = 6, aromatic = "circle", subs = {}, b
 			cy,
 			r: r * .6,
 			fill: "none",
-			stroke: INK$1,
+			stroke: INK$3,
 			strokeWidth: 1.25
 		}),
 		Object.entries(het).map(([idxStr, lbl]) => {
@@ -15300,7 +15421,7 @@ var Ring = ({ cx = 50, cy = 44, r = 18, n = 6, aromatic = "circle", subs = {}, b
 				y1: vy,
 				x2: ex,
 				y2: ey,
-				stroke: INK$1,
+				stroke: INK$3,
 				strokeWidth: 1.5
 			}), /* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
 				x: anchor === "start" ? ex + 2 : anchor === "end" ? ex - 2 : lx,
@@ -15410,8 +15531,8 @@ var MoleculeGlyph = ({ id }) => {
 				y: 70,
 				textAnchor: "middle",
 				fontSize: "7.4",
-				fill: MUTED$1,
-				fontFamily: FONT$1,
+				fill: MUTED$3,
+				fontFamily: FONT$3,
 				children: "trans"
 			})
 		] });
@@ -15440,8 +15561,8 @@ var MoleculeGlyph = ({ id }) => {
 				y: 70,
 				textAnchor: "middle",
 				fontSize: "7.4",
-				fill: MUTED$1,
-				fontFamily: FONT$1,
+				fill: MUTED$3,
+				fontFamily: FONT$3,
 				children: "cis"
 			})
 		] });
@@ -15790,7 +15911,7 @@ var MoleculeGlyph = ({ id }) => {
 				y: 44,
 				fontSize: "8",
 				fontWeight: "700",
-				fill: AMBER$1,
+				fill: AMBER$3,
 				children: "*"
 			})
 		] });
@@ -15837,13 +15958,13 @@ var MoleculeGlyph = ({ id }) => {
 			/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
 				points: "28,46 44,30 68,36 72,56 48,62 28,46",
 				fill: "none",
-				stroke: INK$1,
+				stroke: INK$3,
 				strokeWidth: 1.5
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("polyline", {
 				points: "28,46 50,40 72,56",
 				fill: "none",
-				stroke: INK$1,
+				stroke: INK$3,
 				strokeWidth: 1.4
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -15851,7 +15972,7 @@ var MoleculeGlyph = ({ id }) => {
 				y1: 56,
 				x2: 85,
 				y2: 56,
-				stroke: INK$1,
+				stroke: INK$3,
 				strokeWidth: 1.5
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
@@ -15866,9 +15987,9 @@ var MoleculeGlyph = ({ id }) => {
 				y: 76,
 				textAnchor: "middle",
 				fontSize: "6.9",
-				fill: RED$1,
+				fill: RED$3,
 				fontWeight: "600",
-				fontFamily: FONT$1,
+				fontFamily: FONT$3,
 				children: "bridgehead"
 			})
 		] });
@@ -16033,7 +16154,7 @@ var MoleculeGlyph = ({ id }) => {
 			y: 44,
 			text: "CHI₃ ↓",
 			size: 10.2,
-			color: AMBER$1,
+			color: AMBER$3,
 			bg: false
 		});
 		case "chloroform": return /* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
@@ -16041,7 +16162,7 @@ var MoleculeGlyph = ({ id }) => {
 			y: 44,
 			text: "CHCl₃",
 			size: 10,
-			color: GREEN$1,
+			color: GREEN$3,
 			bg: false
 		});
 		case "ccl4": return /* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
@@ -16049,7 +16170,7 @@ var MoleculeGlyph = ({ id }) => {
 			y: 44,
 			text: "CCl₄",
 			size: 10,
-			color: GREEN$1,
+			color: GREEN$3,
 			bg: false
 		});
 		case "benzene": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, { aromatic: "circle" });
@@ -16127,7 +16248,7 @@ var MoleculeGlyph = ({ id }) => {
 				y1: 17,
 				x2: 75,
 				y2: 26,
-				stroke: AMBER$1,
+				stroke: AMBER$3,
 				strokeWidth: 1.2,
 				strokeDasharray: "2 2"
 			}),
@@ -16136,8 +16257,8 @@ var MoleculeGlyph = ({ id }) => {
 				y: 81,
 				textAnchor: "middle",
 				fontSize: "6.7",
-				fill: AMBER$1,
-				fontFamily: FONT$1,
+				fill: AMBER$3,
+				fontFamily: FONT$3,
 				children: "intra H-bond"
 			})
 		] });
@@ -16388,7 +16509,7 @@ var MoleculeGlyph = ({ id }) => {
 				y1: 44,
 				x2: 44,
 				y2: 44,
-				stroke: INK$1,
+				stroke: INK$3,
 				strokeWidth: 1.4
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
@@ -16396,14 +16517,14 @@ var MoleculeGlyph = ({ id }) => {
 				y: 44,
 				text: "N=N",
 				size: 7.8,
-				color: BLUE$1
+				color: BLUE$3
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 				x1: 56,
 				y1: 44,
 				x2: 64,
 				y2: 44,
-				stroke: INK$1,
+				stroke: INK$3,
 				strokeWidth: 1.4
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
@@ -16421,7 +16542,7 @@ var MoleculeGlyph = ({ id }) => {
 				y1: 44,
 				x2: 96,
 				y2: 44,
-				stroke: INK$1,
+				stroke: INK$3,
 				strokeWidth: 1.4
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -16429,7 +16550,7 @@ var MoleculeGlyph = ({ id }) => {
 				y: 35,
 				fontSize: "7.5",
 				fontWeight: "700",
-				fill: RED$1,
+				fill: RED$3,
 				textAnchor: "end",
 				children: "OH"
 			}),
@@ -16438,9 +16559,9 @@ var MoleculeGlyph = ({ id }) => {
 				y: 76,
 				textAnchor: "middle",
 				fontSize: "6.8",
-				fill: AMBER$1,
+				fill: AMBER$3,
 				fontWeight: "700",
-				fontFamily: FONT$1,
+				fontFamily: FONT$3,
 				children: "orange dye"
 			})
 		] });
@@ -16456,7 +16577,7 @@ var MoleculeGlyph = ({ id }) => {
 				y1: 44,
 				x2: 44,
 				y2: 44,
-				stroke: INK$1,
+				stroke: INK$3,
 				strokeWidth: 1.4
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
@@ -16464,14 +16585,14 @@ var MoleculeGlyph = ({ id }) => {
 				y: 44,
 				text: "N=N",
 				size: 7.8,
-				color: BLUE$1
+				color: BLUE$3
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 				x1: 56,
 				y1: 44,
 				x2: 64,
 				y2: 44,
-				stroke: INK$1,
+				stroke: INK$3,
 				strokeWidth: 1.4
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
@@ -16485,7 +16606,7 @@ var MoleculeGlyph = ({ id }) => {
 				y: 35,
 				fontSize: "7.5",
 				fontWeight: "700",
-				fill: BLUE$1,
+				fill: BLUE$3,
 				textAnchor: "end",
 				children: "NH₂"
 			}),
@@ -16494,9 +16615,9 @@ var MoleculeGlyph = ({ id }) => {
 				y: 76,
 				textAnchor: "middle",
 				fontSize: "6.8",
-				fill: AMBER$1,
+				fill: AMBER$3,
 				fontWeight: "700",
-				fontFamily: FONT$1,
+				fontFamily: FONT$3,
 				children: "yellow dye"
 			})
 		] });
@@ -16598,7 +16719,7 @@ var MoleculeGlyph = ({ id }) => {
 				textAnchor: "middle",
 				fontSize: "11",
 				fontWeight: "700",
-				fill: BLUE$1,
+				fill: BLUE$3,
 				children: "⊖"
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -16606,9 +16727,9 @@ var MoleculeGlyph = ({ id }) => {
 				y: 76,
 				textAnchor: "middle",
 				fontSize: "7",
-				fill: GREEN$1,
+				fill: GREEN$3,
 				fontWeight: "600",
-				fontFamily: FONT$1,
+				fontFamily: FONT$3,
 				children: "6π aromatic"
 			})
 		] });
@@ -16629,7 +16750,7 @@ var MoleculeGlyph = ({ id }) => {
 				textAnchor: "middle",
 				fontSize: "11",
 				fontWeight: "700",
-				fill: RED$1,
+				fill: RED$3,
 				children: "⊕"
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -16637,9 +16758,9 @@ var MoleculeGlyph = ({ id }) => {
 				y: 77,
 				textAnchor: "middle",
 				fontSize: "7",
-				fill: GREEN$1,
+				fill: GREEN$3,
 				fontWeight: "600",
-				fontFamily: FONT$1,
+				fontFamily: FONT$3,
 				children: "6π aromatic"
 			})
 		] });
@@ -16657,9 +16778,9 @@ var MoleculeGlyph = ({ id }) => {
 			y: 76,
 			textAnchor: "middle",
 			fontSize: "7",
-			fill: RED$1,
+			fill: RED$3,
 			fontWeight: "600",
-			fontFamily: FONT$1,
+			fontFamily: FONT$3,
 			children: "4π anti-arom."
 		})] });
 		case "cyclopropenyl_cation": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
@@ -16675,7 +16796,7 @@ var MoleculeGlyph = ({ id }) => {
 				textAnchor: "middle",
 				fontSize: "10",
 				fontWeight: "700",
-				fill: RED$1,
+				fill: RED$3,
 				children: "⊕"
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -16683,9 +16804,9 @@ var MoleculeGlyph = ({ id }) => {
 				y: 76,
 				textAnchor: "middle",
 				fontSize: "7",
-				fill: GREEN$1,
+				fill: GREEN$3,
 				fontWeight: "600",
-				fontFamily: FONT$1,
+				fontFamily: FONT$3,
 				children: "2π aromatic"
 			})
 		] });
@@ -16832,8 +16953,8 @@ var MoleculeGlyph = ({ id }) => {
 				y: 74,
 				textAnchor: "middle",
 				fontSize: "6.8",
-				fill: MUTED$1,
-				fontFamily: FONT$1,
+				fill: MUTED$3,
+				fontFamily: FONT$3,
 				children: id === "butan_2_ol_S" ? "inversion (S)" : id === "butan_2_ol_R" ? "retention (R)" : "(±) racemic"
 			})
 		] });
@@ -17763,7 +17884,7 @@ var MoleculeGlyph = ({ id }) => {
 				text: "Et",
 				size: 8,
 				bg: false,
-				color: MUTED$1
+				color: MUTED$3
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
 				x: 20,
@@ -17771,7 +17892,7 @@ var MoleculeGlyph = ({ id }) => {
 				text: "Et",
 				size: 8,
 				bg: false,
-				color: MUTED$1
+				color: MUTED$3
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
 				x: 80,
@@ -17779,7 +17900,7 @@ var MoleculeGlyph = ({ id }) => {
 				text: "Et",
 				size: 8,
 				bg: false,
-				color: MUTED$1
+				color: MUTED$3
 			})
 		] });
 		case "methyl_amine": return /* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
@@ -17822,7 +17943,7 @@ var MoleculeGlyph = ({ id }) => {
 				text: "C≡N",
 				size: 8.8,
 				bg: false,
-				color: BLUE$1
+				color: BLUE$3
 			})
 		] });
 		case "ethyl_isocyanide": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
@@ -17844,7 +17965,7 @@ var MoleculeGlyph = ({ id }) => {
 				text: "N≡C",
 				size: 8.8,
 				bg: false,
-				color: BLUE$1
+				color: BLUE$3
 			})
 		] });
 		case "nitroethane": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
@@ -17866,7 +17987,7 @@ var MoleculeGlyph = ({ id }) => {
 				text: "NO₂",
 				size: 8.8,
 				bg: false,
-				color: BLUE$1
+				color: BLUE$3
 			})
 		] });
 		case "ethyl_nitrite": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
@@ -17888,7 +18009,7 @@ var MoleculeGlyph = ({ id }) => {
 				text: "O—N=O",
 				size: 8.2,
 				bg: false,
-				color: RED$1
+				color: RED$3
 			})
 		] });
 		case "phthalimide": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
@@ -17903,7 +18024,7 @@ var MoleculeGlyph = ({ id }) => {
 				y1: 36,
 				x2: 64,
 				y2: 36,
-				stroke: INK$1,
+				stroke: INK$3,
 				strokeWidth: 1.5
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -17911,7 +18032,7 @@ var MoleculeGlyph = ({ id }) => {
 				y1: 52,
 				x2: 64,
 				y2: 52,
-				stroke: INK$1,
+				stroke: INK$3,
 				strokeWidth: 1.5
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -17919,7 +18040,7 @@ var MoleculeGlyph = ({ id }) => {
 				y1: 36,
 				x2: 72,
 				y2: 44,
-				stroke: INK$1,
+				stroke: INK$3,
 				strokeWidth: 1.5
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -17927,7 +18048,7 @@ var MoleculeGlyph = ({ id }) => {
 				y1: 52,
 				x2: 72,
 				y2: 44,
-				stroke: INK$1,
+				stroke: INK$3,
 				strokeWidth: 1.5
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
@@ -17936,13 +18057,13 @@ var MoleculeGlyph = ({ id }) => {
 				text: "NH",
 				size: 8.4,
 				bg: false,
-				color: BLUE$1
+				color: BLUE$3
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 				x: 60,
 				y: 28,
 				fontSize: "7.8",
-				fill: RED$1,
+				fill: RED$3,
 				fontWeight: "700",
 				textAnchor: "middle",
 				children: "=O"
@@ -17951,7 +18072,7 @@ var MoleculeGlyph = ({ id }) => {
 				x: 60,
 				y: 64,
 				fontSize: "7.8",
-				fill: RED$1,
+				fill: RED$3,
 				fontWeight: "700",
 				textAnchor: "middle",
 				children: "=O"
@@ -17977,7 +18098,7 @@ var MoleculeGlyph = ({ id }) => {
 				text: "Me",
 				size: 8.2,
 				bg: false,
-				color: MUTED$1
+				color: MUTED$3
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
 				x1: 38,
@@ -17991,14 +18112,14 @@ var MoleculeGlyph = ({ id }) => {
 				text: "CONH₂",
 				size: 7.8,
 				bg: false,
-				color: BLUE$1
+				color: BLUE$3
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 				x: 45,
 				y: 37,
 				fontSize: "8",
 				fontWeight: "700",
-				fill: AMBER$1,
+				fill: AMBER$3,
 				children: "*"
 			})
 		] });
@@ -18022,7 +18143,7 @@ var MoleculeGlyph = ({ id }) => {
 				text: "Me",
 				size: 8.2,
 				bg: false,
-				color: MUTED$1
+				color: MUTED$3
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
 				x1: 42,
@@ -18036,16 +18157,16 @@ var MoleculeGlyph = ({ id }) => {
 				text: "NH₂",
 				size: 8.4,
 				bg: false,
-				color: BLUE$1
+				color: BLUE$3
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 				x: 50,
 				y: 72,
 				textAnchor: "middle",
 				fontSize: "6.7",
-				fill: GREEN$1,
+				fill: GREEN$3,
 				fontWeight: "600",
-				fontFamily: FONT$1,
+				fontFamily: FONT$3,
 				children: "retention"
 			})
 		] });
@@ -18056,7 +18177,7 @@ var MoleculeGlyph = ({ id }) => {
 				text: "H₃N⁺",
 				size: 8.8,
 				bg: false,
-				color: BLUE$1
+				color: BLUE$3
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
 				x1: 36,
@@ -18076,15 +18197,15 @@ var MoleculeGlyph = ({ id }) => {
 				text: "COO⁻",
 				size: 8.8,
 				bg: false,
-				color: RED$1
+				color: RED$3
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 				x: 50,
 				y: 66,
 				textAnchor: "middle",
 				fontSize: "7",
-				fill: MUTED$1,
-				fontFamily: FONT$1,
+				fill: MUTED$3,
+				fontFamily: FONT$3,
 				children: "zwitterion (at pI)"
 			})
 		] });
@@ -18095,7 +18216,7 @@ var MoleculeGlyph = ({ id }) => {
 				text: "H₂N",
 				size: 8.4,
 				bg: false,
-				color: BLUE$1
+				color: BLUE$3
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
 				x1: 31,
@@ -18116,7 +18237,7 @@ var MoleculeGlyph = ({ id }) => {
 				text: "CH₃",
 				size: 7.8,
 				bg: false,
-				color: MUTED$1
+				color: MUTED$3
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
 				x1: 48,
@@ -18130,13 +18251,13 @@ var MoleculeGlyph = ({ id }) => {
 				text: "COOH",
 				size: 8.2,
 				bg: false,
-				color: RED$1
+				color: RED$3
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 				x: 48,
 				y: 56,
 				fontSize: "7.4",
-				fill: AMBER$1,
+				fill: AMBER$3,
 				fontWeight: "700",
 				textAnchor: "middle",
 				children: "L-Ala (*)"
@@ -18175,13 +18296,13 @@ var MoleculeGlyph = ({ id }) => {
 				text: "COOH",
 				size: 8.2,
 				bg: false,
-				color: RED$1
+				color: RED$3
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 				x: 44,
 				y: 56,
 				fontSize: "7.6",
-				fill: AMBER$1,
+				fill: AMBER$3,
 				fontWeight: "700",
 				textAnchor: "middle",
 				children: "1 chiral C"
@@ -18194,7 +18315,7 @@ var MoleculeGlyph = ({ id }) => {
 				text: "HOOC",
 				size: 7.2,
 				bg: false,
-				color: RED$1
+				color: RED$3
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
 				x1: 30,
@@ -18220,7 +18341,7 @@ var MoleculeGlyph = ({ id }) => {
 				text: "COOH",
 				size: 7.2,
 				bg: false,
-				color: RED$1
+				color: RED$3
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
 				x1: 44,
@@ -18255,8 +18376,8 @@ var MoleculeGlyph = ({ id }) => {
 				y: 81,
 				textAnchor: "middle",
 				fontSize: "6.7",
-				fill: MUTED$1,
-				fontFamily: FONT$1,
+				fill: MUTED$3,
+				fontFamily: FONT$3,
 				children: "2 chiral C (meso/±)"
 			})
 		] });
@@ -18266,7 +18387,7 @@ var MoleculeGlyph = ({ id }) => {
 				y1: 14,
 				x2: 50,
 				y2: 72,
-				stroke: INK$1,
+				stroke: INK$3,
 				strokeWidth: 1.5
 			}),
 			[
@@ -18279,7 +18400,7 @@ var MoleculeGlyph = ({ id }) => {
 				y1: y,
 				x2: 64,
 				y2: y,
-				stroke: INK$1,
+				stroke: INK$3,
 				strokeWidth: 1.2
 			}, y)),
 			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
@@ -18288,7 +18409,7 @@ var MoleculeGlyph = ({ id }) => {
 				text: "CHO",
 				size: 7.8,
 				bg: false,
-				color: RED$1
+				color: RED$3
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
 				x: 50,
@@ -18296,13 +18417,13 @@ var MoleculeGlyph = ({ id }) => {
 				text: "CH₂OH",
 				size: 7.2,
 				bg: false,
-				color: RED$1
+				color: RED$3
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 				x: 68,
 				y: 30,
 				fontSize: "6.6",
-				fill: RED$1,
+				fill: RED$3,
 				fontWeight: "600",
 				children: "OH"
 			}),
@@ -18310,7 +18431,7 @@ var MoleculeGlyph = ({ id }) => {
 				x: 24,
 				y: 42,
 				fontSize: "6.6",
-				fill: RED$1,
+				fill: RED$3,
 				fontWeight: "600",
 				children: "HO"
 			}),
@@ -18318,7 +18439,7 @@ var MoleculeGlyph = ({ id }) => {
 				x: 68,
 				y: 54,
 				fontSize: "6.6",
-				fill: RED$1,
+				fill: RED$3,
 				fontWeight: "600",
 				children: "OH"
 			}),
@@ -18326,7 +18447,7 @@ var MoleculeGlyph = ({ id }) => {
 				x: 68,
 				y: 66,
 				fontSize: "6.6",
-				fill: RED$1,
+				fill: RED$3,
 				fontWeight: "600",
 				children: "OH"
 			}),
@@ -18334,7 +18455,7 @@ var MoleculeGlyph = ({ id }) => {
 				x: 82,
 				y: 14,
 				fontSize: "6.6",
-				fill: GREEN$1,
+				fill: GREEN$3,
 				fontWeight: "700",
 				textAnchor: "end",
 				children: "reducing"
@@ -18346,7 +18467,7 @@ var MoleculeGlyph = ({ id }) => {
 				y1: 14,
 				x2: 50,
 				y2: 72,
-				stroke: INK$1,
+				stroke: INK$3,
 				strokeWidth: 1.5
 			}),
 			[
@@ -18358,7 +18479,7 @@ var MoleculeGlyph = ({ id }) => {
 				y1: y,
 				x2: 64,
 				y2: y,
-				stroke: INK$1,
+				stroke: INK$3,
 				strokeWidth: 1.2
 			}, y)),
 			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
@@ -18367,14 +18488,14 @@ var MoleculeGlyph = ({ id }) => {
 				text: "CH₂OH",
 				size: 7.1,
 				bg: false,
-				color: RED$1
+				color: RED$3
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
 				x: 50,
 				y: 28,
 				text: "C=O",
 				size: 7.8,
-				color: RED$1
+				color: RED$3
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
 				x: 50,
@@ -18382,13 +18503,13 @@ var MoleculeGlyph = ({ id }) => {
 				text: "CH₂OH",
 				size: 7.1,
 				bg: false,
-				color: RED$1
+				color: RED$3
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 				x: 24,
 				y: 42,
 				fontSize: "6.6",
-				fill: RED$1,
+				fill: RED$3,
 				fontWeight: "600",
 				children: "HO"
 			}),
@@ -18396,7 +18517,7 @@ var MoleculeGlyph = ({ id }) => {
 				x: 68,
 				y: 54,
 				fontSize: "6.6",
-				fill: RED$1,
+				fill: RED$3,
 				fontWeight: "600",
 				children: "OH"
 			}),
@@ -18404,7 +18525,7 @@ var MoleculeGlyph = ({ id }) => {
 				x: 68,
 				y: 66,
 				fontSize: "6.6",
-				fill: RED$1,
+				fill: RED$3,
 				fontWeight: "600",
 				children: "OH"
 			}),
@@ -18412,7 +18533,7 @@ var MoleculeGlyph = ({ id }) => {
 				x: 88,
 				y: 29,
 				fontSize: "6.2",
-				fill: AMBER$1,
+				fill: AMBER$3,
 				fontWeight: "700",
 				textAnchor: "end",
 				children: "Tollens +"
@@ -18439,7 +18560,7 @@ var MoleculeGlyph = ({ id }) => {
 				y1: 44,
 				x2: 60,
 				y2: 44,
-				stroke: RED$1,
+				stroke: RED$3,
 				strokeWidth: 1.5
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
@@ -18447,16 +18568,16 @@ var MoleculeGlyph = ({ id }) => {
 				y: 44,
 				text: "O",
 				size: 8,
-				color: RED$1
+				color: RED$3
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 				x: 50,
 				y: 22,
 				textAnchor: "middle",
 				fontSize: "6.6",
-				fill: INK$1,
+				fill: INK$3,
 				fontWeight: "600",
-				fontFamily: FONT$1,
+				fontFamily: FONT$3,
 				children: "C1(α) — O — C2(β)"
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -18464,9 +18585,9 @@ var MoleculeGlyph = ({ id }) => {
 				y: 76,
 				textAnchor: "middle",
 				fontSize: "6.6",
-				fill: RED$1,
+				fill: RED$3,
 				fontWeight: "700",
-				fontFamily: FONT$1,
+				fontFamily: FONT$3,
 				children: "non-reducing"
 			})
 		] });
@@ -18604,7 +18725,7 @@ var MoleculeGlyph = ({ id }) => {
 				text: "CN",
 				size: 8,
 				bg: false,
-				color: BLUE$1
+				color: BLUE$3
 			})
 		] });
 		case "counting_enol_1": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
@@ -18682,8 +18803,8 @@ var MoleculeGlyph = ({ id }) => {
 				textAnchor: "middle",
 				fontSize: "8",
 				fontWeight: "700",
-				fill: BLUE$1,
-				fontFamily: FONT$1,
+				fill: BLUE$3,
+				fontFamily: FONT$3,
 				children: id === "counting_isomers_c4h10o" ? "C₄H₁₀O" : id === "counting_haloform_set" ? "Test Set" : "Hückel Check"
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -18691,8 +18812,8 @@ var MoleculeGlyph = ({ id }) => {
 				y: 52,
 				textAnchor: "middle",
 				fontSize: "6.8",
-				fill: MUTED$1,
-				fontFamily: FONT$1,
+				fill: MUTED$3,
+				fontFamily: FONT$3,
 				children: id === "counting_isomers_c4h10o" ? "alcohols + ethers" : id === "counting_haloform_set" ? "I₂ / NaOH" : "4n + 2 πe⁻"
 			})
 		] });
@@ -18716,7 +18837,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 			xmlns: "http://www.w3.org/2000/svg",
 			viewBox: "0 0 380 224",
 			className: `w-full h-auto block ${className}`,
-			style: { fontFamily: FONT$1 },
+			style: { fontFamily: FONT$3 },
 			children: [
 				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 					width: "380",
@@ -18729,7 +18850,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 					cy,
 					r: 34,
 					fill: "#eff6ff",
-					stroke: BLUE$1,
+					stroke: BLUE$3,
 					strokeWidth: 1.6
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -18738,7 +18859,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 					textAnchor: "middle",
 					fontSize: "9.5",
 					fontWeight: "700",
-					fill: BLUE$1,
+					fill: BLUE$3,
 					children: "Ph—N₂⁺Cl⁻"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -18746,7 +18867,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 					y: 121,
 					textAnchor: "middle",
 					fontSize: "7",
-					fill: MUTED$1,
+					fill: MUTED$3,
 					children: "0–5 °C stable"
 				}),
 				[
@@ -18822,7 +18943,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 							y1,
 							x2,
 							y2,
-							stroke: INK$1,
+							stroke: INK$3,
 							strokeWidth: 1.2
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
@@ -18839,7 +18960,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 							textAnchor: "middle",
 							fontSize: "6.7",
 							fontWeight: "600",
-							fill: RED$1,
+							fill: RED$3,
 							children: s.reagent
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
@@ -18858,7 +18979,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 							textAnchor: "middle",
 							fontSize: "7.8",
 							fontWeight: "700",
-							fill: INK$1,
+							fill: INK$3,
 							children: s.prod
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -18866,7 +18987,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 							y: ty + 8.5,
 							textAnchor: "middle",
 							fontSize: "6",
-							fill: MUTED$1,
+							fill: MUTED$3,
 							children: s.sub
 						})
 					] }, s.prod);
@@ -18878,7 +18999,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 		xmlns: "http://www.w3.org/2000/svg",
 		viewBox: "0 0 380 156",
 		className: `w-full h-auto block ${className}`,
-		style: { fontFamily: FONT$1 },
+		style: { fontFamily: FONT$3 },
 		children: [
 			/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 				width: "380",
@@ -18893,7 +19014,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 				height: 46,
 				rx: "4",
 				fill: "#eff6ff",
-				stroke: BLUE$1,
+				stroke: BLUE$3,
 				strokeWidth: 1.3
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -18902,7 +19023,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 				textAnchor: "middle",
 				fontSize: "8",
 				fontWeight: "700",
-				fill: BLUE$1,
+				fill: BLUE$3,
 				children: "Sodium Fusion"
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -18910,7 +19031,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 				y: 85,
 				textAnchor: "middle",
 				fontSize: "7.2",
-				fill: INK$1,
+				fill: INK$3,
 				children: "Extract (SFE)"
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -18918,7 +19039,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 				y: 95,
 				textAnchor: "middle",
 				fontSize: "6.1",
-				fill: MUTED$1,
+				fill: MUTED$3,
 				children: "NaCN · Na₂S · NaX"
 			}),
 			[
@@ -18952,7 +19073,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 					y1: 77,
 					x2: 104,
 					y2: b.y,
-					stroke: INK$1,
+					stroke: INK$3,
 					strokeWidth: 1.1
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
@@ -18971,7 +19092,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 					textAnchor: "middle",
 					fontSize: "7.8",
 					fontWeight: "700",
-					fill: INK$1,
+					fill: INK$3,
 					children: b.el
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -18979,7 +19100,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 					y1: b.y,
 					x2: 252,
 					y2: b.y,
-					stroke: INK$1,
+					stroke: INK$3,
 					strokeWidth: 1.1
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
@@ -18995,7 +19116,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 					textAnchor: "middle",
 					fontSize: "6.1",
 					fontWeight: "600",
-					fill: BLUE$1,
+					fill: BLUE$3,
 					children: b.reag
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
@@ -19014,7 +19135,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 					textAnchor: "middle",
 					fontSize: "6.8",
 					fontWeight: "600",
-					fill: AMBER$1,
+					fill: AMBER$3,
 					children: b.res
 				})
 			] }, b.el))
@@ -19029,7 +19150,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 			xmlns: "http://www.w3.org/2000/svg",
 			viewBox: `0 0 ${totalW} ${totalH}`,
 			className: `w-full h-auto block ${className}`,
-			style: { fontFamily: FONT$1 },
+			style: { fontFamily: FONT$3 },
 			children: [/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 				width: totalW,
 				height: totalH,
@@ -19060,7 +19181,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 							textAnchor: "middle",
 							fontSize: "7.4",
 							fontWeight: "700",
-							fill: INK$1,
+							fill: INK$3,
 							children: it.label
 						}),
 						it.tag && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -19068,7 +19189,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 							y: 105,
 							textAnchor: "middle",
 							fontSize: "6.4",
-							fill: MUTED$1,
+							fill: MUTED$3,
 							children: it.tag
 						})
 					]
@@ -19098,7 +19219,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 		xmlns: "http://www.w3.org/2000/svg",
 		viewBox: `0 0 ${totalW} ${totalH}`,
 		className: `w-full h-auto block ${className}`,
-		style: { fontFamily: FONT$1 },
+		style: { fontFamily: FONT$3 },
 		children: [
 			/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 				width: totalW,
@@ -19117,7 +19238,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 						height: 32,
 						rx: "4",
 						fill: "#eff6ff",
-						stroke: BLUE$1,
+						stroke: BLUE$3,
 						strokeWidth: 1.3,
 						strokeDasharray: "3 2"
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -19126,7 +19247,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 						textAnchor: "middle",
 						fontSize: "10.5",
 						fontWeight: "700",
-						fill: BLUE$1,
+						fill: BLUE$3,
 						children: pl.node.box
 					})]
 				}) : /* @__PURE__ */ import_jsx_runtime.jsxs("g", {
@@ -19137,7 +19258,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 						textAnchor: "middle",
 						fontSize: "7.4",
 						fontWeight: "600",
-						fill: pl.node.highlight ? RED$1 : MUTED$1,
+						fill: pl.node.highlight ? RED$3 : MUTED$3,
 						children: pl.node.label
 					})]
 				}), nextArrow && /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
@@ -19146,12 +19267,12 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 						y1: 44,
 						x2: pl.x + pl.w + arrowW - 8,
 						y2: 44,
-						stroke: INK$1,
+						stroke: INK$3,
 						strokeWidth: 1.4
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
 						points: `${pl.x + pl.w + arrowW - 3},44 ${pl.x + pl.w + arrowW - 10},40.5 ${pl.x + pl.w + arrowW - 10},47.5`,
-						fill: INK$1
+						fill: INK$3
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 						x: pl.x + pl.w + arrowW / 2,
@@ -19159,7 +19280,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 						textAnchor: "middle",
 						fontSize: "7.1",
 						fontWeight: "700",
-						fill: BLUE$1,
+						fill: BLUE$3,
 						children: nextArrow.top
 					}),
 					nextArrow.bottom && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -19168,7 +19289,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 						textAnchor: "middle",
 						fontSize: "6.7",
 						fontWeight: "600",
-						fill: MUTED$1,
+						fill: MUTED$3,
 						children: nextArrow.bottom
 					})
 				] })] }, idx);
@@ -19178,7 +19299,7 @@ var ReactionDiagramSvg = ({ spec, className = "" }) => {
 				y: 99,
 				textAnchor: "middle",
 				fontSize: "6.8",
-				fill: MUTED$1,
+				fill: MUTED$3,
 				fontStyle: "italic",
 				children: spec.caption
 			})
@@ -45836,6 +45957,209 @@ var KatexEquation = ({ latex, display = true, className = "" }) => {
 		dangerouslySetInnerHTML: { __html: html }
 	});
 };
+// src/components/ZoomLightbox.tsx
+var ZoomContext = import_react.createContext(null);
+var useZoom = () => {
+	const ctx = import_react.useContext(ZoomContext);
+	if (!ctx) return {
+		openZoom: () => void 0,
+		closeZoom: () => void 0
+	};
+	return ctx;
+};
+var MIN_ZOOM = 1;
+var MAX_ZOOM = 3.5;
+var ZOOM_STEP = .5;
+var ZoomProvider = ({ children }) => {
+	const [payload, setPayload] = import_react.useState(null);
+	const [zoom, setZoom] = import_react.useState(1.25);
+	const closeZoom = import_react.useCallback(() => {
+		setPayload(null);
+		setZoom(1.25);
+	}, []);
+	const openZoom = import_react.useCallback((next) => {
+		setPayload(next);
+		setZoom(1.25);
+	}, []);
+	const zoomIn = import_react.useCallback(() => {
+		setZoom((z) => Math.min(MAX_ZOOM, Math.round((z + ZOOM_STEP) * 100) / 100));
+	}, []);
+	const zoomOut = import_react.useCallback(() => {
+		setZoom((z) => Math.max(MIN_ZOOM, Math.round((z - ZOOM_STEP) * 100) / 100));
+	}, []);
+	const resetZoom = import_react.useCallback(() => setZoom(1), []);
+	import_react.useEffect(() => {
+		if (!payload) return;
+		const prevOverflow = document.body.style.overflow;
+		document.body.style.overflow = "hidden";
+		const onKeyDown = (e) => {
+			if (e.key === "Escape") closeZoom();
+			else if (e.key === "+" || e.key === "=") zoomIn();
+			else if (e.key === "-" || e.key === "_") zoomOut();
+			else if (e.key === "0") resetZoom();
+		};
+		window.addEventListener("keydown", onKeyDown);
+		return () => {
+			document.body.style.overflow = prevOverflow;
+			window.removeEventListener("keydown", onKeyDown);
+		};
+	}, [
+		payload,
+		closeZoom,
+		zoomIn,
+		zoomOut,
+		resetZoom
+	]);
+	const handleWheel = (e) => {
+		if (e.ctrlKey || e.metaKey) {
+			e.preventDefault();
+			if (e.deltaY < 0) zoomIn();
+			else zoomOut();
+		}
+	};
+	return /* @__PURE__ */ import_jsx_runtime.jsxs(ZoomContext.Provider, {
+		value: {
+			openZoom,
+			closeZoom
+		},
+		children: [children, payload && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			className: "no-print fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 md:p-6",
+			onClick: closeZoom,
+			role: "dialog",
+			"aria-modal": "true",
+			"aria-label": payload.title,
+			children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden",
+				onClick: (e) => e.stopPropagation(),
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "px-4 md:px-6 py-3.5 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3 shrink-0",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "min-w-0",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("h4", {
+								className: "text-sm md:text-base font-semibold text-slate-900 truncate",
+								children: payload.title
+							}), payload.caption && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-xs text-slate-500 truncate mt-0.5",
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(RichMathText, { text: payload.caption })
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center gap-1.5 shrink-0",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: zoomOut,
+									disabled: zoom <= MIN_ZOOM,
+									className: "p-1.5 rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-40 cursor-pointer",
+									"aria-label": "Zoom out",
+									title: "Zoom out (−)",
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(Minus, { className: "w-4 h-4" })
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "min-w-[52px] text-center text-xs font-semibold text-slate-800 tabular-nums",
+									children: [Math.round(zoom * 100), "%"]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: zoomIn,
+									disabled: zoom >= MAX_ZOOM,
+									className: "p-1.5 rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-40 cursor-pointer",
+									"aria-label": "Zoom in",
+									title: "Zoom in (+)",
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "w-4 h-4" })
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: resetZoom,
+									className: "p-1.5 rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 cursor-pointer ml-0.5",
+									"aria-label": "Reset zoom",
+									title: "Reset zoom (0)",
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "w-3.5 h-3.5" })
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: closeZoom,
+									className: "p-1.5 rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-red-50 hover:text-red-700 hover:border-red-200 cursor-pointer ml-1.5",
+									"aria-label": "Close zoom view",
+									title: "Close (Esc)",
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-4 h-4" })
+								})
+							]
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "flex-1 overflow-auto bg-slate-100/70 p-4 md:p-6",
+						onWheel: handleWheel,
+						children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "mx-auto bg-white border border-slate-200 rounded-lg p-3 md:p-5 shadow-sm transition-[width] duration-150",
+							style: {
+								width: `${Math.round(zoom * 680)}px`,
+								maxWidth: "none"
+							},
+							children: payload.content
+						})
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "px-4 md:px-6 py-2.5 border-t border-slate-200 bg-white flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 shrink-0",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "min-w-0",
+							children: payload.keyTakeaway ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+									className: "text-[#1E3A8A]",
+									children: "Key Takeaway:"
+								}),
+								" ",
+								/* @__PURE__ */ import_jsx_runtime.jsx(RichMathText, { text: payload.keyTakeaway })
+							] }) : /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Vector diagram stays sharp at up to 350% zoom." })
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "text-[11px] text-slate-400 shrink-0",
+							children: "Scroll to pan · Keys: + / − / 0 / Esc"
+						})]
+					})
+				]
+			})
+		})]
+	});
+};
+/**
+* Click-to-zoom wrapper for any vector graph, physics schematic, or organic reaction diagram.
+* Completely invisible in print output; displays a subtle magnifying glass icon on screen.
+*/
+var ZoomableFrame = ({ title, caption, keyTakeaway, className = "", children }) => {
+	const { openZoom } = useZoom();
+	const handleOpen = () => {
+		openZoom({
+			title,
+			caption,
+			keyTakeaway,
+			content: children
+		});
+	};
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		role: "button",
+		tabIndex: 0,
+		onClick: handleOpen,
+		onKeyDown: (e) => {
+			if (e.key === "Enter" || e.key === " ") {
+				e.preventDefault();
+				handleOpen();
+			}
+		},
+		className: `group relative cursor-zoom-in transition-all hover:border-[#1E3A8A]/60 hover:shadow-sm ${className}`,
+		title: "Click to zoom diagram",
+		children: [children, /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+			className: "no-print pointer-events-none absolute top-2 right-2 inline-flex items-center gap-1 rounded bg-white/95 border border-slate-200 px-1.5 py-1 text-[10px] font-medium text-slate-600 shadow-xs opacity-80 group-hover:opacity-100 group-hover:text-[#1E3A8A] group-hover:border-[#1E3A8A]/40 transition-opacity",
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx(Maximize2, { className: "w-3 h-3 hidden sm:inline" }),
+				/* @__PURE__ */ import_jsx_runtime.jsx(ZoomIn, { className: "w-3 h-3 sm:hidden" }),
+				/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+					className: "hidden sm:inline",
+					children: "Zoom"
+				})
+			]
+		})]
+	});
+};
 // src/components/OrganicView.tsx
 var OPT_KEYS$2 = [
 	"A",
@@ -45906,8 +46230,11 @@ var AtlasCardBlock = ({ card, index }) => /* @__PURE__ */ import_jsx_runtime.jsx
 		}),
 		/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: "px-4 py-4 border-b border-slate-100 bg-white",
-			children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "max-w-[680px] mx-auto",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx(ZoomableFrame, {
+				title: card.title,
+				caption: card.unit,
+				keyTakeaway: card.ntaTrap,
+				className: "max-w-[680px] mx-auto rounded-md border border-slate-200/80 p-1.5 bg-white",
 				children: /* @__PURE__ */ import_jsx_runtime.jsx(ReactionDiagramSvg, { spec: card.reaction })
 			}), "caption" in card.reaction && card.reaction.caption && card.reaction.kind !== "scheme" && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 				className: "text-[11px] italic text-slate-500 text-center mt-2",
@@ -46060,7 +46387,12 @@ var OrganicView = ({ activeSection, mode, selectedAnswers, integerAnswers, flagg
 				}),
 				q.reaction && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "border border-slate-200 rounded bg-white p-3 mb-3.5 max-w-[640px]",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx(ReactionDiagramSvg, { spec: q.reaction }), "caption" in q.reaction && q.reaction.caption && q.reaction.kind !== "scheme" && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(ZoomableFrame, {
+						title: `Organic Q${q.number} · ${q.typeTag}`,
+						caption: q.unit,
+						className: "rounded",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(ReactionDiagramSvg, { spec: q.reaction })
+					}), "caption" in q.reaction && q.reaction.caption && q.reaction.kind !== "scheme" && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 						className: "text-[11px] italic text-slate-500 text-center mt-1.5",
 						children: q.reaction.caption
 					})]
@@ -55439,6 +55771,733 @@ var CHEM_MATHS_DEEP_THEORY = {
 		]
 	}
 };
+// src/data/tutor/theoryExtrasPhysics.ts
+var PHYSICS_THEORY_EXTRAS = {
+	"u1-units": {
+		visualGraphs: [{
+			id: "tg_u1_pendulum_log",
+			title: "Pendulum T² vs L & Log–Log Power-Law Graphs",
+			subtitle: "Direct slope extraction for gravity & experimental error questions",
+			keyTakeaway: "Slope of T² vs L is 4π²/g, while slope of log Z vs log x directly gives exponent n."
+		}, {
+			id: "tg_u1_vernier_zero",
+			title: "Vernier & Screw Gauge Zero Error Sign Map",
+			subtitle: "Positive (+e) vs Negative (−e) zero error visual rule",
+			keyTakeaway: "Always remember True Reading = Observed − (Zero Error with sign). Never flip the minus sign!"
+		}],
+		detailedNotes: [{
+			heading: "How Vernier Callipers & Screw Gauge Work (Zero-to-Exam Logic)",
+			points: [
+				"Vernier works by making N divisions of the Vernier scale fit inside (N − 1) divisions of the Main scale. So each Vernier division is shorter by 1/N MSD — that tiny gap is the Least Count (LC = 1 MSD − 1 VSD).",
+				"For non-standard NTA Verniers (e.g. 20 VSD = 19 MSD or 10 VSD = 8 MSD), NEVER memorize 0.1 mm! Always compute LC = 1 MSD − (n/m) MSD from first principles.",
+				"Screw Gauge moves linearly by Pitch (p) in 1 full turn. With N circular scale divisions, LC = p ÷ N. If 2 rotations advance 2 mm, Pitch is 1 mm (NOT 2 mm!)."
+			]
+		}, {
+			heading: "Dimensional Analysis & Error Propagation Deep Rule",
+			points: ["Principle of Homogeneity: Only terms with IDENTICAL dimensions can be added, subtracted, or equated. Arguments of sin, cos, e^x, log must be completely dimensionless [M⁰ L⁰ T⁰].", "Maximum error uses absolute powers: if Z = A² B³ / (C^(1/2) D⁴), then %ΔZ = 2(%ΔA) + 3(%ΔB) + ½(%ΔC) + 4(%ΔD). Denominator variables ADD error just like numerator variables!"]
+		}],
+		commonMistakes: [
+			{
+				wrong: "Adding positive zero error (+e) to the observed reading.",
+				right: "Subtract positive zero error: True = Observed − (+e).",
+				why: "When jaws are closed, the instrument ALREADY shows +e before any object is placed."
+			},
+			{
+				wrong: "Subtracting denominator error: %Δ(A/B) = %ΔA − %ΔB.",
+				right: "Always ADD errors: %Δ(A/B) = %ΔA + %ΔB.",
+				why: "In the worst case, numerator can be too big while denominator is simultaneously too small."
+			},
+			{
+				wrong: "Using significant-figure rules of multiplication for addition (12.11 + 18.0 = 30.11).",
+				right: "Addition keeps fewest DECIMAL places: 12.11 + 18.0 = 30.1.",
+				why: "NTA frequently tests 1-line addition/subtraction rounding traps in Section B."
+			},
+			{
+				wrong: "Forgetting the factor of 2 on radius in area/density (πr²L).",
+				right: "%Δρ = %Δm + 2(%Δr) + %ΔL (or + 2%Δd if diameter is given).",
+				why: "Even though r = d/2, %Δr = %Δd (the constant 1/2 carries zero percentage error)."
+			}
+		],
+		specialFacts: [
+			"Quantities sharing [M L² T⁻¹]: Planck’s constant (h) and Angular Momentum (L). Remember Bohr’s postulate L = nh/2π immediately proves it!",
+			"Speed of light c = 1/√(μ₀ε₀), and vacuum impedance √(μ₀/ε₀) ≈ 377 Ω has the EXACT dimensions of electrical resistance [Ω]!",
+			"1 Å = 10⁻¹⁰ m, 1 fm (fermi) = 10⁻¹⁵ m, 1 light-year ≈ 9.46 × 10¹⁵ m, 1 eV = 1.6 × 10⁻¹⁹ J.",
+			"For any time measurement of n oscillations with stopwatch least count Δt: ΔT/T = Δt/t (more oscillations reduce error in T by 1/n)."
+		]
+	},
+	"u2-electrostatics": {
+		visualGraphs: [{
+			id: "tg_u2_sphere_ev",
+			title: "Spherical Shell vs Solid Sphere: E(r) and V(r)",
+			subtitle: "Compare field jump, linear rise, and 1.5 V₀ centre potential",
+			keyTakeaway: "Inside a solid non-conducting sphere, V(0) = 1.5 × V(R); inside a conducting shell, E = 0 and V = constant V(R)."
+		}, {
+			id: "tg_u2_cap_dielectric",
+			title: "Dielectric Slab Insertion: Connected vs Disconnected Battery",
+			subtitle: "Instant multiplier visual for C, Q, V, E, and Energy U",
+			keyTakeaway: "Connected keeps V constant (U jumps ×K); disconnected keeps Q constant (U drops ÷K)."
+		}],
+		detailedNotes: [{
+			heading: "Conducting Shell vs Solid Non-Conducting Sphere Intuition",
+			points: ["By Gauss’s law, a symmetrical surface only feels the charge ENCLOSED inside radius r. A hollow conductor stores 100% of charge on its outer skin, so q_in = 0 for all r < R → E_in = 0 → V stays frozen at kQ/R.", "For a solid insulating sphere with uniform charge density ρ, q_in = Q(r³/R³). Dividing by r² leaves E = kQr/R³ (straight line rising from 0!). Integrating from R to 0 adds extra potential 0.5 kQ/R, giving V_centre = 1.5 V_surface."]
+		}, {
+			heading: "Gauss Flux & Capacitor Heat-Loss Logic",
+			points: ["For any charge q inside a closed body, total flux Φ = q_in/ε₀ regardless of shape or off-centre position. Only symmetric placement lets you divide Φ equally across faces.", "When connecting two capacitors C₁(V₁) and C₂(V₂) with same-polarity plates joined, charge is conserved (never energy!). The missing energy turns into heat/radiation in the wire."]
+		}],
+		commonMistakes: [
+			{
+				wrong: "Writing E = σ/ε₀ for a single non-conducting infinite plastic sheet.",
+				right: "Non-conducting sheet: E = σ/(2ε₀). Conducting plate: E = σ/ε₀.",
+				why: "A conductor has charge on BOTH faces; a thin non-conducting sheet has one layer only."
+			},
+			{
+				wrong: "Thinking U increases when a dielectric is slipped into an isolated charged capacitor.",
+				right: "Isolated capacitor (Q constant): U = Q²/(2C) → drops to U/K!",
+				why: "The capacitor attracts and pulls the dielectric inside by doing positive work, spending its own energy."
+			},
+			{
+				wrong: "Using V_common = (V₁ + V₂)/2 when joining unequal capacitors.",
+				right: "Use V_common = (C₁V₁ ± C₂V₂) ÷ (C₁ + C₂) (minus if opposite polarities touch!).",
+				why: "Capacitances act like weights — larger C dominates the final voltage."
+			},
+			{
+				wrong: "Assuming E = 0 implies V = 0 (or V = 0 implies E = 0).",
+				right: "Inside a hollow charged shell E = 0 but V = kQ/R ≠ 0; at dipole midpoint V = 0 but E ≠ 0.",
+				why: "E is the DERIVATIVE (slope) of V, not the value of V."
+			}
+		],
+		specialFacts: [
+			"Charge q placed at ONE corner of a cube: imagine 8 cubes meeting at that corner → cube flux = q/(8ε₀), 3 adjacent faces = 0, each of 3 opposite faces = q/(24ε₀)!",
+			"If a conducting metal slab (K = ∞) of thickness t is inserted in a capacitor, C = ε₀A/(d − t) — completely independent of where it sits between the plates!",
+			"At equilibrium, the electric field JUST outside any charged conductor is always perpendicular to the surface with magnitude σ/ε₀.",
+			"Series dielectric slabs of equal area combine like harmonic mean K_eq = 2K₁K₂/(K₁ + K₂); parallel slabs combine like arithmetic mean (K₁ + K₂)/2."
+		]
+	},
+	"u3-current": {
+		visualGraphs: [{
+			id: "tg_u3_cell_vi",
+			title: "Real Cell V–I Line & Maximum Power Transfer Curve",
+			subtitle: "Read EMF, internal resistance r, short-circuit current, and P_max",
+			keyTakeaway: "Maximum power P_max = E²/(4r) occurs strictly at R = r; y-intercept of V–I is E and slope is −r."
+		}, {
+			id: "tg_u3_res_temp",
+			title: "Resistivity (ρ) vs Temperature: Metals, Alloys & Semiconductors",
+			subtitle: "Classic NTA Statement I/II & graph-matching trio",
+			keyTakeaway: "Metals rise (α > 0), Nichrome/Manganin stay nearly flat (standard resistors), Semiconductors drop sharply (α < 0)."
+		}],
+		detailedNotes: [{
+			heading: "Drift Velocity, Current Density & Microscopic Ohm’s Law",
+			points: ["Free electrons bounce randomly at ~10⁵ m/s, yet drift slowly (~10⁻⁴ m/s) opposite to E: v_d = (eEτ)/m. Current I = n e A v_d links macro current to micro density n.", "Resistivity ρ = m/(n e² τ) depends ONLY on material & temperature (not length or area!). In metals, heating drops relaxation time τ (more collisions) → ρ rises. In semiconductors, heating exponentially boosts n → ρ drops."]
+		}, {
+			heading: "Meter Bridge, Ammeter & Voltmeter Conversion",
+			points: ["Meter Bridge uses balanced Wheatstone principle: R/S = l/(100 − l). Because it is a null method, no current flows through the galvanometer at balance.", "Ammeter = MCG + TINY shunt S in PARALLEL (S = I_g G ÷ (I − I_g)). Ideal ammeter has R = 0. Voltmeter = MCG + HUGE multiplier R in SERIES (R = V/I_g − G). Ideal voltmeter has R = ∞."]
+		}],
+		commonMistakes: [
+			{
+				wrong: "Using ΔR/R = 2ΔL/L when a wire is stretched by 20% or 50% or doubled.",
+				right: "For large stretches use exact R_new/R_old = (L_new/L_old)²! E.g. 20% stretch → (1.2)² = 1.44 (+44%, NOT +40%!).",
+				why: "The differential formula 2ΔL/L works only for tiny stretches (< 5%)."
+			},
+			{
+				wrong: "Using V = E − Ir when a battery is being CHARGED.",
+				right: "During charging (current enters +ve terminal): V = E + Ir (terminal voltage EXCEEDS EMF!).",
+				why: "The external charger must overcome both EMF E and internal drop Ir."
+			},
+			{
+				wrong: "Connecting voltmeter in series or ammeter in parallel.",
+				right: "Ammeter ALWAYS in series (low R), Voltmeter ALWAYS in parallel (high R).",
+				why: "Putting a voltmeter in series kills circuit current to near zero."
+			},
+			{
+				wrong: "Solving deleted Potentiometer or Colour Coding formulas.",
+				right: "Focus on Meter Bridge, Wheatstone, KCL/KVL, Cell Grouping & MCG conversions.",
+				why: "Potentiometer & Carbon Resistor Colour Coding were removed in the rationalized NTA syllabus."
+			}
+		],
+		specialFacts: [
+			"A uniform wire of resistance R cut into n equal pieces and connected in parallel gives R_eq = R/n²!",
+			"At maximum power transfer (R = r), the efficiency of the battery is only 50% — half of the energy wastes inside the cell itself!",
+			"For two different load resistors R₁ and R₂ producing the EXACT SAME power from a cell, internal resistance r = √(R₁R₂).",
+			"Interchanging the battery and galvanometer in a balanced Wheatstone/Meter Bridge NEVER changes the balance point."
+		]
+	},
+	"u4-magnetism": {
+		visualGraphs: [{
+			id: "tg_u4_wire_coil_b",
+			title: "Magnetic Field B(r) for Thick Wire & B(x) for Circular Coil",
+			subtitle: "Peak at wire surface r = R and coil inflection points at x = ±R/2",
+			keyTakeaway: "Inside a thick solid wire B ∝ r (zero at centre); along a coil axis dB/dx is constant at inflection points x = ±R/2."
+		}, {
+			id: "tg_u4_mag_chi",
+			title: "Susceptibility (χ) vs Temperature: Dia, Para & Ferro",
+			subtitle: "Curie law & Curie-Weiss transition temperature T_c",
+			keyTakeaway: "Diamagnetic χ is small negative & temp-independent; Paramagnetic χ = C/T; Ferromagnetic turns paramagnetic above T_c."
+		}],
+		detailedNotes: [{
+			heading: "Charged Particle Trajectory in Uniform Magnetic Field",
+			points: [
+				"Magnetic force F = q(v × B) is ALWAYS perpendicular to velocity v, so work done = 0, speed & kinetic energy stay CONSTANT, and only direction bends!",
+				"Radius r = mv/(qB) = √(2mK)/(qB) = √(2mqV)/(qB). Time period T = 2πm/(qB) is completely INDEPENDENT of speed v and radius r!",
+				"If v enters at angle θ (not 0° or 90°), the path is a HELIX with radius r = (mv sinθ)/(qB) and pitch p = (v cosθ) × T."
+			]
+		}, {
+			heading: "Moving Coil Galvanometer & Sensitivity Trade-Off",
+			points: ["Equilibrium deflection: N I B A = k θ ⇒ θ/I = (NBA)/k (current sensitivity) and θ/V = (NBA)/(kR) (voltage sensitivity).", "Doubling turns N doubles current sensitivity (I_s), but wire length doubles so R doubles — leaving voltage sensitivity (V_s) UNCHANGED!"]
+		}],
+		commonMistakes: [
+			{
+				wrong: "Saying magnetic force can speed up a proton or change its kinetic energy.",
+				right: "Static magnetic field NEVER changes speed or KE — only direction (momentum changes, KE stays constant).",
+				why: "F · v = q(v × B) · v = 0 identically."
+			},
+			{
+				wrong: "Using r_α = r_p when proton & alpha particle are accelerated through the same voltage V.",
+				right: "r = √(2mqV)/(qB) ∝ √(m/q). For same V: r_α = √2 r_p and r_d = √2 r_p (deuteron & alpha share the SAME radius!).",
+				why: "m/q for both d⁺ (2/1) and α²⁺ (4/2) equals 2!"
+			},
+			{
+				wrong: "Thinking parallel currents REPEL like like charges.",
+				right: "Parallel currents in the SAME direction ATTRACT; opposite currents REPEL.",
+				why: "Use Biot-Savart + right-hand rule: opposite rule to electrostatics!"
+			},
+			{
+				wrong: "Saying doubling turns N in a galvanometer doubles voltage sensitivity.",
+				right: "Voltage sensitivity stays constant (both N and resistance R double and cancel out).",
+				why: "Current sensitivity increases, NOT voltage sensitivity."
+			}
+		],
+		specialFacts: [
+			"Magnetic field inside a LONG solenoid is B = μ₀nI (uniform), while AT EACH END it drops to exactly HALF: B_end = μ₀nI/2!",
+			"Inside a hollow cylindrical carrying pipe (no current inside), B = 0 everywhere for r < R — unlike a solid wire where B ∝ r!",
+			"Superconductors are PERFECT diamagnets: χ = −1, μ_r = 0 (Meissner effect expels magnetic field completely).",
+			"To compare radius at constant momentum p: r = p/(qB) ∝ 1/q; at constant KE: r ∝ √m/q; at constant voltage V: r ∝ √(m/q)."
+		]
+	},
+	"u5-emi": {
+		visualGraphs: [{
+			id: "tg_u5_flux_emf",
+			title: "Synchronized Flux Φ(t) vs Induced EMF ε(t) = −dΦ/dt",
+			subtitle: "Derivative-flip visual matching peak Φ with zero ε",
+			keyTakeaway: "Where Φ(t) is flat (even if Φ is HUGE), induced EMF is ZERO; steeper drop gives larger +ve EMF."
+		}, {
+			id: "tg_u5_lr_growth",
+			title: "LR Circuit Growth & Decay Curves (Time Constant τ = L/R)",
+			subtitle: "63.2% rise and 36.8% decay markers at t = τ",
+			keyTakeaway: "At t = 0 an uncharged inductor blocks current (open); at t → ∞ it behaves as a zero-resistance short wire."
+		}],
+		detailedNotes: [{
+			heading: "Motional EMF & Rotating Rod Master Pattern",
+			points: [
+				"A straight rod of length l moving at velocity v perpendicular to B generates ε = B l v across its ends (only the effective perpendicular vector length between endpoints matters!).",
+				"For a bent/semicircular wire moving in uniform B, replace the curved wire with a straight chord joining its two ends: l_eff = 2R!",
+				"A rod pivoted at one end rotating at ω sweeps area ½ l² ω per second, so ε = ½ B ω l². A conducting disc of radius R gives the SAME formula ½ B ω R² (regardless of how many spokes exist — spokes are in parallel!)."
+			]
+		}, {
+			heading: "Self-Inductance, Mutual Inductance & Energy Storage",
+			points: ["Energy stored in an inductor: U = ½ L I² (energy density u_B = B²/(2μ₀) — direct twin of u_E = ½ε₀E²!).", "Two series-aiding coils: L_eq = L₁ + L₂ + 2M; series-opposing: L_eq = L₁ + L₂ − 2M; coupling M = k√(L₁L₂) with 0 ≤ k ≤ 1."]
+		}],
+		commonMistakes: [
+			{
+				wrong: "Multiplying ε = ½BωR² by the number of spokes N in a rotating wheel.",
+				right: "EMF stays ½BωR² regardless of N (all spokes connect rim to axle in PARALLEL).",
+				why: "Parallel identical batteries keep the same voltage!"
+			},
+			{
+				wrong: "Thinking a large constant magnetic flux produces a large induced EMF.",
+				right: "EMF depends strictly on the RATE OF CHANGE dΦ/dt, NOT on the value of Φ.",
+				why: "A loop resting peacefully in a 100 T field has zero induced current."
+			},
+			{
+				wrong: "Using ε = Bvl when v is parallel to either B or rod length l.",
+				right: "ε = (v × B) · l = 0 whenever ANY two of v, B, l are parallel or coplanar!",
+				why: "All three vectors must have mutually perpendicular components."
+			},
+			{
+				wrong: "Treating an inductor as a short circuit at t = 0 right when switch closes.",
+				right: "At t = 0, inductor acts as OPEN circuit (resists sudden jump); at t → ∞ it is a SHORT wire.",
+				why: "Opposite of a capacitor! (Capacitor: t = 0 short, t → ∞ open.)"
+			}
+		],
+		specialFacts: [
+			"Total charge flown through a coil of resistance R when flux changes from Φ₁ to Φ₂ is q = |ΔΦ| ÷ R — completely INDEPENDENT of how fast or slow the change happened!",
+			"Induced electric field (non-conservative, produced by changing B) forms closed circular loops and has ∮ E · dl = −dΦ/dt ≠ 0!",
+			"In a circular coil of resistance R pulled into a field, average heat dissipated depends on speed v (faster pull = more heat), even though total charge q is identical.",
+			"Time constant of LR circuit is τ = L/R (units: seconds), while RC is τ = RC (seconds). Both decay to 36.8% in 1τ and reach ~99% by 5τ."
+		]
+	},
+	"u6-emwaves": {
+		visualGraphs: [{
+			id: "tg_u6_em_wave",
+			title: "Transverse EM Wave Triad (E ⊥ B ⊥ c)",
+			subtitle: "Instant phase alignment & Poynting direction rule",
+			keyTakeaway: "Direction of propagation is ALWAYS along E × B; E and B peak and hit zero at the exact same instant."
+		}, {
+			id: "tg_u6_spectrum_scale",
+			title: "Complete EM Spectrum Band & Wavelength Map",
+			subtitle: "Ordered from Gamma (< 10⁻¹² m) to Radio (> 0.1 m)",
+			keyTakeaway: "Memorize order G–X–U–V–I–M–R: energy/frequency drop left-to-right; wavelength grows left-to-right."
+		}],
+		detailedNotes: [{
+			heading: "Displacement Current & Ampere–Maxwell Law",
+			points: ["Between charging capacitor plates, conduction current I_c = 0, yet a magnetic field exists! Maxwell added displacement current I_d = ε₀ dΦ_E/dt = ε₀ A dE/dt.", "At every instant, I_d inside the gap EXACTLY EQUALS I_c in the external connecting wire — making total current continuous around the loop."]
+		}, {
+			heading: "Wave Energy, Intensity & Radiation Pressure",
+			points: ["Instantaneous energy splits EQUALLY: average electric energy density u_E = ¼ε₀E₀² equals average magnetic energy density u_B = B₀²/(4μ₀). Total u_avg = ½ε₀E₀² = ε₀E_rms².", "Intensity I = u_avg × c = ½ε₀cE₀² (W/m²). On a perfectly absorbing surface, Radiation Pressure P = I/c; on a perfectly reflecting mirror, P = 2I/c (double momentum reversal!)."]
+		}],
+		commonMistakes: [
+			{
+				wrong: "Claiming E and B waves are 90° out of phase.",
+				right: "In a vacuum plane EM wave, E and B are strictly IN PHASE (phase diff = 0°).",
+				why: "Both share the exact same sin(kx − ωt) factor."
+			},
+			{
+				wrong: "Using B × E to find propagation direction.",
+				right: "Always use E × B (right-hand fingers curl from E to B, thumb points along wave velocity c).",
+				why: "Reversing cross product flips the direction sign (+x becomes −x)!"
+			},
+			{
+				wrong: "Forgetting the factor of 2 in radiation pressure for a reflecting mirror.",
+				right: "Absorbing: P = I/c. Perfectly reflecting: P = 2I/c.",
+				why: "Reflecting reverses momentum from +p to −p, giving Δp = 2p."
+			},
+			{
+				wrong: "Thinking frequency changes when an EM wave enters glass or water.",
+				right: "Frequency ν NEVER changes across media! Only speed v and wavelength λ drop by refractive index n.",
+				why: "Wave speed v = c/n = c/√(μ_r ε_r)."
+			}
+		],
+		specialFacts: [
+			"Even in a vacuum, EM waves carry momentum p = U/c and apply radiation pressure — that is why comet tails always point away from the Sun!",
+			"Speed of EM wave in a medium depends only on μ_r and ε_r: n = √(μ_r ε_r). For non-magnetic media (μ_r = 1), n = √K (dielectric constant!).",
+			"EM wave equation mnemonic: in E = E₀ sin(ωt − kx), speed = ω/k = c, and E₀/B₀ = c (note B₀ is ~3 × 10⁸ times smaller numerically than E₀!).",
+			"Most tested NTA applications: Microwaves (RADAR, cooking), IR (greenhouse, night vision, remotes), UV (water purifiers, LASIK), X-rays (crystal diffraction, fractures)."
+		]
+	},
+	"u7-modern": {
+		visualGraphs: [{
+			id: "tg_u7_photoelectric_suite",
+			title: "Photoelectric Effect: K_max vs ν and I vs V Curves",
+			subtitle: "Why lines are parallel (same h) and intensity leaves V₀ unchanged",
+			keyTakeaway: "Frequency controls K_max & stopping potential V₀; Intensity ONLY controls saturation current (photon count)."
+		}, {
+			id: "tg_u7_binding_energy",
+			title: "Binding Energy per Nucleon (BE/A) vs Mass Number A",
+			subtitle: "He-4 spike, Fe-56 peak (8.75 MeV), Fusion & Fission direction",
+			keyTakeaway: "Both fusion of light nuclei and fission of heavy nuclei move toward ⁵⁶Fe, releasing Δ(BE) = BE_products − BE_reactants."
+		}],
+		detailedNotes: [{
+			heading: "Bohr Hydrogen Atom Scaling & Spectrum Shortcuts",
+			points: ["Memorize the exact Z & n powers: radius r_n = 0.53 n²/Z (Å); speed v_n = 2.18×10⁶ Z/n (m/s); energy E_n = −13.6 Z²/n² (eV).", "Exact series endings: Lyman (n₁=1, UV), Balmer (n₁=2, Visible), Paschen (n₁=3, IR), Brackett (n₁=4, IR), Pfund (n₁=5, IR). Total emission lines from state n to ground = n(n − 1)/2."]
+		}, {
+			heading: "Photoelectric Photon Shortcut & Nuclear Mass Defect",
+			points: ["Gold shortcut: E(eV) ≈ 12400 ÷ λ(Å) = 1240 ÷ λ(nm)! Saves 40 seconds on every Modern Physics numerical.", "1 amu (u) = 931.5 MeV/c². Q-value of a nuclear reaction = (m_reactants − m_products) × 931.5 MeV = (BE_products − BE_reactants)."]
+		}],
+		commonMistakes: [
+			{
+				wrong: "Writing Q = BE_reactants − BE_products for nuclear energy released.",
+				right: "Q = BE_products − BE_reactants (OR m_reactants − m_products × 931.5 MeV).",
+				why: "More stable products have HIGHER binding energy and LOWER rest mass!"
+			},
+			{
+				wrong: "Thinking doubling light intensity doubles K_max or stopping potential V₀.",
+				right: "Doubling intensity doubles ONLY the number of emitted photoelectrons (current). V₀ depends purely on ν and φ₀.",
+				why: "One photon knocks out one electron — energy per photon is hν regardless of beam brightness."
+			},
+			{
+				wrong: "Using de Broglie formula λ = h/p without converting eV into Joules first.",
+				right: "Use the pre-converted shortcut for electrons: λ(Å) = 12.27 ÷ √V (V in volts)!",
+				why: "Avoids 10⁻³⁴ / 10⁻¹⁹ arithmetic blunders."
+			},
+			{
+				wrong: "Confusing ground-state ionisation energy (13.6 eV) with first excitation energy.",
+				right: "First excitation (n=1 → 2) = 10.2 eV; ionisation (n=1 → ∞) = 13.6 eV.",
+				why: "Check Z² factor for He⁺ (Z=2 → 4× energy) and Li²⁺ (Z=3 → 9× energy)!"
+			}
+		],
+		specialFacts: [
+			"For the same kinetic energy K, de Broglie wavelength λ ∝ 1/√m → λ_electron >> λ_proton > λ_deuteron > λ_alpha!",
+			"Nuclear density ρ is approximately 2.3 × 10¹⁷ kg/m³ and is COMPLETELY INDEPENDENT of mass number A (because R = R₀ A^(1/3) ⇒ V ∝ A)!",
+			"Minimum photon wavelength to observe ANY transition in a gas of ground-state atoms: check energy gap E_2 − E_1 first.",
+			"Radioactive Decay Law derivations were DELETED from JEE Main — focus on Binding Energy, Mass Defect, Q-value, Fission & Fusion!"
+		]
+	},
+	"u8-semiconductors": {
+		visualGraphs: [{
+			id: "tg_u8_diode_zener",
+			title: "p–n Junction Forward/Reverse & Zener Breakdown Curve",
+			subtitle: "Knee voltages (0.3 V Ge, 0.7 V Si) and constant regulator voltage V_Z",
+			keyTakeaway: "A Zener diode regulates voltage ONLY when reverse-biased in the breakdown region where V stays locked at V_Z."
+		}, {
+			id: "tg_u8_rectifier_wave",
+			title: "Rectifier Waveforms: AC Input (f) vs Full-Wave Output (2f)",
+			subtitle: "Half-wave keeps f; Full-wave doubles ripple frequency to 2f",
+			keyTakeaway: "50 Hz AC mains → Half-wave outputs 50 Hz; Full-wave outputs 100 Hz!"
+		}],
+		detailedNotes: [{
+			heading: "Zener Diode Voltage Regulator — Exact 3-Step Recipe",
+			points: [
+				"Step 1: Check whether V_in > V_Z and load voltage (if Zener removed) exceeds V_Z. Only then is the Zener ON (clamping load voltage to V_Z).",
+				"Step 2: Load current I_L = V_Z ÷ R_L; Series resistor current I_s = (V_in − V_Z) ÷ R_s.",
+				"Step 3: Zener current I_Z = I_s − I_L (by KCL at the junction). Max power dissipated by Zener = V_Z × I_Z."
+			]
+		}, {
+			heading: "Logic Gates & De Morgan’s Speed Hacks",
+			points: ["NAND and NOR are UNIVERSAL gates — you can build NOT, AND, OR, XOR using only NAND or only NOR.", "De Morgan’s Laws: (A · B)′ = A′ + B′ (bubbled OR = NAND) and (A + B)′ = A′ · B′ (bubbled AND = NOR). Always verify your simplified gate with a 4-row truth table!"]
+		}],
+		commonMistakes: [
+			{
+				wrong: "Connecting a Zener diode in FORWARD bias to regulate voltage.",
+				right: "Zener ALWAYS operates in REVERSE bias inside the breakdown region.",
+				why: "In forward bias it behaves like an ordinary 0.7 V diode."
+			},
+			{
+				wrong: "Using I_Z = I_L − I_s instead of I_s − I_L.",
+				right: "Source feeds BOTH load and Zener: I_s = I_L + I_Z ⇒ I_Z = I_s − I_L.",
+				why: "Watch unit trap: mA vs A and kΩ vs Ω — keep V/(kΩ) = mA consistently!"
+			},
+			{
+				wrong: "Saying a diode conducts when p-side potential is lower than n-side.",
+				right: "Forward bias = V_p > V_n (with V_p − V_n > knee voltage). Otherwise treat diode as OPEN switch!",
+				why: "In multi-diode circuit questions, check polarity FIRST and delete all reverse-biased branches."
+			},
+			{
+				wrong: "Spending time revising BJTs / Transistors.",
+				right: "Transistors were completely DELETED from the latest JEE Main syllabus.",
+				why: "Focus 100% on p–n junctions, Rectifiers, Zener regulators, and Logic Gates!"
+			}
+		],
+		specialFacts: [
+			"Mass-action law holds for ALL doped semiconductors in thermal equilibrium: n_e × n_h = n_i² (independent of doping!).",
+			"Band gap at 300 K: Si ≈ 1.1 eV, Ge ≈ 0.7 eV, Diamond (insulator) ≈ 5.4 eV, Conductors ≈ 0 eV.",
+			"A p-type or n-type semiconductor crystal is ELECTRICALLY NEUTRAL overall (dopant atoms bring equal protons and electrons).",
+			"XOR truth table shortcut: output = 1 ONLY when inputs are DIFFERENT (0,1 or 1,0); XNOR = 1 when inputs are SAME."
+		]
+	}
+};
+// src/data/tutor/theoryExtrasChemMaths.ts
+var CHEM_MATHS_THEORY_EXTRAS = {
+	"pc-solutions": {
+		visualGraphs: [{
+			id: "tg_pc_raoult_all",
+			title: "Raoult’s Law 3-Panel: Ideal, +ve Deviation & −ve Deviation",
+			subtitle: "Compare bowing direction, ΔH_mix sign, and Azeotrope type",
+			keyTakeaway: "+ve deviation bows UP (min-boiling azeotrope, Ethanol+Water); −ve deviation bows DOWN (max-boiling azeotrope, HNO₃+Water)."
+		}, {
+			id: "tg_pc_vp_colligative",
+			title: "Vapour Pressure vs T: ΔT_b & ΔT_f Graphical Proof",
+			subtitle: "Why adding non-volatile solute widens the liquid phase range",
+			keyTakeaway: "Lowering vapour pressure shifts boiling point RIGHT (higher T_b) and freezing point LEFT (lower T_f)."
+		}],
+		detailedNotes: [{
+			heading: "Colligative Properties & Van’t Hoff Factor (i) Master Framework",
+			points: ["Colligative properties depend strictly on the NUMBER of solute particles, never their chemical identity. Always multiply by i: ΔT_b = i K_b m, ΔT_f = i K_f m, π = i C R T.", "For dissociation (e.g. K₂SO₄ → 2K⁺ + SO₄²⁻, n = 3): i = 1 + (n − 1)α. For association (e.g. benzoic acid dimer in benzene, n = 2): i = 1 − (1 − 1/n)α = 1 − α/2."]
+		}, {
+			heading: "Azeotropes & Vapour-Phase Composition (Dalton + Raoult)",
+			points: ["In liquid phase, x_A + x_B = 1. In vapour phase above it, y_A = P_A / P_total = (P°_A x_A) / (P°_A x_A + P°_B x_B).", "At an azeotropic composition, x_A = y_A — liquid and vapour have identical composition, so fractional distillation stops working completely!"]
+		}],
+		commonMistakes: [
+			{
+				wrong: "Forgetting Van’t Hoff factor i for NaCl, CaCl₂, Al₂(SO₄)₃, or acetic acid.",
+				right: "Check electrolyte vs non-electrolyte FIRST: glucose/urea (i=1), NaCl (i≈2), K₄[Fe(CN)₆] (i=5!).",
+				why: "Even a single missed i factor ruins every colligative property ranking question."
+			},
+			{
+				wrong: "Using Molarity (M) instead of Molality (m) when temperature changes.",
+				right: "Molality (m) & mole fraction (x) are temperature-independent; Molarity changes because volume expands.",
+				why: "Classic NTA Statement I/II trap."
+			},
+			{
+				wrong: "Putting °C temperature into π = iCRT.",
+				right: "Always convert T to Kelvin: T(K) = T(°C) + 273!",
+				why: "ΔT_b / ΔT_f are differences (same in °C & K), but π uses absolute T."
+			},
+			{
+				wrong: "Matching positive deviation with MAXIMUM-boiling azeotrope.",
+				right: "Positive dev = HIGHER vapour pressure → boils EARLIER → MINIMUM-boiling azeotrope!",
+				why: "Think: higher pressure hits 1 atm at a lower temperature."
+			}
+		],
+		specialFacts: [
+			"K₄[Fe(CN)₆] dissociates into 5 ions (4 K⁺ + 1 [Fe(CN)₆]⁴⁻) — the complex ion NEVER breaks apart in water!",
+			"Protein/polymer molar mass is ALWAYS measured using Osmotic Pressure (π) because π is measurable in mmHg even for tiny concentrations (ΔT_b is too tiny to read).",
+			"For the same mole fraction of an ideal mixture, vapour phase is ALWAYS richer in the component with higher pure vapour pressure P°.",
+			"Henry’s law breaks down at very high pressure, very low T, or when the gas reacts with the solvent (like NH₃ or HCl in water!)."
+		]
+	},
+	"pc-electrochem": {
+		visualGraphs: [{
+			id: "tg_pc_kohlrausch",
+			title: "Λₘ vs √C: Strong (Linear) vs Weak (Hyperbolic) Electrolyte",
+			subtitle: "Debye–Hückel–Onsager plot & why Kohlrausch’s Law is essential",
+			keyTakeaway: "Strong electrolytes extrapolate cleanly to Λ°ₘ; weak electrolytes curve sharply upward and require Kohlrausch’s additive trick."
+		}, {
+			id: "tg_pc_nernst_plot",
+			title: "Nernst Equation Plot: E_cell vs log Q at 298 K",
+			subtitle: "Intercept = E°_cell, slope = −0.059/n, zero-crossing = equilibrium",
+			keyTakeaway: "At equilibrium E_cell = 0 and Q = K_eq, giving log K_eq = (n E°_cell) ÷ 0.059."
+		}],
+		detailedNotes: [{
+			heading: "Nernst Equation & Extensive vs Intensive Rules",
+			points: ["For combining two half-cells into a 3rd half-cell (Latimer problem), NEVER add/subtract E° values! Always add Gibbs energies: ΔG°₃ = ΔG°₁ + ΔG°₂ ⇒ n₃E°₃ = n₁E°₁ + n₂E°₂.", "For a full redox cell (Anode + Cathode with electrons cancelled), E°_cell = E°_cathode − E°_anode (using Standard Reduction Potentials only!)."]
+		}, {
+			heading: "Faraday’s Electrolysis & Conductivity Dilution Effects",
+			points: ["Faraday shortcut: 1 Faraday = 96500 C = 1 mol of electrons. Charge Q = I × t (t MUST be in seconds!). Moles deposited = (Q/96500) ÷ n-factor.", "When you add water (dilute): Conductivity κ DECREASES (fewer ions per cm³), while Molar Conductivity Λ_m = 1000κ/M INCREASES (ions move freely with larger volume)."]
+		}],
+		commonMistakes: [
+			{
+				wrong: "Multiplying E° by 2 when you double a half-cell equation.",
+				right: "E° is INTENSIVE — multiplying a reaction by 2 leaves E° UNCHANGED (only ΔG° doubles!).",
+				why: "One of the single biggest JEE Main Physical Chemistry traps."
+			},
+			{
+				wrong: "Including pure solid metal or pure H₂O in reaction quotient Q.",
+				right: "Activity of pure solids & pure liquids is 1 — omit them from Q.",
+				why: "For Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s), Q = [Zn²⁺]/[Cu²⁺] only."
+			},
+			{
+				wrong: "Forgetting to convert time from minutes/hours into seconds in Q = It.",
+				right: "Always convert: 1 min = 60 s, 1 hr = 3600 s.",
+				why: "1 Ampere = 1 Coulomb per SECOND."
+			},
+			{
+				wrong: "Assuming Na metal deposits during electrolysis of aqueous NaCl.",
+				right: "H₂ evolves at cathode (E°_H₂O > E°_Na⁺) and Cl₂ evolves at anode (overpotential suppresses O₂!).",
+				why: "Pure molten NaCl gives Na + Cl₂; aqueous NaCl gives H₂ + Cl₂ + NaOH!"
+			}
+		],
+		specialFacts: [
+			"A galvanic cell acts as an electrolytic cell (reverses reaction!) if an external opposing voltage exceeds E_cell.",
+			"For the SHE (Standard Hydrogen Electrode) at 298 K, E = −0.059 × pH. So higher pH lowers reduction potential!",
+			"At equilibrium, ΔG = 0 and E_cell = 0 — NOT ΔG° = 0 and NOT E°_cell = 0!",
+			"During discharging of a Lead Storage Battery, both anode (Pb) and cathode (PbO₂) turn into PbSO₄ and H₂SO₄ density drops."
+		]
+	},
+	"pc-kinetics": {
+		visualGraphs: [{
+			id: "tg_pc_order_graphs",
+			title: "Zero Order vs First Order Linear Plots",
+			subtitle: "[A] vs t (slope −k) compared with log₁₀[A] vs t (slope −k/2.303)",
+			keyTakeaway: "Never mix ln[A] (slope = −k) with log₁₀[A] (slope = −k/2.303)!"
+		}, {
+			id: "tg_pc_arrhenius_energy",
+			title: "Arrhenius Plot (ln k vs 1/T) & Catalyst Energy Profile",
+			subtitle: "Slope = −Eₐ/R and why ΔH stays unchanged with a catalyst",
+			keyTakeaway: "A catalyst lowers activation energy Eₐ and speeds BOTH forward & backward reactions equally — ΔH and K_eq never shift!"
+		}],
+		detailedNotes: [{
+			heading: "First-Order Golden Completion Ratios (Instant Numericals)",
+			points: ["Because half-life t_1/2 is constant for 1st order: 50% = 1 t_1/2 ; 75% = 2 t_1/2 ; 87.5% = 3 t_1/2 ; 90% = 3.32 t_1/2 ; 99% = 6.64 t_1/2 ; 99.9% = 10 t_1/2!", "Ratio shortcut NTA loves: t_99.9% ÷ t_50% = 10 (exact: log(1000)/log(2) ≈ 9.97); t_99% ÷ t_90% = 2 (exact!)."]
+		}, {
+			heading: "Gas-Phase Total Pressure & Parallel First-Order Reactions",
+			points: ["For A(g) → B(g) + C(g) starting at P_i: at time t, P_t = P_i + x ⇒ remaining P_A = 2P_i − P_t. Plug directly into k = (2.303/t) log[P_i/(2P_i − P_t)].", "For parallel paths A → B (k₁) and A → C (k₂): k_eff = k₁ + k₂, fraction of B = k₁/(k₁ + k₂), and effective Eₐ = (k₁E₁ + k₂E₂)/(k₁ + k₂)."]
+		}],
+		commonMistakes: [
+			{
+				wrong: "Confusing Molecularity with Order of reaction.",
+				right: "Molecularity is theoretical integer (1, 2, 3) for elementary steps ONLY; Order is experimental (can be 0, fraction, or negative!).",
+				why: "Zero-order molecularity is impossible, yet zero-order reactions are common."
+			},
+			{
+				wrong: "Using R = 0.0821 L·atm/(mol·K) inside Arrhenius equation.",
+				right: "Always use energy units: R = 8.314 J/(mol·K) (if Eₐ in J/mol) or 2 cal/(mol·K) (if Eₐ in cal/mol)!",
+				why: "Don’t forget kJ → J (× 1000) when plugging Eₐ into log(k₂/k₁)!"
+			},
+			{
+				wrong: "Saying slope of log₁₀k vs 1/T is −Eₐ/R.",
+				right: "ln k vs 1/T → −Eₐ/R. log₁₀k vs 1/T → −Eₐ ÷ (2.303 R)!",
+				why: "The 2.303 factor is NTA’s favourite decoy option."
+			},
+			{
+				wrong: "Thinking a catalyst changes ΔH, ΔG, or equilibrium constant K_eq.",
+				right: "Catalyst ONLY provides an alternate lower-Eₐ path; ΔH, ΔG, K_eq, and yield are untouched.",
+				why: "It speeds up reaching equilibrium, not the equilibrium position."
+			}
+		],
+		specialFacts: [
+			"Rate constant unit formula for nth order: (mol/L)^(1−n) s⁻¹. Just check the unit in the question stem — you instantly know the order without solving anything!",
+			"Zero-order reaction completes 100% in finite time t_100% = [A]₀/k = 2 × t_1/2. First-order reaction theoretically takes infinite time to finish 100%.",
+			"Pseudo-first-order example: Acid hydrolysis of ester (ethyl acetate) and inversion of cane sugar (excess water stays constant!).",
+			"When T → ∞ in Arrhenius k = A e^(−Eₐ/RT), k approaches pre-exponential factor A (frequency factor)."
+		]
+	},
+	"ma-matrices": {
+		visualGraphs: [{
+			id: "tg_ma_cramer_cases",
+			title: "Cramer’s Rule Geometry: Unique, Infinite & No Solution",
+			subtitle: "Instant visual map connecting determinants Δ, Δᵢ to consistency",
+			keyTakeaway: "Δ ≠ 0 guarantees a unique solution; homogeneous systems AX = 0 can NEVER have \"no solution\"."
+		}],
+		detailedNotes: [{
+			heading: "Adjoint & Determinant Power Laws (Order n × n)",
+			points: ["Master chain: |adj A| = |A|^(n−1) ; |adj(adj A)| = |A|^((n−1)²) ; adj(adj A) = |A|^(n−2) · A ; |kA| = k^n |A| ; |A⁻¹| = 1/|A|.", "Always apply power laws FROM OUTSIDE TO INSIDE carefully — e.g. for 3×3 with |A| = 2, |adj(2A)| = |2A|² = (2³ × 2)² = 16² = 256!"]
+		}, {
+			heading: "Special Matrices & Cayley–Hamilton Shortcut",
+			points: ["Symmetric (Aᵀ = A), Skew-symmetric (Aᵀ = −A, zero diagonal, odd-order |A| = 0), Orthogonal (AAᵀ = I, |A| = ±1), Idempotent (A² = A), Involutory (A² = I), Nilpotent (Aᵏ = O).", "Any square matrix A satisfies its own characteristic equation |A − λI| = 0. For 2×2: A² − Tr(A)·A + |A|·I = O!"]
+		}],
+		commonMistakes: [
+			{
+				wrong: "Writing |kA| = k |A| for an n × n matrix.",
+				right: "Scalar pulls out of EVERY row: |kA| = kⁿ |A| (for 3×3, |2A| = 8|A|!).",
+				why: "Every row gets multiplied by k."
+			},
+			{
+				wrong: "Assuming AB = BA or (A + B)² = A² + 2AB + B² for arbitrary matrices.",
+				right: "(A + B)² = A² + AB + BA + B². Only simplify to 2AB when A and B explicitly commute (e.g. with I!).",
+				why: "Matrix multiplication is NOT commutative in general."
+			},
+			{
+				wrong: "Forgetting reversal law: writing (AB)⁻¹ = A⁻¹B⁻¹.",
+				right: "Reverse order for inverse, transpose, AND adjoint: (AB)⁻¹ = B⁻¹A⁻¹, (AB)ᵀ = BᵀAᵀ, adj(AB) = adj(B)·adj(A).",
+				why: "Verify by multiplying (AB)(B⁻¹A⁻¹) = I."
+			},
+			{
+				wrong: "Blindly claiming Δ = Δ₁ = Δ₂ = Δ₃ = 0 ALWAYS means infinite solutions in 3D.",
+				right: "Check for parallel distinct planes (e.g. x+y+z=1, x+y+z=2, x+y+z=3 has all Δ=0 yet NO solution!).",
+				why: "Always substitute back to verify plane consistency on JEE Main!"
+			}
+		],
+		specialFacts: [
+			"Every square matrix A can be uniquely split as A = ½(A + Aᵀ) [symmetric] + ½(A − Aᵀ) [skew-symmetric].",
+			"Tr(AB) = Tr(BA) and |AB| = |A||B| hold ALWAYS, even when AB ≠ BA!",
+			"If A is skew-symmetric of ODD order (3×3, 5×5), its determinant is guaranteed ZERO. For even order (2×2), it is a perfect square!",
+			"If A is a 2×2 matrix with A² = A (or Aⁿ), check Cayley–Hamilton A² − Tr(A)A + |A|I = 0 to compute high powers like A⁵⁰ in 15 seconds!"
+		]
+	},
+	"ma-vectors": {
+		visualGraphs: [{
+			id: "tg_ma_vec_proj_area",
+			title: "Vector Projection, Angle θ & Parallelogram Area",
+			subtitle: "Single blueprint combining dot product, cross product, and triangle area",
+			keyTakeaway: "Scalar projection of a on b is (a·b)/|b|; parallelogram area is |a×b|; triangle area is ½|a×b|."
+		}],
+		detailedNotes: [{
+			heading: "Lagrange’s Identity & Triple Products Mastery",
+			points: [
+				"Lagrange’s identity saves huge time: |a × b|² + (a · b)² = |a|² |b|². Whenever NTA gives |a|, |b|, and a·b, you get |a × b| instantly!",
+				"Scalar Triple Product [a b c] = a · (b × c) = 3×3 determinant = volume of parallelepiped. Vectors are COPLANAR iff [a b c] = 0.",
+				"Vector Triple Product (\"BAC − CAB\"): a × (b × c) = (a · c)b − (a · b)c. Note order matters — it is NOT associative!"
+			]
+		}],
+		commonMistakes: [
+			{
+				wrong: "Dividing by |a| when finding projection of a ON b.",
+				right: "Projection of a ON b divides by the vector you land ON: (a · b) ÷ |b|!",
+				why: "Memory trick: \"ON b → denominator is |b|\"."
+			},
+			{
+				wrong: "Forgetting the ½ factor in triangle area or 1/6 in tetrahedron volume.",
+				right: "Parallelogram = |a×b| ; Triangle = ½|a×b| ; Parallelepiped = |[a b c]| ; Tetrahedron = ⅙|[a b c]|.",
+				why: "And for diagonals d₁, d₂ of a parallelogram/quadrilateral, area = ½|d₁ × d₂|!"
+			},
+			{
+				wrong: "Writing |a + b| = |a| + |b| directly.",
+				right: "Always square first: |a + b|² = |a|² + |b|² + 2(a · b).",
+				why: "Similarly for unit vectors a, b: |a − b| = 2 sin(θ/2) and |a + b| = 2 cos(θ/2)!"
+			},
+			{
+				wrong: "Swapping terms in BAC−CAB rule: a × (b × c) = (a·b)c − (a·c)b.",
+				right: "Outer·Far × Middle − Outer·Middle × Far: (a · c)b − (a · b)c.",
+				why: "Test with a = i, b = i, c = j → i × (i × j) = i × k = −j = (0)i − (1)j!"
+			}
+		],
+		specialFacts: [
+			"If a, b, c are unit vectors with a + b + c = 0, then a·b + b·c + c·a = −3/2 and angle between every pair is 120°!",
+			"Vector bisecting the angle between a and b is along (â + b̂) (internal) and (â − b̂) (external). NEVER just add a + b unless |a| = |b|!",
+			"[a + b, b + c, c + a] = 2[a b c], while [a − b, b − c, c − a] = 0 (always coplanar!).",
+			"Four points A, B, C, D are coplanar iff [AB AC AD] = 0."
+		]
+	},
+	"ma-3d": {
+		visualGraphs: [{
+			id: "tg_ma_3d_skew_foot",
+			title: "3D Skew Line Distance, Foot of Perpendicular & Image Point",
+			subtitle: "Complete vector blueprint for the #1 repeated JEE Main 3D question",
+			keyTakeaway: "Find general point F(λ) on line L, set (F − P)·b = 0 for λ, then Image P′ = 2F − P!"
+		}],
+		detailedNotes: [{
+			heading: "Shortest Distance Between Two Lines (Skew vs Parallel)",
+			points: [
+				"Always check FIRST whether direction vectors b₁ and b₂ are proportional (b₁ = k b₂)!",
+				"If NOT parallel (skew lines): d = |(a₂ − a₁) · (b₁ × b₂)| ÷ |b₁ × b₂|. Lines INTERSECT iff d = 0 (numerator = 0).",
+				"If PARALLEL (b₁ = b₂ = b): b₁ × b₂ = 0! Switch to parallel formula: d = |(a₂ − a₁) × b| ÷ |b|."
+			]
+		}, {
+			heading: "Symmetric Form Conversion & Direction Cosines",
+			points: ["Always force x, y, z coefficients to be +1 with leading sign positive! E.g. (2 − x)/3 = (2y + 4)/6 ⇒ (x − 2)/(−3) = (y + 2)/3 → direction ratios are (−3, 3, ...), NOT (3, 6)!", "Direction cosines satisfy l² + m² + n² = 1 ⇒ cos²α + cos²β + cos²γ = 1 and sin²α + sin²β + sin²γ = 2."]
+		}],
+		commonMistakes: [
+			{
+				wrong: "Reading direction ratios directly from (2 − x)/3 as +3.",
+				right: "Rewrite as (x − 2)/(−3): direction ratio is −3!",
+				why: "Every symmetric equation must have +1 coefficient on x, y, z."
+			},
+			{
+				wrong: "Using skew-lines formula when b₁ and b₂ are parallel (getting 0 ÷ 0!).",
+				right: "Use d = |(a₂ − a₁) × b| ÷ |b| whenever lines are parallel.",
+				why: "Cross product of parallel vectors vanishes."
+			},
+			{
+				wrong: "Forgetting to double F when finding the image P′ of point P.",
+				right: "F is the MIDPOINT of P and P′: P′ = 2F − P!",
+				why: "Check your answer: (P + P′)/2 must land right back on line L!"
+			},
+			{
+				wrong: "Assuming two lines in 3D that don’t intersect must be parallel.",
+				right: "In 3D space, non-parallel lines usually do NOT intersect — they are SKEW!",
+				why: "Check coplanarity via [(a₂−a₁) b₁ b₂] = 0."
+			}
+		],
+		specialFacts: [
+			"A line equally inclined to all 3 positive coordinate axes has direction cosines (1/√3, 1/√3, 1/√3) and angle cos⁻¹(1/√3) ≈ 54.7°.",
+			"Angle θ between two lines depends only on their direction vectors: cosθ = |b₁ · b₂| ÷ (|b₁||b₂|). Lines are perpendicular iff b₁ · b₂ = 0.",
+			"Shortest distance between a line and a point P equals |(P − a) × b| ÷ |b| — you don’t even need to find the foot first!",
+			"Deleted Planes were removed from the JEE Main rationalized syllabus — master Lines, DRs/DCs, Foot/Image, and Skew Distance to lock in 2–3 guaranteed questions!"
+		]
+	},
+	"ma-binomial": {
+		visualGraphs: [{
+			id: "tg_ma_binomial_bell",
+			title: "Binomial Coefficients C(n, r) Symmetry & Middle Term Peak",
+			subtitle: "Bell-curve peak rule (n even vs n odd) and sum identity 2ⁿ",
+			keyTakeaway: "C(n, r) = C(n, n − r) makes bars perfectly symmetric; peak sits at r = n/2 (even) or twin peaks (n±1)/2 (odd)."
+		}],
+		detailedNotes: [{
+			heading: "General Term & Independent Term Algorithm",
+			points: ["Always start with T_(r+1) = ⁿC_r · a^(n−r) · b^r (keep sign inside b! E.g. (−2/x²)^r carries (−1)^r 2^r x^(−2r)).", "Combine all powers of x into x^(f(r)). For term independent of x, solve f(r) = 0; for coefficient of x^k, solve f(r) = k. Valid ONLY if r is an integer with 0 ≤ r ≤ n!"]
+		}, {
+			heading: "Numerically Greatest Term & Remainder Trick",
+			points: ["For numerically greatest term of (1 + x)ⁿ, compute m = [(n + 1) |x|] ÷ (1 + |x|). If m is NOT an integer, T_(⌊m⌋+1) is greatest; if m IS an integer, BOTH T_m and T_(m+1) tie!", "For finding remainder of aⁿ ÷ d: rewrite a as (kd ± 1) so every binomial term except the last (±1)ⁿ is divisible by d!"]
+		}],
+		commonMistakes: [
+			{
+				wrong: "Writing T_r = ⁿC_r x^(n−r) y^r instead of T_(r+1).",
+				right: "The INDEX is r + 1, so the 5th term uses r = 4 (NOT r = 5)!",
+				why: "r starts counting from 0."
+			},
+			{
+				wrong: "Dropping the negative sign inside (a − b)ⁿ.",
+				right: "Attach (−1)^r explicitly to every general term T_(r+1)!",
+				why: "Forgetting (−1)^r flips the sign of half the terms."
+			},
+			{
+				wrong: "Confusing \"greatest binomial coefficient\" with \"numerically greatest term\".",
+				right: "Greatest binomial coeff = ⁿC_(n/2) (ignores x!). Numerically greatest term DEPENDS on the value of x!",
+				why: "Two completely different formulas — read the stem carefully!"
+			},
+			{
+				wrong: "Returning a negative remainder (e.g. −3 when dividing by 17).",
+				right: "Add the divisor: −3 mod 17 = 14!",
+				why: "A valid remainder always satisfies 0 ≤ R < divisor."
+			}
+		],
+		specialFacts: [
+			"Sum of ALL coefficients of any polynomial P(x) = P(1)! Sum of even-index coeffs = [P(1) + P(−1)]/2; odd-index = [P(1) − P(−1)]/2.",
+			"Number of terms in (a + b + c)ⁿ is ⁽ⁿ⁺²⁾C₂ = (n + 1)(n + 2) ÷ 2.",
+			"For the classic pair (√A + B)ⁿ + (√A − B)ⁿ, ALL odd-power radical terms cancel cleanly, leaving 2 × (even terms)!",
+			"Vandermonde identity shortcut: Σ (ⁿC_r)² = ²ⁿC_n!"
+		]
+	}
+};
 // src/data/tutor/index.ts
 var PHYSICS_CAT_ORDER = {
 	direct: 1,
@@ -55477,10 +56536,18 @@ function mergeSubjectChapters(base, extras) {
 var PHYSICS_TUTOR_CHAPTERS = [...mergePhysicsChapters(PHYSICS_UNITS_1_TO_4, PHYSICS_EXTRA_1_TO_4), ...mergePhysicsChapters(PHYSICS_UNITS_5_TO_8, PHYSICS_EXTRA_5_TO_8)];
 var PHYSICAL_CHEM_CHAPTERS = mergeSubjectChapters(PHYSICAL_CHEM_CHAPTERS$1, PHYS_CHEM_EXTRA_QS);
 var MATHEMATICS_CHAPTERS = mergeSubjectChapters(MATHEMATICS_CHAPTERS$1, MATHS_EXTRA_QS);
-var ALL_DEEP_THEORY = {
+var BASE_DEEP_THEORY = {
 	...PHYSICS_DEEP_THEORY,
 	...CHEM_MATHS_DEEP_THEORY
 };
+var ALL_THEORY_EXTRAS = {
+	...PHYSICS_THEORY_EXTRAS,
+	...CHEM_MATHS_THEORY_EXTRAS
+};
+var ALL_DEEP_THEORY = Object.fromEntries(Object.entries(BASE_DEEP_THEORY).map(([id, base]) => [id, {
+	...base,
+	...ALL_THEORY_EXTRAS[id] ?? {}
+}]));
 var PHYSICS_TUTOR_META = {
 	edition: "NTA JEE Main 2027 Textbook Edition · 8 High-ROI Units",
 	title: "JEE Main Physics: Complete Theory & 200-Q Bank",
@@ -55596,6 +56663,13 @@ function collectSubjectDiagramIds(chapters) {
 	});
 	return Array.from(set);
 }
+function collectTheoryGraphIds(chapterIds) {
+	const set = /* @__PURE__ */ new Set();
+	chapterIds.forEach((id) => {
+		ALL_DEEP_THEORY[id]?.visualGraphs?.forEach((g) => set.add(g.id));
+	});
+	return Array.from(set);
+}
 function numericMatches(userRaw, expected) {
 	if (!userRaw) return false;
 	const cleaned = userRaw.trim().replace(/\s+/g, "");
@@ -55663,15 +56737,4156 @@ var FormulaCardBox = ({ formula, fraction, latexLines, unitLabel }) => {
 		})]
 	});
 };
+// src/components/TheoryGraphsPhysics.tsx
+var INK$2 = "#0f172a";
+var MUTED$2 = "#475569";
+var BLUE$2 = "#1e3a8a";
+var BLUE_SOFT$1 = "#dbeafe";
+var RED$2 = "#b91c1c";
+var RED_SOFT$1 = "#fee2e2";
+var GREEN$2 = "#047857";
+var GREEN_SOFT$1 = "#d1fae5";
+var AMBER$2 = "#b45309";
+var GRID$1 = "#e2e8f0";
+var FONT$2 = "Plus Jakarta Sans, DejaVu Sans, sans-serif";
+var GraphFrame$1 = ({ w = 460, h = 228, children }) => /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+	xmlns: "http://www.w3.org/2000/svg",
+	viewBox: `0 0 ${w} ${h}`,
+	className: "w-full h-auto block bg-white",
+	style: { fontFamily: FONT$2 },
+	children: [/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+		width: w,
+		height: h,
+		fill: "#ffffff",
+		rx: "4"
+	}), children]
+});
+var ArrowAxes$1 = ({ ox, oy, xEnd, yEnd, xNeg, yNeg, xLabel, yLabel }) => /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+	/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+		x1: xNeg ?? ox,
+		y1: oy,
+		x2: xEnd,
+		y2: oy,
+		stroke: INK$2,
+		strokeWidth: 1.3
+	}),
+	/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+		points: `${xEnd},${oy} ${xEnd - 6},${oy - 3} ${xEnd - 6},${oy + 3}`,
+		fill: INK$2
+	}),
+	/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+		x1: ox,
+		y1: yNeg ?? oy,
+		x2: ox,
+		y2: yEnd,
+		stroke: INK$2,
+		strokeWidth: 1.3
+	}),
+	/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+		points: `${ox},${yEnd} ${ox - 3},${yEnd + 6} ${ox + 3},${yEnd + 6}`,
+		fill: INK$2
+	}),
+	/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+		x: xEnd - 2,
+		y: oy + 14,
+		textAnchor: "end",
+		fontSize: "9.5",
+		fontWeight: "600",
+		fill: INK$2,
+		children: xLabel
+	}),
+	/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+		x: ox + 7,
+		y: yEnd + 9,
+		fontSize: "9.5",
+		fontWeight: "600",
+		fill: INK$2,
+		children: yLabel
+	})
+] });
+var renderPhysicsTheoryGraph = (id) => {
+	switch (id) {
+		case "tg_u1_pendulum_log": return /* @__PURE__ */ import_jsx_runtime.jsxs(GraphFrame$1, { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 115,
+				y: 18,
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: BLUE$2,
+				children: "Simple Pendulum: T² vs L"
+			}),
+			[
+				60,
+				100,
+				140,
+				180
+			].map((y) => /* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 42,
+				y1: y,
+				x2: 205,
+				y2: y,
+				stroke: GRID$1,
+				strokeWidth: .8
+			}, y)),
+			/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes$1, {
+				ox: 42,
+				oy: 188,
+				xEnd: 210,
+				yEnd: 34,
+				xLabel: "L (m)",
+				yLabel: "T² (s²)"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 42,
+				y1: 188,
+				x2: 192,
+				y2: 52,
+				stroke: BLUE$2,
+				strokeWidth: 2.2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 96,
+				y1: 139,
+				x2: 156,
+				y2: 139,
+				stroke: RED$2,
+				strokeWidth: 1.1,
+				strokeDasharray: "3 2"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 156,
+				y1: 139,
+				x2: 156,
+				y2: 85,
+				stroke: RED$2,
+				strokeWidth: 1.1,
+				strokeDasharray: "3 2"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 126,
+				y: 151,
+				textAnchor: "middle",
+				fontSize: "8.2",
+				fill: RED$2,
+				fontWeight: "600",
+				children: "ΔL"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 161,
+				y: 115,
+				fontSize: "8.2",
+				fill: RED$2,
+				fontWeight: "600",
+				children: "Δ(T²)"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+				x: 54,
+				y: 48,
+				width: 96,
+				height: 30,
+				rx: "3",
+				fill: BLUE_SOFT$1,
+				stroke: "#93c5fd",
+				strokeWidth: .8
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 102,
+				y: 61,
+				textAnchor: "middle",
+				fontSize: "8.5",
+				fontWeight: "700",
+				fill: BLUE$2,
+				children: "Slope = 4π² ÷ g"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 102,
+				y: 72,
+				textAnchor: "middle",
+				fontSize: "7.6",
+				fill: MUTED$2,
+				children: "%Δg = %ΔL + 2%ΔT"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 232,
+				y1: 16,
+				x2: 232,
+				y2: 214,
+				stroke: GRID$1,
+				strokeWidth: 1,
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 346,
+				y: 18,
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: BLUE$2,
+				children: "Power Law: Z = k xⁿ (Log–Log)"
+			}),
+			[
+				60,
+				100,
+				140,
+				180
+			].map((y) => /* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 266,
+				y1: y,
+				x2: 430,
+				y2: y,
+				stroke: GRID$1,
+				strokeWidth: .8
+			}, y)),
+			/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes$1, {
+				ox: 266,
+				oy: 188,
+				xEnd: 436,
+				yEnd: 34,
+				xLabel: "log x",
+				yLabel: "log Z"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 266,
+				y1: 142,
+				x2: 414,
+				y2: 58,
+				stroke: GREEN$2,
+				strokeWidth: 2.2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 378,
+				y: 68,
+				fontSize: "8.2",
+				fontWeight: "700",
+				fill: GREEN$2,
+				children: "n > 0 (slope = n)"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 266,
+				y1: 142,
+				x2: 414,
+				y2: 182,
+				stroke: RED$2,
+				strokeWidth: 2,
+				strokeDasharray: "5 3"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 376,
+				y: 168,
+				fontSize: "8.2",
+				fontWeight: "700",
+				fill: RED$2,
+				children: "n < 0 (slope = −|n|)"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: 266,
+				cy: 142,
+				r: 3.5,
+				fill: BLUE$2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 274,
+				y: 136,
+				fontSize: "8.2",
+				fontWeight: "700",
+				fill: BLUE$2,
+				children: "log k (intercept)"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 346,
+				y: 214,
+				textAnchor: "middle",
+				fontSize: "8",
+				fill: MUTED$2,
+				children: "log Z = n log x + log k → always a straight line"
+			})
+		] });
+		case "tg_u1_vernier_zero": return /* @__PURE__ */ import_jsx_runtime.jsxs(GraphFrame$1, {
+			h: 205,
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 230,
+					y: 18,
+					textAnchor: "middle",
+					fontSize: "10.5",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "Zero Error Sign Rule (When Jaws Touch Completely)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+					x: 22,
+					y: 34,
+					width: 196,
+					height: 152,
+					rx: "5",
+					fill: "#fef2f2",
+					stroke: "#fca5a5",
+					strokeWidth: 1
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 120,
+					y: 52,
+					textAnchor: "middle",
+					fontSize: "9.5",
+					fontWeight: "700",
+					fill: RED$2,
+					children: "POSITIVE Zero Error (+e)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 48,
+					y1: 84,
+					x2: 192,
+					y2: 84,
+					stroke: INK$2,
+					strokeWidth: 1.3
+				}),
+				[
+					0,
+					1,
+					2,
+					3,
+					4,
+					5
+				].map((i) => /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 62 + i * 24,
+					y1: 84,
+					x2: 62 + i * 24,
+					y2: 70,
+					stroke: INK$2,
+					strokeWidth: 1.1
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 62 + i * 24,
+					y: 66,
+					textAnchor: "middle",
+					fontSize: "7.5",
+					fill: INK$2,
+					children: i
+				})] }, i)),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 192,
+					y: 67,
+					fontSize: "7",
+					fill: MUTED$2,
+					children: "Main"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 58,
+					y1: 108,
+					x2: 194,
+					y2: 108,
+					stroke: RED$2,
+					strokeWidth: 1.3
+				}),
+				[
+					0,
+					1,
+					2,
+					3,
+					4,
+					5
+				].map((i) => /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 72 + i * 21.6,
+					y1: 108,
+					x2: 72 + i * 21.6,
+					y2: 94,
+					stroke: RED$2,
+					strokeWidth: i === 3 ? 2 : 1.1
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 72 + i * 21.6,
+					y: 119,
+					textAnchor: "middle",
+					fontSize: "7.5",
+					fontWeight: i === 3 ? "700" : "400",
+					fill: RED$2,
+					children: i
+				})] }, i)),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 62,
+					y1: 84,
+					x2: 72,
+					y2: 94,
+					stroke: AMBER$2,
+					strokeWidth: 1.5
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 120,
+					y: 139,
+					textAnchor: "middle",
+					fontSize: "8.2",
+					fontWeight: "600",
+					fill: INK$2,
+					children: "Vernier 0 lies RIGHT of Main 0"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 120,
+					y: 154,
+					textAnchor: "middle",
+					fontSize: "8.2",
+					fill: RED$2,
+					fontWeight: "700",
+					children: "e = +(n × LC)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 120,
+					y: 171,
+					textAnchor: "middle",
+					fontSize: "8.2",
+					fill: INK$2,
+					fontWeight: "700",
+					children: "True = Observed − (+e)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+					x: 242,
+					y: 34,
+					width: 196,
+					height: 152,
+					rx: "5",
+					fill: "#ecfdf5",
+					stroke: "#6ee7b7",
+					strokeWidth: 1
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 340,
+					y: 52,
+					textAnchor: "middle",
+					fontSize: "9.5",
+					fontWeight: "700",
+					fill: GREEN$2,
+					children: "NEGATIVE Zero Error (−e)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 268,
+					y1: 84,
+					x2: 412,
+					y2: 84,
+					stroke: INK$2,
+					strokeWidth: 1.3
+				}),
+				[
+					0,
+					1,
+					2,
+					3,
+					4,
+					5
+				].map((i) => /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 288 + i * 24,
+					y1: 84,
+					x2: 288 + i * 24,
+					y2: 70,
+					stroke: INK$2,
+					strokeWidth: 1.1
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 288 + i * 24,
+					y: 66,
+					textAnchor: "middle",
+					fontSize: "7.5",
+					fill: INK$2,
+					children: i
+				})] }, i)),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 262,
+					y1: 108,
+					x2: 402,
+					y2: 108,
+					stroke: GREEN$2,
+					strokeWidth: 1.3
+				}),
+				[
+					0,
+					1,
+					2,
+					3,
+					4,
+					5
+				].map((i) => /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 276 + i * 21.6,
+					y1: 108,
+					x2: 276 + i * 21.6,
+					y2: 94,
+					stroke: GREEN$2,
+					strokeWidth: i === 2 ? 2 : 1.1
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 276 + i * 21.6,
+					y: 119,
+					textAnchor: "middle",
+					fontSize: "7.5",
+					fontWeight: i === 2 ? "700" : "400",
+					fill: GREEN$2,
+					children: i
+				})] }, i)),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 340,
+					y: 139,
+					textAnchor: "middle",
+					fontSize: "8.2",
+					fontWeight: "600",
+					fill: INK$2,
+					children: "Vernier 0 lies LEFT of Main 0"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 340,
+					y: 154,
+					textAnchor: "middle",
+					fontSize: "8.2",
+					fill: GREEN$2,
+					fontWeight: "700",
+					children: "e = −(N − n) × LC"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 340,
+					y: 171,
+					textAnchor: "middle",
+					fontSize: "8.2",
+					fill: INK$2,
+					fontWeight: "700",
+					children: "True = Observed + |e|"
+				})
+			]
+		});
+		case "tg_u2_sphere_ev": return /* @__PURE__ */ import_jsx_runtime.jsxs(GraphFrame$1, {
+			h: 235,
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 116,
+					y: 17,
+					textAnchor: "middle",
+					fontSize: "10",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "Electric Field E(r): Shell vs Solid"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes$1, {
+					ox: 40,
+					oy: 190,
+					xEnd: 212,
+					yEnd: 34,
+					xLabel: "r",
+					yLabel: "E"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 112,
+					y1: 48,
+					x2: 112,
+					y2: 190,
+					stroke: MUTED$2,
+					strokeWidth: 1,
+					strokeDasharray: "3 3"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 112,
+					y: 203,
+					textAnchor: "middle",
+					fontSize: "8.5",
+					fontWeight: "700",
+					fill: INK$2,
+					children: "R"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 40,
+					y1: 190,
+					x2: 112,
+					y2: 62,
+					stroke: BLUE$2,
+					strokeWidth: 2.2
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 40,
+					y1: 189,
+					x2: 112,
+					y2: 189,
+					stroke: RED$2,
+					strokeWidth: 2.5
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 112,
+					y1: 189,
+					x2: 112,
+					y2: 62,
+					stroke: RED$2,
+					strokeWidth: 1.1,
+					strokeDasharray: "2 2"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M112,62 Q132,128 202,174",
+					fill: "none",
+					stroke: INK$2,
+					strokeWidth: 2.2
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: 112,
+					cy: 62,
+					r: 3.5,
+					fill: BLUE$2
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 118,
+					y: 58,
+					fontSize: "7.8",
+					fontWeight: "700",
+					fill: INK$2,
+					children: "kQ/R²"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 165,
+					y: 120,
+					fontSize: "7.8",
+					fill: INK$2,
+					fontWeight: "600",
+					children: "∝ 1/r²"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 66,
+					y: 118,
+					fontSize: "7.4",
+					fill: BLUE$2,
+					fontWeight: "700",
+					transform: "rotate(-58 66 118)",
+					children: "Solid: ∝ r"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 76,
+					y: 182,
+					textAnchor: "middle",
+					fontSize: "7.4",
+					fill: RED$2,
+					fontWeight: "700",
+					children: "Shell: E = 0"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 232,
+					y1: 16,
+					x2: 232,
+					y2: 218,
+					stroke: GRID$1,
+					strokeWidth: 1,
+					strokeDasharray: "3 3"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 346,
+					y: 17,
+					textAnchor: "middle",
+					fontSize: "10",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "Potential V(r): Shell vs Solid"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes$1, {
+					ox: 264,
+					oy: 190,
+					xEnd: 438,
+					yEnd: 34,
+					xLabel: "r",
+					yLabel: "V"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 336,
+					y1: 48,
+					x2: 336,
+					y2: 190,
+					stroke: MUTED$2,
+					strokeWidth: 1,
+					strokeDasharray: "3 3"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 336,
+					y: 203,
+					textAnchor: "middle",
+					fontSize: "8.5",
+					fontWeight: "700",
+					fill: INK$2,
+					children: "R"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M264,54 Q306,56 336,98",
+					fill: "none",
+					stroke: BLUE$2,
+					strokeWidth: 2.2
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 264,
+					y1: 98,
+					x2: 336,
+					y2: 98,
+					stroke: RED$2,
+					strokeWidth: 2.2
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M336,98 Q364,142 426,165",
+					fill: "none",
+					stroke: INK$2,
+					strokeWidth: 2.2
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: 264,
+					cy: 54,
+					r: 3,
+					fill: BLUE$2
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 270,
+					y: 50,
+					fontSize: "7.6",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "1.5 V₀ (centre)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 272,
+					y: 110,
+					fontSize: "7.6",
+					fontWeight: "700",
+					fill: RED$2,
+					children: "Shell: V₀ = kQ/R"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 388,
+					y: 136,
+					fontSize: "7.8",
+					fill: INK$2,
+					fontWeight: "600",
+					children: "∝ 1/r"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 346,
+					y: 220,
+					textAnchor: "middle",
+					fontSize: "7.8",
+					fill: MUTED$2,
+					children: "Solid centre potential = 1.5 × surface potential (super common NTA MCQ!)"
+				})
+			]
+		});
+		case "tg_u2_cap_dielectric": return /* @__PURE__ */ import_jsx_runtime.jsxs(GraphFrame$1, {
+			h: 210,
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 230,
+					y: 18,
+					textAnchor: "middle",
+					fontSize: "10.5",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "Dielectric Slab (K > 1) Inserted — Visual Multiplier Chart"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+					x: 22,
+					y: 32,
+					width: 196,
+					height: 158,
+					rx: "5",
+					fill: "#eff6ff",
+					stroke: "#93c5fd",
+					strokeWidth: 1
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 120,
+					y: 50,
+					textAnchor: "middle",
+					fontSize: "9.2",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "Battery CONNECTED (V = same)"
+				}),
+				[
+					{
+						label: "C",
+						val: "× K",
+						h: 72,
+						col: BLUE$2
+					},
+					{
+						label: "Q",
+						val: "× K",
+						h: 72,
+						col: BLUE$2
+					},
+					{
+						label: "V",
+						val: "same",
+						h: 32,
+						col: MUTED$2
+					},
+					{
+						label: "E",
+						val: "same",
+						h: 32,
+						col: MUTED$2
+					},
+					{
+						label: "U",
+						val: "× K ↑",
+						h: 72,
+						col: GREEN$2
+					}
+				].map((b, i) => {
+					const bx = 36 + i * 35;
+					const by = 158 - b.h;
+					return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+							x: bx,
+							y: by,
+							width: 24,
+							height: b.h,
+							rx: "2",
+							fill: b.col,
+							opacity: .88
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: bx + 12,
+							y: by - 4,
+							textAnchor: "middle",
+							fontSize: "7.4",
+							fontWeight: "700",
+							fill: b.col,
+							children: b.val
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: bx + 12,
+							y: 171,
+							textAnchor: "middle",
+							fontSize: "8.5",
+							fontWeight: "700",
+							fill: INK$2,
+							children: b.label
+						})
+					] }, b.label);
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 120,
+					y: 183,
+					textAnchor: "middle",
+					fontSize: "7.3",
+					fill: MUTED$2,
+					children: "Extra energy supplied by battery"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+					x: 242,
+					y: 32,
+					width: 196,
+					height: 158,
+					rx: "5",
+					fill: "#fef2f2",
+					stroke: "#fca5a5",
+					strokeWidth: 1
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 340,
+					y: 50,
+					textAnchor: "middle",
+					fontSize: "9.2",
+					fontWeight: "700",
+					fill: RED$2,
+					children: "Battery DISCONNECTED (Q = same)"
+				}),
+				[
+					{
+						label: "C",
+						val: "× K",
+						h: 72,
+						col: BLUE$2
+					},
+					{
+						label: "Q",
+						val: "same",
+						h: 38,
+						col: MUTED$2
+					},
+					{
+						label: "V",
+						val: "÷ K ↓",
+						h: 18,
+						col: RED$2
+					},
+					{
+						label: "E",
+						val: "÷ K ↓",
+						h: 18,
+						col: RED$2
+					},
+					{
+						label: "U",
+						val: "÷ K ↓",
+						h: 18,
+						col: RED$2
+					}
+				].map((b, i) => {
+					const bx = 256 + i * 35;
+					const by = 158 - b.h;
+					return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+							x: bx,
+							y: by,
+							width: 24,
+							height: b.h,
+							rx: "2",
+							fill: b.col,
+							opacity: .88
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: bx + 12,
+							y: by - 4,
+							textAnchor: "middle",
+							fontSize: "7.4",
+							fontWeight: "700",
+							fill: b.col,
+							children: b.val
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: bx + 12,
+							y: 171,
+							textAnchor: "middle",
+							fontSize: "8.5",
+							fontWeight: "700",
+							fill: INK$2,
+							children: b.label
+						})
+					] }, b.label);
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 340,
+					y: 183,
+					textAnchor: "middle",
+					fontSize: "7.3",
+					fill: MUTED$2,
+					children: "Slab gets pulled IN (U decreases)"
+				})
+			]
+		});
+		case "tg_u3_cell_vi": return /* @__PURE__ */ import_jsx_runtime.jsxs(GraphFrame$1, { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 115,
+				y: 18,
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: BLUE$2,
+				children: "Real Cell: V = E − I r"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes$1, {
+				ox: 42,
+				oy: 186,
+				xEnd: 206,
+				yEnd: 34,
+				xLabel: "I (A)",
+				yLabel: "V (V)"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 42,
+				y1: 58,
+				x2: 182,
+				y2: 186,
+				stroke: BLUE$2,
+				strokeWidth: 2.4
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: 42,
+				cy: 58,
+				r: 3.5,
+				fill: GREEN$2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 50,
+				y: 55,
+				fontSize: "8.2",
+				fontWeight: "700",
+				fill: GREEN$2,
+				children: "E (open ckt)"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: 182,
+				cy: 186,
+				r: 3.5,
+				fill: RED$2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 172,
+				y: 176,
+				textAnchor: "end",
+				fontSize: "8",
+				fontWeight: "700",
+				fill: RED$2,
+				children: "I_sc = E ÷ r"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 122,
+				y: 110,
+				fontSize: "8.2",
+				fontWeight: "700",
+				fill: BLUE$2,
+				transform: "rotate(42 122 110)",
+				children: "Slope = −r"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 115,
+				y: 214,
+				textAnchor: "middle",
+				fontSize: "7.8",
+				fill: MUTED$2,
+				children: "During charging: V = E + I r (V > E!)"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 232,
+				y1: 16,
+				x2: 232,
+				y2: 216,
+				stroke: GRID$1,
+				strokeWidth: 1,
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 346,
+				y: 18,
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: BLUE$2,
+				children: "Max Power Transfer Theorem"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes$1, {
+				ox: 264,
+				oy: 186,
+				xEnd: 434,
+				yEnd: 34,
+				xLabel: "R",
+				yLabel: "P = I²R"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+				d: "M264,186 C284,115 304,58 326,58 C356,58 386,125 426,158",
+				fill: "none",
+				stroke: GREEN$2,
+				strokeWidth: 2.3
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 326,
+				y1: 58,
+				x2: 326,
+				y2: 186,
+				stroke: RED$2,
+				strokeWidth: 1.1,
+				strokeDasharray: "3 3"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+				cx: 326,
+				cy: 58,
+				r: 3.8,
+				fill: RED$2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 334,
+				y: 54,
+				fontSize: "8.2",
+				fontWeight: "700",
+				fill: RED$2,
+				children: "P_max = E² ÷ (4r)"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 326,
+				y: 199,
+				textAnchor: "middle",
+				fontSize: "8.2",
+				fontWeight: "700",
+				fill: INK$2,
+				children: "R = r"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 280,
+				y1: 120,
+				x2: 378,
+				y2: 120,
+				stroke: AMBER$2,
+				strokeWidth: 1,
+				strokeDasharray: "2 2"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 383,
+				y: 118,
+				fontSize: "7.4",
+				fill: AMBER$2,
+				fontWeight: "600",
+				children: "R₁R₂ = r²"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 346,
+				y: 214,
+				textAnchor: "middle",
+				fontSize: "7.8",
+				fill: MUTED$2,
+				children: "Same power delivered at R₁ & R₂ if r = √(R₁R₂)"
+			})
+		] });
+		case "tg_u3_res_temp": return /* @__PURE__ */ import_jsx_runtime.jsxs(GraphFrame$1, {
+			h: 205,
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 230,
+					y: 18,
+					textAnchor: "middle",
+					fontSize: "10.2",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "Resistivity (ρ) vs Temperature (T) — 3 Must-Know Curves"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+					transform: "translate(14,32)",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+							width: 132,
+							height: 154,
+							rx: "4",
+							fill: "#f8fafc",
+							stroke: GRID$1
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 66,
+							y: 16,
+							textAnchor: "middle",
+							fontSize: "8.6",
+							fontWeight: "700",
+							fill: BLUE$2,
+							children: "Metals (Cu)"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes$1, {
+							ox: 22,
+							oy: 128,
+							xEnd: 120,
+							yEnd: 28,
+							xLabel: "T",
+							yLabel: "ρ"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+							d: "M24,116 Q60,110 112,42",
+							fill: "none",
+							stroke: BLUE$2,
+							strokeWidth: 2.2
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 66,
+							y: 145,
+							textAnchor: "middle",
+							fontSize: "7.3",
+							fill: MUTED$2,
+							children: "α > 0 · Rises with T"
+						})
+					]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+					transform: "translate(164,32)",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+							width: 132,
+							height: 154,
+							rx: "4",
+							fill: "#f8fafc",
+							stroke: GRID$1
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 66,
+							y: 16,
+							textAnchor: "middle",
+							fontSize: "8.6",
+							fontWeight: "700",
+							fill: AMBER$2,
+							children: "Alloys (Nichrome)"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes$1, {
+							ox: 22,
+							oy: 128,
+							xEnd: 120,
+							yEnd: 28,
+							xLabel: "T",
+							yLabel: "ρ"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+							x1: 22,
+							y1: 72,
+							x2: 114,
+							y2: 58,
+							stroke: AMBER$2,
+							strokeWidth: 2.2
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 66,
+							y: 145,
+							textAnchor: "middle",
+							fontSize: "7.3",
+							fill: MUTED$2,
+							children: "Tiny α · High ρ₀ (heaters)"
+						})
+					]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+					transform: "translate(314,32)",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+							width: 132,
+							height: 154,
+							rx: "4",
+							fill: "#f8fafc",
+							stroke: GRID$1
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 66,
+							y: 16,
+							textAnchor: "middle",
+							fontSize: "8.6",
+							fontWeight: "700",
+							fill: RED$2,
+							children: "Semiconductors"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes$1, {
+							ox: 22,
+							oy: 128,
+							xEnd: 120,
+							yEnd: 28,
+							xLabel: "T",
+							yLabel: "ρ"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+							d: "M28,38 Q45,108 112,120",
+							fill: "none",
+							stroke: RED$2,
+							strokeWidth: 2.2
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 66,
+							y: 145,
+							textAnchor: "middle",
+							fontSize: "7.3",
+							fill: MUTED$2,
+							children: "α < 0 · Drops with T"
+						})
+					]
+				})
+			]
+		});
+		case "tg_u4_wire_coil_b": return /* @__PURE__ */ import_jsx_runtime.jsxs(GraphFrame$1, {
+			h: 230,
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 115,
+					y: 17,
+					textAnchor: "middle",
+					fontSize: "10",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "Thick Wire (Radius R): B vs r"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes$1, {
+					ox: 40,
+					oy: 186,
+					xEnd: 210,
+					yEnd: 34,
+					xLabel: "r",
+					yLabel: "B"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 112,
+					y1: 52,
+					x2: 112,
+					y2: 186,
+					stroke: MUTED$2,
+					strokeWidth: 1,
+					strokeDasharray: "3 3"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 40,
+					y1: 186,
+					x2: 112,
+					y2: 58,
+					stroke: BLUE$2,
+					strokeWidth: 2.3
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M112,58 Q138,132 204,166",
+					fill: "none",
+					stroke: RED$2,
+					strokeWidth: 2.3
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: 112,
+					cy: 58,
+					r: 3.5,
+					fill: INK$2
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 118,
+					y: 54,
+					fontSize: "7.8",
+					fontWeight: "700",
+					fill: INK$2,
+					children: "μ₀I ÷ (2πR)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 60,
+					y: 120,
+					fontSize: "7.6",
+					fill: BLUE$2,
+					fontWeight: "700",
+					transform: "rotate(-60 60 120)",
+					children: "Inside: ∝ r"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 156,
+					y: 126,
+					fontSize: "7.6",
+					fill: RED$2,
+					fontWeight: "700",
+					children: "Outside: ∝ 1/r"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 112,
+					y: 199,
+					textAnchor: "middle",
+					fontSize: "8.2",
+					fontWeight: "700",
+					fill: INK$2,
+					children: "r = R"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 115,
+					y: 217,
+					textAnchor: "middle",
+					fontSize: "7.6",
+					fill: MUTED$2,
+					children: "B is MAX at surface r = R, zero at axis"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 232,
+					y1: 16,
+					x2: 232,
+					y2: 216,
+					stroke: GRID$1,
+					strokeWidth: 1,
+					strokeDasharray: "3 3"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 346,
+					y: 17,
+					textAnchor: "middle",
+					fontSize: "10",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "Circular Coil Axis: B vs x"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes$1, {
+					ox: 346,
+					oy: 186,
+					xEnd: 438,
+					yEnd: 34,
+					xNeg: 254,
+					xLabel: "x",
+					yLabel: "B"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M258,178 C292,175 308,118 324,78 C332,60 340,56 346,56 C352,56 360,60 368,78 C384,118 400,175 434,178",
+					fill: "none",
+					stroke: GREEN$2,
+					strokeWidth: 2.3
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: 346,
+					cy: 56,
+					r: 3.5,
+					fill: GREEN$2
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 354,
+					y: 50,
+					fontSize: "7.6",
+					fontWeight: "700",
+					fill: GREEN$2,
+					children: "μ₀NI ÷ (2R)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 321,
+					y1: 96,
+					x2: 321,
+					y2: 186,
+					stroke: AMBER$2,
+					strokeWidth: .9,
+					strokeDasharray: "2 2"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 371,
+					y1: 96,
+					x2: 371,
+					y2: 186,
+					stroke: AMBER$2,
+					strokeWidth: .9,
+					strokeDasharray: "2 2"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 321,
+					y: 199,
+					textAnchor: "middle",
+					fontSize: "7.5",
+					fill: AMBER$2,
+					fontWeight: "700",
+					children: "−R/2"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 371,
+					y: 199,
+					textAnchor: "middle",
+					fontSize: "7.5",
+					fill: AMBER$2,
+					fontWeight: "700",
+					children: "+R/2"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 346,
+					y: 217,
+					textAnchor: "middle",
+					fontSize: "7.6",
+					fill: MUTED$2,
+					children: "Inflection points at x = ±R/2 (d²B/dx² = 0)"
+				})
+			]
+		});
+		case "tg_u4_mag_chi": return /* @__PURE__ */ import_jsx_runtime.jsxs(GraphFrame$1, {
+			h: 205,
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 230,
+					y: 18,
+					textAnchor: "middle",
+					fontSize: "10.2",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "Magnetic Susceptibility (χ) vs Temperature (T)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+					transform: "translate(14,32)",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+							width: 132,
+							height: 154,
+							rx: "4",
+							fill: "#f8fafc",
+							stroke: GRID$1
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 66,
+							y: 16,
+							textAnchor: "middle",
+							fontSize: "8.6",
+							fontWeight: "700",
+							fill: RED$2,
+							children: "Diamagnetic"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes$1, {
+							ox: 22,
+							oy: 62,
+							xEnd: 120,
+							yEnd: 28,
+							yNeg: 128,
+							xLabel: "T",
+							yLabel: "χ"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+							x1: 22,
+							y1: 92,
+							x2: 112,
+							y2: 92,
+							stroke: RED$2,
+							strokeWidth: 2.3
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 66,
+							y: 145,
+							textAnchor: "middle",
+							fontSize: "7.2",
+							fill: MUTED$2,
+							children: "−1 ≤ χ < 0 (Temp indep.)"
+						})
+					]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+					transform: "translate(164,32)",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+							width: 132,
+							height: 154,
+							rx: "4",
+							fill: "#f8fafc",
+							stroke: GRID$1
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 66,
+							y: 16,
+							textAnchor: "middle",
+							fontSize: "8.6",
+							fontWeight: "700",
+							fill: BLUE$2,
+							children: "Paramagnetic (Curie)"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes$1, {
+							ox: 22,
+							oy: 126,
+							xEnd: 120,
+							yEnd: 28,
+							xLabel: "T",
+							yLabel: "χ"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+							d: "M28,38 Q48,100 112,118",
+							fill: "none",
+							stroke: BLUE$2,
+							strokeWidth: 2.3
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 72,
+							y: 70,
+							fontSize: "7.6",
+							fontWeight: "700",
+							fill: BLUE$2,
+							children: "χ = C ÷ T"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 66,
+							y: 145,
+							textAnchor: "middle",
+							fontSize: "7.2",
+							fill: MUTED$2,
+							children: "Small +ve · 1/T decay"
+						})
+					]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+					transform: "translate(314,32)",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+							width: 132,
+							height: 154,
+							rx: "4",
+							fill: "#f8fafc",
+							stroke: GRID$1
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 66,
+							y: 16,
+							textAnchor: "middle",
+							fontSize: "8.6",
+							fontWeight: "700",
+							fill: GREEN$2,
+							children: "Ferromagnetic"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes$1, {
+							ox: 22,
+							oy: 126,
+							xEnd: 120,
+							yEnd: 28,
+							xLabel: "T",
+							yLabel: "χ"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+							x1: 52,
+							y1: 34,
+							x2: 52,
+							y2: 126,
+							stroke: AMBER$2,
+							strokeWidth: 1,
+							strokeDasharray: "3 2"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+							d: "M56,38 Q70,104 114,120",
+							fill: "none",
+							stroke: GREEN$2,
+							strokeWidth: 2.3
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 52,
+							y: 136,
+							textAnchor: "middle",
+							fontSize: "7.3",
+							fontWeight: "700",
+							fill: AMBER$2,
+							children: "T_c"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 66,
+							y: 147,
+							textAnchor: "middle",
+							fontSize: "7",
+							fill: MUTED$2,
+							children: "T > T_c → Paramagnetic"
+						})
+					]
+				})
+			]
+		});
+		case "tg_u5_flux_emf": return /* @__PURE__ */ import_jsx_runtime.jsxs(GraphFrame$1, {
+			h: 225,
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 230,
+					y: 18,
+					textAnchor: "middle",
+					fontSize: "10.2",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "Faraday–Lenz Rule: Flux Φ(t) vs Induced EMF ε(t) = −dΦ/dt"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes$1, {
+					ox: 48,
+					oy: 102,
+					xEnd: 424,
+					yEnd: 34,
+					xLabel: "t",
+					yLabel: "Φ"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("polyline", {
+					points: "48,102 150,48 280,48 360,102 412,102",
+					fill: "none",
+					stroke: BLUE$2,
+					strokeWidth: 2.4
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 98,
+					y: 66,
+					fontSize: "7.8",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "Rising (+slope)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 215,
+					y: 42,
+					textAnchor: "middle",
+					fontSize: "7.8",
+					fontWeight: "700",
+					fill: GREEN$2,
+					children: "Constant Φ (slope = 0)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 338,
+					y: 70,
+					fontSize: "7.8",
+					fontWeight: "700",
+					fill: RED$2,
+					children: "Falling (−slope)"
+				}),
+				[
+					150,
+					280,
+					360
+				].map((x) => /* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: x,
+					y1: 48,
+					x2: x,
+					y2: 204,
+					stroke: MUTED$2,
+					strokeWidth: .9,
+					strokeDasharray: "3 3"
+				}, x)),
+				/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes$1, {
+					ox: 48,
+					oy: 164,
+					xEnd: 424,
+					yEnd: 120,
+					yNeg: 208,
+					xLabel: "t",
+					yLabel: "ε"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("polyline", {
+					points: "48,188 150,188 150,164 280,164 280,132 360,132 360,164 412,164",
+					fill: "none",
+					stroke: RED$2,
+					strokeWidth: 2.4
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 99,
+					y: 199,
+					textAnchor: "middle",
+					fontSize: "7.8",
+					fontWeight: "700",
+					fill: RED$2,
+					children: "ε < 0 (opposes rise)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 215,
+					y: 158,
+					textAnchor: "middle",
+					fontSize: "7.8",
+					fontWeight: "700",
+					fill: GREEN$2,
+					children: "ε = 0!"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 320,
+					y: 127,
+					textAnchor: "middle",
+					fontSize: "7.8",
+					fontWeight: "700",
+					fill: RED$2,
+					children: "ε > 0 (bigger magnitude!)"
+				})
+			]
+		});
+		case "tg_u5_lr_growth": return /* @__PURE__ */ import_jsx_runtime.jsxs(GraphFrame$1, {
+			h: 222,
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 118,
+					y: 18,
+					textAnchor: "middle",
+					fontSize: "9.8",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "LR Growth: I = I₀(1 − e^(−t/τ))"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes$1, {
+					ox: 42,
+					oy: 182,
+					xEnd: 210,
+					yEnd: 36,
+					xLabel: "t",
+					yLabel: "I"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 42,
+					y1: 56,
+					x2: 204,
+					y2: 56,
+					stroke: MUTED$2,
+					strokeWidth: 1,
+					strokeDasharray: "3 3"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 36,
+					y: 59,
+					textAnchor: "end",
+					fontSize: "7.8",
+					fontWeight: "700",
+					fill: INK$2,
+					children: "I₀"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M42,182 Q70,84 198,60",
+					fill: "none",
+					stroke: BLUE$2,
+					strokeWidth: 2.3
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 82,
+					y1: 102,
+					x2: 82,
+					y2: 182,
+					stroke: GREEN$2,
+					strokeWidth: 1,
+					strokeDasharray: "3 2"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 42,
+					y1: 102,
+					x2: 82,
+					y2: 102,
+					stroke: GREEN$2,
+					strokeWidth: 1,
+					strokeDasharray: "3 2"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: 82,
+					cy: 102,
+					r: 3.5,
+					fill: GREEN$2
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 82,
+					y: 195,
+					textAnchor: "middle",
+					fontSize: "8",
+					fontWeight: "700",
+					fill: GREEN$2,
+					children: "τ = L/R"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 88,
+					y: 98,
+					fontSize: "7.6",
+					fontWeight: "700",
+					fill: GREEN$2,
+					children: "0.632 I₀"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 118,
+					y: 211,
+					textAnchor: "middle",
+					fontSize: "7.5",
+					fill: MUTED$2,
+					children: "At t = 0: inductor = OPEN CKT"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 232,
+					y1: 16,
+					x2: 232,
+					y2: 212,
+					stroke: GRID$1,
+					strokeWidth: 1,
+					strokeDasharray: "3 3"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 346,
+					y: 18,
+					textAnchor: "middle",
+					fontSize: "9.8",
+					fontWeight: "700",
+					fill: RED$2,
+					children: "LR Decay: I = I₀ e^(−t/τ)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes$1, {
+					ox: 264,
+					oy: 182,
+					xEnd: 434,
+					yEnd: 36,
+					xLabel: "t",
+					yLabel: "I"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M264,58 Q296,154 426,177",
+					fill: "none",
+					stroke: RED$2,
+					strokeWidth: 2.3
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 304,
+					y1: 134,
+					x2: 304,
+					y2: 182,
+					stroke: AMBER$2,
+					strokeWidth: 1,
+					strokeDasharray: "3 2"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 264,
+					y1: 134,
+					x2: 304,
+					y2: 134,
+					stroke: AMBER$2,
+					strokeWidth: 1,
+					strokeDasharray: "3 2"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: 304,
+					cy: 134,
+					r: 3.5,
+					fill: AMBER$2
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 304,
+					y: 195,
+					textAnchor: "middle",
+					fontSize: "8",
+					fontWeight: "700",
+					fill: AMBER$2,
+					children: "τ = L/R"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 312,
+					y: 130,
+					fontSize: "7.6",
+					fontWeight: "700",
+					fill: AMBER$2,
+					children: "0.368 I₀"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 346,
+					y: 211,
+					textAnchor: "middle",
+					fontSize: "7.5",
+					fill: MUTED$2,
+					children: "At t → ∞: inductor = SHORT WIRE"
+				})
+			]
+		});
+		case "tg_u6_em_wave": return /* @__PURE__ */ import_jsx_runtime.jsxs(GraphFrame$1, {
+			h: 210,
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 230,
+					y: 18,
+					textAnchor: "middle",
+					fontSize: "10.2",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "Transverse EM Wave Triad: E ⊥ B ⊥ Direction of Propagation (c)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes$1, {
+					ox: 56,
+					oy: 112,
+					xEnd: 424,
+					yEnd: 34,
+					yNeg: 190,
+					xLabel: "+x (Wave c)",
+					yLabel: "E (y-axis)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 56,
+					y1: 112,
+					x2: 18,
+					y2: 166,
+					stroke: GREEN$2,
+					strokeWidth: 1.3
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 20,
+					y: 180,
+					fontSize: "8.5",
+					fontWeight: "700",
+					fill: GREEN$2,
+					children: "+z (B)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M56,112 C90,26 124,26 158,112 C192,198 226,198 260,112 C294,26 328,26 362,112 C378,154 394,160 404,112",
+					fill: "none",
+					stroke: BLUE$2,
+					strokeWidth: 2.3
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M56,112 C90,148 124,148 158,112 C192,76 226,76 260,112 C294,148 328,148 362,112 C378,94 394,92 404,112",
+					fill: "none",
+					stroke: RED$2,
+					strokeWidth: 2,
+					strokeDasharray: "5 3"
+				}),
+				[
+					107,
+					209,
+					311
+				].map((x, idx) => /* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: x,
+					y1: 112,
+					x2: x,
+					y2: idx % 2 === 0 ? 48 : 176,
+					stroke: BLUE$2,
+					strokeWidth: 1,
+					opacity: .5
+				}, x)),
+				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+					x: 282,
+					y: 160,
+					width: 156,
+					height: 36,
+					rx: "4",
+					fill: BLUE_SOFT$1,
+					stroke: "#93c5fd"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 360,
+					y: 175,
+					textAnchor: "middle",
+					fontSize: "8.2",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "Direction = Ê × B̂  |  E₀ ÷ B₀ = c"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 360,
+					y: 188,
+					textAnchor: "middle",
+					fontSize: "7.4",
+					fill: MUTED$2,
+					children: "E & B are always IN PHASE (zero lag!)"
+				})
+			]
+		});
+		case "tg_u6_spectrum_scale": return /* @__PURE__ */ import_jsx_runtime.jsxs(GraphFrame$1, {
+			h: 188,
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 230,
+					y: 18,
+					textAnchor: "middle",
+					fontSize: "10.2",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "Complete EM Spectrum — Frequency Increases ← | → Wavelength Increases"
+				}),
+				[
+					{
+						name: "Gamma",
+						wl: "< 10⁻¹² m",
+						use: "Cancer therapy",
+						col: "#7c3aed"
+					},
+					{
+						name: "X-ray",
+						wl: "10⁻¹²–10⁻⁸",
+						use: "Bone scan",
+						col: "#4f46e5"
+					},
+					{
+						name: "UV",
+						wl: "10⁻⁸–400nm",
+						use: "Water sterilize",
+						col: "#2563eb"
+					},
+					{
+						name: "Visible",
+						wl: "400–700nm",
+						use: "Human eye",
+						col: "#059669"
+					},
+					{
+						name: "IR",
+						wl: "700nm–1mm",
+						use: "Night vision",
+						col: "#d97706"
+					},
+					{
+						name: "Micro",
+						wl: "1mm–0.1m",
+						use: "RADAR / oven",
+						col: "#dc2626"
+					},
+					{
+						name: "Radio",
+						wl: "> 0.1 m",
+						use: "TV / FM / AM",
+						col: "#991b1b"
+					}
+				].map((b, i) => {
+					const x = 16 + i * 61.5;
+					return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+							x,
+							y: 42,
+							width: 58,
+							height: 54,
+							rx: "4",
+							fill: b.col,
+							opacity: .9
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: x + 29,
+							y: 66,
+							textAnchor: "middle",
+							fontSize: "8.8",
+							fontWeight: "700",
+							fill: "#ffffff",
+							children: b.name
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: x + 29,
+							y: 81,
+							textAnchor: "middle",
+							fontSize: "6.7",
+							fill: "#f1f5f9",
+							children: b.wl
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: x + 29,
+							y: 114,
+							textAnchor: "middle",
+							fontSize: "6.8",
+							fontWeight: "600",
+							fill: INK$2,
+							children: b.use
+						})
+					] }, b.name);
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 380,
+					y1: 138,
+					x2: 76,
+					y2: 138,
+					stroke: BLUE$2,
+					strokeWidth: 1.6
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+					points: "72,138 80,134 80,142",
+					fill: BLUE$2
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 230,
+					y: 133,
+					textAnchor: "middle",
+					fontSize: "8",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "Higher Energy (hν) & Higher Frequency (ν)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 80,
+					y1: 160,
+					x2: 384,
+					y2: 160,
+					stroke: RED$2,
+					strokeWidth: 1.6
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+					points: "388,160 380,156 380,164",
+					fill: RED$2
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 230,
+					y: 175,
+					textAnchor: "middle",
+					fontSize: "8",
+					fontWeight: "700",
+					fill: RED$2,
+					children: "Longer Wavelength (λ) — All travel at c = 3 × 10⁸ m/s in vacuum"
+				})
+			]
+		});
+		case "tg_u7_photoelectric_suite": return /* @__PURE__ */ import_jsx_runtime.jsxs(GraphFrame$1, {
+			h: 230,
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 115,
+					y: 17,
+					textAnchor: "middle",
+					fontSize: "10",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "Einstein Equation: K_max = hν − φ₀"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes$1, {
+					ox: 46,
+					oy: 148,
+					xEnd: 212,
+					yEnd: 34,
+					yNeg: 200,
+					xLabel: "ν",
+					yLabel: "K_max"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 46,
+					y1: 182,
+					x2: 170,
+					y2: 52,
+					stroke: BLUE$2,
+					strokeWidth: 2.2
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 80,
+					y1: 194,
+					x2: 200,
+					y2: 68,
+					stroke: RED$2,
+					strokeWidth: 2,
+					strokeDasharray: "5 3"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: 78,
+					cy: 148,
+					r: 3,
+					fill: BLUE$2
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: 124,
+					cy: 148,
+					r: 3,
+					fill: RED$2
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 78,
+					y: 161,
+					textAnchor: "middle",
+					fontSize: "7.4",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "ν₀₁"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 124,
+					y: 161,
+					textAnchor: "middle",
+					fontSize: "7.4",
+					fontWeight: "700",
+					fill: RED$2,
+					children: "ν₀₂"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 42,
+					y: 185,
+					textAnchor: "end",
+					fontSize: "7.4",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "−φ₀₁"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 144,
+					y: 62,
+					fontSize: "7.6",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "Slope = h"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 115,
+					y: 217,
+					textAnchor: "middle",
+					fontSize: "7.4",
+					fill: MUTED$2,
+					children: "Lines are ALWAYS parallel (same h!)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 232,
+					y1: 16,
+					x2: 232,
+					y2: 216,
+					stroke: GRID$1,
+					strokeWidth: 1,
+					strokeDasharray: "3 3"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 346,
+					y: 17,
+					textAnchor: "middle",
+					fontSize: "10",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "I vs V (Same ν, Different Intensity)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes$1, {
+					ox: 332,
+					oy: 180,
+					xEnd: 438,
+					yEnd: 34,
+					xNeg: 250,
+					xLabel: "V",
+					yLabel: "I"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M276,180 C296,136 318,74 360,68 L428,68",
+					fill: "none",
+					stroke: RED$2,
+					strokeWidth: 2.2
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M276,180 C300,152 322,116 360,112 L428,112",
+					fill: "none",
+					stroke: BLUE$2,
+					strokeWidth: 2.2
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: 276,
+					cy: 180,
+					r: 3.5,
+					fill: GREEN$2
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 276,
+					y: 194,
+					textAnchor: "middle",
+					fontSize: "7.8",
+					fontWeight: "700",
+					fill: GREEN$2,
+					children: "−V₀ (same!)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 412,
+					y: 61,
+					textAnchor: "end",
+					fontSize: "7.6",
+					fontWeight: "700",
+					fill: RED$2,
+					children: "I₂ (2× int.)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 412,
+					y: 105,
+					textAnchor: "end",
+					fontSize: "7.6",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "I₁ (1× int.)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 346,
+					y: 217,
+					textAnchor: "middle",
+					fontSize: "7.4",
+					fill: MUTED$2,
+					children: "Intensity ↑ → Current ↑ (V₀ unchanged!)"
+				})
+			]
+		});
+		case "tg_u7_binding_energy": return /* @__PURE__ */ import_jsx_runtime.jsxs(GraphFrame$1, {
+			h: 220,
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 230,
+					y: 18,
+					textAnchor: "middle",
+					fontSize: "10.2",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "Binding Energy per Nucleon (BE / A) vs Mass Number (A)"
+				}),
+				[
+					60,
+					100,
+					140,
+					180
+				].map((y) => /* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 48,
+					y1: y,
+					x2: 428,
+					y2: y,
+					stroke: GRID$1,
+					strokeWidth: .8
+				}, y)),
+				/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes$1, {
+					ox: 48,
+					oy: 188,
+					xEnd: 434,
+					yEnd: 34,
+					xLabel: "Mass No. A",
+					yLabel: "BE/A (MeV)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M52,174 L62,148 L72,82 L82,118 L96,68 L112,72 L138,54 C190,54 270,60 416,80",
+					fill: "none",
+					stroke: BLUE$2,
+					strokeWidth: 2.4
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: 72,
+					cy: 82,
+					r: 3,
+					fill: AMBER$2
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 72,
+					y: 72,
+					textAnchor: "middle",
+					fontSize: "7.4",
+					fontWeight: "700",
+					fill: AMBER$2,
+					children: "⁴He"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: 138,
+					cy: 54,
+					r: 4,
+					fill: GREEN$2
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 144,
+					y: 45,
+					fontSize: "8",
+					fontWeight: "700",
+					fill: GREEN$2,
+					children: "⁵⁶Fe Peak (8.75 MeV)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: 408,
+					cy: 79,
+					r: 3.5,
+					fill: RED$2
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 392,
+					y: 96,
+					textAnchor: "middle",
+					fontSize: "7.6",
+					fontWeight: "700",
+					fill: RED$2,
+					children: "²³⁸U (7.6)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+					x: 68,
+					y: 136,
+					width: 78,
+					height: 24,
+					rx: "3",
+					fill: GREEN_SOFT$1,
+					stroke: "#6ee7b7"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 107,
+					y: 151,
+					textAnchor: "middle",
+					fontSize: "7.6",
+					fontWeight: "700",
+					fill: GREEN$2,
+					children: "Fusion (A < 20) →"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+					x: 286,
+					y: 120,
+					width: 104,
+					height: 24,
+					rx: "3",
+					fill: RED_SOFT$1,
+					stroke: "#fca5a5"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 338,
+					y: 135,
+					textAnchor: "middle",
+					fontSize: "7.6",
+					fontWeight: "700",
+					fill: RED$2,
+					children: "← Fission (A > 170)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 230,
+					y: 211,
+					textAnchor: "middle",
+					fontSize: "7.8",
+					fill: MUTED$2,
+					children: "Higher BE/A = MORE stable nucleus → Both fusion & fission move TOWARDS ⁵⁶Fe!"
+				})
+			]
+		});
+		case "tg_u8_diode_zener": return /* @__PURE__ */ import_jsx_runtime.jsxs(GraphFrame$1, {
+			h: 222,
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 230,
+					y: 18,
+					textAnchor: "middle",
+					fontSize: "10.2",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "p–n Junction & Zener Diode V–I Characteristic"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes$1, {
+					ox: 230,
+					oy: 130,
+					xEnd: 426,
+					yEnd: 34,
+					xNeg: 36,
+					yNeg: 202,
+					xLabel: "+V (Forward)",
+					yLabel: "+I (mA)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 42,
+					y: 145,
+					fontSize: "8",
+					fill: MUTED$2,
+					children: "−V (Reverse)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 236,
+					y: 199,
+					fontSize: "8",
+					fill: MUTED$2,
+					children: "−I (μA / mA)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M230,130 L272,128 Q290,124 316,44",
+					fill: "none",
+					stroke: GREEN$2,
+					strokeWidth: 2.2
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M230,130 L306,128 Q326,124 358,44",
+					fill: "none",
+					stroke: BLUE$2,
+					strokeWidth: 2.4
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 286,
+					y: 62,
+					fontSize: "7.6",
+					fontWeight: "700",
+					fill: GREEN$2,
+					children: "Ge (0.3 V)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 346,
+					y: 62,
+					fontSize: "7.6",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "Si (0.7 V)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M230,130 L106,133 L100,196",
+					fill: "none",
+					stroke: RED$2,
+					strokeWidth: 2.5
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: 106,
+					cy: 133,
+					r: 3.5,
+					fill: RED$2
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 106,
+					y: 121,
+					textAnchor: "middle",
+					fontSize: "8",
+					fontWeight: "700",
+					fill: RED$2,
+					children: "−V_Z (Zener Voltage)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+					x: 118,
+					y: 156,
+					width: 96,
+					height: 34,
+					rx: "3",
+					fill: RED_SOFT$1,
+					stroke: "#fca5a5"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 166,
+					y: 170,
+					textAnchor: "middle",
+					fontSize: "7.4",
+					fontWeight: "700",
+					fill: RED$2,
+					children: "Regulator Region"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 166,
+					y: 182,
+					textAnchor: "middle",
+					fontSize: "7",
+					fill: INK$2,
+					children: "V stays fixed at V_Z!"
+				})
+			]
+		});
+		case "tg_u8_rectifier_wave": return /* @__PURE__ */ import_jsx_runtime.jsxs(GraphFrame$1, {
+			h: 210,
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 230,
+					y: 18,
+					textAnchor: "middle",
+					fontSize: "10.2",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "Rectifier Waveforms: Input AC (f) vs Full-Wave Output (2f)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes$1, {
+					ox: 46,
+					oy: 76,
+					xEnd: 424,
+					yEnd: 36,
+					yNeg: 112,
+					xLabel: "t",
+					yLabel: "V_in"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M46,76 Q86,20 126,76 Q166,132 206,76 Q246,20 286,76 Q326,132 366,76",
+					fill: "none",
+					stroke: BLUE$2,
+					strokeWidth: 2.2
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 386,
+					y: 54,
+					fontSize: "8",
+					fontWeight: "700",
+					fill: BLUE$2,
+					children: "AC (f)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes$1, {
+					ox: 46,
+					oy: 178,
+					xEnd: 424,
+					yEnd: 124,
+					xLabel: "t",
+					yLabel: "V_out"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M46,178 Q86,120 126,178 Q166,120 206,178 Q246,120 286,178 Q326,120 366,178",
+					fill: "none",
+					stroke: GREEN$2,
+					strokeWidth: 2.4
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 388,
+					y: 148,
+					fontSize: "8",
+					fontWeight: "700",
+					fill: GREEN$2,
+					children: "FWR (2f)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 230,
+					y: 199,
+					textAnchor: "middle",
+					fontSize: "7.8",
+					fill: MUTED$2,
+					children: "Half-wave output freq = f (50 Hz → 50 Hz) · Full-wave output freq = 2f (50 Hz → 100 Hz!)"
+				})
+			]
+		});
+		default: return null;
+	}
+};
+// src/components/TheoryGraphsChemMaths.tsx
+var INK$1 = "#0f172a";
+var MUTED$1 = "#475569";
+var BLUE$1 = "#1e3a8a";
+var BLUE_SOFT = "#dbeafe";
+var RED$1 = "#b91c1c";
+var RED_SOFT = "#fee2e2";
+var GREEN$1 = "#047857";
+var GREEN_SOFT = "#d1fae5";
+var AMBER$1 = "#b45309";
+var GRID = "#e2e8f0";
+var FONT$1 = "Plus Jakarta Sans, DejaVu Sans, sans-serif";
+var GraphFrame = ({ w = 460, h = 228, children }) => /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+	xmlns: "http://www.w3.org/2000/svg",
+	viewBox: `0 0 ${w} ${h}`,
+	className: "w-full h-auto block bg-white",
+	style: { fontFamily: FONT$1 },
+	children: [/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+		width: w,
+		height: h,
+		fill: "#ffffff",
+		rx: "4"
+	}), children]
+});
+var ArrowAxes = ({ ox, oy, xEnd, yEnd, xNeg, yNeg, xLabel, yLabel }) => /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+	/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+		x1: xNeg ?? ox,
+		y1: oy,
+		x2: xEnd,
+		y2: oy,
+		stroke: INK$1,
+		strokeWidth: 1.3
+	}),
+	/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+		points: `${xEnd},${oy} ${xEnd - 6},${oy - 3} ${xEnd - 6},${oy + 3}`,
+		fill: INK$1
+	}),
+	/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+		x1: ox,
+		y1: yNeg ?? oy,
+		x2: ox,
+		y2: yEnd,
+		stroke: INK$1,
+		strokeWidth: 1.3
+	}),
+	/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+		points: `${ox},${yEnd} ${ox - 3},${yEnd + 6} ${ox + 3},${yEnd + 6}`,
+		fill: INK$1
+	}),
+	/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+		x: xEnd - 2,
+		y: oy + 14,
+		textAnchor: "end",
+		fontSize: "9.2",
+		fontWeight: "600",
+		fill: INK$1,
+		children: xLabel
+	}),
+	/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+		x: ox + 7,
+		y: yEnd + 9,
+		fontSize: "9.2",
+		fontWeight: "600",
+		fill: INK$1,
+		children: yLabel
+	})
+] });
+var renderChemMathsTheoryGraph = (id) => {
+	switch (id) {
+		case "tg_pc_raoult_all": return /* @__PURE__ */ import_jsx_runtime.jsxs(GraphFrame, {
+			h: 218,
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 230,
+					y: 18,
+					textAnchor: "middle",
+					fontSize: "10.2",
+					fontWeight: "700",
+					fill: BLUE$1,
+					children: "Raoult’s Law: Ideal vs Positive vs Negative Deviation (P vs x_A)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+					transform: "translate(12,32)",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+							width: 136,
+							height: 164,
+							rx: "4",
+							fill: "#f8fafc",
+							stroke: GRID
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 68,
+							y: 15,
+							textAnchor: "middle",
+							fontSize: "8.5",
+							fontWeight: "700",
+							fill: BLUE$1,
+							children: "Ideal (ΔH = 0)"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+							x1: 22,
+							y1: 134,
+							x2: 116,
+							y2: 134,
+							stroke: INK$1,
+							strokeWidth: 1.2
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+							x1: 22,
+							y1: 134,
+							x2: 22,
+							y2: 30,
+							stroke: INK$1,
+							strokeWidth: 1.2
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+							x1: 116,
+							y1: 134,
+							x2: 116,
+							y2: 30,
+							stroke: INK$1,
+							strokeWidth: 1.2
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+							x1: 22,
+							y1: 76,
+							x2: 116,
+							y2: 44,
+							stroke: INK$1,
+							strokeWidth: 2
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+							x1: 22,
+							y1: 134,
+							x2: 116,
+							y2: 44,
+							stroke: BLUE$1,
+							strokeWidth: 1.4,
+							strokeDasharray: "3 2"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+							x1: 22,
+							y1: 76,
+							x2: 116,
+							y2: 134,
+							stroke: RED$1,
+							strokeWidth: 1.4,
+							strokeDasharray: "3 2"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 22,
+							y: 146,
+							textAnchor: "middle",
+							fontSize: "7",
+							fill: MUTED$1,
+							children: "x_A=0"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 116,
+							y: 146,
+							textAnchor: "middle",
+							fontSize: "7",
+							fill: MUTED$1,
+							children: "x_A=1"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 68,
+							y: 157,
+							textAnchor: "middle",
+							fontSize: "6.9",
+							fill: MUTED$1,
+							children: "Hexane + Heptane"
+						})
+					]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+					transform: "translate(162,32)",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+							width: 136,
+							height: 164,
+							rx: "4",
+							fill: "#fef2f2",
+							stroke: "#fca5a5"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 68,
+							y: 15,
+							textAnchor: "middle",
+							fontSize: "8.5",
+							fontWeight: "700",
+							fill: RED$1,
+							children: "+ve Dev (ΔH > 0)"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+							x1: 22,
+							y1: 134,
+							x2: 116,
+							y2: 134,
+							stroke: INK$1,
+							strokeWidth: 1.2
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+							x1: 22,
+							y1: 134,
+							x2: 22,
+							y2: 30,
+							stroke: INK$1,
+							strokeWidth: 1.2
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+							x1: 116,
+							y1: 134,
+							x2: 116,
+							y2: 30,
+							stroke: INK$1,
+							strokeWidth: 1.2
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+							x1: 22,
+							y1: 76,
+							x2: 116,
+							y2: 44,
+							stroke: MUTED$1,
+							strokeWidth: 1,
+							strokeDasharray: "2 2"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+							d: "M22,76 Q74,20 116,44",
+							fill: "none",
+							stroke: RED$1,
+							strokeWidth: 2.2
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+							cx: 78,
+							cy: 36,
+							r: 3,
+							fill: RED$1
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 78,
+							y: 29,
+							textAnchor: "middle",
+							fontSize: "6.4",
+							fontWeight: "700",
+							fill: RED$1,
+							children: "Min-BP Azeo."
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 22,
+							y: 146,
+							textAnchor: "middle",
+							fontSize: "7",
+							fill: MUTED$1,
+							children: "x_A=0"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 116,
+							y: 146,
+							textAnchor: "middle",
+							fontSize: "7",
+							fill: MUTED$1,
+							children: "x_A=1"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 68,
+							y: 157,
+							textAnchor: "middle",
+							fontSize: "6.9",
+							fill: RED$1,
+							children: "Ethanol + Water"
+						})
+					]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+					transform: "translate(312,32)",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+							width: 136,
+							height: 164,
+							rx: "4",
+							fill: "#eff6ff",
+							stroke: "#93c5fd"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 68,
+							y: 15,
+							textAnchor: "middle",
+							fontSize: "8.5",
+							fontWeight: "700",
+							fill: BLUE$1,
+							children: "−ve Dev (ΔH < 0)"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+							x1: 22,
+							y1: 134,
+							x2: 116,
+							y2: 134,
+							stroke: INK$1,
+							strokeWidth: 1.2
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+							x1: 22,
+							y1: 134,
+							x2: 22,
+							y2: 30,
+							stroke: INK$1,
+							strokeWidth: 1.2
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+							x1: 116,
+							y1: 134,
+							x2: 116,
+							y2: 30,
+							stroke: INK$1,
+							strokeWidth: 1.2
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+							x1: 22,
+							y1: 76,
+							x2: 116,
+							y2: 44,
+							stroke: MUTED$1,
+							strokeWidth: 1,
+							strokeDasharray: "2 2"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+							d: "M22,76 Q72,108 116,44",
+							fill: "none",
+							stroke: BLUE$1,
+							strokeWidth: 2.2
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+							cx: 66,
+							cy: 82,
+							r: 3,
+							fill: BLUE$1
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 68,
+							y: 96,
+							textAnchor: "middle",
+							fontSize: "6.4",
+							fontWeight: "700",
+							fill: BLUE$1,
+							children: "Max-BP Azeo."
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 22,
+							y: 146,
+							textAnchor: "middle",
+							fontSize: "7",
+							fill: MUTED$1,
+							children: "x_A=0"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 116,
+							y: 146,
+							textAnchor: "middle",
+							fontSize: "7",
+							fill: MUTED$1,
+							children: "x_A=1"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 68,
+							y: 157,
+							textAnchor: "middle",
+							fontSize: "6.9",
+							fill: BLUE$1,
+							children: "HNO₃ + Water"
+						})
+					]
+				})
+			]
+		});
+		case "tg_pc_vp_colligative": return /* @__PURE__ */ import_jsx_runtime.jsxs(GraphFrame, {
+			h: 220,
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 230,
+					y: 18,
+					textAnchor: "middle",
+					fontSize: "10.2",
+					fontWeight: "700",
+					fill: BLUE$1,
+					children: "Vapour Pressure vs T: Why Boiling Point Rises (ΔT_b) & Freezing Drops (ΔT_f)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes, {
+					ox: 50,
+					oy: 186,
+					xEnd: 426,
+					yEnd: 34,
+					xLabel: "Temperature (T)",
+					yLabel: "P (atm)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 50,
+					y1: 72,
+					x2: 410,
+					y2: 72,
+					stroke: AMBER$1,
+					strokeWidth: 1.1,
+					strokeDasharray: "4 3"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 44,
+					y: 75,
+					textAnchor: "end",
+					fontSize: "7.6",
+					fontWeight: "700",
+					fill: AMBER$1,
+					children: "1 atm"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M116,184 Q142,162 162,142",
+					fill: "none",
+					stroke: INK$1,
+					strokeWidth: 2.3
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M162,142 Q264,124 318,72",
+					fill: "none",
+					stroke: BLUE$1,
+					strokeWidth: 2.3
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M138,162 Q272,146 368,72",
+					fill: "none",
+					stroke: RED$1,
+					strokeWidth: 2.3
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 138,
+					y1: 162,
+					x2: 138,
+					y2: 186,
+					stroke: RED$1,
+					strokeWidth: 1,
+					strokeDasharray: "2 2"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 162,
+					y1: 142,
+					x2: 162,
+					y2: 186,
+					stroke: BLUE$1,
+					strokeWidth: 1,
+					strokeDasharray: "2 2"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 318,
+					y1: 72,
+					x2: 318,
+					y2: 186,
+					stroke: BLUE$1,
+					strokeWidth: 1,
+					strokeDasharray: "2 2"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 368,
+					y1: 72,
+					x2: 368,
+					y2: 186,
+					stroke: RED$1,
+					strokeWidth: 1,
+					strokeDasharray: "2 2"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 150,
+					y: 199,
+					textAnchor: "middle",
+					fontSize: "7.8",
+					fontWeight: "700",
+					fill: GREEN$1,
+					children: "← ΔT_f →"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 343,
+					y: 199,
+					textAnchor: "middle",
+					fontSize: "7.8",
+					fontWeight: "700",
+					fill: RED$1,
+					children: "← ΔT_b →"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 244,
+					y: 102,
+					fontSize: "8",
+					fontWeight: "700",
+					fill: BLUE$1,
+					children: "Pure Solvent"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 260,
+					y: 142,
+					fontSize: "8",
+					fontWeight: "700",
+					fill: RED$1,
+					children: "Solution (lower P)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 230,
+					y: 214,
+					textAnchor: "middle",
+					fontSize: "7.6",
+					fill: MUTED$1,
+					children: "Compare dilute solutions by (i × m): highest (i × m) → lowest P, highest T_b, lowest T_f!"
+				})
+			]
+		});
+		case "tg_pc_kohlrausch": return /* @__PURE__ */ import_jsx_runtime.jsxs(GraphFrame, {
+			h: 220,
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 230,
+					y: 18,
+					textAnchor: "middle",
+					fontSize: "10.2",
+					fontWeight: "700",
+					fill: BLUE$1,
+					children: "Molar Conductivity (Λₘ) vs √C: Strong vs Weak Electrolyte"
+				}),
+				[
+					62,
+					102,
+					142
+				].map((y) => /* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 56,
+					y1: y,
+					x2: 418,
+					y2: y,
+					stroke: GRID,
+					strokeWidth: .8
+				}, y)),
+				/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes, {
+					ox: 56,
+					oy: 186,
+					xEnd: 424,
+					yEnd: 34,
+					xLabel: "√C (mol¹/² L⁻¹/²)",
+					yLabel: "Λₘ"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 56,
+					y1: 72,
+					x2: 382,
+					y2: 116,
+					stroke: BLUE$1,
+					strokeWidth: 2.5
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: 56,
+					cy: 72,
+					r: 4,
+					fill: BLUE$1
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 66,
+					y: 66,
+					fontSize: "8.2",
+					fontWeight: "700",
+					fill: BLUE$1,
+					children: "Λ°ₘ (KCl) — Extrapolation works!"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M68,42 C76,128 118,164 388,176",
+					fill: "none",
+					stroke: RED$1,
+					strokeWidth: 2.5
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 180,
+					y: 156,
+					fontSize: "8.2",
+					fontWeight: "700",
+					fill: RED$1,
+					children: "Weak Electrolyte (CH₃COOH)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 278,
+					y: 128,
+					fontSize: "8",
+					fontWeight: "700",
+					fill: BLUE$1,
+					children: "Strong: Λₘ = Λ°ₘ − A√C"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 230,
+					y: 211,
+					textAnchor: "middle",
+					fontSize: "7.7",
+					fill: MUTED$1,
+					children: "Weak curves bend sharply near C → 0: NEVER extrapolate — use Kohlrausch’s Law instead!"
+				})
+			]
+		});
+		case "tg_pc_nernst_plot": return /* @__PURE__ */ import_jsx_runtime.jsxs(GraphFrame, {
+			h: 216,
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 230,
+					y: 18,
+					textAnchor: "middle",
+					fontSize: "10.2",
+					fontWeight: "700",
+					fill: BLUE$1,
+					children: "Nernst Plot (298 K): E_cell vs log Q"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes, {
+					ox: 66,
+					oy: 152,
+					xEnd: 418,
+					yEnd: 34,
+					yNeg: 196,
+					xLabel: "log Q",
+					yLabel: "E_cell (V)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 66,
+					y1: 58,
+					x2: 394,
+					y2: 184,
+					stroke: BLUE$1,
+					strokeWidth: 2.5
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: 66,
+					cy: 58,
+					r: 4,
+					fill: GREEN$1
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 74,
+					y: 54,
+					fontSize: "8.5",
+					fontWeight: "700",
+					fill: GREEN$1,
+					children: "Intercept = E°_cell (at Q = 1)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: 310,
+					cy: 152,
+					r: 4,
+					fill: RED$1
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 310,
+					y: 138,
+					textAnchor: "middle",
+					fontSize: "8",
+					fontWeight: "700",
+					fill: RED$1,
+					children: "Equilibrium (E = 0)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 310,
+					y: 166,
+					textAnchor: "middle",
+					fontSize: "7.6",
+					fill: RED$1,
+					children: "log Q = log K_eq"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+					x: 166,
+					y: 76,
+					width: 144,
+					height: 28,
+					rx: "4",
+					fill: BLUE_SOFT,
+					stroke: "#93c5fd"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 238,
+					y: 93,
+					textAnchor: "middle",
+					fontSize: "8.2",
+					fontWeight: "700",
+					fill: BLUE$1,
+					children: "Slope = −0.059 ÷ n"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 230,
+					y: 210,
+					textAnchor: "middle",
+					fontSize: "7.6",
+					fill: MUTED$1,
+					children: "If n doubles, slope steepness halves! (Remember Q excludes pure solids & liquids.)"
+				})
+			]
+		});
+		case "tg_pc_order_graphs": return /* @__PURE__ */ import_jsx_runtime.jsxs(GraphFrame, {
+			h: 222,
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 115,
+					y: 17,
+					textAnchor: "middle",
+					fontSize: "9.8",
+					fontWeight: "700",
+					fill: RED$1,
+					children: "Zero Order: [A] vs t"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes, {
+					ox: 42,
+					oy: 182,
+					xEnd: 206,
+					yEnd: 34,
+					xLabel: "t",
+					yLabel: "[A]"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 42,
+					y1: 54,
+					x2: 188,
+					y2: 182,
+					stroke: RED$1,
+					strokeWidth: 2.4
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: 42,
+					cy: 54,
+					r: 3.5,
+					fill: INK$1
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 48,
+					y: 50,
+					fontSize: "7.8",
+					fontWeight: "700",
+					fill: INK$1,
+					children: "[A]₀"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 115,
+					y: 108,
+					fontSize: "8",
+					fontWeight: "700",
+					fill: RED$1,
+					transform: "rotate(41 115 108)",
+					children: "Slope = −k"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 182,
+					y: 195,
+					textAnchor: "middle",
+					fontSize: "7.4",
+					fontWeight: "700",
+					fill: RED$1,
+					children: "[A]₀/k"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 115,
+					y: 211,
+					textAnchor: "middle",
+					fontSize: "7.5",
+					fill: MUTED$1,
+					children: "Rate vs [A]: flat horizontal line!"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 232,
+					y1: 16,
+					x2: 232,
+					y2: 212,
+					stroke: GRID,
+					strokeWidth: 1,
+					strokeDasharray: "3 3"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 346,
+					y: 17,
+					textAnchor: "middle",
+					fontSize: "9.8",
+					fontWeight: "700",
+					fill: BLUE$1,
+					children: "First Order: log₁₀[A] vs t"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes, {
+					ox: 266,
+					oy: 182,
+					xEnd: 434,
+					yEnd: 34,
+					xLabel: "t",
+					yLabel: "log[A]"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 266,
+					y1: 56,
+					x2: 418,
+					y2: 166,
+					stroke: BLUE$1,
+					strokeWidth: 2.4
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: 266,
+					cy: 56,
+					r: 3.5,
+					fill: INK$1
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 274,
+					y: 52,
+					fontSize: "7.8",
+					fontWeight: "700",
+					fill: INK$1,
+					children: "log[A]₀"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 338,
+					y: 102,
+					fontSize: "7.8",
+					fontWeight: "700",
+					fill: BLUE$1,
+					transform: "rotate(36 338 102)",
+					children: "Slope = −k ÷ 2.303"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 346,
+					y: 211,
+					textAnchor: "middle",
+					fontSize: "7.5",
+					fill: MUTED$1,
+					children: "ln[A] vs t has slope = −k (no 2.303!)"
+				})
+			]
+		});
+		case "tg_pc_arrhenius_energy": return /* @__PURE__ */ import_jsx_runtime.jsxs(GraphFrame, {
+			h: 222,
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 115,
+					y: 17,
+					textAnchor: "middle",
+					fontSize: "9.8",
+					fontWeight: "700",
+					fill: BLUE$1,
+					children: "Arrhenius: ln k vs 1/T"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes, {
+					ox: 42,
+					oy: 182,
+					xEnd: 210,
+					yEnd: 34,
+					xLabel: "1/T (K⁻¹)",
+					yLabel: "ln k"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 42,
+					y1: 54,
+					x2: 198,
+					y2: 166,
+					stroke: BLUE$1,
+					strokeWidth: 2.4
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: 42,
+					cy: 54,
+					r: 3.5,
+					fill: GREEN$1
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 49,
+					y: 50,
+					fontSize: "7.8",
+					fontWeight: "700",
+					fill: GREEN$1,
+					children: "ln A"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 118,
+					y: 100,
+					fontSize: "8",
+					fontWeight: "700",
+					fill: RED$1,
+					transform: "rotate(35 118 100)",
+					children: "Slope = −Eₐ ÷ R"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 115,
+					y: 211,
+					textAnchor: "middle",
+					fontSize: "7.4",
+					fill: MUTED$1,
+					children: "log₁₀k vs 1/T → slope = −Eₐ ÷ (2.303R)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 232,
+					y1: 16,
+					x2: 232,
+					y2: 212,
+					stroke: GRID,
+					strokeWidth: 1,
+					strokeDasharray: "3 3"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 346,
+					y: 17,
+					textAnchor: "middle",
+					fontSize: "9.8",
+					fontWeight: "700",
+					fill: BLUE$1,
+					children: "Catalyst Effect on Energy Profile"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes, {
+					ox: 264,
+					oy: 182,
+					xEnd: 434,
+					yEnd: 34,
+					xLabel: "Reaction Coord.",
+					yLabel: "PE"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M268,128 C296,128 310,44 338,44 C366,44 380,156 424,156",
+					fill: "none",
+					stroke: RED$1,
+					strokeWidth: 2.2
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M268,128 C296,128 314,84 338,84 C362,84 380,156 424,156",
+					fill: "none",
+					stroke: GREEN$1,
+					strokeWidth: 2.2,
+					strokeDasharray: "5 3"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 338,
+					y: 40,
+					textAnchor: "middle",
+					fontSize: "7.2",
+					fontWeight: "700",
+					fill: RED$1,
+					children: "Uncatalyzed Eₐ"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 338,
+					y: 79,
+					textAnchor: "middle",
+					fontSize: "7.2",
+					fontWeight: "700",
+					fill: GREEN$1,
+					children: "Catalyzed Eₐ′ ↓"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 410,
+					y: 142,
+					textAnchor: "end",
+					fontSize: "7.3",
+					fontWeight: "700",
+					fill: INK$1,
+					children: "ΔH SAME!"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 346,
+					y: 211,
+					textAnchor: "middle",
+					fontSize: "7.4",
+					fill: MUTED$1,
+					children: "Catalyst lowers Eₐ — NEVER changes ΔH or K_eq"
+				})
+			]
+		});
+		case "tg_ma_cramer_cases": return /* @__PURE__ */ import_jsx_runtime.jsxs(GraphFrame, {
+			h: 205,
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 230,
+					y: 18,
+					textAnchor: "middle",
+					fontSize: "10.2",
+					fontWeight: "700",
+					fill: BLUE$1,
+					children: "Linear System Solution Geometry — Cramer’s Rule Visual Map"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+					transform: "translate(14,32)",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+							width: 132,
+							height: 154,
+							rx: "4",
+							fill: GREEN_SOFT,
+							stroke: "#6ee7b7"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 66,
+							y: 17,
+							textAnchor: "middle",
+							fontSize: "8.6",
+							fontWeight: "700",
+							fill: GREEN$1,
+							children: "Unique Solution"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+							x1: 24,
+							y1: 108,
+							x2: 108,
+							y2: 38,
+							stroke: INK$1,
+							strokeWidth: 2
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+							x1: 24,
+							y1: 46,
+							x2: 108,
+							y2: 104,
+							stroke: BLUE$1,
+							strokeWidth: 2
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+							cx: 65,
+							cy: 74,
+							r: 4.5,
+							fill: RED$1
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 66,
+							y: 132,
+							textAnchor: "middle",
+							fontSize: "8",
+							fontWeight: "700",
+							fill: INK$1,
+							children: "Δ ≠ 0"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 66,
+							y: 145,
+							textAnchor: "middle",
+							fontSize: "7.1",
+							fill: GREEN$1,
+							children: "Consistent (1 point)"
+						})
+					]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+					transform: "translate(164,32)",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+							width: 132,
+							height: 154,
+							rx: "4",
+							fill: BLUE_SOFT,
+							stroke: "#93c5fd"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 66,
+							y: 17,
+							textAnchor: "middle",
+							fontSize: "8.6",
+							fontWeight: "700",
+							fill: BLUE$1,
+							children: "Infinite Solutions"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+							x1: 22,
+							y1: 98,
+							x2: 110,
+							y2: 42,
+							stroke: BLUE$1,
+							strokeWidth: 3.5
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+							x1: 22,
+							y1: 98,
+							x2: 110,
+							y2: 42,
+							stroke: "#ffffff",
+							strokeWidth: 1.2,
+							strokeDasharray: "4 4"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 66,
+							y: 132,
+							textAnchor: "middle",
+							fontSize: "7.8",
+							fontWeight: "700",
+							fill: INK$1,
+							children: "Δ = 0 & all Δᵢ = 0*"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 66,
+							y: 145,
+							textAnchor: "middle",
+							fontSize: "7",
+							fill: BLUE$1,
+							children: "Coincident (*check 3D!)"
+						})
+					]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+					transform: "translate(314,32)",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+							width: 132,
+							height: 154,
+							rx: "4",
+							fill: RED_SOFT,
+							stroke: "#fca5a5"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 66,
+							y: 17,
+							textAnchor: "middle",
+							fontSize: "8.6",
+							fontWeight: "700",
+							fill: RED$1,
+							children: "No Solution"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+							x1: 22,
+							y1: 86,
+							x2: 110,
+							y2: 38,
+							stroke: RED$1,
+							strokeWidth: 2.2
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+							x1: 22,
+							y1: 112,
+							x2: 110,
+							y2: 64,
+							stroke: INK$1,
+							strokeWidth: 2.2
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 66,
+							y: 132,
+							textAnchor: "middle",
+							fontSize: "7.8",
+							fontWeight: "700",
+							fill: INK$1,
+							children: "Δ = 0 & any Δᵢ ≠ 0"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 66,
+							y: 145,
+							textAnchor: "middle",
+							fontSize: "7.1",
+							fill: RED$1,
+							children: "Inconsistent (parallel)"
+						})
+					]
+				})
+			]
+		});
+		case "tg_ma_vec_proj_area": return /* @__PURE__ */ import_jsx_runtime.jsxs(GraphFrame, {
+			h: 210,
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 230,
+					y: 18,
+					textAnchor: "middle",
+					fontSize: "10.2",
+					fontWeight: "700",
+					fill: BLUE$1,
+					children: "Vector Projection & Parallelogram Area Geometry"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+					points: "84,158 292,158 358,64 150,64",
+					fill: BLUE_SOFT,
+					stroke: "#93c5fd",
+					strokeWidth: 1,
+					opacity: .7
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 84,
+					y1: 158,
+					x2: 292,
+					y2: 158,
+					stroke: INK$1,
+					strokeWidth: 2.4
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+					points: "292,158 282,154 282,162",
+					fill: INK$1
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 190,
+					y: 176,
+					textAnchor: "middle",
+					fontSize: "9.5",
+					fontWeight: "700",
+					fill: INK$1,
+					children: "b"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 84,
+					y1: 158,
+					x2: 150,
+					y2: 64,
+					stroke: BLUE$1,
+					strokeWidth: 2.5
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+					points: "150,64 141,69 148,74",
+					fill: BLUE$1
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 102,
+					y: 106,
+					fontSize: "9.5",
+					fontWeight: "700",
+					fill: BLUE$1,
+					children: "a"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+					d: "M114,158 A30,30 0 0,0 101,134",
+					fill: "none",
+					stroke: AMBER$1,
+					strokeWidth: 1.5
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 122,
+					y: 142,
+					fontSize: "8.5",
+					fontWeight: "700",
+					fill: AMBER$1,
+					children: "θ"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 150,
+					y1: 64,
+					x2: 150,
+					y2: 158,
+					stroke: RED$1,
+					strokeWidth: 1.6,
+					strokeDasharray: "4 3"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+					x: 150,
+					y: 149,
+					width: 9,
+					height: 9,
+					fill: "none",
+					stroke: RED$1,
+					strokeWidth: 1.1
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 158,
+					y: 114,
+					fontSize: "8.2",
+					fontWeight: "700",
+					fill: RED$1,
+					children: "h = |a| sin θ"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 84,
+					y1: 164,
+					x2: 150,
+					y2: 164,
+					stroke: GREEN$1,
+					strokeWidth: 2.5
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 117,
+					y: 190,
+					textAnchor: "middle",
+					fontSize: "7.8",
+					fontWeight: "700",
+					fill: GREEN$1,
+					children: "Proj = (a · b) ÷ |b|"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 256,
+					y: 108,
+					textAnchor: "middle",
+					fontSize: "9",
+					fontWeight: "700",
+					fill: BLUE$1,
+					children: "Area(∥gm) = |a × b|"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 256,
+					y: 124,
+					textAnchor: "middle",
+					fontSize: "8",
+					fill: MUTED$1,
+					children: "Area(△) = ½ |a × b|"
+				})
+			]
+		});
+		case "tg_ma_3d_skew_foot": return /* @__PURE__ */ import_jsx_runtime.jsxs(GraphFrame, {
+			h: 210,
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 230,
+					y: 18,
+					textAnchor: "middle",
+					fontSize: "10.2",
+					fontWeight: "700",
+					fill: BLUE$1,
+					children: "3D Line Geometry: Skew Distance (left) & Foot + Image (right)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 32,
+					y1: 156,
+					x2: 196,
+					y2: 116,
+					stroke: BLUE$1,
+					strokeWidth: 2.5
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 44,
+					y: 168,
+					fontSize: "7.8",
+					fontWeight: "700",
+					fill: BLUE$1,
+					children: "L₁: a₁ + λb₁"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 52,
+					y1: 52,
+					x2: 204,
+					y2: 88,
+					stroke: GREEN$1,
+					strokeWidth: 2.5
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 58,
+					y: 45,
+					fontSize: "7.8",
+					fontWeight: "700",
+					fill: GREEN$1,
+					children: "L₂: a₂ + μb₂"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 122,
+					y1: 68,
+					x2: 122,
+					y2: 134,
+					stroke: RED$1,
+					strokeWidth: 2,
+					strokeDasharray: "3 2"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: 122,
+					cy: 68,
+					r: 3,
+					fill: RED$1
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: 122,
+					cy: 134,
+					r: 3,
+					fill: RED$1
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 130,
+					y: 104,
+					fontSize: "8",
+					fontWeight: "700",
+					fill: RED$1,
+					children: "d (⊥ both!)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 118,
+					y: 194,
+					textAnchor: "middle",
+					fontSize: "7.6",
+					fontWeight: "700",
+					fill: INK$1,
+					children: "d = |(a₂−a₁)·(b₁×b₂)| ÷ |b₁×b₂|"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 232,
+					y1: 28,
+					x2: 232,
+					y2: 198,
+					stroke: GRID,
+					strokeWidth: 1,
+					strokeDasharray: "3 3"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 258,
+					y1: 116,
+					x2: 428,
+					y2: 116,
+					stroke: BLUE$1,
+					strokeWidth: 2.5
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 422,
+					y: 110,
+					textAnchor: "end",
+					fontSize: "7.8",
+					fontWeight: "700",
+					fill: BLUE$1,
+					children: "Line L"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 342,
+					y1: 50,
+					x2: 342,
+					y2: 182,
+					stroke: RED$1,
+					strokeWidth: 1.6,
+					strokeDasharray: "4 3"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+					x: 342,
+					y: 107,
+					width: 9,
+					height: 9,
+					fill: "none",
+					stroke: RED$1,
+					strokeWidth: 1.1
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: 342,
+					cy: 50,
+					r: 4,
+					fill: INK$1
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 352,
+					y: 53,
+					fontSize: "8.2",
+					fontWeight: "700",
+					fill: INK$1,
+					children: "Point P"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: 342,
+					cy: 116,
+					r: 4,
+					fill: RED$1
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 352,
+					y: 130,
+					fontSize: "8",
+					fontWeight: "700",
+					fill: RED$1,
+					children: "Foot F (PF · b = 0)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx: 342,
+					cy: 182,
+					r: 4,
+					fill: GREEN$1
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 352,
+					y: 185,
+					fontSize: "8",
+					fontWeight: "700",
+					fill: GREEN$1,
+					children: "Image P′ = 2F − P"
+				})
+			]
+		});
+		case "tg_ma_binomial_bell": return /* @__PURE__ */ import_jsx_runtime.jsxs(GraphFrame, {
+			h: 218,
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 230,
+					y: 18,
+					textAnchor: "middle",
+					fontSize: "10.2",
+					fontWeight: "700",
+					fill: BLUE$1,
+					children: "Binomial Coefficients C(n, r) — Symmetry & Middle Term Peak (n = 6)"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx(ArrowAxes, {
+					ox: 56,
+					oy: 180,
+					xEnd: 414,
+					yEnd: 34,
+					xLabel: "Term index r",
+					yLabel: "⁶Cᵣ"
+				}),
+				[
+					1,
+					6,
+					15,
+					20,
+					15,
+					6,
+					1
+				].map((val, r) => {
+					const barH = val * 6;
+					const bx = 76 + r * 46;
+					const by = 180 - barH;
+					const isPeak = r === 3;
+					return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+							x: bx,
+							y: by,
+							width: 30,
+							height: barH,
+							rx: "2",
+							fill: isPeak ? RED$1 : BLUE$1,
+							opacity: isPeak ? .92 : .78
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: bx + 15,
+							y: by - 5,
+							textAnchor: "middle",
+							fontSize: "8.2",
+							fontWeight: "700",
+							fill: isPeak ? RED$1 : BLUE$1,
+							children: val
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("text", {
+							x: bx + 15,
+							y: 193,
+							textAnchor: "middle",
+							fontSize: "8",
+							fontWeight: "600",
+							fill: INK$1,
+							children: ["r=", r]
+						})
+					] }, r);
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+					x: 282,
+					y: 40,
+					width: 154,
+					height: 40,
+					rx: "4",
+					fill: BLUE_SOFT,
+					stroke: "#93c5fd"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 359,
+					y: 56,
+					textAnchor: "middle",
+					fontSize: "7.6",
+					fontWeight: "700",
+					fill: BLUE$1,
+					children: "n even → 1 peak: r = n/2"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 359,
+					y: 70,
+					textAnchor: "middle",
+					fontSize: "7.4",
+					fill: INK$1,
+					children: "n odd → 2 equal peaks!"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 230,
+					y: 211,
+					textAnchor: "middle",
+					fontSize: "7.7",
+					fill: MUTED$1,
+					children: "Sum of all bars = 2ⁿ (64 for n = 6) · Even bars = Odd bars = 2ⁿ⁻¹ (32)"
+				})
+			]
+		});
+		default: return null;
+	}
+};
+// src/components/TheoryGraphs.tsx
+var TheoryGraph = ({ id }) => {
+	return /* @__PURE__ */ import_jsx_runtime.jsx(import_jsx_runtime.Fragment, { children: renderPhysicsTheoryGraph(id) ?? renderChemMathsTheoryGraph(id) });
+};
 // src/components/DeepTheorySection.tsx
 /**
-* Calm, spacious textbook Deep-Dive Theory Sheet appended to every chapter:
-*  - Complete Special Cases & Limiting Conditions table
-*  - Graph-Reading & Slope Cheat Sheet
-*  - Fast Exam Shortcuts & Named Exceptions
+* Complete JEE Main 2027 Deep-Dive Theory Reference appended to every chapter:
+*  1. Detailed Concept & Derivation Notes
+*  2. Zoomable Visual Vector Theory Graphs (click any graph to inspect at up to 350%!)
+*  3. All Key Cases & Limiting Conditions Table
+*  4. Graph & Slope Cheat Sheet Table
+*  5. Common Silly Mistakes ("Wrong Way → Right Way")
+*  6. Special Ranker Facts, Fast Exam Shortcuts & Critical Exceptions
 */
 var DeepTheorySection = ({ theory }) => /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-	className: "space-y-6 pt-6 border-t border-slate-200 break-inside-avoid",
+	className: "space-y-6 pt-6 border-t border-slate-200",
 	children: [
 		/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
 			/* @__PURE__ */ import_jsx_runtime.jsx("p", {
@@ -55679,16 +60894,80 @@ var DeepTheorySection = ({ theory }) => /* @__PURE__ */ import_jsx_runtime.jsxs(
 				children: "Complete JEE Main 2027 Theory Reference"
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-				className: "font-display text-xl font-semibold text-slate-900",
-				children: "Cases, Graphs, Exceptions & Exam Shortcuts"
+				className: "font-display text-xl md:text-2xl font-semibold text-slate-900",
+				children: "Detailed Theory, Visual Graphs, Common Mistakes & Special Facts"
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 				className: "text-[13.5px] text-slate-600 mt-1.5 leading-relaxed max-w-3xl",
 				children: /* @__PURE__ */ import_jsx_runtime.jsx(RichMathText, { text: theory.coreSummary })
 			})
 		] }),
+		theory.detailedNotes && theory.detailedNotes.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			className: "grid grid-cols-1 md:grid-cols-2 gap-4",
+			children: theory.detailedNotes.map((block, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
+				className: "border border-slate-200 bg-slate-50/55 rounded-lg p-4 space-y-2.5 break-inside-avoid",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-start gap-2",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "inline-flex items-center justify-center w-5 h-5 rounded bg-[#1E3A8A] text-white text-[10.5px] font-bold shrink-0 mt-0.5 tabular-nums",
+						children: idx + 1
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("h4", {
+						className: "text-[13px] font-semibold text-slate-900 leading-snug",
+						children: block.heading
+					})]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
+					className: "space-y-2 text-[12.5px] text-slate-700 leading-relaxed pl-7 list-disc",
+					children: block.points.map((pt, pIdx) => /* @__PURE__ */ import_jsx_runtime.jsx("li", { children: /* @__PURE__ */ import_jsx_runtime.jsx(RichMathText, { text: pt }) }, pIdx))
+				})]
+			}, idx))
+		}),
+		theory.visualGraphs && theory.visualGraphs.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "space-y-3",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "flex flex-wrap items-center justify-between gap-2",
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center gap-2 text-xs font-semibold text-slate-900",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(ChartLine, { className: "w-4 h-4 text-[#1E3A8A]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Visual Theory Graphs (Click any graph to zoom up to 350%)" })]
+				})
+			}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: `grid grid-cols-1 ${theory.visualGraphs.length > 1 ? "lg:grid-cols-2" : ""} gap-4`,
+				children: theory.visualGraphs.map((g) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "border border-slate-200 rounded-lg bg-white overflow-hidden break-inside-avoid flex flex-col",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "px-4 py-2.5 bg-slate-50 border-b border-slate-200",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("h4", {
+								className: "text-[12.5px] font-semibold text-slate-900 leading-snug",
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(RichMathText, { text: g.title })
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-[11px] text-slate-500 mt-0.5",
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(RichMathText, { text: g.subtitle })
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx(ZoomableFrame, {
+							title: g.title,
+							caption: g.subtitle,
+							keyTakeaway: g.keyTakeaway,
+							className: "p-2.5 bg-white flex-1",
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(TheoryGraph, { id: g.id })
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "px-4 py-2 bg-blue-50/45 border-t border-slate-200 text-[11.5px] text-slate-700 leading-relaxed",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+									className: "text-[#1E3A8A]",
+									children: "Takeaway:"
+								}),
+								" ",
+								/* @__PURE__ */ import_jsx_runtime.jsx(RichMathText, { text: g.keyTakeaway })
+							]
+						})
+					]
+				}, g.id))
+			})]
+		}),
 		/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "border border-slate-200 rounded-lg overflow-hidden",
+			className: "border border-slate-200 rounded-lg overflow-hidden break-inside-avoid",
 			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "bg-slate-50 px-4 py-2.5 border-b border-slate-200 flex items-center gap-2 text-xs font-semibold text-slate-800",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx(BookOpenCheck, { className: "w-3.5 h-3.5 text-[#1E3A8A]" }), "All Key Cases & Formulas (2022–2026 High-Frequency)"]
@@ -55736,10 +61015,10 @@ var DeepTheorySection = ({ theory }) => /* @__PURE__ */ import_jsx_runtime.jsxs(
 			})]
 		}),
 		theory.graphs.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "border border-slate-200 rounded-lg overflow-hidden",
+			className: "border border-slate-200 rounded-lg overflow-hidden break-inside-avoid",
 			children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				className: "bg-slate-50 px-4 py-2.5 border-b border-slate-200 text-xs font-semibold text-slate-800",
-				children: "Graph & Slope Cheat Sheet"
+				children: "Graph & Slope Quick Reference Table"
 			}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				className: "overflow-x-auto",
 				children: /* @__PURE__ */ import_jsx_runtime.jsxs("table", {
@@ -55783,8 +61062,63 @@ var DeepTheorySection = ({ theory }) => /* @__PURE__ */ import_jsx_runtime.jsxs(
 				})
 			})]
 		}),
+		theory.commonMistakes && theory.commonMistakes.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "border border-red-200 rounded-lg overflow-hidden bg-white break-inside-avoid",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "bg-[#FEF2F2] px-4 py-2.5 border-b border-red-200 flex items-center gap-2 text-xs font-semibold text-[#B91C1C]",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: "w-3.5 h-3.5" }), "Common Silly Mistakes to Avoid (−1 Mark Traps)"]
+			}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "divide-y divide-slate-200",
+				children: theory.commonMistakes.map((m, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "p-3.5 grid grid-cols-1 md:grid-cols-2 gap-3 text-[12.5px]",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-start gap-2 bg-red-50/55 border border-red-200/80 rounded-md p-2.5",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleX, { className: "w-4 h-4 text-[#B91C1C] shrink-0 mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "block text-[10px] font-bold uppercase tracking-wide text-[#B91C1C] mb-0.5",
+							children: "Common Mistake"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "text-red-950 leading-relaxed",
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(RichMathText, { text: m.wrong })
+						})] })]
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-start gap-2 bg-emerald-50/55 border border-emerald-200/80 rounded-md p-2.5",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-4 h-4 text-emerald-700 shrink-0 mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "block text-[10px] font-bold uppercase tracking-wide text-emerald-800 mb-0.5",
+								children: "Correct Rule"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "text-emerald-950 font-medium leading-relaxed",
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(RichMathText, { text: m.right })
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+								className: "text-[11.5px] text-slate-600 mt-1",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+										className: "text-slate-800",
+										children: "Why:"
+									}),
+									" ",
+									/* @__PURE__ */ import_jsx_runtime.jsx(RichMathText, { text: m.why })
+								]
+							})
+						] })]
+					})]
+				}, idx))
+			})]
+		}),
+		theory.specialFacts && theory.specialFacts.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "bg-amber-50/60 border border-amber-200 rounded-lg p-4 space-y-2 break-inside-avoid",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "flex items-center gap-1.5 text-xs font-semibold text-amber-900",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, { className: "w-3.5 h-3.5 text-amber-700" }), "Special Facts & Top-Ranker Highlights (Don’t Miss These!)"]
+			}), /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
+				className: "space-y-1.5 text-[12.5px] text-slate-800 leading-relaxed list-disc pl-4",
+				children: theory.specialFacts.map((fact, i) => /* @__PURE__ */ import_jsx_runtime.jsx("li", { children: /* @__PURE__ */ import_jsx_runtime.jsx(RichMathText, { text: fact }) }, i))
+			})]
+		}),
 		/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "grid grid-cols-1 md:grid-cols-2 gap-4",
+			className: "grid grid-cols-1 md:grid-cols-2 gap-4 break-inside-avoid",
 			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "bg-blue-50/45 border border-blue-200 rounded-lg p-4 space-y-2",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -59364,7 +64698,13 @@ var PhysicsTutorView = ({ activeSection, mode, selectedAnswers, integerAnswers, 
 														]
 													}), c.diagramId && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 														className: "lg:col-span-5 border border-slate-200 rounded-md p-3 bg-slate-50/40",
-														children: [/* @__PURE__ */ import_jsx_runtime.jsx(TutorDiagram, { id: c.diagramId }), c.diagramCaption && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+														children: [/* @__PURE__ */ import_jsx_runtime.jsx(ZoomableFrame, {
+															title: c.title,
+															caption: c.diagramCaption,
+															keyTakeaway: c.ntaTrap,
+															className: "rounded bg-white border border-slate-200/80 p-1.5",
+															children: /* @__PURE__ */ import_jsx_runtime.jsx(TutorDiagram, { id: c.diagramId })
+														}), c.diagramCaption && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 															className: "text-[11px] text-slate-500 mt-2 text-center leading-snug",
 															children: /* @__PURE__ */ import_jsx_runtime.jsx(RichMathText, { text: c.diagramCaption })
 														})]
@@ -59553,7 +64893,9 @@ var PhysicsTutorView = ({ activeSection, mode, selectedAnswers, integerAnswers, 
 															}, item))]
 														})]
 													}),
-													q.diagramId && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+													q.diagramId && /* @__PURE__ */ import_jsx_runtime.jsx(ZoomableFrame, {
+														title: `${chapter.shortTitle} · Q${q.number} Diagram`,
+														caption: q.typeTag,
 														className: "max-w-sm border border-slate-200 rounded-md p-2.5 bg-white",
 														children: /* @__PURE__ */ import_jsx_runtime.jsx(TutorDiagram, { id: q.diagramId })
 													}),
@@ -60004,7 +65346,13 @@ var TutorSubjectView = ({ meta, chapters, activeSection, mode, selectedAnswers, 
 													})]
 												}), f.diagramId && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 													className: "lg:col-span-5 border border-slate-200 rounded-md p-3 bg-slate-50/40",
-													children: [/* @__PURE__ */ import_jsx_runtime.jsx(TutorDiagram, { id: f.diagramId }), f.diagramCaption && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+													children: [/* @__PURE__ */ import_jsx_runtime.jsx(ZoomableFrame, {
+														title: f.title,
+														caption: f.diagramCaption,
+														keyTakeaway: f.ntaTrap,
+														className: "rounded bg-white border border-slate-200/80 p-1.5",
+														children: /* @__PURE__ */ import_jsx_runtime.jsx(TutorDiagram, { id: f.diagramId })
+													}), f.diagramCaption && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 														className: "text-[11px] text-slate-500 mt-2 text-center leading-snug",
 														children: /* @__PURE__ */ import_jsx_runtime.jsx(RichMathText, { text: f.diagramCaption })
 													})]
@@ -60226,7 +65574,9 @@ var TutorSubjectView = ({ meta, chapters, activeSection, mode, selectedAnswers, 
 														}, item))]
 													})]
 												}),
-												q.diagramId && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+												q.diagramId && /* @__PURE__ */ import_jsx_runtime.jsx(ZoomableFrame, {
+													title: `${chapter.shortTitle} · Q${q.number} Diagram`,
+													caption: q.typeTag,
 													className: "max-w-sm border border-slate-200 rounded-md p-2.5 bg-white",
 													children: /* @__PURE__ */ import_jsx_runtime.jsx(TutorDiagram, { id: q.diagramId })
 												}),
@@ -60541,8 +65891,11 @@ var ORG_OPT_KEYS = [
 	"D"
 ];
 var PHYSICS_DIAG_IDS = collectPhysicsDiagramIds(PHYSICS_TUTOR_CHAPTERS);
+var PHYSICS_GRAPH_IDS = collectTheoryGraphIds(PHYSICS_TUTOR_CHAPTERS.map((c) => c.id));
 var PHYS_CHEM_DIAG_IDS = collectSubjectDiagramIds(PHYSICAL_CHEM_CHAPTERS);
+var PHYS_CHEM_GRAPH_IDS = collectTheoryGraphIds(PHYSICAL_CHEM_CHAPTERS.map((c) => c.id));
 var MATHS_DIAG_IDS = collectSubjectDiagramIds(MATHEMATICS_CHAPTERS);
+var MATHS_GRAPH_IDS = collectTheoryGraphIds(MATHEMATICS_CHAPTERS.map((c) => c.id));
 var STORAGE_SUBJECT_KEY = "jee_active_subject_v1";
 var STORAGE_KEYS = {
 	phy8Ans: "jee_phy8_answers_v1",
@@ -60662,7 +66015,7 @@ function App() {
 		setPdfStatus("Loading 8-unit Physics PDF engine…");
 		try {
 			const { generatePhysicsTutorPdf } = await __vitePreload(async () => {
-				const { generatePhysicsTutorPdf } = await import("./generatePhysicsTutorPdf-CWdEebKy.js");
+				const { generatePhysicsTutorPdf } = await import("./generatePhysicsTutorPdf-D6Qo_s7g.js");
 				return { generatePhysicsTutorPdf };
 			}, __vite__mapDeps([0,1,2]), import.meta.url);
 			await generatePhysicsTutorPdf(phySvgRefs.current, (msg) => setPdfStatus(msg));
@@ -60680,7 +66033,7 @@ function App() {
 		setPdfStatus("Loading Organic Chemistry PDF engine…");
 		try {
 			const { generateOrganicPdf } = await __vitePreload(async () => {
-				const { generateOrganicPdf } = await import("./generateOrganicPdf-BGuYSpyK.js");
+				const { generateOrganicPdf } = await import("./generateOrganicPdf-Cz4I7UhR.js");
 				return { generateOrganicPdf };
 			}, __vite__mapDeps([3,1]), import.meta.url);
 			await generateOrganicPdf(orgSvgRefs.current, (msg) => setPdfStatus(msg));
@@ -60698,7 +66051,7 @@ function App() {
 		setPdfStatus("Loading Physical Chemistry PDF engine…");
 		try {
 			const { generateTutorSubjectPdf } = await __vitePreload(async () => {
-				const { generateTutorSubjectPdf } = await import("./generateTutorSubjectPdf-CxQHoCVr.js");
+				const { generateTutorSubjectPdf } = await import("./generateTutorSubjectPdf-CFBekgVH.js");
 				return { generateTutorSubjectPdf };
 			}, __vite__mapDeps([4,1,2]), import.meta.url);
 			await generateTutorSubjectPdf(PHYS_CHEM_META, PHYSICAL_CHEM_CHAPTERS, pcSvgRefs.current, (msg) => setPdfStatus(msg));
@@ -60716,7 +66069,7 @@ function App() {
 		setPdfStatus("Loading Mathematics PDF engine…");
 		try {
 			const { generateTutorSubjectPdf } = await __vitePreload(async () => {
-				const { generateTutorSubjectPdf } = await import("./generateTutorSubjectPdf-CxQHoCVr.js");
+				const { generateTutorSubjectPdf } = await import("./generateTutorSubjectPdf-CFBekgVH.js");
 				return { generateTutorSubjectPdf };
 			}, __vite__mapDeps([4,1,2]), import.meta.url);
 			await generateTutorSubjectPdf(MATHS_META, MATHEMATICS_CHAPTERS, maSvgRefs.current, (msg) => setPdfStatus(msg));
@@ -60906,7 +66259,7 @@ function App() {
 			behavior: "smooth"
 		});
 	};
-	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx(ZoomProvider, { children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "min-h-screen bg-[#F3F4F6] text-slate-900",
 		children: [
 			/* @__PURE__ */ import_jsx_runtime.jsx("header", {
@@ -61269,15 +66622,21 @@ function App() {
 					})]
 				})
 			}),
-			subject === "physics" && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			subject === "physics" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				"aria-hidden": "true",
 				className: "no-print pointer-events-none fixed -left-[9999px] top-0 w-[340px] opacity-0",
-				children: PHYSICS_DIAG_IDS.map((id) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				children: [PHYSICS_DIAG_IDS.map((id) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					ref: (node) => {
 						phySvgRefs.current[id] = node ? node.querySelector("svg") : null;
 					},
 					children: /* @__PURE__ */ import_jsx_runtime.jsx(TutorDiagram, { id })
-				}, id))
+				}, id)), PHYSICS_GRAPH_IDS.map((id) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "w-[460px]",
+					ref: (node) => {
+						phySvgRefs.current[id] = node ? node.querySelector("svg") : null;
+					},
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(TheoryGraph, { id })
+				}, id))]
 			}),
 			subject === "organic" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				"aria-hidden": "true",
@@ -61305,28 +66664,40 @@ function App() {
 					})
 				}, `qopt:${q.number}:${k}`))] }, `qpool:${q.number}`))]
 			}),
-			subject === "phys_chem" && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			subject === "phys_chem" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				"aria-hidden": "true",
 				className: "no-print pointer-events-none fixed -left-[9999px] top-0 w-[340px] opacity-0",
-				children: PHYS_CHEM_DIAG_IDS.map((id) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				children: [PHYS_CHEM_DIAG_IDS.map((id) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					ref: (node) => {
 						pcSvgRefs.current[id] = node ? node.querySelector("svg") : null;
 					},
 					children: /* @__PURE__ */ import_jsx_runtime.jsx(TutorDiagram, { id })
-				}, id))
+				}, id)), PHYS_CHEM_GRAPH_IDS.map((id) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "w-[460px]",
+					ref: (node) => {
+						pcSvgRefs.current[id] = node ? node.querySelector("svg") : null;
+					},
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(TheoryGraph, { id })
+				}, id))]
 			}),
-			subject === "maths" && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			subject === "maths" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				"aria-hidden": "true",
 				className: "no-print pointer-events-none fixed -left-[9999px] top-0 w-[340px] opacity-0",
-				children: MATHS_DIAG_IDS.map((id) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				children: [MATHS_DIAG_IDS.map((id) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					ref: (node) => {
 						maSvgRefs.current[id] = node ? node.querySelector("svg") : null;
 					},
 					children: /* @__PURE__ */ import_jsx_runtime.jsx(TutorDiagram, { id })
-				}, id))
+				}, id)), MATHS_GRAPH_IDS.map((id) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "w-[460px]",
+					ref: (node) => {
+						maSvgRefs.current[id] = node ? node.querySelector("svg") : null;
+					},
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(TheoryGraph, { id })
+				}, id))]
 			})
 		]
-	});
+	}) });
 }
 // src/components/ErrorBoundary.tsx
 var ErrorBoundary = class extends import_react.Component {
@@ -61379,4 +66750,4 @@ var ErrorBoundary = class extends import_react.Component {
 // src/main.tsx
 var rootEl = document.getElementById("root");
 if (rootEl) import_client.createRoot(rootEl).render(/* @__PURE__ */ import_jsx_runtime.jsx(ErrorBoundary, { children: /* @__PURE__ */ import_jsx_runtime.jsx(App, {}) }));
-export { require_react as _, collectPhysicsDiagramIds as a, ORGANIC_QUESTIONS as c, OFFICIAL_PREPARATIONS as d, REAGENT_MASTER_SHEET as f, TREND_TABLE as g, SEVEN_SESSION_PLAN as h, PHYSICS_TUTOR_META as i, FUNCTIONAL_GROUP_TESTS as l, ORGANIC_META as m, ALL_DEEP_THEORY as n, collectSubjectDiagramIds as o, ATLAS_CARDS as p, PHYSICS_TUTOR_CHAPTERS as r, require_jsx_runtime as s, __vitePreload as t, LASSAIGNE_TABLE as u, __commonJSMin as v, __toESM as y };
+export { TREND_TABLE as _, collectPhysicsDiagramIds as a, __toESM as b, require_jsx_runtime as c, LASSAIGNE_TABLE as d, OFFICIAL_PREPARATIONS as f, SEVEN_SESSION_PLAN as g, ORGANIC_META as h, PHYSICS_TUTOR_META as i, ORGANIC_QUESTIONS as l, ATLAS_CARDS as m, ALL_DEEP_THEORY as n, collectSubjectDiagramIds as o, REAGENT_MASTER_SHEET as p, PHYSICS_TUTOR_CHAPTERS as r, collectTheoryGraphIds as s, __vitePreload as t, FUNCTIONAL_GROUP_TESTS as u, require_react as v, __commonJSMin as y };

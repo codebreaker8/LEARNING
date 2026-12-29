@@ -1,4 +1,4 @@
-import { t as rasterizeSvgElement } from "./Diagrams-Cvkm3FCA.js";
+import { t as rasterizeSvgElement } from "./Diagrams-DnFEPYFb.js";
 var FOOTER_Y = 288.5;
 var PDF_INK = [
 	15,
@@ -59,6 +59,16 @@ var PDF_EMERALD = [
 	6,
 	95,
 	70
+];
+var PDF_EMERALD_SOFT = [
+	236,
+	253,
+	245
+];
+var PDF_EMERALD_BORDER = [
+	167,
+	243,
+	208
 ];
 var sharedFontCache = null;
 var fontPromise = null;
@@ -328,4 +338,199 @@ function drawRichParagraphPdf(doc, text, x, y, maxW, fontSize, lineH, fontName =
 function splitFormulaEquations(raw) {
 	return raw.split(/\s+\|\s+|\s*;\s*(?=[A-Za-zΔΛΦθλ])/).map((p) => p.trim()).filter(Boolean);
 }
-export { rasterizeSvgPoolFast as C, stampPdfFooters as D, splitRichTextPdf as E, pdfFill as S, splitFormulaEquations as T, drawStackedFractionPdf as _, PDF_EMERALD as a, pdfColor as b, PDF_MUTED as c, PDF_NAVY_SOFT as d, PDF_RULE as f, drawRichParagraphPdf as g, drawRichLinePdf as h, PDF_CRIMSON_SOFT as i, PDF_NAVY as l, drawPdfHeader as m, PDF_CRIMSON as n, PDF_INK as o, PDF_SOFT_BG as p, PDF_CRIMSON_BORDER as r, PDF_LIGHT_MUTED as s, FOOTER_Y as t, PDF_NAVY_BORDER as u, fitPdfImage as v, registerSharedFonts as w, pdfDraw as x, loadSharedPdfFonts as y };
+/**
+* Renders the full Chapter Deep-Dive Theory section into a jsPDF document:
+* Detailed Notes, Visual Vector Theory Graphs, Cases, Slope Table,
+* Common Silly Mistakes (Wrong -> Right), Special Facts, Shortcuts & Exceptions.
+*/
+function renderDeepTheoryPdf(doc, deep, shortTitle, hLeft, hRight, imgCache, ensureSpace) {
+	const theoryRight = `${hRight} · Complete Theory Reference`;
+	doc.addPage();
+	drawPdfHeader(doc, hLeft, theoryRight);
+	let y = 17;
+	doc.setFont("DVSerif", "bold");
+	doc.setFontSize(13.5);
+	pdfColor(doc, PDF_INK);
+	doc.text(`${shortTitle}: Detailed Theory, Graphs & Mistakes`, 12, y);
+	y += 5;
+	pdfColor(doc, PDF_MUTED);
+	y += drawRichParagraphPdf(doc, deep.coreSummary, 12, y, 186, 7.3, 3.5, "DVSans", "normal") + 3.5;
+	if (deep.detailedNotes && deep.detailedNotes.length > 0) for (const block of deep.detailedNotes) {
+		const ptLines = block.points.flatMap((p) => splitRichTextPdf(doc, `• ${p}`, 178, 6.8, "DVSans", "normal"));
+		const bH = 7.5 + ptLines.length * 3.35;
+		y = ensureSpace(y, bH, hLeft, theoryRight);
+		pdfFill(doc, PDF_SOFT_BG);
+		pdfDraw(doc, PDF_RULE);
+		doc.roundedRect(12, y, 186, bH, 1.2, 1.2, "FD");
+		doc.setFont("DVSans", "bold");
+		doc.setFontSize(7.3);
+		pdfColor(doc, PDF_NAVY);
+		doc.text(block.heading, 15.5, y + 4.7);
+		pdfColor(doc, PDF_INK);
+		ptLines.forEach((ln, i) => drawRichLinePdf(doc, ln, 15.5, y + 8.6 + i * 3.35, 6.8, "DVSans", "normal"));
+		y += bH + 3.2;
+	}
+	if (deep.visualGraphs && deep.visualGraphs.length > 0) for (const g of deep.visualGraphs) {
+		const img = imgCache[g.id];
+		const fit = img ? fitPdfImage(img, 180, 72) : {
+			w: 0,
+			h: 0
+		};
+		const takeLines = splitRichTextPdf(doc, `Takeaway: ${g.keyTakeaway}`, 178, 6.6, "DVSans", "normal");
+		const cardH = 8 + (img ? fit.h + 3 : 0) + takeLines.length * 3.1 + 3.5;
+		y = ensureSpace(y, cardH, hLeft, theoryRight);
+		pdfFill(doc, [
+			255,
+			255,
+			255
+		]);
+		pdfDraw(doc, PDF_RULE);
+		doc.roundedRect(12, y, 186, cardH, 1.2, 1.2, "FD");
+		doc.setFont("DVSans", "bold");
+		doc.setFontSize(7.4);
+		pdfColor(doc, PDF_INK);
+		drawRichLinePdf(doc, g.title, 15.5, y + 4.8, 7.4, "DVSans", "bold");
+		let gy = y + 7.2;
+		if (img) {
+			const ix = 12 + (186 - fit.w) / 2;
+			doc.addImage(img.dataUrl, "PNG", ix, gy, fit.w, fit.h);
+			gy += fit.h + 2.8;
+		}
+		pdfColor(doc, PDF_NAVY);
+		takeLines.forEach((ln, i) => drawRichLinePdf(doc, ln, 15.5, gy + 2 + i * 3.1, 6.6, "DVSans", "normal"));
+		y += cardH + 3.8;
+	}
+	doc.setFont("DVSans", "bold");
+	doc.setFontSize(7.4);
+	pdfColor(doc, PDF_NAVY);
+	y = ensureSpace(y, 12, hLeft, theoryRight);
+	doc.text("KEY CASES & SPECIAL CONDITIONS", 12, y);
+	y += 2.8;
+	for (const row of deep.cases) {
+		const c1 = splitRichTextPdf(doc, row.condition, 50, 6.7, "DVSans", "bold");
+		const c2 = splitRichTextPdf(doc, row.formulaOrResult, 70, 6.9, "DVSerif", "normal");
+		const c3 = splitRichTextPdf(doc, row.examNote, 58, 6.6, "DVSans", "normal");
+		const rH = Math.max(c1.length, c2.length, c3.length) * 3.25 + 3.8;
+		y = ensureSpace(y, rH, hLeft, theoryRight);
+		pdfFill(doc, [
+			255,
+			255,
+			255
+		]);
+		pdfDraw(doc, PDF_RULE);
+		doc.rect(12, y, 186, rH, "FD");
+		pdfColor(doc, PDF_INK);
+		c1.forEach((ln, i) => drawRichLinePdf(doc, ln, 14, y + 3.6 + i * 3.25, 6.7, "DVSans", "bold"));
+		pdfColor(doc, PDF_NAVY);
+		c2.forEach((ln, i) => drawRichLinePdf(doc, ln, 66, y + 3.6 + i * 3.25, 6.9, "DVSerif", "normal"));
+		pdfColor(doc, PDF_MUTED);
+		c3.forEach((ln, i) => drawRichLinePdf(doc, ln, 138, y + 3.6 + i * 3.25, 6.6, "DVSans", "normal"));
+		y += rH;
+	}
+	if (deep.graphs.length > 0) {
+		y += 4.5;
+		y = ensureSpace(y, 12, hLeft, theoryRight);
+		doc.setFont("DVSans", "bold");
+		doc.setFontSize(7.4);
+		pdfColor(doc, PDF_NAVY);
+		doc.text("GRAPH & SLOPE QUICK REFERENCE", 12, y);
+		y += 2.8;
+		for (const g of deep.graphs) {
+			const g1 = splitRichTextPdf(doc, g.plot, 54, 6.7, "DVSans", "bold");
+			const g2 = splitRichTextPdf(doc, g.shape, 56, 6.7, "DVSans", "normal");
+			const g3 = splitRichTextPdf(doc, g.slopeOrIntercept, 68, 6.7, "DVSans", "normal");
+			const rH = Math.max(g1.length, g2.length, g3.length) * 3.25 + 3.8;
+			y = ensureSpace(y, rH, hLeft, theoryRight);
+			pdfFill(doc, PDF_SOFT_BG);
+			pdfDraw(doc, PDF_RULE);
+			doc.rect(12, y, 186, rH, "FD");
+			pdfColor(doc, PDF_INK);
+			g1.forEach((ln, i) => drawRichLinePdf(doc, ln, 14, y + 3.6 + i * 3.25, 6.7, "DVSans", "bold"));
+			pdfColor(doc, PDF_MUTED);
+			g2.forEach((ln, i) => drawRichLinePdf(doc, ln, 70, y + 3.6 + i * 3.25, 6.7, "DVSans", "normal"));
+			g3.forEach((ln, i) => drawRichLinePdf(doc, ln, 128, y + 3.6 + i * 3.25, 6.7, "DVSans", "normal"));
+			y += rH;
+		}
+	}
+	if (deep.commonMistakes && deep.commonMistakes.length > 0) {
+		y += 5;
+		y = ensureSpace(y, 16, hLeft, theoryRight);
+		doc.setFont("DVSans", "bold");
+		doc.setFontSize(7.4);
+		pdfColor(doc, PDF_CRIMSON);
+		doc.text("COMMON SILLY MISTAKES TO AVOID (−1 MARK TRAPS)", 12, y);
+		y += 2.8;
+		for (const m of deep.commonMistakes) {
+			const wl = splitRichTextPdf(doc, `✗ Wrong: ${m.wrong}`, 88, 6.5, "DVSans", "normal");
+			const rl = splitRichTextPdf(doc, `✓ Right: ${m.right} (${m.why})`, 88, 6.5, "DVSans", "normal");
+			const rH = Math.max(wl.length, rl.length) * 3.15 + 4;
+			y = ensureSpace(y, rH, hLeft, theoryRight);
+			pdfFill(doc, PDF_CRIMSON_SOFT);
+			pdfDraw(doc, PDF_CRIMSON_BORDER);
+			doc.rect(12, y, 93, rH, "FD");
+			pdfFill(doc, PDF_EMERALD_SOFT);
+			pdfDraw(doc, PDF_EMERALD_BORDER);
+			doc.rect(105, y, 93, rH, "FD");
+			pdfColor(doc, PDF_CRIMSON);
+			wl.forEach((ln, i) => drawRichLinePdf(doc, ln, 14.5, y + 3.6 + i * 3.15, 6.5, "DVSans", "normal"));
+			pdfColor(doc, PDF_EMERALD);
+			rl.forEach((ln, i) => drawRichLinePdf(doc, ln, 107.5, y + 3.6 + i * 3.15, 6.5, "DVSans", "normal"));
+			y += rH;
+		}
+	}
+	if (deep.specialFacts && deep.specialFacts.length > 0) {
+		y += 4.5;
+		const sfLines = deep.specialFacts.flatMap((f) => splitRichTextPdf(doc, `★ ${f}`, 178, 6.7, "DVSans", "normal"));
+		const sfH = 7 + sfLines.length * 3.3;
+		y = ensureSpace(y, sfH, hLeft, theoryRight);
+		pdfFill(doc, [
+			255,
+			251,
+			235
+		]);
+		pdfDraw(doc, [
+			253,
+			230,
+			138
+		]);
+		doc.roundedRect(12, y, 186, sfH, 1.3, 1.3, "FD");
+		doc.setFont("DVSans", "bold");
+		doc.setFontSize(7.2);
+		pdfColor(doc, [
+			146,
+			64,
+			14
+		]);
+		doc.text("SPECIAL FACTS & TOP-RANKER HIGHLIGHTS", 16, y + 4.7);
+		pdfColor(doc, PDF_INK);
+		sfLines.forEach((ln, i) => drawRichLinePdf(doc, ln, 16, y + 8.6 + i * 3.3, 6.7, "DVSans", "normal"));
+		y += sfH + 3.5;
+	}
+	y += 2;
+	const shLines = deep.shortcuts.flatMap((s) => splitRichTextPdf(doc, `• ${s}`, 178, 6.8, "DVSans", "normal"));
+	const shH = 7 + shLines.length * 3.3;
+	y = ensureSpace(y, shH, hLeft, theoryRight);
+	pdfFill(doc, PDF_NAVY_SOFT);
+	pdfDraw(doc, PDF_NAVY_BORDER);
+	doc.roundedRect(12, y, 186, shH, 1.3, 1.3, "FD");
+	doc.setFont("DVSans", "bold");
+	doc.setFontSize(7.2);
+	pdfColor(doc, PDF_NAVY);
+	doc.text("FAST EXAM SHORTCUTS", 16, y + 4.7);
+	pdfColor(doc, PDF_INK);
+	shLines.forEach((ln, i) => drawRichLinePdf(doc, ln, 16, y + 8.6 + i * 3.3, 6.8, "DVSans", "normal"));
+	y += shH + 3.5;
+	const exLines = deep.exceptions.flatMap((e) => splitRichTextPdf(doc, `• ${e}`, 178, 6.8, "DVSans", "normal"));
+	const exH = 7 + exLines.length * 3.3;
+	y = ensureSpace(y, exH, hLeft, theoryRight);
+	pdfFill(doc, PDF_CRIMSON_SOFT);
+	pdfDraw(doc, PDF_CRIMSON_BORDER);
+	doc.roundedRect(12, y, 186, exH, 1.3, 1.3, "FD");
+	doc.setFont("DVSans", "bold");
+	doc.setFontSize(7.2);
+	pdfColor(doc, PDF_CRIMSON);
+	doc.text("CRITICAL EXCEPTIONS & SYLLABUS ALERTS", 16, y + 4.7);
+	pdfColor(doc, PDF_INK);
+	exLines.forEach((ln, i) => drawRichLinePdf(doc, ln, 16, y + 8.6 + i * 3.3, 6.8, "DVSans", "normal"));
+}
+export { renderDeepTheoryPdf as C, stampPdfFooters as E, registerSharedFonts as S, splitRichTextPdf as T, loadSharedPdfFonts as _, PDF_EMERALD as a, pdfFill as b, PDF_MUTED as c, PDF_SOFT_BG as d, drawPdfHeader as f, fitPdfImage as g, drawStackedFractionPdf as h, PDF_CRIMSON_SOFT as i, PDF_NAVY as l, drawRichParagraphPdf as m, PDF_CRIMSON as n, PDF_INK as o, drawRichLinePdf as p, PDF_CRIMSON_BORDER as r, PDF_LIGHT_MUTED as s, FOOTER_Y as t, PDF_RULE as u, pdfColor as v, splitFormulaEquations as w, rasterizeSvgPoolFast as x, pdfDraw as y };

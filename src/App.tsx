@@ -5,9 +5,11 @@ import { MoleculeGlyph, ReactionDiagramSvg } from './components/BondLineSvg';
 import { PhysicsTutorView } from './components/PhysicsTutorView';
 import { TutorSubjectView } from './components/TutorSubjectView';
 import { TutorDiagram } from './components/TutorDiagrams';
+import { TheoryGraph } from './components/TheoryGraphs';
+import { ZoomProvider } from './components/ZoomLightbox';
 import { ATLAS_CARDS, ORGANIC_QUESTIONS } from './data/organic';
 import { OrganicOptionKey, OrganicSection } from './types/organic';
-import { TutorOptionKey } from './types/tutor';
+import { TheoryGraphId, TutorOptionKey } from './types/tutor';
 import {
   MATHEMATICS_CHAPTERS,
   MATHS_META,
@@ -16,6 +18,7 @@ import {
   PHYS_CHEM_META,
   collectPhysicsDiagramIds,
   collectSubjectDiagramIds,
+  collectTheoryGraphIds,
 } from './data/tutor';
 
 type Subject = 'physics' | 'organic' | 'phys_chem' | 'maths';
@@ -38,8 +41,11 @@ const SUBJECT_TABS: { id: Subject; label: string; brand: string; viewAllLabel: s
 const ORG_OPT_KEYS: OrganicOptionKey[] = ['A', 'B', 'C', 'D'];
 
 const PHYSICS_DIAG_IDS = collectPhysicsDiagramIds(PHYSICS_TUTOR_CHAPTERS);
+const PHYSICS_GRAPH_IDS = collectTheoryGraphIds(PHYSICS_TUTOR_CHAPTERS.map((c) => c.id)) as TheoryGraphId[];
 const PHYS_CHEM_DIAG_IDS = collectSubjectDiagramIds(PHYSICAL_CHEM_CHAPTERS);
+const PHYS_CHEM_GRAPH_IDS = collectTheoryGraphIds(PHYSICAL_CHEM_CHAPTERS.map((c) => c.id)) as TheoryGraphId[];
 const MATHS_DIAG_IDS = collectSubjectDiagramIds(MATHEMATICS_CHAPTERS);
+const MATHS_GRAPH_IDS = collectTheoryGraphIds(MATHEMATICS_CHAPTERS.map((c) => c.id)) as TheoryGraphId[];
 
 const STORAGE_SUBJECT_KEY = 'jee_active_subject_v1';
 
@@ -471,6 +477,7 @@ export default function App() {
   };
 
   return (
+    <ZoomProvider>
     <div className="min-h-screen bg-[#F3F4F6] text-slate-900">
       {/* Top Bar Contract: strictly 3 zones */}
       <header className="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
@@ -861,6 +868,17 @@ export default function App() {
               <TutorDiagram id={id} />
             </div>
           ))}
+          {PHYSICS_GRAPH_IDS.map((id) => (
+            <div
+              key={id}
+              className="w-[460px]"
+              ref={(node) => {
+                phySvgRefs.current[id] = node ? node.querySelector('svg') : null;
+              }}
+            >
+              <TheoryGraph id={id} />
+            </div>
+          ))}
         </div>
       )}
 
@@ -930,6 +948,17 @@ export default function App() {
               <TutorDiagram id={id} />
             </div>
           ))}
+          {PHYS_CHEM_GRAPH_IDS.map((id) => (
+            <div
+              key={id}
+              className="w-[460px]"
+              ref={(node) => {
+                pcSvgRefs.current[id] = node ? node.querySelector('svg') : null;
+              }}
+            >
+              <TheoryGraph id={id} />
+            </div>
+          ))}
         </div>
       )}
 
@@ -948,8 +977,20 @@ export default function App() {
               <TutorDiagram id={id} />
             </div>
           ))}
+          {MATHS_GRAPH_IDS.map((id) => (
+            <div
+              key={id}
+              className="w-[460px]"
+              ref={(node) => {
+                maSvgRefs.current[id] = node ? node.querySelector('svg') : null;
+              }}
+            >
+              <TheoryGraph id={id} />
+            </div>
+          ))}
         </div>
       )}
     </div>
+    </ZoomProvider>
   );
 }

@@ -71,11 +71,64 @@ export interface DeepDiveGraphRow {
   slopeOrIntercept: string; // e.g. "Slope = −E_a/R, Intercept = ln A"
 }
 
+export type TheoryGraphId =
+  /* Physics U1–U8 */
+  | 'tg_u1_pendulum_log'
+  | 'tg_u1_vernier_zero'
+  | 'tg_u2_sphere_ev'
+  | 'tg_u2_cap_dielectric'
+  | 'tg_u3_cell_vi'
+  | 'tg_u3_res_temp'
+  | 'tg_u4_wire_coil_b'
+  | 'tg_u4_mag_chi'
+  | 'tg_u5_flux_emf'
+  | 'tg_u5_lr_growth'
+  | 'tg_u6_em_wave'
+  | 'tg_u6_spectrum_scale'
+  | 'tg_u7_photoelectric_suite'
+  | 'tg_u7_binding_energy'
+  | 'tg_u8_diode_zener'
+  | 'tg_u8_rectifier_wave'
+  /* Physical Chemistry */
+  | 'tg_pc_raoult_all'
+  | 'tg_pc_vp_colligative'
+  | 'tg_pc_kohlrausch'
+  | 'tg_pc_nernst_plot'
+  | 'tg_pc_order_graphs'
+  | 'tg_pc_arrhenius_energy'
+  /* Mathematics */
+  | 'tg_ma_cramer_cases'
+  | 'tg_ma_vec_proj_area'
+  | 'tg_ma_3d_skew_foot'
+  | 'tg_ma_binomial_bell';
+
+export interface TheoryVisualGraphMeta {
+  id: TheoryGraphId;
+  title: string;
+  subtitle: string;
+  keyTakeaway: string;
+}
+
+export interface TheoryDetailBlock {
+  heading: string;
+  points: string[];
+}
+
+export interface CommonMistakeItem {
+  wrong: string;
+  right: string;
+  why: string;
+}
+
 export interface ChapterTheoryDeepDive {
   chapterId: string;
   coreSummary: string;
+  detailedNotes?: TheoryDetailBlock[];
+  visualGraphs?: TheoryVisualGraphMeta[];
   cases: DeepDiveCaseRow[];
   graphs: DeepDiveGraphRow[];
+  commonMistakes?: CommonMistakeItem[];
+  specialFacts?: string[];
   shortcuts: string[];
   exceptions: string[];
 }

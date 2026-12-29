@@ -16,6 +16,8 @@ import { MATHEMATICS_CHAPTERS as RAW_MATHS } from './mathematics';
 import { MATHS_EXTRA_QS } from './mathsExtraQs';
 import { PHYSICS_DEEP_THEORY } from './theoryPhysics';
 import { CHEM_MATHS_DEEP_THEORY } from './theoryChemMaths';
+import { PHYSICS_THEORY_EXTRAS } from './theoryExtrasPhysics';
+import { CHEM_MATHS_THEORY_EXTRAS } from './theoryExtrasChemMaths';
 
 const PHYSICS_CAT_ORDER: Record<PhysicsTutorQuestion['category'], number> = {
   direct: 1,
@@ -63,10 +65,25 @@ export const MATHEMATICS_CHAPTERS: TutorSubjectChapter[] = mergeSubjectChapters(
   MATHS_EXTRA_QS
 );
 
-export const ALL_DEEP_THEORY: Record<string, ChapterTheoryDeepDive> = {
+const BASE_DEEP_THEORY: Record<string, ChapterTheoryDeepDive> = {
   ...PHYSICS_DEEP_THEORY,
   ...CHEM_MATHS_DEEP_THEORY,
 };
+
+const ALL_THEORY_EXTRAS: Record<string, Partial<ChapterTheoryDeepDive>> = {
+  ...PHYSICS_THEORY_EXTRAS,
+  ...CHEM_MATHS_THEORY_EXTRAS,
+};
+
+export const ALL_DEEP_THEORY: Record<string, ChapterTheoryDeepDive> = Object.fromEntries(
+  Object.entries(BASE_DEEP_THEORY).map(([id, base]) => [
+    id,
+    {
+      ...base,
+      ...(ALL_THEORY_EXTRAS[id] ?? {}),
+    },
+  ])
+);
 
 export const PHYSICS_TUTOR_META = {
   edition: 'NTA JEE Main 2027 Textbook Edition · 8 High-ROI Units',
@@ -186,6 +203,15 @@ export function collectSubjectDiagramIds(chapters: TutorSubjectChapter[]): Tutor
   chapters.forEach((ch) => {
     ch.formulas.forEach((f) => f.diagramId && set.add(f.diagramId));
     ch.questions.forEach((q) => q.diagramId && set.add(q.diagramId));
+  });
+  return Array.from(set);
+}
+
+export function collectTheoryGraphIds(chapterIds: string[]): string[] {
+  const set = new Set<string>();
+  chapterIds.forEach((id) => {
+    const dt = ALL_DEEP_THEORY[id];
+    dt?.visualGraphs?.forEach((g) => set.add(g.id));
   });
   return Array.from(set);
 }

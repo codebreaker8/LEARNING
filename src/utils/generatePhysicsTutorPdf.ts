@@ -27,11 +27,18 @@ import {
   pdfFill,
   rasterizeSvgPoolFast,
   registerSharedFonts,
+  renderDeepTheoryPdf,
   splitFormulaEquations,
   splitRichTextPdf,
   stampPdfFooters,
 } from './pdfShared';
-import { ALL_DEEP_THEORY, PHYSICS_TUTOR_CHAPTERS, PHYSICS_TUTOR_META, collectPhysicsDiagramIds } from '../data/tutor';
+import {
+  ALL_DEEP_THEORY,
+  PHYSICS_TUTOR_CHAPTERS,
+  PHYSICS_TUTOR_META,
+  collectPhysicsDiagramIds,
+  collectTheoryGraphIds,
+} from '../data/tutor';
 import { TutorOptionKey } from '../types/tutor';
 
 const OPT_KEYS: TutorOptionKey[] = ['A', 'B', 'C', 'D'];
@@ -44,8 +51,11 @@ export async function generatePhysicsTutorPdf(
   onProgress?.('Loading textbook Unicode fonts…');
   const fonts = await loadSharedPdfFonts();
 
-  onProgress?.('Rendering vector diagrams…');
-  const keys = collectPhysicsDiagramIds(PHYSICS_TUTOR_CHAPTERS);
+  onProgress?.('Rendering vector diagrams & theory graphs…');
+  const keys = [
+    ...collectPhysicsDiagramIds(PHYSICS_TUTOR_CHAPTERS),
+    ...collectTheoryGraphIds(PHYSICS_TUTOR_CHAPTERS.map((c) => c.id)),
+  ];
   const imgCache = await rasterizeSvgPoolFast(svgPool, keys, 2.5);
 
   onProgress?.('Building Physics 200-Q textbook PDF…');
@@ -315,100 +325,10 @@ export async function generatePhysicsTutorPdf(
       y += cardH + 4;
     }
 
-    // Deep-Dive Theory Reference page
+    // Deep-Dive Theory Reference (Detailed Notes, Visual Theory Graphs, Cases, Mistakes, Special Facts)
     const deep = ALL_DEEP_THEORY[ch.id];
     if (deep) {
-      doc.addPage();
-      drawPdfHeader(doc, hLeft, `${hRight} · Complete Theory Reference`);
-      y = 17;
-
-      doc.setFont('DVSerif', 'bold');
-      doc.setFontSize(13.5);
-      pdfColor(doc, PDF_INK);
-      doc.text(`${ch.shortTitle}: Cases, Graphs, Shortcuts & Exceptions`, MARGIN_X, y);
-      y += 5;
-
-      pdfColor(doc, PDF_MUTED);
-      y += drawRichParagraphPdf(doc, deep.coreSummary, MARGIN_X, y, CONTENT_W, 7.4, 3.6, 'DVSans', 'normal') + 3.5;
-
-      // Cases table
-      doc.setFont('DVSans', 'bold');
-      doc.setFontSize(7.6);
-      pdfColor(doc, PDF_NAVY);
-      doc.text('KEY CASES & SPECIAL CONDITIONS', MARGIN_X, y);
-      y += 3;
-
-      for (const row of deep.cases) {
-        const c1 = splitRichTextPdf(doc, row.condition, 50, 6.8, 'DVSans', 'bold');
-        const c2 = splitRichTextPdf(doc, row.formulaOrResult, 70, 7, 'DVSerif', 'normal');
-        const c3 = splitRichTextPdf(doc, row.examNote, 58, 6.7, 'DVSans', 'normal');
-        const rH = Math.max(c1.length, c2.length, c3.length) * 3.3 + 4;
-        y = ensureSpace(y, rH, hLeft, `${hRight} · Complete Theory Reference`);
-        pdfFill(doc, [255, 255, 255]);
-        pdfDraw(doc, PDF_RULE);
-        doc.rect(MARGIN_X, y, CONTENT_W, rH, 'FD');
-        pdfColor(doc, PDF_INK);
-        c1.forEach((ln, i) => drawRichLinePdf(doc, ln, MARGIN_X + 2, y + 3.8 + i * 3.3, 6.8, 'DVSans', 'bold'));
-        pdfColor(doc, PDF_NAVY);
-        c2.forEach((ln, i) => drawRichLinePdf(doc, ln, MARGIN_X + 54, y + 3.8 + i * 3.3, 7, 'DVSerif', 'normal'));
-        pdfColor(doc, PDF_MUTED);
-        c3.forEach((ln, i) => drawRichLinePdf(doc, ln, MARGIN_X + 126, y + 3.8 + i * 3.3, 6.7, 'DVSans', 'normal'));
-        y += rH;
-      }
-
-      y += 5;
-      if (deep.graphs.length > 0) {
-        doc.setFont('DVSans', 'bold');
-        doc.setFontSize(7.6);
-        pdfColor(doc, PDF_NAVY);
-        doc.text('GRAPH & SLOPE CHEAT SHEET', MARGIN_X, y);
-        y += 3;
-        for (const g of deep.graphs) {
-          const g1 = splitRichTextPdf(doc, g.plot, 54, 6.8, 'DVSans', 'bold');
-          const g2 = splitRichTextPdf(doc, g.shape, 56, 6.8, 'DVSans', 'normal');
-          const g3 = splitRichTextPdf(doc, g.slopeOrIntercept, 68, 6.8, 'DVSans', 'normal');
-          const rH = Math.max(g1.length, g2.length, g3.length) * 3.3 + 4;
-          y = ensureSpace(y, rH, hLeft, `${hRight} · Complete Theory Reference`);
-          pdfFill(doc, PDF_SOFT_BG);
-          pdfDraw(doc, PDF_RULE);
-          doc.rect(MARGIN_X, y, CONTENT_W, rH, 'FD');
-          pdfColor(doc, PDF_INK);
-          g1.forEach((ln, i) => drawRichLinePdf(doc, ln, MARGIN_X + 2, y + 3.8 + i * 3.3, 6.8, 'DVSans', 'bold'));
-          pdfColor(doc, PDF_MUTED);
-          g2.forEach((ln, i) => drawRichLinePdf(doc, ln, MARGIN_X + 58, y + 3.8 + i * 3.3, 6.8, 'DVSans', 'normal'));
-          g3.forEach((ln, i) => drawRichLinePdf(doc, ln, MARGIN_X + 116, y + 3.8 + i * 3.3, 6.8, 'DVSans', 'normal'));
-          y += rH;
-        }
-      }
-
-      y += 6;
-      const shLines = deep.shortcuts.flatMap((s) => splitRichTextPdf(doc, `• ${s}`, CONTENT_W - 8, 6.9, 'DVSans', 'normal'));
-      const exLines = deep.exceptions.flatMap((e) => splitRichTextPdf(doc, `• ${e}`, CONTENT_W - 8, 6.9, 'DVSans', 'normal'));
-
-      const shH = 7 + shLines.length * 3.4;
-      y = ensureSpace(y, shH, hLeft, `${hRight} · Complete Theory Reference`);
-      pdfFill(doc, PDF_NAVY_SOFT);
-      pdfDraw(doc, PDF_NAVY_BORDER);
-      doc.roundedRect(MARGIN_X, y, CONTENT_W, shH, 1.3, 1.3, 'FD');
-      doc.setFont('DVSans', 'bold');
-      doc.setFontSize(7.3);
-      pdfColor(doc, PDF_NAVY);
-      doc.text('FAST EXAM SHORTCUTS', MARGIN_X + 4, y + 4.8);
-      pdfColor(doc, PDF_INK);
-      shLines.forEach((ln, i) => drawRichLinePdf(doc, ln, MARGIN_X + 4, y + 9 + i * 3.4, 6.9, 'DVSans', 'normal'));
-      y += shH + 4;
-
-      const exH = 7 + exLines.length * 3.4;
-      y = ensureSpace(y, exH, hLeft, `${hRight} · Complete Theory Reference`);
-      pdfFill(doc, PDF_CRIMSON_SOFT);
-      pdfDraw(doc, PDF_CRIMSON_BORDER);
-      doc.roundedRect(MARGIN_X, y, CONTENT_W, exH, 1.3, 1.3, 'FD');
-      doc.setFont('DVSans', 'bold');
-      doc.setFontSize(7.3);
-      pdfColor(doc, PDF_CRIMSON);
-      doc.text('CRITICAL EXCEPTIONS & SYLLABUS ALERTS', MARGIN_X + 4, y + 4.8);
-      pdfColor(doc, PDF_INK);
-      exLines.forEach((ln, i) => drawRichLinePdf(doc, ln, MARGIN_X + 4, y + 9 + i * 3.4, 6.9, 'DVSans', 'normal'));
+      renderDeepTheoryPdf(doc, deep, ch.shortTitle, hLeft, hRight, imgCache, ensureSpace);
     }
 
     // Part 2: 25 Practice Questions
