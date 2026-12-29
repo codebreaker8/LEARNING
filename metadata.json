@@ -1,0 +1,6 @@
+{
+  "name": "JEE Main Physics Handbook",
+  "description": "Exam-ready NTA-aligned JEE Main Physics study and practice handbook covering Modern Physics, EMI, Current Electricity, and Electrostatics with concept maps, 60 MCQs, vector diagrams, worked solutions, and downloadable PDF.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
