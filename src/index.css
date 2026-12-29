@@ -36,13 +36,19 @@
 }
 
 .katex {
-  font-size: 0.98em;
+  font-size: 1.03em;
+  color: #0f172a;
+}
+
+.katex-inline-wrap .katex {
+  font-size: 0.99em;
 }
 
 .katex-display {
-  margin: 0.35em 0 !important;
+  margin: 0.45em 0 !important;
   overflow-x: auto;
   overflow-y: hidden;
+  padding-bottom: 2px;
 }
 
 @page {

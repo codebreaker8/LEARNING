@@ -1,5 +1,5 @@
-import { n as E, t as rasterizeSvgElement } from "./Diagrams-BJJY3YR-.js";
-import { c as FUNCTIONAL_GROUP_TESTS, d as REAGENT_MASTER_SHEET, f as ATLAS_CARDS, h as TREND_TABLE, l as LASSAIGNE_TABLE, m as SEVEN_SESSION_PLAN, p as ORGANIC_META, s as ORGANIC_QUESTIONS, u as OFFICIAL_PREPARATIONS } from "./index-xi65Lsw6.js";
+import { n as E, t as rasterizeSvgElement } from "./Diagrams-Cvkm3FCA.js";
+import { c as ORGANIC_QUESTIONS, d as OFFICIAL_PREPARATIONS, f as REAGENT_MASTER_SHEET, g as TREND_TABLE, h as SEVEN_SESSION_PLAN, l as FUNCTIONAL_GROUP_TESTS, m as ORGANIC_META, p as ATLAS_CARDS, u as LASSAIGNE_TABLE } from "./index-BEeYMxhu.js";
 // src/utils/generateOrganicPdf.ts
 var PAGE_W = 210;
 var MARGIN_X = 12;
@@ -194,11 +194,11 @@ async function generateOrganicPdf(svgPool, onProgress) {
 		doc.setFont("DVSans", "normal");
 		doc.setFontSize(6.8);
 		setColor(doc, LIGHT_MUTED);
-		doc.text("JEE Main Organic Chemistry · Visual Bond-Line Reaction Atlas & 80-Q Bank (Units 13–20)", MARGIN_X, FOOTER_Y);
+		doc.text(`JEE Main Organic Chemistry · Visual Bond-Line Reaction Atlas & ${ORGANIC_QUESTIONS.length}-Q Bank (Units 13–20)`, MARGIN_X, FOOTER_Y);
 		doc.text(`Page ${p} of ${totalPages}`, 198, FOOTER_Y, { align: "right" });
 	}
 	onProgress?.("Downloading Organic Chemistry PDF…");
-	doc.save("JEE_Main_Organic_Chemistry_Atlas_80Q.pdf");
+	doc.save(`JEE_Main_Organic_Chemistry_Atlas_${ORGANIC_QUESTIONS.length}Q.pdf`);
 }
 function renderCoverPage(doc) {
 	setFill(doc, NAVY);
@@ -213,10 +213,12 @@ function renderCoverPage(doc) {
 	doc.text("JEE Main Organic Chemistry", MARGIN_X, 31);
 	doc.setFontSize(17.5);
 	setColor(doc, MUTED);
-	doc.text("Visual Bond-Line Reaction Atlas & 80-Question Practice Bank", MARGIN_X, 40);
+	doc.text(`Visual Bond-Line Reaction Atlas & ${ORGANIC_QUESTIONS.length}-Question Practice Bank`, MARGIN_X, 40);
 	setDraw(doc, RULE);
 	doc.setLineWidth(.35);
 	doc.line(MARGIN_X, 46, 198, 46);
+	const numCount = ORGANIC_QUESTIONS.filter((q) => q.section === "B").length;
+	const mcqCount = ORGANIC_QUESTIONS.length - numCount;
 	const specs = [
 		{
 			val: "24",
@@ -227,8 +229,8 @@ function renderCoverPage(doc) {
 			label: "Master Revision Sheets"
 		},
 		{
-			val: "80",
-			label: "70 MCQ + 10 Numerical"
+			val: String(ORGANIC_QUESTIONS.length),
+			label: `${mcqCount} MCQ + ${numCount} Numerical`
 		},
 		{
 			val: "Units 13–20",
@@ -812,7 +814,9 @@ function renderSheetC(doc) {
 		y += rh;
 	});
 }
-function sectionBannerTitle(sec) {
+function sectionBannerTitle(sec, qNum) {
+	if (qNum && qNum >= 81 && qNum <= 95) return "Bonus 2024–2026 Pattern Set (Q81–Q95): High-Yield Trap MCQs";
+	if (qNum && qNum >= 96) return "Bonus Section B (Q96–Q100): Numerical Value Integer Questions (+4 / 0)";
 	if (sec === "A-1") return "Section A-1 (Q1–Q25): Mechanism, Acidity/Basicity Orders & Named Reactions";
 	if (sec === "A-2") return "Section A-2 (Q26–Q55): Multi-Step Visual Conversions & Match-the-Column";
 	if (sec === "A-3") return "Section A-3 (Q56–Q70): Statement I/II, Assertion–Reason & Lab Test Traps";
@@ -820,14 +824,15 @@ function sectionBannerTitle(sec) {
 }
 function renderPracticeBank(doc, imgCache) {
 	doc.addPage();
-	drawHeader(doc, "Section 4 · JEE Main-Calibrated Practice Bank (80 Questions)", "No Product Leaks in Question Diagrams");
+	drawHeader(doc, `Section 4 · JEE Main-Calibrated Practice Bank (${ORGANIC_QUESTIONS.length} Questions)`, "No Product Leaks in Question Diagrams");
 	let y = 16;
-	let lastSection = null;
+	let lastBanner = "";
 	ORGANIC_QUESTIONS.forEach((q) => {
-		if (q.section !== lastSection) {
+		const banner = sectionBannerTitle(q.section, q.number);
+		if (banner !== lastBanner) {
 			if (y > 239) {
 				doc.addPage();
-				drawHeader(doc, "Section 4 · Practice Bank (80 Questions)", `Section ${q.section}`);
+				drawHeader(doc, `Section 4 · Practice Bank (${ORGANIC_QUESTIONS.length} Questions)`, `Section ${q.section}`);
 				y = 16;
 			}
 			setFill(doc, NAVY_SOFT);
@@ -841,9 +846,9 @@ function renderPracticeBank(doc, imgCache) {
 			doc.setFont("DVSans", "bold");
 			doc.setFontSize(7.9);
 			setColor(doc, NAVY);
-			doc.text(sectionBannerTitle(q.section), 15.5, y + 5.4);
+			doc.text(banner, 15.5, y + 5.4);
 			y += 11;
-			lastSection = q.section;
+			lastBanner = banner;
 		}
 		doc.setFont("DVSans", "normal");
 		doc.setFontSize(7.4);
@@ -882,7 +887,7 @@ function renderPracticeBank(doc, imgCache) {
 		const cardH = 7 + stemH + matchH + diagH + optH + 3.5;
 		if (y + cardH > 282) {
 			doc.addPage();
-			drawHeader(doc, "Section 4 · Practice Bank (80 Questions)", `Section ${q.section}`);
+			drawHeader(doc, `Section 4 · Practice Bank (${ORGANIC_QUESTIONS.length} Questions)`, `Section ${q.section}`);
 			y = 16;
 		}
 		setFill(doc, [
@@ -997,12 +1002,14 @@ function renderPracticeBank(doc, imgCache) {
 }
 function renderAnswerKeyAndSolutions(doc) {
 	doc.addPage();
-	drawHeader(doc, "Section 5 · Answer Key & Trap-Diagnostic Worked Solutions", "Q1–Q70 MCQ · Q71–Q80 Numerical");
+	const numCount = ORGANIC_QUESTIONS.filter((q) => q.section === "B").length;
+	drawHeader(doc, "Section 5 · Answer Key & Trap-Diagnostic Worked Solutions", `${ORGANIC_QUESTIONS.length - numCount} MCQ · ${numCount} Numerical`);
 	doc.setFont("DVSerif", "bold");
 	doc.setFontSize(14);
 	setColor(doc, INK);
-	doc.text("Compact Answer Key (Q1–Q80)", MARGIN_X, 19);
+	doc.text(`Compact Answer Key (Q1–Q${ORGANIC_QUESTIONS.length})`, MARGIN_X, 19);
 	const cols = 10;
+	const totalRows = Math.ceil(ORGANIC_QUESTIONS.length / cols);
 	const cw = CONTENT_W / cols;
 	const ch = 7.4;
 	const gridY = 23;
@@ -1027,7 +1034,7 @@ function renderAnswerKeyAndSolutions(doc) {
 		setColor(doc, q.section === "B" ? CRIMSON : NAVY);
 		doc.text(q.answer, x + cw - 2.2, y + 4.8, { align: "right" });
 	});
-	let y = 91.2;
+	let y = gridY + totalRows * ch + 9;
 	doc.setFont("DVSerif", "bold");
 	doc.setFontSize(13);
 	setColor(doc, INK);
@@ -1042,7 +1049,7 @@ function renderAnswerKeyAndSolutions(doc) {
 		const blockH = (bodyLines.length + trapLines.length) * 3.1 + 4.6;
 		if (y + blockH > 282) {
 			doc.addPage();
-			drawHeader(doc, "Section 5 · Worked Solutions (Continued)", "Q1–Q80");
+			drawHeader(doc, "Section 5 · Worked Solutions (Continued)", `Q1–Q${ORGANIC_QUESTIONS.length}`);
 			y = 16;
 		}
 		setDraw(doc, RULE);

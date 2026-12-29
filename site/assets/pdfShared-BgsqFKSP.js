@@ -1,4 +1,4 @@
-import { t as rasterizeSvgElement } from "./Diagrams-BJJY3YR-.js";
+import { t as rasterizeSvgElement } from "./Diagrams-Cvkm3FCA.js";
 var FOOTER_Y = 288.5;
 var PDF_INK = [
 	15,
@@ -216,4 +216,116 @@ function drawStackedFractionPdf(doc, frac, x, y, maxW) {
 	}
 	return 9.2;
 }
-export { stampPdfFooters as C, registerSharedFonts as S, loadSharedPdfFonts as _, PDF_EMERALD as a, pdfFill as b, PDF_MUTED as c, PDF_NAVY_SOFT as d, PDF_RULE as f, fitPdfImage as g, drawStackedFractionPdf as h, PDF_CRIMSON_SOFT as i, PDF_NAVY as l, drawPdfHeader as m, PDF_CRIMSON as n, PDF_INK as o, PDF_SOFT_BG as p, PDF_CRIMSON_BORDER as r, PDF_LIGHT_MUTED as s, FOOTER_Y as t, PDF_NAVY_BORDER as u, pdfColor as v, rasterizeSvgPoolFast as x, pdfDraw as y };
+/**
+* Parses raw strings like "P_total = P°_A × x_A + x^2" into true typographic runs
+* stripping raw underscores (_) and carets (^) completely.
+*/
+function parsePdfRichRuns(input) {
+	const runs = [];
+	const re = /([A-Za-z0-9ΔΛΦΘΩΣαβγδεζηλμνπρστφωθκ°′\]₁₂₃₄₅₆₇₈₉₀ₚₙₐₘᵢⱼₖₛᵣ])_(?:\{([^}]+)\}|\(((?:[^()]|\([^()]*\))+)\)|([A-Za-z0-9αβγδεθλμνπρστφω°+−-]+(?:_[A-Za-z0-9αβγδεθλμνπρστφω°+−-]+)*))|([A-Za-z0-9)\]}°′αβγδελμωθσΔΛΦ])?\^(?:\{([^}]+)\}|\(((?:[^()]|\([^()]*\))+)\)|([A-Za-z0-9+\-−]+))/g;
+	let last = 0;
+	let m;
+	while ((m = re.exec(input)) !== null) {
+		if (m.index > last) runs.push({
+			text: input.slice(last, m.index),
+			script: "normal"
+		});
+		if (m[1] !== void 0) {
+			runs.push({
+				text: m[1],
+				script: "normal"
+			});
+			const rawSub = m[2] ?? m[3] ?? m[4] ?? "";
+			runs.push({
+				text: rawSub.replace(/_/g, ", "),
+				script: "sub"
+			});
+		} else {
+			if (m[5]) runs.push({
+				text: m[5],
+				script: "normal"
+			});
+			const rawSup = m[6] ?? m[7] ?? m[8] ?? "";
+			runs.push({
+				text: rawSup.replace(/_/g, ""),
+				script: "sup"
+			});
+		}
+		last = re.lastIndex;
+	}
+	if (last < input.length) runs.push({
+		text: input.slice(last),
+		script: "normal"
+	});
+	return runs;
+}
+/** Strips raw _ and ^ for line-wrapping width estimation */
+function cleanPdfPlainText(input) {
+	return parsePdfRichRuns(input).map((r) => r.text).join("");
+}
+/**
+* Renders a single line of text with genuine scaled, vertically offset subscripts and superscripts.
+*/
+function drawRichLinePdf(doc, text, x, y, fontSize, fontName = "DVSans", fontStyle = "normal") {
+	const runs = parsePdfRichRuns(text);
+	let curX = x;
+	const subSize = fontSize * .68;
+	const subOffset = fontSize * .14;
+	const supOffset = -fontSize * .16;
+	for (const r of runs) {
+		if (!r.text) continue;
+		doc.setFont(fontName, fontStyle);
+		if (r.script === "normal") {
+			doc.setFontSize(fontSize);
+			doc.text(r.text, curX, y);
+			curX += doc.getTextWidth(r.text);
+		} else if (r.script === "sub") {
+			doc.setFontSize(subSize);
+			doc.text(r.text, curX, y + subOffset);
+			curX += doc.getTextWidth(r.text);
+		} else {
+			doc.setFontSize(subSize);
+			doc.text(r.text, curX, y + supOffset);
+			curX += doc.getTextWidth(r.text);
+		}
+	}
+	doc.setFontSize(fontSize);
+	return curX - x;
+}
+/**
+* Word-wraps text containing sub/superscripts cleanly and returns wrapped raw lines.
+*/
+function splitRichTextPdf(doc, text, maxW, fontSize, fontName = "DVSans", fontStyle = "normal") {
+	doc.setFont(fontName, fontStyle);
+	doc.setFontSize(fontSize);
+	const words = text.split(" ");
+	const lines = [];
+	let cur = "";
+	for (const w of words) {
+		const candidate = cur ? `${cur} ${w}` : w;
+		if (doc.getTextWidth(cleanPdfPlainText(candidate)) <= maxW || !cur) cur = candidate;
+		else {
+			lines.push(cur);
+			cur = w;
+		}
+	}
+	if (cur) lines.push(cur);
+	return lines;
+}
+/**
+* Renders multi-line rich text with true sub/superscripts. Returns consumed height in mm.
+*/
+function drawRichParagraphPdf(doc, text, x, y, maxW, fontSize, lineH, fontName = "DVSans", fontStyle = "normal") {
+	const lines = splitRichTextPdf(doc, text, maxW, fontSize, fontName, fontStyle);
+	lines.forEach((ln, i) => {
+		drawRichLinePdf(doc, ln, x, y + i * lineH, fontSize, fontName, fontStyle);
+	});
+	return lines.length * lineH;
+}
+/**
+* Splits pipe-separated formulas into separate clean textbook rows for PDF rendering.
+*/
+function splitFormulaEquations(raw) {
+	return raw.split(/\s+\|\s+|\s*;\s*(?=[A-Za-zΔΛΦθλ])/).map((p) => p.trim()).filter(Boolean);
+}
+export { rasterizeSvgPoolFast as C, stampPdfFooters as D, splitRichTextPdf as E, pdfFill as S, splitFormulaEquations as T, drawStackedFractionPdf as _, PDF_EMERALD as a, pdfColor as b, PDF_MUTED as c, PDF_NAVY_SOFT as d, PDF_RULE as f, drawRichParagraphPdf as g, drawRichLinePdf as h, PDF_CRIMSON_SOFT as i, PDF_NAVY as l, drawPdfHeader as m, PDF_CRIMSON as n, PDF_INK as o, PDF_SOFT_BG as p, PDF_CRIMSON_BORDER as r, PDF_LIGHT_MUTED as s, FOOTER_Y as t, PDF_NAVY_BORDER as u, fitPdfImage as v, registerSharedFonts as w, pdfDraw as x, loadSharedPdfFonts as y };

@@ -29,6 +29,7 @@ import {
   OrganicSection,
 } from '../types/organic';
 import { MoleculeGlyph, ReactionDiagramSvg } from './BondLineSvg';
+import { RichMathText } from './RichMathText';
 
 interface OrganicViewProps {
   activeSection: OrganicSection;
@@ -50,11 +51,11 @@ interface OrganicViewProps {
 const OPT_KEYS: OrganicOptionKey[] = ['A', 'B', 'C', 'D'];
 
 const SECTION_FILTERS: { id: 'ALL' | OrganicQuestionSection; label: string }[] = [
-  { id: 'ALL', label: 'All (80)' },
-  { id: 'A-1', label: 'A-1 · Q1–25' },
-  { id: 'A-2', label: 'A-2 · Q26–55' },
-  { id: 'A-3', label: 'A-3 · Q56–70' },
-  { id: 'B', label: 'B · Numerical Q71–80' },
+  { id: 'ALL', label: 'All (100)' },
+  { id: 'A-1', label: 'A-1 · Section A-1' },
+  { id: 'A-2', label: 'A-2 · Section A-2' },
+  { id: 'A-3', label: 'A-3 · Section A-3' },
+  { id: 'B', label: 'B · Numerical (15)' },
 ];
 
 function chunkPairs<T>(items: T[]): T[][] {
@@ -110,7 +111,9 @@ const AtlasCardBlock: React.FC<{ card: AtlasCard; index: number }> = ({ card, in
               <span className="font-mono-num font-semibold text-[#1E3A8A] shrink-0">
                 {i + 1}.
               </span>
-              <span>{step}</span>
+              <span>
+                <RichMathText text={step} />
+              </span>
             </li>
           ))}
         </ol>
@@ -121,7 +124,9 @@ const AtlasCardBlock: React.FC<{ card: AtlasCard; index: number }> = ({ card, in
           <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
           NTA Trap Alert
         </div>
-        <p className="text-xs text-slate-800 leading-relaxed">{card.ntaTrap}</p>
+        <p className="text-xs text-slate-800 leading-relaxed">
+          <RichMathText text={card.ntaTrap} />
+        </p>
       </div>
     </div>
   </article>
@@ -256,7 +261,7 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
 
         {/* Question Stem */}
         <p className="text-[13.5px] text-slate-900 leading-relaxed whitespace-pre-line mb-3">
-          {q.stem}
+          <RichMathText text={q.stem} />
         </p>
 
         {/* Match-the-Column layout */}
@@ -266,7 +271,7 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
               <div className="font-semibold text-slate-700 mb-1.5">List I</div>
               <ul className="space-y-1 text-slate-800">
                 {q.matchLeft.map((item, i) => (
-                  <li key={i}>{item}</li>
+                  <li key={i}><RichMathText text={item} /></li>
                 ))}
               </ul>
             </div>
@@ -274,7 +279,7 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
               <div className="font-semibold text-slate-700 mb-1.5">List II</div>
               <ul className="space-y-1 text-slate-800">
                 {q.matchRight.map((item, i) => (
-                  <li key={i}>{item}</li>
+                  <li key={i}><RichMathText text={item} /></li>
                 ))}
               </ul>
             </div>
@@ -329,7 +334,9 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
                         </svg>
                       </div>
                     )}
-                    <span>{q.options![k]}</span>
+                    <span>
+                      <RichMathText text={q.options![k]} />
+                    </span>
                   </div>
                   {showKey && rightOpt && (
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
@@ -387,10 +394,12 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
             <span className="font-semibold text-[#1E3A8A]">
               Key ({q.answer}):{' '}
             </span>
-            <span>{body}</span>
+            <span>
+              <RichMathText text={body} />
+            </span>
             {trap && (
               <span className="block mt-1 text-[#B91C1C] font-medium">
-                Trap: {trap}
+                Trap: <RichMathText text={trap} />
               </span>
             )}
           </div>
@@ -420,8 +429,8 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
             </p>
             <p className="text-sm text-slate-600 mt-4 max-w-2xl leading-relaxed">
               Crisp vector bond-line skeletal diagrams, 24 high-yield reaction cards with Hinglish
-              mechanism flows, 3 consolidated master revision sheets, and 80 JEE Main-calibrated
-              questions across Units 13–20.
+              mechanism flows, 3 consolidated master revision sheets, and 100 JEE Main-calibrated
+              questions across Units 13–20 (including 20 fresh 2024–2026 pattern questions).
             </p>
 
             {/* Single-row spec strip */}
@@ -440,13 +449,13 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
               </div>
               <div>
                 <div className="font-display text-3xl font-semibold text-[#1E3A8A] tabular-nums">
-                  80
+                  100
                 </div>
-                <div className="text-xs text-slate-500 mt-0.5">70 MCQ + 10 Numerical</div>
+                <div className="text-xs text-slate-500 mt-0.5">85 MCQ + 15 Numerical</div>
               </div>
               <div>
                 <div className="font-display text-3xl font-semibold text-[#1E3A8A] tabular-nums">
-                  {scoreSummary.attempted}/80
+                  {scoreSummary.attempted}/100
                 </div>
                 <div className="text-xs text-slate-500 mt-0.5">Your practice progress</div>
               </div>
@@ -570,7 +579,7 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
                     Jump Straight In
                   </div>
                   <div className="text-xs text-slate-600 mt-0.5">
-                    Open the 24 bond-line cards or start the 80-question drill.
+                    Open the 24 bond-line cards or start the 100-question drill.
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
@@ -586,7 +595,7 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
                     onClick={() => onNavigateSection('bank')}
                     className="px-3 py-1.5 text-xs font-medium text-white bg-[#1E3A8A] rounded hover:bg-[#1e3070] cursor-pointer"
                   >
-                    Start 80-Q Bank
+                    Start 100-Q Bank
                   </button>
                 </div>
               </div>
@@ -595,7 +604,7 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
             <div className="no-print mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
               <p className="text-xs text-slate-500">
                 Includes vector bond-line diagrams, Hinglish mechanism flows, NTA Trap alerts, 3
-                master sheets, and all 80 worked solutions.
+                master sheets, and all 100 worked solutions.
               </p>
               <button
                 type="button"
@@ -703,10 +712,10 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
                 <tbody className="divide-y divide-slate-200">
                   {REAGENT_MASTER_SHEET.map((row) => (
                     <tr key={row.reagent} className="bg-white align-top">
-                      <td className="py-2 px-3 font-semibold text-[#1E3A8A]">{row.reagent}</td>
-                      <td className="py-2 px-3 text-slate-600">{row.family}</td>
-                      <td className="py-2 px-3 text-slate-900">{row.product}</td>
-                      <td className="py-2 px-3 text-red-900 bg-red-50/35">{row.trap}</td>
+                      <td className="py-2 px-3 font-semibold text-[#1E3A8A]"><RichMathText text={row.reagent} /></td>
+                      <td className="py-2 px-3 text-slate-600"><RichMathText text={row.family} /></td>
+                      <td className="py-2 px-3 text-slate-900"><RichMathText text={row.product} /></td>
+                      <td className="py-2 px-3 text-red-900 bg-red-50/35"><RichMathText text={row.trap} /></td>
                     </tr>
                   ))}
                 </tbody>
@@ -835,10 +844,10 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
                 2022–2026 Exam Standard · Zero Product Leaks in Question Diagrams
               </div>
               <h2 className="font-display text-2xl font-semibold text-slate-900 mt-0.5">
-                Organic Chemistry Practice Bank (80 Questions)
+                Organic Chemistry Practice Bank (100 Questions)
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
-                Section A-1, A-2, A-3: +4 / −1 MCQ · Section B (Q71–Q80): +4 / 0 Exact Integer
+                Section A-1, A-2, A-3: +4 / −1 MCQ (85 Qs) · Section B: +4 / 0 Exact Integer (15 Qs)
               </p>
             </div>
 
@@ -846,7 +855,7 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
               <div className="border border-slate-200 bg-slate-50 rounded px-3 py-1.5 font-mono-num text-slate-800">
                 Score:{' '}
                 <strong className="text-[#1E3A8A]">{scoreSummary.marks}</strong> ·{' '}
-                {scoreSummary.correct}C / {scoreSummary.wrong}W ({scoreSummary.attempted}/80)
+                {scoreSummary.correct}C / {scoreSummary.wrong}W ({scoreSummary.attempted}/100)
               </div>
               {mode === 'practice' && (
                 <button
@@ -905,7 +914,7 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
         <section className="paper-sheet rounded-lg p-6 md:p-9 space-y-7">
           <div className="border-b border-slate-200 pb-3">
             <div className="text-[11px] font-medium text-[#1E3A8A]">
-              Complete Diagnostic Reference · Q1–Q80
+              Complete Diagnostic Reference · Q1–Q100
             </div>
             <h2 className="font-display text-2xl font-semibold text-slate-900 mt-0.5">
               Answer Key & Trap-Diagnostic Worked Solutions
@@ -915,7 +924,7 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
           {/* Compact Answer Grid */}
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2.5">
-              Compact Answer Grid (Q1–Q70 MCQ · Q71–Q80 Exact Integer)
+              Compact Answer Grid (85 MCQ · 15 Exact Integer)
             </h3>
             <div className="grid grid-cols-5 sm:grid-cols-10 border-t border-l border-slate-200 text-xs font-mono-num">
               {ORGANIC_QUESTIONS.map((q) => (
@@ -950,10 +959,12 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
                       <div className="text-[10px] text-slate-400 mt-0.5">{q.section}</div>
                     </div>
                     <div className="space-y-1">
-                      <p className="text-slate-800">{body}</p>
+                      <p className="text-slate-800">
+                        <RichMathText text={body} />
+                      </p>
                       {trap && (
                         <p className="text-[#B91C1C]">
-                          <strong>Trap:</strong> {trap}
+                          <strong>Trap:</strong> <RichMathText text={trap} />
                         </p>
                       )}
                     </div>

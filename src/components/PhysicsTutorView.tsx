@@ -10,8 +10,15 @@ import {
   XCircle,
 } from 'lucide-react';
 import { PhysicsTutorChapter, PhysicsQCategory, TutorOptionKey } from '../types/tutor';
-import { PHYSICS_TUTOR_CHAPTERS, PHYSICS_TUTOR_META, numericMatches } from '../data/tutor';
+import {
+  ALL_DEEP_THEORY,
+  PHYSICS_TUTOR_CHAPTERS,
+  PHYSICS_TUTOR_META,
+  numericMatches,
+} from '../data/tutor';
 import { FormulaCardBox } from './FormulaBlock';
+import { RichMathText } from './RichMathText';
+import { DeepTheorySection } from './DeepTheorySection';
 import { TutorDiagram } from './TutorDiagrams';
 
 const OPT_KEYS: TutorOptionKey[] = ['A', 'B', 'C', 'D'];
@@ -34,11 +41,11 @@ interface PhysicsTutorViewProps {
 }
 
 const FILTER_TABS: { id: 'all' | PhysicsQCategory; label: string }[] = [
-  { id: 'all', label: 'All 15' },
-  { id: 'direct', label: 'Direct 1–5' },
-  { id: 'multi', label: 'Multi 6–10' },
-  { id: 'statement', label: 'Statement 11–13' },
-  { id: 'numerical', label: 'Numerical 14–15' },
+  { id: 'all', label: 'All 25' },
+  { id: 'direct', label: 'Direct 1–8' },
+  { id: 'multi', label: 'Multi 9–15' },
+  { id: 'statement', label: 'Statement & Match 16–20' },
+  { id: 'numerical', label: 'Numerical 21–25' },
 ];
 
 export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
@@ -67,6 +74,7 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
       ? []
       : PHYSICS_TUTOR_CHAPTERS.filter((c) => c.id === activeSection);
 
+  const totalQs = PHYSICS_TUTOR_CHAPTERS.reduce((a, ch) => a + ch.questions.length, 0);
   const totalAttempted = PHYSICS_TUTOR_CHAPTERS.reduce((acc, ch) => {
     return (
       acc +
@@ -80,7 +88,7 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Compact Chapter Jump Strip (inside workspace, below utility toolbar) */}
+      {/* Compact Chapter Jump Strip */}
       <div className="no-print bg-white border border-slate-200 rounded-lg px-3 py-2.5 flex items-center gap-1.5 overflow-x-auto">
         <button
           type="button"
@@ -93,26 +101,23 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
         >
           Overview
         </button>
-        {PHYSICS_TUTOR_CHAPTERS.map((ch) => {
-          const isActive = activeSection === ch.id;
-          return (
-            <button
-              key={ch.id}
-              type="button"
-              onClick={() => {
-                setFilterCat('all');
-                onNavigateSection(ch.id);
-              }}
-              className={`px-2.5 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                isActive
-                  ? 'bg-[#1E3A8A] text-white'
-                  : 'text-slate-700 hover:bg-slate-100'
-              }`}
-            >
-              {ch.index}. {ch.shortTitle}
-            </button>
-          );
-        })}
+        {PHYSICS_TUTOR_CHAPTERS.map((ch) => (
+          <button
+            key={ch.id}
+            type="button"
+            onClick={() => {
+              setFilterCat('all');
+              onNavigateSection(ch.id);
+            }}
+            className={`px-2.5 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+              activeSection === ch.id
+                ? 'bg-[#1E3A8A] text-white'
+                : 'text-slate-700 hover:bg-slate-100'
+            }`}
+          >
+            {ch.index}. {ch.shortTitle}
+          </button>
+        ))}
       </div>
 
       {/* OVERVIEW / COVER SHEET */}
@@ -134,26 +139,20 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
             {/* Spec strip */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 border-y border-slate-200 py-5 my-8">
               <div>
-                <div className="font-display text-3xl font-semibold text-[#1E3A8A] tabular-nums">
-                  8
-                </div>
+                <div className="font-display text-3xl font-semibold text-[#1E3A8A] tabular-nums">8</div>
                 <div className="text-xs text-slate-500 mt-0.5">High-ROI Physics units</div>
               </div>
               <div>
-                <div className="font-display text-3xl font-semibold text-[#1E3A8A] tabular-nums">
-                  120
-                </div>
-                <div className="text-xs text-slate-500 mt-0.5">Calibrated Qs (15/unit)</div>
+                <div className="font-display text-3xl font-semibold text-[#1E3A8A] tabular-nums">{totalQs}</div>
+                <div className="text-xs text-slate-500 mt-0.5">Calibrated Qs (25/unit)</div>
+              </div>
+              <div>
+                <div className="font-display text-3xl font-semibold text-[#1E3A8A] tabular-nums">28</div>
+                <div className="text-xs text-slate-500 mt-0.5">Vector diagrams &amp; graphs</div>
               </div>
               <div>
                 <div className="font-display text-3xl font-semibold text-[#1E3A8A] tabular-nums">
-                  28
-                </div>
-                <div className="text-xs text-slate-500 mt-0.5">Vector diagrams & graphs</div>
-              </div>
-              <div>
-                <div className="font-display text-3xl font-semibold text-[#1E3A8A] tabular-nums">
-                  {totalAttempted}/120
+                  {totalAttempted}/{totalQs}
                 </div>
                 <div className="text-xs text-slate-500 mt-0.5">Your practice progress</div>
               </div>
@@ -192,11 +191,11 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
                           </span>
                         </div>
                         <p className="text-xs text-slate-500 mt-0.5 pl-7">
-                          {ch.weightage} · {ch.concepts.length} concept builders · 15 questions
+                          {ch.weightage} · {ch.concepts.length} concept builders + full theory · {ch.questions.length} Qs
                         </p>
                       </div>
                       <div className="flex items-center gap-4 text-xs whitespace-nowrap shrink-0">
-                        <span className="text-slate-500 tabular-nums">{done}/15 done</span>
+                        <span className="text-slate-500 tabular-nums">{done}/{ch.questions.length} done</span>
                         <span className="font-medium text-[#1E3A8A]">Open unit →</span>
                       </div>
                     </button>
@@ -208,14 +207,11 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
             {/* 4-Step Tutor Workflow */}
             <div className="mb-8">
               <h2 className="text-sm font-semibold text-slate-900 mb-3">
-                Zero-to-JEE Main Study Workflow
+                JEE Main 2027 Study Workflow
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                 {PHYSICS_TUTOR_META.workflow.map((w) => (
-                  <div
-                    key={w.step}
-                    className="border border-slate-200 rounded-md p-4 bg-slate-50/60"
-                  >
+                  <div key={w.step} className="border border-slate-200 rounded-md p-4 bg-slate-50/60">
                     <div className="font-mono-num text-xs font-semibold text-[#1E3A8A] mb-1">
                       Step {w.step}
                     </div>
@@ -226,25 +222,17 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
               </div>
             </div>
 
-            {/* Calibration & Excluded Topics */}
+            {/* Blueprint & Excluded */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="border border-blue-200 bg-blue-50/50 rounded-md p-5">
                 <h3 className="text-xs font-semibold text-[#1E3A8A] mb-2">
-                  Per-Unit Question Blueprint (15 Qs)
+                  Exact 2025/2026 NTA Blueprint (25 Qs / Unit)
                 </h3>
                 <ul className="space-y-1.5 text-xs text-slate-700 leading-relaxed">
-                  <li>
-                    <span className="font-semibold text-slate-900">Q1–Q5 (5):</span> Direct formula &amp; graph-reading MCQs (+4/−1)
-                  </li>
-                  <li>
-                    <span className="font-semibold text-slate-900">Q6–Q10 (5):</span> Multi-concept, ratio, circuit &amp; logic-gate MCQs (+4/−1)
-                  </li>
-                  <li>
-                    <span className="font-semibold text-slate-900">Q11–Q13 (3):</span> Statement I/II &amp; Assertion–Reason MCQs (+4/−1)
-                  </li>
-                  <li>
-                    <span className="font-semibold text-slate-900">Q14–Q15 (2):</span> Section-B Exact Numerical Value (+4/0)
-                  </li>
+                  <li><span className="font-semibold text-slate-900">Q1–Q8 (8):</span> Direct formula, units &amp; graph MCQs (+4/−1)</li>
+                  <li><span className="font-semibold text-slate-900">Q9–Q15 (7):</span> Multi-concept, ratio, circuit &amp; logic-gate MCQs (+4/−1)</li>
+                  <li><span className="font-semibold text-slate-900">Q16–Q20 (5):</span> Statement I/II, Assertion–Reason &amp; Match Column (+4/−1)</li>
+                  <li><span className="font-semibold text-slate-900">Q21–Q25 (5):</span> Mandatory Section-B Numerical Value (+4/0)</li>
                 </ul>
               </div>
               <div className="border border-red-200 bg-red-50/60 rounded-md p-5">
@@ -261,7 +249,7 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
 
             <div className="no-print mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
               <p className="text-xs text-slate-500">
-                All formulas use clear stacked fractions and Unicode symbols — zero raw LaTeX.
+                Textbook KaTeX serif equations and real subscripts — zero ugly underscores or monospace formula walls.
               </p>
               <button
                 type="button"
@@ -270,7 +258,7 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
                 className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-medium text-white bg-[#1E3A8A] rounded-md hover:bg-[#1e3070] disabled:opacity-60 transition-colors cursor-pointer"
               >
                 <Download className="w-4 h-4" />
-                {isGeneratingPdf ? 'Generating PDF…' : 'Download Physics 8-Unit PDF'}
+                {isGeneratingPdf ? 'Generating PDF…' : 'Download Physics 200-Q PDF'}
               </button>
             </div>
           </div>
@@ -316,10 +304,11 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
         });
 
         const revealSolutions = mode === 'study' || showSolutionsInPractice;
+        const deepTheory = ALL_DEEP_THEORY[chapter.id];
 
         return (
           <div key={chapter.id} className="space-y-6">
-            {/* Chapter Header + Concept Builder Sheet */}
+            {/* Part 1: Concept Builders + Complete Deep Theory */}
             <article className="paper-sheet rounded-lg overflow-hidden page-break-after">
               <div className="h-1 bg-[#1E3A8A]" />
               <div className="p-6 md:p-10 space-y-6">
@@ -348,14 +337,12 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
                         key={c.id}
                         className="border border-slate-200 rounded-lg p-5 md:p-6 bg-white space-y-4 break-inside-avoid"
                       >
-                        <div className="flex items-baseline justify-between gap-3 border-b border-slate-100 pb-2.5">
-                          <h4 className="font-semibold text-slate-900 text-[15.5px]">
-                            <span className="font-mono-num text-[#1E3A8A] mr-2">
-                              {chapter.index}.{idx + 1}
-                            </span>
-                            {c.title}
-                          </h4>
-                        </div>
+                        <h4 className="font-semibold text-slate-900 text-[15.5px] border-b border-slate-100 pb-2.5">
+                          <span className="font-mono-num text-[#1E3A8A] mr-2">
+                            {chapter.index}.{idx + 1}
+                          </span>
+                          <RichMathText text={c.title} />
+                        </h4>
 
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
                           <div className={c.diagramId ? 'lg:col-span-7 space-y-3.5' : 'lg:col-span-12 space-y-3.5'}>
@@ -364,7 +351,7 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
                                 Step 1 · Basic Meaning &amp; Intuition
                               </div>
                               <p className="text-[13.5px] text-slate-700 leading-relaxed">
-                                {c.step1Intuition}
+                                <RichMathText text={c.step1Intuition} />
                               </p>
                             </div>
 
@@ -374,6 +361,7 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
                               </div>
                               <FormulaCardBox
                                 formula={c.step2Formula}
+                                latexLines={c.latexLines}
                                 fraction={c.fraction}
                                 unitLabel={c.step2Unit}
                               />
@@ -384,7 +372,7 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
                                 Step 3 · How JEE Main Twists It
                               </div>
                               <p className="text-[13px] text-slate-700 leading-relaxed">
-                                {c.step3Twist}
+                                <RichMathText text={c.step3Twist} />
                               </p>
                             </div>
                           </div>
@@ -394,51 +382,52 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
                               <TutorDiagram id={c.diagramId} />
                               {c.diagramCaption && (
                                 <p className="text-[11px] text-slate-500 mt-2 text-center leading-snug">
-                                  {c.diagramCaption}
+                                  <RichMathText text={c.diagramCaption} />
                                 </p>
                               )}
                             </div>
                           )}
                         </div>
 
-                        {/* Crimson NTA Trap Alert */}
                         <div className="bg-[#FEF2F2] border border-red-200 rounded-md px-4 py-2.5 flex items-start gap-2.5">
                           <AlertTriangle className="w-4 h-4 text-[#B91C1C] shrink-0 mt-0.5" />
                           <p className="text-[12.5px] text-red-950 leading-relaxed">
                             <span className="font-semibold text-[#B91C1C]">NTA Trap Alert: </span>
-                            {c.ntaTrap}
+                            <RichMathText text={c.ntaTrap} />
                           </p>
                         </div>
                       </section>
                     ))}
                   </div>
                 </div>
+
+                {/* Deep-Dive Theory Reference */}
+                {deepTheory && <DeepTheorySection theory={deepTheory} />}
               </div>
             </article>
 
-            {/* Practice Questions Sheet */}
+            {/* Part 2: 25 Practice Questions Sheet */}
             <article className="paper-sheet rounded-lg overflow-hidden page-break-after">
               <div className="h-1 bg-slate-800" />
               <div className="p-6 md:p-10 space-y-5">
                 <header className="border-b border-slate-200 pb-4 flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                      Part 2 · Unit {chapter.index} Practice Bank
+                      Part 2 · Unit {chapter.index} Full Shift Paper
                     </p>
                     <h3 className="font-display text-2xl font-semibold text-slate-900 mt-0.5">
-                      {chapter.shortTitle}: 15 Calibrated Questions
+                      {chapter.shortTitle}: {chapter.questions.length} Calibrated Questions
                     </h3>
                   </div>
 
-                  {/* Live Score Bar */}
                   <div className="no-print flex flex-wrap items-center gap-3 text-xs tabular-nums">
                     <div className="bg-slate-50 border border-slate-200 rounded-md px-3 py-1.5">
                       <span className="text-slate-500">Attempted </span>
-                      <span className="font-semibold text-slate-900">{attemptedCount}/15</span>
+                      <span className="font-semibold text-slate-900">{attemptedCount}/{chapter.questions.length}</span>
                     </div>
                     <div className="bg-blue-50 border border-blue-200 rounded-md px-3 py-1.5">
                       <span className="text-slate-600">Score </span>
-                      <span className="font-semibold text-[#1E3A8A]">{score}/60</span>
+                      <span className="font-semibold text-[#1E3A8A]">{score}/{chapter.questions.length * 4}</span>
                     </div>
                     {attemptedCount > 0 && (
                       <div className="text-slate-600">
@@ -457,7 +446,6 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
                   </div>
                 </header>
 
-                {/* Filter tabs */}
                 {activeSection !== 'all' && (
                   <div className="no-print flex flex-wrap items-center justify-between gap-3">
                     <div className="flex flex-wrap gap-1.5">
@@ -482,18 +470,13 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
                         onClick={onToggleShowSolutions}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer"
                       >
-                        {showSolutionsInPractice ? (
-                          <EyeOff className="w-3.5 h-3.5" />
-                        ) : (
-                          <Eye className="w-3.5 h-3.5" />
-                        )}
+                        {showSolutionsInPractice ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                         {showSolutionsInPractice ? 'Hide Solutions' : 'Check Answers'}
                       </button>
                     )}
                   </div>
                 )}
 
-                {/* Questions list */}
                 <div className="space-y-5">
                   {filteredQuestions.map((q) => {
                     const key = `${chapter.id}-${q.number}`;
@@ -502,9 +485,7 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
                     const numVal = integerAnswers[key] ?? '';
                     const isFlagged = Boolean(flaggedQuestions[key]);
                     const isAnswered = isNum ? numVal.trim().length > 0 : Boolean(picked);
-                    const isCorrect = isNum
-                      ? numericMatches(numVal, q.answer)
-                      : picked === q.answer;
+                    const isCorrect = isNum ? numericMatches(numVal, q.answer) : picked === q.answer;
                     const showFeedback = revealSolutions && isAnswered;
 
                     return (
@@ -514,14 +495,10 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2.5 text-xs">
-                            <span className="font-mono-num font-bold text-[#1E3A8A]">
-                              Q{q.number}.
-                            </span>
+                            <span className="font-mono-num font-bold text-[#1E3A8A]">Q{q.number}.</span>
                             <span className="font-medium text-slate-500">{q.typeTag}</span>
                             <span className="text-slate-400">·</span>
-                            <span className="text-slate-500">
-                              {isNum ? '+4 / 0' : '+4 / −1'}
-                            </span>
+                            <span className="text-slate-500">{isNum ? '+4 / 0' : '+4 / −1'}</span>
                           </div>
                           <button
                             type="button"
@@ -538,7 +515,7 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
                         </div>
 
                         <p className="text-[14px] text-slate-900 leading-relaxed whitespace-pre-line">
-                          {q.stem}
+                          <RichMathText text={q.stem} />
                         </p>
 
                         {q.matchLeft && q.matchRight && (
@@ -547,7 +524,7 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
                               <div className="font-semibold text-slate-600 mb-1">List I</div>
                               {q.matchLeft.map((item) => (
                                 <div key={item} className="text-slate-800">
-                                  {item}
+                                  <RichMathText text={item} />
                                 </div>
                               ))}
                             </div>
@@ -555,7 +532,7 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
                               <div className="font-semibold text-slate-600 mb-1">List II</div>
                               {q.matchRight.map((item) => (
                                 <div key={item} className="text-slate-800">
-                                  {item}
+                                  <RichMathText text={item} />
                                 </div>
                               ))}
                             </div>
@@ -573,13 +550,10 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
                             {OPT_KEYS.map((opt) => {
                               const selected = picked === opt;
                               const isKey = opt === q.answer;
-                              let cls =
-                                'border-slate-200 bg-white text-slate-800 hover:bg-slate-50';
+                              let cls = 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50';
                               if (showFeedback) {
-                                if (isKey)
-                                  cls = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-medium';
-                                else if (selected)
-                                  cls = 'border-red-400 bg-red-50 text-red-950';
+                                if (isKey) cls = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-medium';
+                                else if (selected) cls = 'border-red-400 bg-red-50 text-red-950';
                               } else if (selected) {
                                 cls = 'border-[#1E3A8A] bg-blue-50 text-[#1E3A8A] font-medium';
                               }
@@ -591,16 +565,16 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
                                   className={`text-left px-3.5 py-2.5 text-[13px] rounded-md border transition-colors flex items-start gap-2.5 cursor-pointer ${cls}`}
                                 >
                                   <span className="font-mono-num font-bold shrink-0">({opt})</span>
-                                  <span className="leading-snug">{q.options![opt]}</span>
+                                  <span className="leading-snug">
+                                    <RichMathText text={q.options![opt]} />
+                                  </span>
                                 </button>
                               );
                             })}
                           </div>
                         ) : (
                           <div className="flex flex-wrap items-center gap-3 pt-1">
-                            <label className="text-xs font-medium text-slate-600">
-                              Numerical Answer:
-                            </label>
+                            <label className="text-xs font-medium text-slate-600">Numerical Answer:</label>
                             <input
                               type="text"
                               inputMode="decimal"
@@ -615,11 +589,7 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
                                   isCorrect ? 'text-emerald-700' : 'text-red-700'
                                 }`}
                               >
-                                {isCorrect ? (
-                                  <CheckCircle2 className="w-4 h-4" />
-                                ) : (
-                                  <XCircle className="w-4 h-4" />
-                                )}
+                                {isCorrect ? <CheckCircle2 className="w-4 h-4" /> : <XCircle className="w-4 h-4" />}
                                 {isCorrect ? 'Correct' : `Key: ${q.answer}`}
                               </span>
                             )}
@@ -632,7 +602,7 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
               </div>
             </article>
 
-            {/* Answer Key & Worked Solutions Sheet */}
+            {/* Part 3: Answer Key & Worked Solutions */}
             {revealSolutions && (
               <article className="paper-sheet rounded-lg overflow-hidden page-break-after">
                 <div className="h-1 bg-emerald-700" />
@@ -642,49 +612,41 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
                       Part 3 · Unit {chapter.index} Answer Key &amp; Step-by-Step Solutions
                     </p>
                     <h3 className="font-display text-2xl font-semibold text-slate-900 mt-0.5">
-                      {chapter.shortTitle}: Worked Solutions
+                      {chapter.shortTitle}: Worked Solutions ({chapter.questions.length} Qs)
                     </h3>
                   </header>
 
-                  {/* Compact 5x3 Answer Key Grid */}
-                  <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
+                  <div className="grid grid-cols-5 gap-2">
                     {chapter.questions.map((q) => (
                       <div
                         key={`key-${q.number}`}
-                        className="border border-slate-200 rounded px-3 py-2 text-center bg-slate-50/70"
+                        className="border border-slate-200 rounded px-2.5 py-2 text-center bg-slate-50/70"
                       >
-                        <span className="text-[11px] text-slate-500 mr-1.5 font-mono-num">
-                          Q{q.number}:
-                        </span>
-                        <span className="text-xs font-bold text-[#1E3A8A] font-mono-num">
-                          {q.answer}
-                        </span>
+                        <span className="text-[11px] text-slate-500 mr-1 font-mono-num">Q{q.number}:</span>
+                        <span className="text-xs font-bold text-[#1E3A8A] font-mono-num">{q.answer}</span>
                       </div>
                     ))}
                   </div>
 
-                  {/* 3-Line Worked Solutions */}
                   <div className="divide-y divide-slate-200">
                     {chapter.questions.map((q) => (
                       <div key={`sol-${q.number}`} className="py-4 space-y-1.5 break-inside-avoid">
                         <div className="flex items-center gap-2.5 text-xs">
-                          <span className="font-mono-num font-bold text-[#1E3A8A]">
-                            Q{q.number}.
-                          </span>
-                          <span className="font-semibold text-emerald-800">
-                            Answer: {q.answer}
-                          </span>
+                          <span className="font-mono-num font-bold text-[#1E3A8A]">Q{q.number}.</span>
+                          <span className="font-semibold text-emerald-800">Answer: {q.answer}</span>
                           <span className="text-slate-400">·</span>
                           <span className="text-slate-500">{q.typeTag}</span>
                         </div>
                         <ol className="space-y-1 pl-5 list-decimal text-[13px] text-slate-700 leading-relaxed">
                           {q.solutionSteps.map((step, idx) => (
-                            <li key={idx}>{step}</li>
+                            <li key={idx}>
+                              <RichMathText text={step} />
+                            </li>
                           ))}
                         </ol>
                         <div className="pt-1 text-[12px] text-[#B91C1C]">
                           <span className="font-semibold">Trap: </span>
-                          {q.trap}
+                          <RichMathText text={q.trap} />
                         </div>
                       </div>
                     ))}

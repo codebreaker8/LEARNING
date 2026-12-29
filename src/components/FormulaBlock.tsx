@@ -1,57 +1,88 @@
 import React from 'react';
 import { StackedFraction } from '../types/tutor';
+import { KatexEquation, RichMathText, formulaLineToLatex } from './RichMathText';
 
 /**
- * Unmistakable visual stacked fraction (numerator over horizontal bar over denominator).
- * Zero raw LaTeX — pure accessible HTML/CSS math typography.
+ * Clean textbook stacked fraction rendered via KaTeX math serif (with graceful HTML fallback).
  */
 export const FractionDisplay: React.FC<{ fraction: StackedFraction; compact?: boolean }> = ({
   fraction,
   compact = false,
-}) => (
-  <div
-    className={`inline-flex items-center gap-2 font-mono-num text-[#1E3A8A] font-semibold flex-wrap ${
-      compact ? 'text-xs' : 'text-[13px]'
-    }`}
-  >
-    {fraction.prefix && <span className="whitespace-nowrap">{fraction.prefix}</span>}
-    <span className="inline-flex flex-col items-center align-middle leading-tight px-1">
-      <span className="px-2 pb-0.5 border-b-[1.5px] border-[#1E3A8A] text-center">
-        {fraction.num}
-      </span>
-      <span className="px-2 pt-0.5 text-center">{fraction.den}</span>
-    </span>
-    {fraction.suffix && <span className="whitespace-nowrap">{fraction.suffix}</span>}
-  </div>
-);
+}) => {
+  const pre = fraction.prefix ? `${formulaLineToLatex(fraction.prefix)}\\;` : '';
+  const num = formulaLineToLatex(fraction.num);
+  const den = formulaLineToLatex(fraction.den);
+  const suf = fraction.suffix ? `\\;${formulaLineToLatex(fraction.suffix)}` : '';
+  const latex = `${pre}\\dfrac{${num}}{${den}}${suf}`;
+
+  return (
+    <div
+      className={`text-[#0F172A] overflow-x-auto py-0.5 ${
+        compact ? 'text-[14px]' : 'text-[16.5px]'
+      }`}
+    >
+      <KatexEquation latex={latex} display={false} />
+    </div>
+  );
+};
 
 /**
- * Clean spacious formula display box highlighting stacked fraction when provided.
+ * Publication-grade Formula Card Box:
+ * - Zero monospace coding fonts
+ * - Zero raw ASCII underscores or carets
+ * - Every pipe-separated equation split onto its own clean KaTeX display row
  */
 export const FormulaCardBox: React.FC<{
   formula: string;
   fraction?: StackedFraction;
+  latexLines?: string[];
   unitLabel?: string;
-}> = ({ formula, fraction, unitLabel }) => (
-  <div className="bg-blue-50/60 border border-blue-200 rounded-md px-4 py-3 space-y-2">
-    {fraction ? (
-      <div className="overflow-x-auto">
-        <FractionDisplay fraction={fraction} />
-      </div>
-    ) : (
-      <div className="font-mono-num text-[13px] font-semibold text-[#1E3A8A] leading-relaxed">
-        {formula}
-      </div>
-    )}
-    {fraction && (
-      <div className="text-[11px] text-slate-600 font-mono-num leading-snug">
-        Linear form: {formula}
-      </div>
-    )}
-    {unitLabel && (
-      <div className="text-[11px] font-medium text-slate-600 border-t border-blue-100 pt-1.5">
-        {unitLabel}
-      </div>
-    )}
-  </div>
-);
+}> = ({ formula, fraction, latexLines, unitLabel }) => {
+  // Split pipe-joined multi-formulas so EVERY equation breathes on its own dedicated line
+  const equationLines = React.useMemo(() => {
+    if (latexLines && latexLines.length > 0) return latexLines;
+    return formula
+      .split(/\s*\|\s*|\s*;\s*(?=[A-Za-zΔΛΦθλ])/)
+      .map((part) => part.trim())
+      .filter(Boolean)
+      .map(formulaLineToLatex);
+  }, [formula, latexLines]);
+
+  return (
+    <div className="bg-[#F8FAFC] border border-slate-200/90 rounded-md px-5 py-4 space-y-2.5">
+      {fraction ? (
+        <div className="flex flex-col gap-2">
+          <div className="overflow-x-auto text-slate-900">
+            <FractionDisplay fraction={fraction} />
+          </div>
+          {latexLines && latexLines.length > 0 && (
+            <div className="space-y-1.5 border-t border-slate-200/80 pt-2">
+              {latexLines.map((ln, idx) => (
+                <div key={idx} className="overflow-x-auto text-[14.5px] text-slate-800">
+                  <KatexEquation latex={ln} display={false} />
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="space-y-2">
+          {equationLines.map((ln, idx) => (
+            <div
+              key={idx}
+              className="overflow-x-auto text-[15.5px] text-[#0F172A] leading-relaxed"
+            >
+              <KatexEquation latex={ln} display={false} />
+            </div>
+          ))}
+        </div>
+      )}
+
+      {unitLabel && (
+        <div className="text-[12.5px] text-slate-600 border-t border-slate-200/80 pt-2.5 leading-relaxed">
+          <RichMathText text={unitLabel} />
+        </div>
+      )}
+    </div>
+  );
+};

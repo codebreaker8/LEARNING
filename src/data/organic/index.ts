@@ -8,12 +8,14 @@ export {
 import { QUESTIONS_A1 } from './questionsA1';
 import { QUESTIONS_A2 } from './questionsA2';
 import { QUESTIONS_A3_B } from './questionsA3B';
+import { QUESTIONS_EXTRA_20 } from './questionsExtra20';
 import { OrganicMCQ } from '../../types/organic';
 
 export const ORGANIC_QUESTIONS: OrganicMCQ[] = [
   ...QUESTIONS_A1,
   ...QUESTIONS_A2,
   ...QUESTIONS_A3_B,
+  ...QUESTIONS_EXTRA_20,
 ];
 
-export { QUESTIONS_A1, QUESTIONS_A2, QUESTIONS_A3_B };
+export { QUESTIONS_A1, QUESTIONS_A2, QUESTIONS_A3_B, QUESTIONS_EXTRA_20 };

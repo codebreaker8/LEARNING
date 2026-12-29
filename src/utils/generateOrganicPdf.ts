@@ -178,7 +178,7 @@ export async function generateOrganicPdf(
     doc.setFontSize(6.8);
     setColor(doc, LIGHT_MUTED);
     doc.text(
-      'JEE Main Organic Chemistry · Visual Bond-Line Reaction Atlas & 80-Q Bank (Units 13–20)',
+      `JEE Main Organic Chemistry · Visual Bond-Line Reaction Atlas & ${ORGANIC_QUESTIONS.length}-Q Bank (Units 13–20)`,
       MARGIN_X,
       FOOTER_Y
     );
@@ -186,7 +186,7 @@ export async function generateOrganicPdf(
   }
 
   onProgress?.('Downloading Organic Chemistry PDF…');
-  doc.save('JEE_Main_Organic_Chemistry_Atlas_80Q.pdf');
+  doc.save(`JEE_Main_Organic_Chemistry_Atlas_${ORGANIC_QUESTIONS.length}Q.pdf`);
 }
 
 /* ===================== PAGE 1: COVER, TREND TABLE, 7-SESSION PLAN ===================== */
@@ -205,16 +205,18 @@ function renderCoverPage(doc: jsPDF) {
   doc.text('JEE Main Organic Chemistry', MARGIN_X, 31);
   doc.setFontSize(17.5);
   setColor(doc, MUTED);
-  doc.text('Visual Bond-Line Reaction Atlas & 80-Question Practice Bank', MARGIN_X, 40);
+  doc.text(`Visual Bond-Line Reaction Atlas & ${ORGANIC_QUESTIONS.length}-Question Practice Bank`, MARGIN_X, 40);
 
   // Spec Strip
   setDraw(doc, RULE);
   doc.setLineWidth(0.35);
   doc.line(MARGIN_X, 46, PAGE_W - MARGIN_X, 46);
+  const numCount = ORGANIC_QUESTIONS.filter((q) => q.section === 'B').length;
+  const mcqCount = ORGANIC_QUESTIONS.length - numCount;
   const specs = [
     { val: '24', label: 'Bond-Line Atlas Cards' },
     { val: '3', label: 'Master Revision Sheets' },
-    { val: '80', label: '70 MCQ + 10 Numerical' },
+    { val: String(ORGANIC_QUESTIONS.length), label: `${mcqCount} MCQ + ${numCount} Numerical` },
     { val: 'Units 13–20', label: 'Latest NTA Syllabus' },
   ];
   const sw = CONTENT_W / 4;
@@ -801,8 +803,14 @@ function renderSheetC(doc: jsPDF) {
   });
 }
 
-/* ===================== SECTION 4: 80-QUESTION PRACTICE BANK ===================== */
-function sectionBannerTitle(sec: OrganicMCQ['section']): string {
+/* ===================== SECTION 4: 100-QUESTION PRACTICE BANK ===================== */
+function sectionBannerTitle(sec: OrganicMCQ['section'], qNum?: number): string {
+  if (qNum && qNum >= 81 && qNum <= 95) {
+    return 'Bonus 2024–2026 Pattern Set (Q81–Q95): High-Yield Trap MCQs';
+  }
+  if (qNum && qNum >= 96) {
+    return 'Bonus Section B (Q96–Q100): Numerical Value Integer Questions (+4 / 0)';
+  }
   if (sec === 'A-1') return 'Section A-1 (Q1–Q25): Mechanism, Acidity/Basicity Orders & Named Reactions';
   if (sec === 'A-2') return 'Section A-2 (Q26–Q55): Multi-Step Visual Conversions & Match-the-Column';
   if (sec === 'A-3') return 'Section A-3 (Q56–Q70): Statement I/II, Assertion–Reason & Lab Test Traps';
@@ -813,19 +821,20 @@ function renderPracticeBank(doc: jsPDF, imgCache: RasterMap) {
   doc.addPage();
   drawHeader(
     doc,
-    'Section 4 · JEE Main-Calibrated Practice Bank (80 Questions)',
+    `Section 4 · JEE Main-Calibrated Practice Bank (${ORGANIC_QUESTIONS.length} Questions)`,
     'No Product Leaks in Question Diagrams'
   );
 
   let y = 16;
-  let lastSection: OrganicMCQ['section'] | null = null;
+  let lastBanner = '';
 
   ORGANIC_QUESTIONS.forEach((q) => {
-    const isSectionStart = q.section !== lastSection;
+    const banner = sectionBannerTitle(q.section, q.number);
+    const isSectionStart = banner !== lastBanner;
     if (isSectionStart) {
       if (y > PAGE_H - 58) {
         doc.addPage();
-        drawHeader(doc, 'Section 4 · Practice Bank (80 Questions)', `Section ${q.section}`);
+        drawHeader(doc, `Section 4 · Practice Bank (${ORGANIC_QUESTIONS.length} Questions)`, `Section ${q.section}`);
         y = 16;
       }
       setFill(doc, NAVY_SOFT);
@@ -835,9 +844,9 @@ function renderPracticeBank(doc: jsPDF, imgCache: RasterMap) {
       doc.setFont('DVSans', 'bold');
       doc.setFontSize(7.9);
       setColor(doc, NAVY);
-      doc.text(sectionBannerTitle(q.section), MARGIN_X + 3.5, y + 5.4);
+      doc.text(banner, MARGIN_X + 3.5, y + 5.4);
       y += 11;
-      lastSection = q.section;
+      lastBanner = banner;
     }
 
     // Measure question card height carefully
@@ -886,7 +895,7 @@ function renderPracticeBank(doc: jsPDF, imgCache: RasterMap) {
 
     if (y + cardH > PAGE_H - 15) {
       doc.addPage();
-      drawHeader(doc, 'Section 4 · Practice Bank (80 Questions)', `Section ${q.section}`);
+      drawHeader(doc, `Section 4 · Practice Bank (${ORGANIC_QUESTIONS.length} Questions)`, `Section ${q.section}`);
       y = 16;
     }
 
@@ -1010,19 +1019,22 @@ function renderPracticeBank(doc: jsPDF, imgCache: RasterMap) {
 /* ===================== SECTION 5: ANSWER KEY & TRAP-DIAGNOSTIC SOLUTIONS ===================== */
 function renderAnswerKeyAndSolutions(doc: jsPDF) {
   doc.addPage();
+  const numCount = ORGANIC_QUESTIONS.filter((q) => q.section === 'B').length;
+  const mcqCount = ORGANIC_QUESTIONS.length - numCount;
   drawHeader(
     doc,
     'Section 5 · Answer Key & Trap-Diagnostic Worked Solutions',
-    'Q1–Q70 MCQ · Q71–Q80 Numerical'
+    `${mcqCount} MCQ · ${numCount} Numerical`
   );
 
   doc.setFont('DVSerif', 'bold');
   doc.setFontSize(14);
   setColor(doc, INK);
-  doc.text('Compact Answer Key (Q1–Q80)', MARGIN_X, 19);
+  doc.text(`Compact Answer Key (Q1–Q${ORGANIC_QUESTIONS.length})`, MARGIN_X, 19);
 
-  // 10 columns x 8 rows
+  // 10 columns x dynamic rows (10 rows for 100 Qs)
   const cols = 10;
+  const totalRows = Math.ceil(ORGANIC_QUESTIONS.length / cols);
   const cw = CONTENT_W / cols;
   const ch = 7.4;
   const gridY = 23;
@@ -1048,7 +1060,7 @@ function renderAnswerKeyAndSolutions(doc: jsPDF) {
     doc.text(q.answer, x + cw - 2.2, y + 4.8, { align: 'right' });
   });
 
-  let y = gridY + 8 * ch + 9;
+  let y = gridY + totalRows * ch + 9;
   doc.setFont('DVSerif', 'bold');
   doc.setFontSize(13);
   setColor(doc, INK);
@@ -1065,7 +1077,7 @@ function renderAnswerKeyAndSolutions(doc: jsPDF) {
 
     if (y + blockH > PAGE_H - 15) {
       doc.addPage();
-      drawHeader(doc, 'Section 5 · Worked Solutions (Continued)', 'Q1–Q80');
+      drawHeader(doc, 'Section 5 · Worked Solutions (Continued)', `Q1–Q${ORGANIC_QUESTIONS.length}`);
       y = 16;
     }
 

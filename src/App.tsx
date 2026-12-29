@@ -24,15 +24,15 @@ const ORGANIC_NAV: { id: OrganicSection; label: string }[] = [
   { id: 'overview', label: 'Overview' },
   { id: 'atlas', label: 'Atlas' },
   { id: 'sheets', label: 'Sheets' },
-  { id: 'bank', label: '80-Q Bank' },
+  { id: 'bank', label: '100-Q Bank' },
   { id: 'solutions', label: 'Solutions' },
 ];
 
 const SUBJECT_TABS: { id: Subject; label: string; brand: string; viewAllLabel: string }[] = [
-  { id: 'physics', label: 'Physics (120Q)', brand: 'JEE Physics Handbook', viewAllLabel: 'View All 8 Units' },
-  { id: 'organic', label: 'Organic (80Q)', brand: 'JEE Organic Atlas', viewAllLabel: 'View All Sections' },
-  { id: 'phys_chem', label: 'Physical Chem (45Q)', brand: 'JEE Physical Chem', viewAllLabel: 'View All 3 Units' },
-  { id: 'maths', label: 'Maths (60Q)', brand: 'JEE Maths Handbook', viewAllLabel: 'View All 4 Units' },
+  { id: 'physics', label: 'Physics (200Q)', brand: 'JEE Physics Handbook', viewAllLabel: 'View All 8 Units' },
+  { id: 'organic', label: 'Organic (100Q)', brand: 'JEE Organic Atlas', viewAllLabel: 'View All Sections' },
+  { id: 'phys_chem', label: 'Physical Chem (75Q)', brand: 'JEE Physical Chem', viewAllLabel: 'View All 3 Units' },
+  { id: 'maths', label: 'Maths (100Q)', brand: 'JEE Maths Handbook', viewAllLabel: 'View All 4 Units' },
 ];
 
 const ORG_OPT_KEYS: OrganicOptionKey[] = ['A', 'B', 'C', 'D'];
@@ -821,10 +821,10 @@ export default function App() {
       <footer className="no-print border-t border-slate-200 bg-white mt-12">
         <div className="max-w-[960px] mx-auto px-5 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
           <span>
-            {subject === 'physics' && 'JEE Main Physics · 8-Unit Handbook & 120-Q Bank'}
-            {subject === 'organic' && 'JEE Main Organic Chemistry · Bond-Line Reaction Atlas & 80-Q Bank (Units 13–20)'}
-            {subject === 'phys_chem' && 'JEE Main Physical Chemistry · 3-Unit Handbook & 45-Q Bank'}
-            {subject === 'maths' && 'JEE Main Mathematics · 4-Unit Handbook & 60-Q Bank'}
+            {subject === 'physics' && 'JEE Main 2027 Physics · Complete Theory & 200-Q Bank'}
+            {subject === 'organic' && 'JEE Main 2027 Organic Chemistry · Bond-Line Atlas & 100-Q Bank'}
+            {subject === 'phys_chem' && 'JEE Main 2027 Physical Chemistry · Complete Theory & 75-Q Bank'}
+            {subject === 'maths' && 'JEE Main 2027 Mathematics · Complete Theory & 100-Q Bank'}
           </span>
           <div className="flex items-center gap-4">
             <button

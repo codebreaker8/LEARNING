@@ -216,3 +216,147 @@ export function drawStackedFractionPdf(
 
   return 9.2;
 }
+
+interface PdfTextRun {
+  text: string;
+  script: 'normal' | 'sub' | 'sup';
+}
+
+/**
+ * Parses raw strings like "P_total = P°_A × x_A + x^2" into true typographic runs
+ * stripping raw underscores (_) and carets (^) completely.
+ */
+export function parsePdfRichRuns(input: string): PdfTextRun[] {
+  const runs: PdfTextRun[] = [];
+  const re =
+    /([A-Za-z0-9ΔΛΦΘΩΣαβγδεζηλμνπρστφωθκ°′\]₁₂₃₄₅₆₇₈₉₀ₚₙₐₘᵢⱼₖₛᵣ])_(?:\{([^}]+)\}|\(((?:[^()]|\([^()]*\))+)\)|([A-Za-z0-9αβγδεθλμνπρστφω°+−-]+(?:_[A-Za-z0-9αβγδεθλμνπρστφω°+−-]+)*))|([A-Za-z0-9)\]}°′αβγδελμωθσΔΛΦ])?\^(?:\{([^}]+)\}|\(((?:[^()]|\([^()]*\))+)\)|([A-Za-z0-9+\-−]+))/g;
+
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(input)) !== null) {
+    if (m.index > last) {
+      runs.push({ text: input.slice(last, m.index), script: 'normal' });
+    }
+    if (m[1] !== undefined) {
+      runs.push({ text: m[1], script: 'normal' });
+      const rawSub = m[2] ?? m[3] ?? m[4] ?? '';
+      runs.push({ text: rawSub.replace(/_/g, ', '), script: 'sub' });
+    } else {
+      if (m[5]) runs.push({ text: m[5], script: 'normal' });
+      const rawSup = m[6] ?? m[7] ?? m[8] ?? '';
+      runs.push({ text: rawSup.replace(/_/g, ''), script: 'sup' });
+    }
+    last = re.lastIndex;
+  }
+  if (last < input.length) {
+    runs.push({ text: input.slice(last), script: 'normal' });
+  }
+  return runs;
+}
+
+/** Strips raw _ and ^ for line-wrapping width estimation */
+export function cleanPdfPlainText(input: string): string {
+  return parsePdfRichRuns(input)
+    .map((r) => r.text)
+    .join('');
+}
+
+/**
+ * Renders a single line of text with genuine scaled, vertically offset subscripts and superscripts.
+ */
+export function drawRichLinePdf(
+  doc: jsPDF,
+  text: string,
+  x: number,
+  y: number,
+  fontSize: number,
+  fontName: 'DVSans' | 'DVSerif' = 'DVSans',
+  fontStyle: 'normal' | 'bold' = 'normal'
+): number {
+  const runs = parsePdfRichRuns(text);
+  let curX = x;
+  const subSize = fontSize * 0.68;
+  const subOffset = fontSize * 0.14; // mm-ish scaled downwards
+  const supOffset = -fontSize * 0.16;
+
+  for (const r of runs) {
+    if (!r.text) continue;
+    doc.setFont(fontName, fontStyle);
+    if (r.script === 'normal') {
+      doc.setFontSize(fontSize);
+      doc.text(r.text, curX, y);
+      curX += doc.getTextWidth(r.text);
+    } else if (r.script === 'sub') {
+      doc.setFontSize(subSize);
+      doc.text(r.text, curX, y + subOffset);
+      curX += doc.getTextWidth(r.text);
+    } else {
+      doc.setFontSize(subSize);
+      doc.text(r.text, curX, y + supOffset);
+      curX += doc.getTextWidth(r.text);
+    }
+  }
+  doc.setFontSize(fontSize);
+  return curX - x;
+}
+
+/**
+ * Word-wraps text containing sub/superscripts cleanly and returns wrapped raw lines.
+ */
+export function splitRichTextPdf(
+  doc: jsPDF,
+  text: string,
+  maxW: number,
+  fontSize: number,
+  fontName: 'DVSans' | 'DVSerif' = 'DVSans',
+  fontStyle: 'normal' | 'bold' = 'normal'
+): string[] {
+  doc.setFont(fontName, fontStyle);
+  doc.setFontSize(fontSize);
+  const words = text.split(' ');
+  const lines: string[] = [];
+  let cur = '';
+  for (const w of words) {
+    const candidate = cur ? `${cur} ${w}` : w;
+    if (doc.getTextWidth(cleanPdfPlainText(candidate)) <= maxW || !cur) {
+      cur = candidate;
+    } else {
+      lines.push(cur);
+      cur = w;
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+/**
+ * Renders multi-line rich text with true sub/superscripts. Returns consumed height in mm.
+ */
+export function drawRichParagraphPdf(
+  doc: jsPDF,
+  text: string,
+  x: number,
+  y: number,
+  maxW: number,
+  fontSize: number,
+  lineH: number,
+  fontName: 'DVSans' | 'DVSerif' = 'DVSans',
+  fontStyle: 'normal' | 'bold' = 'normal'
+): number {
+  const lines = splitRichTextPdf(doc, text, maxW, fontSize, fontName, fontStyle);
+  lines.forEach((ln, i) => {
+    drawRichLinePdf(doc, ln, x, y + i * lineH, fontSize, fontName, fontStyle);
+  });
+  return lines.length * lineH;
+}
+
+/**
+ * Splits pipe-separated formulas into separate clean textbook rows for PDF rendering.
+ */
+export function splitFormulaEquations(raw: string): string[] {
+  return raw
+    .split(/\s+\|\s+|\s*;\s*(?=[A-Za-zΔΛΦθλ])/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+}
+

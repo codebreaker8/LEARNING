@@ -10,8 +10,10 @@ import {
   XCircle,
 } from 'lucide-react';
 import { TutorOptionKey, TutorSubjectChapter } from '../types/tutor';
-import { numericMatches } from '../data/tutor';
+import { ALL_DEEP_THEORY, numericMatches } from '../data/tutor';
 import { FormulaCardBox } from './FormulaBlock';
+import { RichMathText } from './RichMathText';
+import { DeepTheorySection } from './DeepTheorySection';
 import { TutorDiagram } from './TutorDiagrams';
 
 const OPT_KEYS: TutorOptionKey[] = ['A', 'B', 'C', 'D'];
@@ -67,7 +69,7 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
 }) => {
   const [filterType, setFilterType] = useState<'all' | 'mcq' | 'numerical'>('all');
 
-  const totalQs = chapters.length * 15;
+  const totalQs = chapters.reduce((a, ch) => a + ch.questions.length, 0);
   const totalDiagrams = chapters.reduce((acc, ch) => {
     const f = ch.formulas.filter((x) => Boolean(x.diagramId)).length;
     const q = ch.questions.filter((x) => Boolean(x.diagramId)).length;
@@ -112,7 +114,6 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
               {meta.subtitle}
             </p>
 
-            {/* Spec strip */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 border-y border-slate-200 py-5 my-8">
               <div>
                 <div className="font-display text-3xl font-semibold text-[#1E3A8A] tabular-nums">
@@ -124,7 +125,7 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                 <div className="font-display text-3xl font-semibold text-[#1E3A8A] tabular-nums">
                   {totalQs}
                 </div>
-                <div className="text-xs text-slate-500 mt-0.5">Practice questions</div>
+                <div className="text-xs text-slate-500 mt-0.5">Practice Qs (25/unit)</div>
               </div>
               <div>
                 <div className="font-display text-3xl font-semibold text-[#1E3A8A] tabular-nums">
@@ -140,11 +141,8 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
               </div>
             </div>
 
-            {/* Chapter directory */}
             <div className="mb-9">
-              <h2 className="text-sm font-semibold text-slate-900 mb-3">
-                Chapter Directory
-              </h2>
+              <h2 className="text-sm font-semibold text-slate-900 mb-3">Chapter Directory</h2>
               <div className="divide-y divide-slate-200 border border-slate-200 rounded-md overflow-hidden">
                 {chapters.map((ch) => {
                   const done = ch.questions.filter((q) => {
@@ -173,11 +171,13 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                           </span>
                         </div>
                         <p className="text-xs text-slate-500 mt-0.5 pl-6">
-                          {ch.weightage} · {ch.focusLine}
+                          {ch.weightage} · Complete theory + {ch.questions.length} Qs
                         </p>
                       </div>
                       <div className="flex items-center gap-4 text-xs whitespace-nowrap shrink-0">
-                        <span className="text-slate-500 tabular-nums">{done}/15 done</span>
+                        <span className="text-slate-500 tabular-nums">
+                          {done}/{ch.questions.length} done
+                        </span>
                         <span className="font-medium text-[#1E3A8A]">Open chapter →</span>
                       </div>
                     </button>
@@ -186,17 +186,13 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
               </div>
             </div>
 
-            {/* Workflow */}
             <div className="mb-8">
               <h2 className="text-sm font-semibold text-slate-900 mb-3">
-                Step-by-Step Study Workflow
+                JEE Main 2027 Study Workflow
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                 {meta.workflow.map((w) => (
-                  <div
-                    key={w.step}
-                    className="border border-slate-200 rounded-md p-4 bg-slate-50/60"
-                  >
+                  <div key={w.step} className="border border-slate-200 rounded-md p-4 bg-slate-50/60">
                     <div className="font-mono-num text-xs font-semibold text-[#1E3A8A] mb-1">
                       Step {w.step}
                     </div>
@@ -207,11 +203,10 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
               </div>
             </div>
 
-            {/* Focus & Excluded */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="border border-blue-200 bg-blue-50/50 rounded-md p-5">
                 <h3 className="text-xs font-semibold text-[#1E3A8A] mb-2">
-                  Question Structure (15 per Unit)
+                  Exact 2025/2026 NTA Blueprint (25 Qs / Unit)
                 </h3>
                 <p className="text-xs text-slate-700 leading-relaxed">{meta.focusNote}</p>
               </div>
@@ -229,7 +224,7 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
 
             <div className="no-print mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
               <p className="text-xs text-slate-500">
-                Every worked example shows zero skipped arithmetic steps with stacked fractions.
+                Textbook KaTeX equations, real subscripts, and zero skipped arithmetic steps.
               </p>
               <button
                 type="button"
@@ -238,7 +233,9 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                 className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-medium text-white bg-[#1E3A8A] rounded-md hover:bg-[#1e3070] disabled:opacity-60 transition-colors cursor-pointer"
               >
                 <Download className="w-4 h-4" />
-                {isGeneratingPdf ? 'Generating PDF…' : `Download ${meta.id === 'maths' ? 'Maths' : 'Physical Chem'} PDF`}
+                {isGeneratingPdf
+                  ? 'Generating PDF…'
+                  : `Download ${meta.id === 'maths' ? 'Maths 100-Q' : 'Physical Chem 75-Q'} PDF`}
               </button>
             </div>
           </div>
@@ -286,10 +283,11 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
         });
 
         const revealSolutions = mode === 'study' || showSolutionsInPractice;
+        const deepTheory = ALL_DEEP_THEORY[chapter.id];
 
         return (
           <div key={chapter.id} className="space-y-6">
-            {/* Formula Builder + Solved Examples Sheet */}
+            {/* Formula Builder + Solved Examples + Complete Deep Theory */}
             <article className="paper-sheet rounded-lg overflow-hidden page-break-after">
               <div className="h-1 bg-[#1E3A8A]" />
               <div className="p-6 md:p-10 space-y-6">
@@ -300,7 +298,9 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                   <h2 className="font-display text-2xl md:text-3xl font-semibold text-slate-900 tracking-tight">
                     {chapter.title}
                   </h2>
-                  <p className="text-xs text-slate-500 mt-1.5">{chapter.focusLine}</p>
+                  <p className="text-xs text-slate-500 mt-1.5">
+                    <RichMathText text={chapter.focusLine} />
+                  </p>
                 </header>
 
                 <div className="space-y-5">
@@ -313,7 +313,7 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                         <span className="font-mono-num text-[#1E3A8A] mr-2">
                           {chapter.index}.{idx + 1}
                         </span>
-                        {f.title}
+                        <RichMathText text={f.title} />
                       </h3>
 
                       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -323,12 +323,13 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                               Kya hai &amp; Kab lagana hai?
                             </div>
                             <p className="text-[13.5px] text-slate-700 leading-relaxed">
-                              {f.intuition}
+                              <RichMathText text={f.intuition} />
                             </p>
                           </div>
 
                           <FormulaCardBox
                             formula={f.formula}
+                            latexLines={f.latexLines}
                             fraction={f.fraction}
                             unitLabel={f.unitOrNote}
                           />
@@ -339,68 +340,70 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                             <TutorDiagram id={f.diagramId} />
                             {f.diagramCaption && (
                               <p className="text-[11px] text-slate-500 mt-2 text-center leading-snug">
-                                {f.diagramCaption}
+                                <RichMathText text={f.diagramCaption} />
                               </p>
                             )}
                           </div>
                         )}
                       </div>
 
-                      {/* Step-by-Step Solved Example */}
                       <div className="bg-slate-50 border border-slate-200 rounded-md p-4 space-y-2">
                         <div className="text-[11px] font-semibold text-emerald-800 uppercase tracking-wide">
                           Step-by-Step Solved Example
                         </div>
-                        <p className="text-[13px] font-medium text-slate-900 leading-relaxed">
-                          {f.solvedExample.question}
+                        <p className="text-[13.5px] font-medium text-slate-900 leading-relaxed">
+                          <RichMathText text={f.solvedExample.question} />
                         </p>
-                        <ol className="space-y-1 pl-5 list-decimal text-[12.5px] text-slate-700 leading-relaxed font-mono-num">
+                        <ol className="space-y-1 pl-5 list-decimal text-[13px] text-slate-700 leading-relaxed">
                           {f.solvedExample.steps.map((s, sIdx) => (
-                            <li key={sIdx}>{s}</li>
+                            <li key={sIdx}>
+                              <RichMathText text={s} />
+                            </li>
                           ))}
                         </ol>
                         <div className="text-xs font-semibold text-emerald-800 pt-1">
-                          Final Answer: {f.solvedExample.finalAnswer}
+                          Final Answer: <RichMathText text={f.solvedExample.finalAnswer} />
                         </div>
                       </div>
 
-                      {/* Crimson NTA Trap Alert */}
                       <div className="bg-[#FEF2F2] border border-red-200 rounded-md px-4 py-2.5 flex items-start gap-2.5">
                         <AlertTriangle className="w-4 h-4 text-[#B91C1C] shrink-0 mt-0.5" />
                         <p className="text-[12.5px] text-red-950 leading-relaxed">
                           <span className="font-semibold text-[#B91C1C]">NTA Trap Alert: </span>
-                          {f.ntaTrap}
+                          <RichMathText text={f.ntaTrap} />
                         </p>
                       </div>
                     </section>
                   ))}
                 </div>
+
+                {/* Deep-Dive Theory Reference */}
+                {deepTheory && <DeepTheorySection theory={deepTheory} />}
               </div>
             </article>
 
-            {/* 15 Practice Questions Sheet */}
+            {/* 25 Practice Questions Sheet */}
             <article className="paper-sheet rounded-lg overflow-hidden page-break-after">
               <div className="h-1 bg-slate-800" />
               <div className="p-6 md:p-10 space-y-5">
                 <header className="border-b border-slate-200 pb-4 flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                      Part 2 · Unit {chapter.index} Practice Bank
+                      Part 2 · Unit {chapter.index} Full Shift Paper
                     </p>
                     <h3 className="font-display text-2xl font-semibold text-slate-900 mt-0.5">
-                      {chapter.shortTitle}: 15 Calibrated Questions
+                      {chapter.shortTitle}: {chapter.questions.length} Calibrated Questions
                     </h3>
                   </div>
 
-                  {/* Live Score Bar */}
                   <div className="no-print flex flex-wrap items-center gap-3 text-xs tabular-nums">
                     <div className="bg-slate-50 border border-slate-200 rounded-md px-3 py-1.5">
                       <span className="text-slate-500">Attempted </span>
-                      <span className="font-semibold text-slate-900">{attemptedCount}/15</span>
+                      <span className="font-semibold text-slate-900">{attemptedCount}/{chapter.questions.length}</span>
                     </div>
                     <div className="bg-blue-50 border border-blue-200 rounded-md px-3 py-1.5">
                       <span className="text-slate-600">Score </span>
-                      <span className="font-semibold text-[#1E3A8A]">{score}/60</span>
+                      <span className="font-semibold text-[#1E3A8A]">{score}/{chapter.questions.length * 4}</span>
                     </div>
                     {attemptedCount > 0 && (
                       <div className="text-slate-600">
@@ -419,14 +422,13 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                   </div>
                 </header>
 
-                {/* Filter tabs */}
                 {activeSection !== 'all' && (
                   <div className="no-print flex flex-wrap items-center justify-between gap-3">
                     <div className="flex flex-wrap gap-1.5">
                       {[
-                        { id: 'all' as const, label: 'All 15' },
-                        { id: 'mcq' as const, label: 'MCQs 1–10' },
-                        { id: 'numerical' as const, label: 'Numerical 11–15' },
+                        { id: 'all' as const, label: `All ${chapter.questions.length}` },
+                        { id: 'mcq' as const, label: 'MCQs 1–20' },
+                        { id: 'numerical' as const, label: 'Numerical 21–25' },
                       ].map((tab) => (
                         <button
                           key={tab.id}
@@ -448,11 +450,7 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                         onClick={onToggleShowSolutions}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer"
                       >
-                        {showSolutionsInPractice ? (
-                          <EyeOff className="w-3.5 h-3.5" />
-                        ) : (
-                          <Eye className="w-3.5 h-3.5" />
-                        )}
+                        {showSolutionsInPractice ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                         {showSolutionsInPractice ? 'Hide Solutions' : 'Check Answers'}
                       </button>
                     )}
@@ -466,9 +464,7 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                     const numVal = integerAnswers[key] ?? '';
                     const isFlagged = Boolean(flaggedQuestions[key]);
                     const isAnswered = q.isNumerical ? numVal.trim().length > 0 : Boolean(picked);
-                    const isCorrect = q.isNumerical
-                      ? numericMatches(numVal, q.answer)
-                      : picked === q.answer;
+                    const isCorrect = q.isNumerical ? numericMatches(numVal, q.answer) : picked === q.answer;
                     const showFeedback = revealSolutions && isAnswered;
 
                     return (
@@ -478,14 +474,10 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2.5 text-xs">
-                            <span className="font-mono-num font-bold text-[#1E3A8A]">
-                              Q{q.number}.
-                            </span>
+                            <span className="font-mono-num font-bold text-[#1E3A8A]">Q{q.number}.</span>
                             <span className="font-medium text-slate-500">{q.typeTag}</span>
                             <span className="text-slate-400">·</span>
-                            <span className="text-slate-500">
-                              {q.isNumerical ? '+4 / 0' : '+4 / −1'}
-                            </span>
+                            <span className="text-slate-500">{q.isNumerical ? '+4 / 0' : '+4 / −1'}</span>
                           </div>
                           <button
                             type="button"
@@ -502,7 +494,7 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                         </div>
 
                         <p className="text-[14px] text-slate-900 leading-relaxed whitespace-pre-line">
-                          {q.stem}
+                          <RichMathText text={q.stem} />
                         </p>
 
                         {q.matchLeft && q.matchRight && (
@@ -511,7 +503,7 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                               <div className="font-semibold text-slate-600 mb-1">List I</div>
                               {q.matchLeft.map((item) => (
                                 <div key={item} className="text-slate-800">
-                                  {item}
+                                  <RichMathText text={item} />
                                 </div>
                               ))}
                             </div>
@@ -519,7 +511,7 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                               <div className="font-semibold text-slate-600 mb-1">List II</div>
                               {q.matchRight.map((item) => (
                                 <div key={item} className="text-slate-800">
-                                  {item}
+                                  <RichMathText text={item} />
                                 </div>
                               ))}
                             </div>
@@ -537,13 +529,10 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                             {OPT_KEYS.map((opt) => {
                               const selected = picked === opt;
                               const isKey = opt === q.answer;
-                              let cls =
-                                'border-slate-200 bg-white text-slate-800 hover:bg-slate-50';
+                              let cls = 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50';
                               if (showFeedback) {
-                                if (isKey)
-                                  cls = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-medium';
-                                else if (selected)
-                                  cls = 'border-red-400 bg-red-50 text-red-950';
+                                if (isKey) cls = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-medium';
+                                else if (selected) cls = 'border-red-400 bg-red-50 text-red-950';
                               } else if (selected) {
                                 cls = 'border-[#1E3A8A] bg-blue-50 text-[#1E3A8A] font-medium';
                               }
@@ -555,16 +544,16 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                                   className={`text-left px-3.5 py-2.5 text-[13px] rounded-md border transition-colors flex items-start gap-2.5 cursor-pointer ${cls}`}
                                 >
                                   <span className="font-mono-num font-bold shrink-0">({opt})</span>
-                                  <span className="leading-snug">{q.options![opt]}</span>
+                                  <span className="leading-snug">
+                                    <RichMathText text={q.options![opt]} />
+                                  </span>
                                 </button>
                               );
                             })}
                           </div>
                         ) : (
                           <div className="flex flex-wrap items-center gap-3 pt-1">
-                            <label className="text-xs font-medium text-slate-600">
-                              Numerical Answer:
-                            </label>
+                            <label className="text-xs font-medium text-slate-600">Numerical Answer:</label>
                             <input
                               type="text"
                               inputMode="decimal"
@@ -579,11 +568,7 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                                   isCorrect ? 'text-emerald-700' : 'text-red-700'
                                 }`}
                               >
-                                {isCorrect ? (
-                                  <CheckCircle2 className="w-4 h-4" />
-                                ) : (
-                                  <XCircle className="w-4 h-4" />
-                                )}
+                                {isCorrect ? <CheckCircle2 className="w-4 h-4" /> : <XCircle className="w-4 h-4" />}
                                 {isCorrect ? 'Correct' : `Key: ${q.answer}`}
                               </span>
                             )}
@@ -596,32 +581,28 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
               </div>
             </article>
 
-            {/* Answer Key & Worked Solutions */}
+            {/* Answer Key & Full Worked Solutions */}
             {revealSolutions && (
               <article className="paper-sheet rounded-lg overflow-hidden page-break-after">
                 <div className="h-1 bg-emerald-700" />
                 <div className="p-6 md:p-10 space-y-6">
                   <header className="border-b border-slate-200 pb-4">
                     <p className="text-xs font-semibold text-emerald-700 uppercase tracking-wider">
-                      Part 3 · Unit {chapter.index} Answer Key &amp; Full Solutions
+                      Part 3 · Unit {chapter.index} Answer Key &amp; Full Worked Solutions
                     </p>
                     <h3 className="font-display text-2xl font-semibold text-slate-900 mt-0.5">
-                      {chapter.shortTitle}: Worked Solutions
+                      {chapter.shortTitle}: Worked Solutions ({chapter.questions.length} Qs)
                     </h3>
                   </header>
 
-                  <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
+                  <div className="grid grid-cols-5 gap-2">
                     {chapter.questions.map((q) => (
                       <div
                         key={`key-${q.number}`}
-                        className="border border-slate-200 rounded px-3 py-2 text-center bg-slate-50/70"
+                        className="border border-slate-200 rounded px-2.5 py-2 text-center bg-slate-50/70"
                       >
-                        <span className="text-[11px] text-slate-500 mr-1.5 font-mono-num">
-                          Q{q.number}:
-                        </span>
-                        <span className="text-xs font-bold text-[#1E3A8A] font-mono-num">
-                          {q.answer}
-                        </span>
+                        <span className="text-[11px] text-slate-500 mr-1 font-mono-num">Q{q.number}:</span>
+                        <span className="text-xs font-bold text-[#1E3A8A] font-mono-num">{q.answer}</span>
                       </div>
                     ))}
                   </div>
@@ -630,23 +611,21 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                     {chapter.questions.map((q) => (
                       <div key={`sol-${q.number}`} className="py-4 space-y-1.5 break-inside-avoid">
                         <div className="flex items-center gap-2.5 text-xs">
-                          <span className="font-mono-num font-bold text-[#1E3A8A]">
-                            Q{q.number}.
-                          </span>
-                          <span className="font-semibold text-emerald-800">
-                            Answer: {q.answer}
-                          </span>
+                          <span className="font-mono-num font-bold text-[#1E3A8A]">Q{q.number}.</span>
+                          <span className="font-semibold text-emerald-800">Answer: {q.answer}</span>
                           <span className="text-slate-400">·</span>
                           <span className="text-slate-500">{q.typeTag}</span>
                         </div>
-                        <ol className="space-y-1 pl-5 list-decimal text-[13px] text-slate-700 leading-relaxed font-mono-num">
+                        <ol className="space-y-1 pl-5 list-decimal text-[13px] text-slate-700 leading-relaxed">
                           {q.solutionSteps.map((step, idx) => (
-                            <li key={idx}>{step}</li>
+                            <li key={idx}>
+                              <RichMathText text={step} />
+                            </li>
                           ))}
                         </ol>
                         <div className="pt-1 text-[12px] text-[#B91C1C]">
                           <span className="font-semibold">Trap: </span>
-                          {q.trap}
+                          <RichMathText text={q.trap} />
                         </div>
                       </div>
                     ))}

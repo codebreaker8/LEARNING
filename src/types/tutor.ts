@@ -59,11 +59,33 @@ export interface StackedFraction {
   suffix?: string;
 }
 
+export interface DeepDiveCaseRow {
+  condition: string;
+  formulaOrResult: string;
+  examNote: string;
+}
+
+export interface DeepDiveGraphRow {
+  plot: string; // e.g. "ln k vs 1/T"
+  shape: string; // e.g. "Straight line (-ve slope)"
+  slopeOrIntercept: string; // e.g. "Slope = −E_a/R, Intercept = ln A"
+}
+
+export interface ChapterTheoryDeepDive {
+  chapterId: string;
+  coreSummary: string;
+  cases: DeepDiveCaseRow[];
+  graphs: DeepDiveGraphRow[];
+  shortcuts: string[];
+  exceptions: string[];
+}
+
 export interface PhysicsConceptCard {
   id: string;
   title: string;
   step1Intuition: string; // Step 1: Basic Meaning & Intuition (simple Hinglish + English)
-  step2Formula: string; // Clean Unicode bracketed formula e.g. "F = (k × |q₁| × |q₂|) ÷ r²"
+  step2Formula: string; // Clean Unicode/rich-math formula
+  latexLines?: string[]; // Optional explicit KaTeX equations (one per line)
   fraction?: StackedFraction; // Optional visually stacked numerator/denominator
   step2Unit: string; // Unit check e.g. "Unit: N = kg·m·s⁻²"
   step3Twist: string; // Step 3: How JEE Main Twists It
@@ -75,15 +97,15 @@ export interface PhysicsConceptCard {
 export type PhysicsQCategory = 'direct' | 'multi' | 'statement' | 'numerical';
 
 export interface PhysicsTutorQuestion {
-  number: number; // 1..15 per chapter
+  number: number; // 1..25 per chapter
   category: PhysicsQCategory;
   typeTag: string; // e.g. "Direct Formula", "Logic Gate", "Statement I/II", "Numerical"
-  stem: string; // Zero raw LaTeX, clean Unicode
+  stem: string;
   matchLeft?: string[];
   matchRight?: string[];
   diagramId?: TutorDiagramId; // Strictly NO leaked answer inside diagram
-  options?: Record<TutorOptionKey, string>; // Present for Q1–Q13
-  answer: string; // 'A'|'B'|'C'|'D' for Q1–Q13; exact integer/number string for Q14–Q15
+  options?: Record<TutorOptionKey, string>; // Present for Q1–Q20
+  answer: string; // 'A'|'B'|'C'|'D' for Q1–Q20; exact integer/number string for Q21–Q25
   solutionSteps: [string, string, string]; // 3-line step-by-step substitution & unit check
   trap: string; // Explicit "Trap:" warning
 }
@@ -96,7 +118,7 @@ export interface PhysicsTutorChapter {
   weightage: string;
   excludedTopics: string[];
   concepts: PhysicsConceptCard[];
-  questions: PhysicsTutorQuestion[]; // Exactly 15: 5 direct, 5 multi, 3 statement, 2 numerical
+  questions: PhysicsTutorQuestion[]; // 25: 8 direct, 7 multi, 5 statement, 5 numerical
 }
 
 /* ==================== PHYSICAL CHEMISTRY & MATHEMATICS ==================== */
@@ -106,7 +128,8 @@ export interface TutorFormulaCard {
   id: string;
   title: string;
   intuition: string; // "Kya hai & Kab lagana hai?" (friendly Hinglish)
-  formula: string; // Clean Unicode bracketed equation
+  formula: string;
+  latexLines?: string[]; // Optional explicit KaTeX equations (one per line)
   fraction?: StackedFraction; // Optional visual stacked fraction
   unitOrNote?: string;
   solvedExample: {
@@ -120,15 +143,15 @@ export interface TutorFormulaCard {
 }
 
 export interface TutorSubjectQuestion {
-  number: number; // 1..15 per chapter
-  isNumerical: boolean; // Q1–Q10 false (MCQ), Q11–Q15 true (Section-B numerical)
+  number: number; // 1..25 per chapter
+  isNumerical: boolean; // Q1–Q20 false (MCQ), Q21–Q25 true (Section-B numerical)
   typeTag: string; // e.g. "Single Correct", "Statement I/II", "Match Column", "Numerical"
   stem: string;
   matchLeft?: string[];
   matchRight?: string[];
   diagramId?: TutorDiagramId;
-  options?: Record<TutorOptionKey, string>; // Q1–Q10
-  answer: string; // 'A'|'B'|'C'|'D' for Q1–Q10; exact number string for Q11–Q15
+  options?: Record<TutorOptionKey, string>; // Q1–Q20
+  answer: string; // 'A'|'B'|'C'|'D' for Q1–Q20; exact number string for Q21–Q25
   solutionSteps: string[]; // Full arithmetic step-by-step lines
   trap: string; // Explicit "Trap:" warning
 }
@@ -142,5 +165,5 @@ export interface TutorSubjectChapter {
   weightage: string;
   focusLine: string;
   formulas: TutorFormulaCard[];
-  questions: TutorSubjectQuestion[]; // Exactly 15: 10 MCQ + 5 Section-B Numerical
+  questions: TutorSubjectQuestion[]; // 25: 20 MCQ + 5 Section-B Numerical
 }

@@ -1,27 +1,80 @@
 import {
+  ChapterTheoryDeepDive,
   PhysicsTutorChapter,
+  PhysicsTutorQuestion,
   TutorDiagramId,
   TutorSubjectChapter,
+  TutorSubjectQuestion,
 } from '../../types/tutor';
 import { PHYSICS_UNITS_1_TO_4 } from './physicsUnits1to4';
 import { PHYSICS_UNITS_5_TO_8 } from './physicsUnits5to8';
-import { PHYSICAL_CHEM_CHAPTERS } from './physicalChem';
-import { MATHEMATICS_CHAPTERS } from './mathematics';
+import { PHYSICS_EXTRA_1_TO_4 } from './physicsExtra1to4';
+import { PHYSICS_EXTRA_5_TO_8 } from './physicsExtra5to8';
+import { PHYSICAL_CHEM_CHAPTERS as RAW_PHYS_CHEM } from './physicalChem';
+import { PHYS_CHEM_EXTRA_QS } from './physChemExtraQs';
+import { MATHEMATICS_CHAPTERS as RAW_MATHS } from './mathematics';
+import { MATHS_EXTRA_QS } from './mathsExtraQs';
+import { PHYSICS_DEEP_THEORY } from './theoryPhysics';
+import { CHEM_MATHS_DEEP_THEORY } from './theoryChemMaths';
+
+const PHYSICS_CAT_ORDER: Record<PhysicsTutorQuestion['category'], number> = {
+  direct: 1,
+  multi: 2,
+  statement: 3,
+  numerical: 4,
+};
+
+function mergePhysicsChapters(
+  base: PhysicsTutorChapter[],
+  extras: Record<string, PhysicsTutorQuestion[]>
+): PhysicsTutorChapter[] {
+  return base.map((ch) => {
+    const combined = [...ch.questions, ...(extras[ch.id] ?? [])];
+    combined.sort((a, b) => PHYSICS_CAT_ORDER[a.category] - PHYSICS_CAT_ORDER[b.category]);
+    const renumbered = combined.map((q, idx) => ({ ...q, number: idx + 1 }));
+    return { ...ch, questions: renumbered };
+  });
+}
+
+function mergeSubjectChapters(
+  base: TutorSubjectChapter[],
+  extras: Record<string, TutorSubjectQuestion[]>
+): TutorSubjectChapter[] {
+  return base.map((ch) => {
+    const mcqs = [...ch.questions.filter((q) => !q.isNumerical), ...(extras[ch.id] ?? []).filter((q) => !q.isNumerical)];
+    const nums = [...ch.questions.filter((q) => q.isNumerical), ...(extras[ch.id] ?? []).filter((q) => q.isNumerical)];
+    const renumbered = [...mcqs, ...nums].map((q, idx) => ({ ...q, number: idx + 1 }));
+    return { ...ch, questions: renumbered };
+  });
+}
 
 export const PHYSICS_TUTOR_CHAPTERS: PhysicsTutorChapter[] = [
-  ...PHYSICS_UNITS_1_TO_4,
-  ...PHYSICS_UNITS_5_TO_8,
+  ...mergePhysicsChapters(PHYSICS_UNITS_1_TO_4, PHYSICS_EXTRA_1_TO_4),
+  ...mergePhysicsChapters(PHYSICS_UNITS_5_TO_8, PHYSICS_EXTRA_5_TO_8),
 ];
 
-export { PHYSICAL_CHEM_CHAPTERS, MATHEMATICS_CHAPTERS };
+export const PHYSICAL_CHEM_CHAPTERS: TutorSubjectChapter[] = mergeSubjectChapters(
+  RAW_PHYS_CHEM,
+  PHYS_CHEM_EXTRA_QS
+);
+
+export const MATHEMATICS_CHAPTERS: TutorSubjectChapter[] = mergeSubjectChapters(
+  RAW_MATHS,
+  MATHS_EXTRA_QS
+);
+
+export const ALL_DEEP_THEORY: Record<string, ChapterTheoryDeepDive> = {
+  ...PHYSICS_DEEP_THEORY,
+  ...CHEM_MATHS_DEEP_THEORY,
+};
 
 export const PHYSICS_TUTOR_META = {
-  edition: 'NTA JEE Main Rationalized Syllabus · 8 High-ROI Units',
-  title: 'JEE Main Physics: Zero-to-Hero 8-Unit Handbook',
+  edition: 'NTA JEE Main 2027 Textbook Edition · 8 High-ROI Units',
+  title: 'JEE Main Physics: Complete Theory & 200-Q Bank',
   subtitle:
-    'Step-by-step Hinglish + English concept builders, unmistakable stacked fractions, vector instrument/circuit/logic diagrams, and 120 calibrated questions (5 direct + 5 multi-concept + 3 statement/AR + 2 numerical per unit).',
-  pdfFilename: 'JEE_Main_Physics_8Unit_Handbook_120Q.pdf',
-  footerLabel: 'JEE Main Physics · 8-Unit Handbook & 120-Q Bank',
+    'Crisp textbook KaTeX equations, full NCERT + JEE special cases, graph-slope rules, exam shortcuts, vector diagrams, and 200 calibrated questions (exact 25/unit NTA blueprint: 20 MCQs + 5 mandatory Numericals).',
+  pdfFilename: 'JEE_Main_Physics_8Unit_Handbook_200Q.pdf',
+  footerLabel: 'JEE Main Physics · Complete Theory & 200-Q Bank (2022–2026 Pattern)',
   excludedTopics: [
     'Potentiometer (applications & internal resistance)',
     'Carbon Resistor Colour Coding',
@@ -29,54 +82,54 @@ export const PHYSICS_TUTOR_META = {
     'Transistors (CE amplifier & switching)',
   ],
   workflow: [
-    { step: 1, title: 'Intuition First', detail: 'Read Step 1 Hinglish meaning before touching formulas.' },
-    { step: 2, title: 'Stacked Math', detail: 'Verify every numerator, denominator & SI unit in Step 2.' },
-    { step: 3, title: 'NTA Twist & Trap', detail: 'Scan crimson alerts for mm²→m², eV→J & sign traps.' },
-    { step: 4, title: 'Timed 15-Q Set', detail: 'Attempt 13 MCQs (+4/−1) and 2 Numericals (+4/0) per unit.' },
+    { step: 1, title: 'Deep Theory', detail: 'Study KaTeX formulas, special cases, graph slopes & exceptions.' },
+    { step: 2, title: 'NTA Twist & Trap', detail: 'Scan crimson alerts for unit conversions (mm²→m², eV→J) & signs.' },
+    { step: 3, title: 'Shortcuts', detail: 'Memorize rapid ratio rules & dimensionless checks for speed.' },
+    { step: 4, title: '25-Q Shift Drill', detail: 'Solve 20 MCQs (+4/−1) + 5 mandatory Numericals (+4/0) per unit.' },
   ],
 };
 
 export const PHYS_CHEM_META = {
   id: 'phys_chem' as const,
-  edition: 'NTA JEE Main Rationalized Syllabus · Physical Chemistry Core',
-  title: 'JEE Main Physical Chemistry: Step-by-Step Handbook',
+  edition: 'NTA JEE Main 2027 Textbook Edition · Physical Chemistry Core',
+  title: 'JEE Main Physical Chemistry: Complete Theory & 75-Q Bank',
   subtitle:
-    'Friendly zero-skipped-arithmetic concept builders, stacked equations, fully solved examples, and 45 calibrated questions across Liquid Solutions, Electrochemistry, and Chemical Kinetics.',
-  pdfFilename: 'JEE_Main_Physical_Chemistry_Handbook_45Q.pdf',
-  footerLabel: 'JEE Main Physical Chemistry · 3-Unit Handbook & 45-Q Bank',
+    'Textbook KaTeX equations with real subscripts, complete non-ideal/electrochemistry/kinetics case tables, zero-skipped-arithmetic solved examples, and 75 calibrated questions (25 per unit: 20 MCQs + 5 Numericals).',
+  pdfFilename: 'JEE_Main_Physical_Chemistry_Handbook_75Q.pdf',
+  footerLabel: 'JEE Main Physical Chemistry · Complete Theory & 75-Q Bank',
   focusNote:
-    '10 MCQs (Single Correct, Statement I/II & Match-the-Column) + 5 Section-B Numerical Value questions per chapter with complete step-by-step calculations and crimson NTA Trap warnings.',
+    'Exact NTA 25-question blueprint per unit: 20 MCQs (Core calculations, graphs, Assertion–Reason & Match-the-Column) + 5 mandatory Section-B Numerical Value questions with full worked arithmetic and Trap alerts.',
   excludedTopics: [
     'Solid State & Surface Chemistry (deleted by NTA)',
     'States of Matter (deleted as a separate chapter)',
   ],
   workflow: [
-    { step: 1, title: 'Kya & Kab?', detail: 'Identify when to apply each law using the Hinglish trigger.' },
-    { step: 2, title: 'Exact Formula', detail: 'Check R, F, T(K), and unit consistency inside stacked equations.' },
-    { step: 3, title: 'Solved Demo', detail: 'Trace every arithmetic line without skipped intermediate steps.' },
-    { step: 4, title: '15-Q Drill', detail: 'Solve 10 MCQs (+4/−1) and 5 Section-B Numericals (+4/0).' },
+    { step: 1, title: 'Trigger & Formula', detail: 'Read Hinglish cue + clean KaTeX textbook equation per row.' },
+    { step: 2, title: 'Cases & Graphs', detail: 'Master azeotropes, Debye-Hückel & Arrhenius slope tables.' },
+    { step: 3, title: 'Solved Demo', detail: 'Trace every arithmetic step with zero skipped intermediate lines.' },
+    { step: 4, title: '25-Q Shift Drill', detail: 'Attempt 20 MCQs (+4/−1) + 5 mandatory Numericals (+4/0).' },
   ],
 };
 
 export const MATHS_META = {
   id: 'maths' as const,
-  edition: 'NTA JEE Main Rationalized Syllabus · High-ROI Mathematics',
-  title: 'JEE Main Mathematics: Step-by-Step Handbook',
+  edition: 'NTA JEE Main 2027 Textbook Edition · High-ROI Mathematics',
+  title: 'JEE Main Mathematics: Complete Theory & 100-Q Bank',
   subtitle:
-    'Clear visual geometry intuition, step-by-step worked algebra with zero skipped arithmetic, and 60 calibrated questions across Matrices & Determinants, Vector Algebra, 3D Geometry, and Binomial Theorem.',
-  pdfFilename: 'JEE_Main_Mathematics_Handbook_60Q.pdf',
-  footerLabel: 'JEE Main Mathematics · 4-Unit Handbook & 60-Q Bank',
+    'Clean KaTeX textbook algebra, complete Cramer/matrix/vector/3D/binomial special-case tables, rapid elimination shortcuts, worked examples, and 100 calibrated questions (25 per unit: 20 MCQs + 5 Numericals).',
+  pdfFilename: 'JEE_Main_Mathematics_Handbook_100Q.pdf',
+  footerLabel: 'JEE Main Mathematics · Complete Theory & 100-Q Bank',
   focusNote:
-    '10 MCQs (Single Correct, Statement I/II & Match-the-Column) + 5 Section-B Numerical Value questions per chapter with full derivations and explicit Trap alerts.',
+    'Exact NTA 25-question blueprint per unit: 20 MCQs (Core patterns, parameter conditions, Statement I/II & Match-the-Column) + 5 mandatory Section-B Numerical Value questions with complete worked steps and Trap alerts.',
   excludedTopics: [
     'Mathematical Reasoning & Mathematical Induction (deleted)',
     'Properties of Planes in 3D Geometry (excluded from core NTA syllabus)',
   ],
   workflow: [
-    { step: 1, title: 'Concept Trigger', detail: 'Understand what each formula computes geometrically or algebraically.' },
-    { step: 2, title: 'Clean Formula', detail: 'Double-check signs, powers, and bracketed fractions before plugging in.' },
-    { step: 3, title: 'Worked Example', detail: 'Follow every row operation, dot/cross product & binomial expansion line.' },
-    { step: 4, title: '15-Q Drill', detail: 'Complete 10 MCQs (+4/−1) and 5 Section-B Numericals (+4/0).' },
+    { step: 1, title: 'Clean Formula', detail: 'Read one textbook KaTeX equation per row with exact sign checks.' },
+    { step: 2, title: 'Cases & Shortcuts', detail: 'Review determinant scaling, Lagrange identity & remainder tricks.' },
+    { step: 3, title: 'Worked Example', detail: 'Follow every row operation, cross product & expansion line.' },
+    { step: 4, title: '25-Q Shift Drill', detail: 'Attempt 20 MCQs (+4/−1) + 5 mandatory Numericals (+4/0).' },
   ],
 };
 
