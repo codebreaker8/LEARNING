@@ -40,11 +40,25 @@ function arrayBufferToBase64(buffer: ArrayBuffer): string {
 
 async function loadFonts() {
   if (cachedFonts) return cachedFonts;
+  const base = import.meta.env.BASE_URL || './';
+  const fontBase = base.endsWith('/') ? base : `${base}/`;
   const [sans, sansBold, serif, serifBold] = await Promise.all([
-    fetch('/fonts/DejaVuSans.ttf').then((r) => r.arrayBuffer()),
-    fetch('/fonts/DejaVuSans-Bold.ttf').then((r) => r.arrayBuffer()),
-    fetch('/fonts/DejaVuSerif.ttf').then((r) => r.arrayBuffer()),
-    fetch('/fonts/DejaVuSerif-Bold.ttf').then((r) => r.arrayBuffer()),
+    fetch(`${fontBase}fonts/DejaVuSans.ttf`).then((r) => {
+      if (!r.ok) throw new Error('Font load failed');
+      return r.arrayBuffer();
+    }),
+    fetch(`${fontBase}fonts/DejaVuSans-Bold.ttf`).then((r) => {
+      if (!r.ok) throw new Error('Font load failed');
+      return r.arrayBuffer();
+    }),
+    fetch(`${fontBase}fonts/DejaVuSerif.ttf`).then((r) => {
+      if (!r.ok) throw new Error('Font load failed');
+      return r.arrayBuffer();
+    }),
+    fetch(`${fontBase}fonts/DejaVuSerif-Bold.ttf`).then((r) => {
+      if (!r.ok) throw new Error('Font load failed');
+      return r.arrayBuffer();
+    }),
   ]);
   cachedFonts = {
     sans: arrayBufferToBase64(sans),
