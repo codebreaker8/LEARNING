@@ -3,6 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script data-gh-pages-redirect>
+      if (
+        window.location.hostname.endsWith('github.io') &&
+        window.location.pathname.indexOf('/site/') === -1
+      ) {
+        var p = window.location.pathname;
+        window.location.replace((p.endsWith('/') ? p : p + '/') + 'site/');
+      }
+    </script>
     <title>JEE Main Physics Handbook — Concept Maps & 60 PYQ-Standard MCQs</title>
     <meta
       name="description"
