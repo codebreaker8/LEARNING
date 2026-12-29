@@ -75,7 +75,7 @@ export const renderPhysicsTheoryGraph = (id: TheoryGraphId): React.ReactNode => 
           <text x={126} y={151} textAnchor="middle" fontSize="8.2" fill={RED} fontWeight="600">ΔL</text>
           <text x={161} y={115} fontSize="8.2" fill={RED} fontWeight="600">Δ(T²)</text>
           <rect x={54} y={48} width={96} height={30} rx="3" fill={BLUE_SOFT} stroke="#93c5fd" strokeWidth={0.8} />
-          <text x={102} y={61} textAnchor="middle" fontSize="8.5" fontWeight="700" fill={BLUE}>Slope = 4π² ÷ g</text>
+          <text x={102} y={61} textAnchor="middle" fontSize="8.5" fontWeight="700" fill={BLUE}>Slope = 4π²/g</text>
           <text x={102} y={72} textAnchor="middle" fontSize="7.6" fill={MUTED}>%Δg = %ΔL + 2%ΔT</text>
 
           {/* Divider */}
@@ -260,9 +260,9 @@ export const renderPhysicsTheoryGraph = (id: TheoryGraphId): React.ReactNode => 
           {[
             { label: 'C', val: '× K', h: 72, col: BLUE },
             { label: 'Q', val: 'same', h: 38, col: MUTED },
-            { label: 'V', val: '÷ K ↓', h: 18, col: RED },
-            { label: 'E', val: '÷ K ↓', h: 18, col: RED },
-            { label: 'U', val: '÷ K ↓', h: 18, col: RED },
+            { label: 'V', val: '1/K ↓', h: 18, col: RED },
+            { label: 'E', val: '1/K ↓', h: 18, col: RED },
+            { label: 'U', val: '1/K ↓', h: 18, col: RED },
           ].map((b, i) => {
             const bx = 256 + i * 35;
             const by = 158 - b.h;
@@ -291,7 +291,7 @@ export const renderPhysicsTheoryGraph = (id: TheoryGraphId): React.ReactNode => 
           <circle cx={42} cy={58} r={3.5} fill={GREEN} />
           <text x={50} y={55} fontSize="8.2" fontWeight="700" fill={GREEN}>E (open ckt)</text>
           <circle cx={182} cy={186} r={3.5} fill={RED} />
-          <text x={172} y={176} textAnchor="end" fontSize="8" fontWeight="700" fill={RED}>I_sc = E ÷ r</text>
+          <text x={172} y={176} textAnchor="end" fontSize="8" fontWeight="700" fill={RED}>I_sc = E/r</text>
           <text x={122} y={110} fontSize="8.2" fontWeight="700" fill={BLUE} transform="rotate(42 122 110)">Slope = −r</text>
           <text x={115} y={214} textAnchor="middle" fontSize="7.8" fill={MUTED}>During charging: V = E + I r (V &gt; E!)</text>
 
@@ -305,7 +305,7 @@ export const renderPhysicsTheoryGraph = (id: TheoryGraphId): React.ReactNode => 
           <path d="M264,186 C284,115 304,58 326,58 C356,58 386,125 426,158" fill="none" stroke={GREEN} strokeWidth={2.3} />
           <line x1={326} y1={58} x2={326} y2={186} stroke={RED} strokeWidth={1.1} strokeDasharray="3 3" />
           <circle cx={326} cy={58} r={3.8} fill={RED} />
-          <text x={334} y={54} fontSize="8.2" fontWeight="700" fill={RED}>P_max = E² ÷ (4r)</text>
+          <text x={334} y={54} fontSize="8.2" fontWeight="700" fill={RED}>P_max = E²/(4r)</text>
           <text x={326} y={199} textAnchor="middle" fontSize="8.2" fontWeight="700" fill={INK}>R = r</text>
           {/* Equal power pair */}
           <line x1={280} y1={120} x2={378} y2={120} stroke={AMBER} strokeWidth={1} strokeDasharray="2 2" />
@@ -360,7 +360,7 @@ export const renderPhysicsTheoryGraph = (id: TheoryGraphId): React.ReactNode => 
           <line x1={40} y1={186} x2={112} y2={58} stroke={BLUE} strokeWidth={2.3} />
           <path d="M112,58 Q138,132 204,166" fill="none" stroke={RED} strokeWidth={2.3} />
           <circle cx={112} cy={58} r={3.5} fill={INK} />
-          <text x={118} y={54} fontSize="7.8" fontWeight="700" fill={INK}>μ₀I ÷ (2πR)</text>
+          <text x={118} y={54} fontSize="7.8" fontWeight="700" fill={INK}>μ₀I/(2πR)</text>
           <text x={60} y={120} fontSize="7.6" fill={BLUE} fontWeight="700" transform="rotate(-60 60 120)">Inside: ∝ r</text>
           <text x={156} y={126} fontSize="7.6" fill={RED} fontWeight="700">Outside: ∝ 1/r</text>
           <text x={112} y={199} textAnchor="middle" fontSize="8.2" fontWeight="700" fill={INK}>r = R</text>
@@ -380,7 +380,7 @@ export const renderPhysicsTheoryGraph = (id: TheoryGraphId): React.ReactNode => 
             strokeWidth={2.3}
           />
           <circle cx={346} cy={56} r={3.5} fill={GREEN} />
-          <text x={354} y={50} fontSize="7.6" fontWeight="700" fill={GREEN}>μ₀NI ÷ (2R)</text>
+          <text x={354} y={50} fontSize="7.6" fontWeight="700" fill={GREEN}>μ₀NI/(2R)</text>
           <line x1={321} y1={96} x2={321} y2={186} stroke={AMBER} strokeWidth={0.9} strokeDasharray="2 2" />
           <line x1={371} y1={96} x2={371} y2={186} stroke={AMBER} strokeWidth={0.9} strokeDasharray="2 2" />
           <text x={321} y={199} textAnchor="middle" fontSize="7.5" fill={AMBER} fontWeight="700">−R/2</text>
@@ -407,7 +407,7 @@ export const renderPhysicsTheoryGraph = (id: TheoryGraphId): React.ReactNode => 
             <text x={66} y={16} textAnchor="middle" fontSize="8.6" fontWeight="700" fill={BLUE}>Paramagnetic (Curie)</text>
             <ArrowAxes ox={22} oy={126} xEnd={120} yEnd={28} xLabel="T" yLabel="χ" />
             <path d="M28,38 Q48,100 112,118" fill="none" stroke={BLUE} strokeWidth={2.3} />
-            <text x={72} y={70} fontSize="7.6" fontWeight="700" fill={BLUE}>χ = C ÷ T</text>
+            <text x={72} y={70} fontSize="7.6" fontWeight="700" fill={BLUE}>χ = C/T</text>
             <text x={66} y={145} textAnchor="middle" fontSize="7.2" fill={MUTED}>Small +ve · 1/T decay</text>
           </g>
           <g transform="translate(314,32)">
@@ -512,7 +512,7 @@ export const renderPhysicsTheoryGraph = (id: TheoryGraphId): React.ReactNode => 
           ))}
           <rect x={282} y={160} width={156} height={36} rx="4" fill={BLUE_SOFT} stroke="#93c5fd" />
           <text x={360} y={175} textAnchor="middle" fontSize="8.2" fontWeight="700" fill={BLUE}>
-            Direction = Ê × B̂  |  E₀ ÷ B₀ = c
+            Direction = Ê × B̂  |  E₀/B₀ = c
           </text>
           <text x={360} y={188} textAnchor="middle" fontSize="7.4" fill={MUTED}>
             E &amp; B are always IN PHASE (zero lag!)

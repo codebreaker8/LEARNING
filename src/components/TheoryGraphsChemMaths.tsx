@@ -179,7 +179,7 @@ export const renderChemMathsTheoryGraph = (id: TheoryGraphId): React.ReactNode =
           <text x={310} y={138} textAnchor="middle" fontSize="8" fontWeight="700" fill={RED}>Equilibrium (E = 0)</text>
           <text x={310} y={166} textAnchor="middle" fontSize="7.6" fill={RED}>log Q = log K_eq</text>
           <rect x={166} y={76} width={144} height={28} rx="4" fill={BLUE_SOFT} stroke="#93c5fd" />
-          <text x={238} y={93} textAnchor="middle" fontSize="8.2" fontWeight="700" fill={BLUE}>Slope = −0.059 ÷ n</text>
+          <text x={238} y={93} textAnchor="middle" fontSize="8.2" fontWeight="700" fill={BLUE}>Slope = −0.059/n</text>
           <text x={230} y={210} textAnchor="middle" fontSize="7.6" fill={MUTED}>
             If n doubles, slope steepness halves! (Remember Q excludes pure solids &amp; liquids.)
           </text>
@@ -210,7 +210,7 @@ export const renderChemMathsTheoryGraph = (id: TheoryGraphId): React.ReactNode =
           <line x1={266} y1={56} x2={418} y2={166} stroke={BLUE} strokeWidth={2.4} />
           <circle cx={266} cy={56} r={3.5} fill={INK} />
           <text x={274} y={52} fontSize="7.8" fontWeight="700" fill={INK}>log[A]₀</text>
-          <text x={338} y={102} fontSize="7.8" fontWeight="700" fill={BLUE} transform="rotate(36 338 102)">Slope = −k ÷ 2.303</text>
+          <text x={338} y={102} fontSize="7.8" fontWeight="700" fill={BLUE} transform="rotate(36 338 102)">Slope = −k/2.303</text>
           <text x={346} y={211} textAnchor="middle" fontSize="7.5" fill={MUTED}>ln[A] vs t has slope = −k (no 2.303!)</text>
         </GraphFrame>
       );
@@ -226,8 +226,8 @@ export const renderChemMathsTheoryGraph = (id: TheoryGraphId): React.ReactNode =
           <line x1={42} y1={54} x2={198} y2={166} stroke={BLUE} strokeWidth={2.4} />
           <circle cx={42} cy={54} r={3.5} fill={GREEN} />
           <text x={49} y={50} fontSize="7.8" fontWeight="700" fill={GREEN}>ln A</text>
-          <text x={118} y={100} fontSize="8" fontWeight="700" fill={RED} transform="rotate(35 118 100)">Slope = −Eₐ ÷ R</text>
-          <text x={115} y={211} textAnchor="middle" fontSize="7.4" fill={MUTED}>log₁₀k vs 1/T → slope = −Eₐ ÷ (2.303R)</text>
+          <text x={118} y={100} fontSize="8" fontWeight="700" fill={RED} transform="rotate(35 118 100)">Slope = −Eₐ/R</text>
+          <text x={115} y={211} textAnchor="middle" fontSize="7.4" fill={MUTED}>log₁₀k vs 1/T → slope = −Eₐ/(2.303R)</text>
 
           <line x1={232} y1={16} x2={232} y2={212} stroke={GRID} strokeWidth={1} strokeDasharray="3 3" />
 
@@ -308,7 +308,7 @@ export const renderChemMathsTheoryGraph = (id: TheoryGraphId): React.ReactNode =
           {/* Projection bracket */}
           <line x1={84} y1={164} x2={150} y2={164} stroke={GREEN} strokeWidth={2.5} />
           <text x={117} y={190} textAnchor="middle" fontSize="7.8" fontWeight="700" fill={GREEN}>
-            Proj = (a · b) ÷ |b|
+            Proj = (a · b)/|b|
           </text>
           {/* Area label */}
           <text x={256} y={108} textAnchor="middle" fontSize="9" fontWeight="700" fill={BLUE}>
@@ -336,7 +336,7 @@ export const renderChemMathsTheoryGraph = (id: TheoryGraphId): React.ReactNode =
           <circle cx={122} cy={134} r={3} fill={RED} />
           <text x={130} y={104} fontSize="8" fontWeight="700" fill={RED}>d (⊥ both!)</text>
           <text x={118} y={194} textAnchor="middle" fontSize="7.6" fontWeight="700" fill={INK}>
-            d = |(a₂−a₁)·(b₁×b₂)| ÷ |b₁×b₂|
+            d = |(a₂−a₁)·(b₁×b₂)|/|b₁×b₂|
           </text>
 
           <line x1={232} y1={28} x2={232} y2={198} stroke={GRID} strokeWidth={1} strokeDasharray="3 3" />

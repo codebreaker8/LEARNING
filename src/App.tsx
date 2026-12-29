@@ -27,15 +27,15 @@ const ORGANIC_NAV: { id: OrganicSection; label: string }[] = [
   { id: 'overview', label: 'Overview' },
   { id: 'atlas', label: 'Atlas' },
   { id: 'sheets', label: 'Sheets' },
-  { id: 'bank', label: '100-Q Bank' },
+  { id: 'bank', label: '120-Q Bank' },
   { id: 'solutions', label: 'Solutions' },
 ];
 
 const SUBJECT_TABS: { id: Subject; label: string; brand: string; viewAllLabel: string }[] = [
-  { id: 'physics', label: 'Physics (200Q)', brand: 'JEE Physics Handbook', viewAllLabel: 'View All 8 Units' },
-  { id: 'organic', label: 'Organic (100Q)', brand: 'JEE Organic Atlas', viewAllLabel: 'View All Sections' },
-  { id: 'phys_chem', label: 'Physical Chem (75Q)', brand: 'JEE Physical Chem', viewAllLabel: 'View All 3 Units' },
-  { id: 'maths', label: 'Maths (100Q)', brand: 'JEE Maths Handbook', viewAllLabel: 'View All 4 Units' },
+  { id: 'physics', label: 'Physics (248Q)', brand: 'JEE Physics Handbook', viewAllLabel: 'View All 8 Units' },
+  { id: 'organic', label: 'Organic (120Q)', brand: 'JEE Organic Atlas', viewAllLabel: 'View All Sections' },
+  { id: 'phys_chem', label: 'Physical Chem (93Q)', brand: 'JEE Physical Chem', viewAllLabel: 'View All 3 Units' },
+  { id: 'maths', label: 'Maths (124Q)', brand: 'JEE Maths Handbook', viewAllLabel: 'View All 4 Units' },
 ];
 
 const ORG_OPT_KEYS: OrganicOptionKey[] = ['A', 'B', 'C', 'D'];
@@ -828,10 +828,10 @@ export default function App() {
       <footer className="no-print border-t border-slate-200 bg-white mt-12">
         <div className="max-w-[960px] mx-auto px-5 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
           <span>
-            {subject === 'physics' && 'JEE Main 2027 Physics · Complete Theory & 200-Q Bank'}
-            {subject === 'organic' && 'JEE Main 2027 Organic Chemistry · Bond-Line Atlas & 100-Q Bank'}
-            {subject === 'phys_chem' && 'JEE Main 2027 Physical Chemistry · Complete Theory & 75-Q Bank'}
-            {subject === 'maths' && 'JEE Main 2027 Mathematics · Complete Theory & 100-Q Bank'}
+            {subject === 'physics' && 'JEE Main 2027 Physics · Complete Theory & 248-Q Bank'}
+            {subject === 'organic' && 'JEE Main 2027 Organic Chemistry · Bond-Line Atlas & 120-Q Bank'}
+            {subject === 'phys_chem' && 'JEE Main 2027 Physical Chemistry · Complete Theory & 93-Q Bank'}
+            {subject === 'maths' && 'JEE Main 2027 Mathematics · Complete Theory & 124-Q Bank'}
           </span>
           <div className="flex items-center gap-4">
             <button
@@ -859,14 +859,22 @@ export default function App() {
           className="no-print pointer-events-none fixed -left-[9999px] top-0 w-[340px] opacity-0"
         >
           {PHYSICS_DIAG_IDS.map((id) => (
-            <div
-              key={id}
-              ref={(node) => {
-                phySvgRefs.current[id] = node ? node.querySelector('svg') : null;
-              }}
-            >
-              <TutorDiagram id={id} />
-            </div>
+            <React.Fragment key={id}>
+              <div
+                ref={(node) => {
+                  phySvgRefs.current[id] = node ? node.querySelector('svg') : null;
+                }}
+              >
+                <TutorDiagram id={id} mode="theory" />
+              </div>
+              <div
+                ref={(node) => {
+                  phySvgRefs.current[`qdiag:${id}`] = node ? node.querySelector('svg') : null;
+                }}
+              >
+                <TutorDiagram id={id} mode="question" />
+              </div>
+            </React.Fragment>
           ))}
           {PHYSICS_GRAPH_IDS.map((id) => (
             <div
@@ -939,14 +947,22 @@ export default function App() {
           className="no-print pointer-events-none fixed -left-[9999px] top-0 w-[340px] opacity-0"
         >
           {PHYS_CHEM_DIAG_IDS.map((id) => (
-            <div
-              key={id}
-              ref={(node) => {
-                pcSvgRefs.current[id] = node ? node.querySelector('svg') : null;
-              }}
-            >
-              <TutorDiagram id={id} />
-            </div>
+            <React.Fragment key={id}>
+              <div
+                ref={(node) => {
+                  pcSvgRefs.current[id] = node ? node.querySelector('svg') : null;
+                }}
+              >
+                <TutorDiagram id={id} mode="theory" />
+              </div>
+              <div
+                ref={(node) => {
+                  pcSvgRefs.current[`qdiag:${id}`] = node ? node.querySelector('svg') : null;
+                }}
+              >
+                <TutorDiagram id={id} mode="question" />
+              </div>
+            </React.Fragment>
           ))}
           {PHYS_CHEM_GRAPH_IDS.map((id) => (
             <div
@@ -968,14 +984,22 @@ export default function App() {
           className="no-print pointer-events-none fixed -left-[9999px] top-0 w-[340px] opacity-0"
         >
           {MATHS_DIAG_IDS.map((id) => (
-            <div
-              key={id}
-              ref={(node) => {
-                maSvgRefs.current[id] = node ? node.querySelector('svg') : null;
-              }}
-            >
-              <TutorDiagram id={id} />
-            </div>
+            <React.Fragment key={id}>
+              <div
+                ref={(node) => {
+                  maSvgRefs.current[id] = node ? node.querySelector('svg') : null;
+                }}
+              >
+                <TutorDiagram id={id} mode="theory" />
+              </div>
+              <div
+                ref={(node) => {
+                  maSvgRefs.current[`qdiag:${id}`] = node ? node.querySelector('svg') : null;
+                }}
+              >
+                <TutorDiagram id={id} mode="question" />
+              </div>
+            </React.Fragment>
           ))}
           {MATHS_GRAPH_IDS.map((id) => (
             <div

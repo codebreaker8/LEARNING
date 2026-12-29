@@ -803,8 +803,14 @@ function renderSheetC(doc: jsPDF) {
   });
 }
 
-/* ===================== SECTION 4: 100-QUESTION PRACTICE BANK ===================== */
+/* ===================== SECTION 4: 120-QUESTION PRACTICE BANK ===================== */
 function sectionBannerTitle(sec: OrganicMCQ['section'], qNum?: number): string {
+  if (qNum && qNum >= 101 && qNum <= 115) {
+    return 'Bonus 2020–2026 PYQ-Pattern Set (Q101–Q115): High-Yield Trap MCQs';
+  }
+  if (qNum && qNum >= 116) {
+    return 'Bonus Section B (Q116–Q120): 2020–2026 PYQ Numerical Value Questions (+4 / 0)';
+  }
   if (qNum && qNum >= 81 && qNum <= 95) {
     return 'Bonus 2024–2026 Pattern Set (Q81–Q95): High-Yield Trap MCQs';
   }

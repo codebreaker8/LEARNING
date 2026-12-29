@@ -44,6 +44,17 @@
   font-size: 0.99em;
 }
 
+.katex-inline-frac {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 0.08em;
+  line-height: 1.15;
+}
+
+.katex-inline-frac .katex {
+  font-size: 0.9em;
+}
+
 .katex-display {
   margin: 0.45em 0 !important;
   overflow-x: auto;

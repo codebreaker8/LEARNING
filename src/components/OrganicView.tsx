@@ -52,11 +52,11 @@ interface OrganicViewProps {
 const OPT_KEYS: OrganicOptionKey[] = ['A', 'B', 'C', 'D'];
 
 const SECTION_FILTERS: { id: 'ALL' | OrganicQuestionSection; label: string }[] = [
-  { id: 'ALL', label: 'All (100)' },
+  { id: 'ALL', label: 'All (120)' },
   { id: 'A-1', label: 'A-1 · Section A-1' },
   { id: 'A-2', label: 'A-2 · Section A-2' },
   { id: 'A-3', label: 'A-3 · Section A-3' },
-  { id: 'B', label: 'B · Numerical (15)' },
+  { id: 'B', label: 'B · Numerical (20)' },
 ];
 
 function chunkPairs<T>(items: T[]): T[][] {
@@ -441,8 +441,8 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
             </p>
             <p className="text-sm text-slate-600 mt-4 max-w-2xl leading-relaxed">
               Crisp vector bond-line skeletal diagrams, 24 high-yield reaction cards with Hinglish
-              mechanism flows, 3 consolidated master revision sheets, and 100 JEE Main-calibrated
-              questions across Units 13–20 (including 20 fresh 2024–2026 pattern questions).
+              mechanism flows, 3 consolidated master revision sheets, and 120 JEE Main-calibrated
+              questions across Units 13–20 (including 40 bonus 2020–2026 PYQ-pattern questions).
             </p>
 
             {/* Single-row spec strip */}
@@ -461,13 +461,13 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
               </div>
               <div>
                 <div className="font-display text-3xl font-semibold text-[#1E3A8A] tabular-nums">
-                  100
+                  120
                 </div>
-                <div className="text-xs text-slate-500 mt-0.5">85 MCQ + 15 Numerical</div>
+                <div className="text-xs text-slate-500 mt-0.5">100 MCQ + 20 Numerical</div>
               </div>
               <div>
                 <div className="font-display text-3xl font-semibold text-[#1E3A8A] tabular-nums">
-                  {scoreSummary.attempted}/100
+                  {scoreSummary.attempted}/120
                 </div>
                 <div className="text-xs text-slate-500 mt-0.5">Your practice progress</div>
               </div>
@@ -591,7 +591,7 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
                     Jump Straight In
                   </div>
                   <div className="text-xs text-slate-600 mt-0.5">
-                    Open the 24 bond-line cards or start the 100-question drill.
+                    Open the 24 bond-line cards or start the 120-question drill.
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
@@ -607,7 +607,7 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
                     onClick={() => onNavigateSection('bank')}
                     className="px-3 py-1.5 text-xs font-medium text-white bg-[#1E3A8A] rounded hover:bg-[#1e3070] cursor-pointer"
                   >
-                    Start 100-Q Bank
+                    Start 120-Q Bank
                   </button>
                 </div>
               </div>
@@ -616,7 +616,7 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
             <div className="no-print mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
               <p className="text-xs text-slate-500">
                 Includes vector bond-line diagrams, Hinglish mechanism flows, NTA Trap alerts, 3
-                master sheets, and all 100 worked solutions.
+                master sheets, and all 120 worked solutions.
               </p>
               <button
                 type="button"
@@ -856,10 +856,10 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
                 2022–2026 Exam Standard · Zero Product Leaks in Question Diagrams
               </div>
               <h2 className="font-display text-2xl font-semibold text-slate-900 mt-0.5">
-                Organic Chemistry Practice Bank (100 Questions)
+                Organic Chemistry Practice Bank (120 Questions)
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
-                Section A-1, A-2, A-3: +4 / −1 MCQ (85 Qs) · Section B: +4 / 0 Exact Integer (15 Qs)
+                Section A-1, A-2, A-3: +4 / −1 MCQ (100 Qs) · Section B: +4 / 0 Exact Integer (20 Qs)
               </p>
             </div>
 
@@ -867,7 +867,7 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
               <div className="border border-slate-200 bg-slate-50 rounded px-3 py-1.5 font-mono-num text-slate-800">
                 Score:{' '}
                 <strong className="text-[#1E3A8A]">{scoreSummary.marks}</strong> ·{' '}
-                {scoreSummary.correct}C / {scoreSummary.wrong}W ({scoreSummary.attempted}/100)
+                {scoreSummary.correct}C / {scoreSummary.wrong}W ({scoreSummary.attempted}/120)
               </div>
               {mode === 'practice' && (
                 <button
@@ -926,7 +926,7 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
         <section className="paper-sheet rounded-lg p-6 md:p-9 space-y-7">
           <div className="border-b border-slate-200 pb-3">
             <div className="text-[11px] font-medium text-[#1E3A8A]">
-              Complete Diagnostic Reference · Q1–Q100
+              Complete Diagnostic Reference · Q1–Q120
             </div>
             <h2 className="font-display text-2xl font-semibold text-slate-900 mt-0.5">
               Answer Key & Trap-Diagnostic Worked Solutions
@@ -936,7 +936,7 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
           {/* Compact Answer Grid */}
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2.5">
-              Compact Answer Grid (85 MCQ · 15 Exact Integer)
+              Compact Answer Grid (100 MCQ · 20 Exact Integer)
             </h3>
             <div className="grid grid-cols-5 sm:grid-cols-10 border-t border-l border-slate-200 text-xs font-mono-num">
               {ORGANIC_QUESTIONS.map((q) => (

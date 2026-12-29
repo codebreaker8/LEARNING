@@ -25,6 +25,8 @@ import {
   pdfColor,
   pdfDraw,
   pdfFill,
+  pdfLineHeight,
+  pdfLinesHeight,
   rasterizeSvgPoolFast,
   registerSharedFonts,
   renderDeepTheoryPdf,
@@ -52,13 +54,20 @@ export async function generatePhysicsTutorPdf(
   const fonts = await loadSharedPdfFonts();
 
   onProgress?.('Rendering vector diagrams & theory graphs…');
+  const diagIds = collectPhysicsDiagramIds(PHYSICS_TUTOR_CHAPTERS);
   const keys = [
-    ...collectPhysicsDiagramIds(PHYSICS_TUTOR_CHAPTERS),
+    ...diagIds,
+    ...diagIds.map((id) => `qdiag:${id}`),
     ...collectTheoryGraphIds(PHYSICS_TUTOR_CHAPTERS.map((c) => c.id)),
   ];
   const imgCache = await rasterizeSvgPoolFast(svgPool, keys, 2.5);
 
-  onProgress?.('Building Physics 200-Q textbook PDF…');
+  const totalQs = PHYSICS_TUTOR_CHAPTERS.reduce((a, ch) => a + ch.questions.length, 0);
+  const sampleCh = PHYSICS_TUTOR_CHAPTERS[0];
+  const sampleNumCount = sampleCh.questions.filter((q) => q.category === 'numerical').length;
+  const sampleMcqCount = sampleCh.questions.length - sampleNumCount;
+
+  onProgress?.(`Building Physics ${totalQs}-Q textbook PDF…`);
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
   registerSharedFonts(doc, fonts);
 
@@ -98,10 +107,10 @@ export async function generatePhysicsTutorPdf(
   doc.line(MARGIN_X, y + 18, PAGE_W - MARGIN_X, y + 18);
 
   const stats = [
-    ['8', 'High-ROI Physics Units'],
-    ['200', 'Calibrated Questions'],
-    ['28', 'Vector Diagrams & Plots'],
-    ['25 / Unit', '20 MCQs + 5 Numericals'],
+    [String(PHYSICS_TUTOR_CHAPTERS.length), 'High-ROI Physics Units'],
+    [String(totalQs), 'Calibrated Questions'],
+    [String(diagIds.length + collectTheoryGraphIds(PHYSICS_TUTOR_CHAPTERS.map((c) => c.id)).length), 'Vector Diagrams & Plots'],
+    [`${sampleCh.questions.length} / Unit`, `${sampleMcqCount} MCQs + ${sampleNumCount} Numericals`],
   ];
   const colW = CONTENT_W / 4;
   stats.forEach(([val, lbl], i) => {
@@ -233,10 +242,14 @@ export async function generatePhysicsTutorPdf(
       const trapLines = splitRichTextPdf(doc, `NTA Trap Alert: ${c.ntaTrap}`, CONTENT_W - 14, 7, 'DVSans', 'bold');
 
       const fracH = c.fraction ? 10.5 : 0;
-      const formulaContentH = c.fraction ? fracH : eqLines.length * 4.7;
-      const formulaBoxH = 5 + formulaContentH + unitLines.length * 3.2 + 2;
-      const leftH = 9 + 3.5 + s1Lines.length * 3.5 + 2.5 + formulaBoxH + 3.5 + 3.5 + s3Lines.length * 3.5;
-      const trapH = trapLines.length * 3.4 + 4.5;
+      const formulaContentH = c.fraction ? fracH : pdfLinesHeight(eqLines, 4.7);
+      const s1H = pdfLinesHeight(s1Lines, 3.5);
+      const unitH = pdfLinesHeight(unitLines, 3.2);
+      const s3H = pdfLinesHeight(s3Lines, 3.5);
+      const trapTextH = pdfLinesHeight(trapLines, 3.4);
+      const formulaBoxH = 5 + formulaContentH + unitH + 2;
+      const leftH = 9 + 3.5 + s1H + 2.5 + formulaBoxH + 3.5 + 3.5 + s3H;
+      const trapH = trapTextH + 4.5;
       const imgBoxH = img ? fitPdfImage(img, 50, 38).h + 9 : 0;
       const cardH = Math.max(leftH, imgBoxH + 9) + trapH + 8;
 
@@ -261,7 +274,7 @@ export async function generatePhysicsTutorPdf(
       pdfColor(doc, PDF_INK);
       s1Lines.forEach((ln) => {
         drawRichLinePdf(doc, ln, MARGIN_X + 4, ly, 7.4, 'DVSans', 'normal');
-        ly += 3.5;
+        ly += pdfLineHeight(ln, 3.5);
       });
       ly += 2;
 
@@ -276,13 +289,13 @@ export async function generatePhysicsTutorPdf(
         pdfColor(doc, PDF_INK);
         eqLines.forEach((eq) => {
           drawRichLinePdf(doc, eq, MARGIN_X + 6.5, fy + 2.4, 8.6, 'DVSerif', 'normal');
-          fy += 4.7;
+          fy += pdfLineHeight(eq, 4.7);
         });
       }
       pdfColor(doc, PDF_MUTED);
       unitLines.forEach((u) => {
         drawRichLinePdf(doc, u, MARGIN_X + 6.5, fy + 2.4, 6.8, 'DVSans', 'normal');
-        fy += 3.2;
+        fy += pdfLineHeight(u, 3.2);
       });
       ly += formulaBoxH + 3.5;
 
@@ -294,7 +307,7 @@ export async function generatePhysicsTutorPdf(
       pdfColor(doc, PDF_INK);
       s3Lines.forEach((ln) => {
         drawRichLinePdf(doc, ln, MARGIN_X + 4, ly, 7.4, 'DVSans', 'normal');
-        ly += 3.5;
+        ly += pdfLineHeight(ln, 3.5);
       });
 
       if (img) {
@@ -318,8 +331,10 @@ export async function generatePhysicsTutorPdf(
       pdfDraw(doc, PDF_CRIMSON_BORDER);
       doc.roundedRect(MARGIN_X + 4, ty, CONTENT_W - 8, trapH, 1, 1, 'FD');
       pdfColor(doc, PDF_CRIMSON);
-      trapLines.forEach((ln, i) => {
-        drawRichLinePdf(doc, ln, MARGIN_X + 7, ty + 4.3 + i * 3.4, 7, 'DVSans', 'bold');
+      let trY = ty + 4.3;
+      trapLines.forEach((ln) => {
+        drawRichLinePdf(doc, ln, MARGIN_X + 7, trY, 7, 'DVSans', 'bold');
+        trY += pdfLineHeight(ln, 3.4);
       });
 
       y += cardH + 4;
@@ -331,49 +346,57 @@ export async function generatePhysicsTutorPdf(
       renderDeepTheoryPdf(doc, deep, ch.shortTitle, hLeft, hRight, imgCache, ensureSpace);
     }
 
-    // Part 2: 25 Practice Questions
+    // Part 2: Practice Questions (leak-free qdiag: SVGs + stacked fractions)
+    const chNumCount = ch.questions.filter((q) => q.category === 'numerical').length;
+    const chMcqCount = ch.questions.length - chNumCount;
+    const qHeader = `${hRight} · ${ch.questions.length} Practice Questions`;
     doc.addPage();
-    drawPdfHeader(doc, hLeft, `${hRight} · 25 Practice Questions`);
+    drawPdfHeader(doc, hLeft, qHeader);
     y = 17;
 
     doc.setFont('DVSerif', 'bold');
     doc.setFontSize(14);
     pdfColor(doc, PDF_INK);
-    doc.text(`${ch.shortTitle}: 25 Calibrated Shift Questions`, MARGIN_X, y);
+    doc.text(`${ch.shortTitle}: ${ch.questions.length} Calibrated Shift & PYQ-Pattern Questions`, MARGIN_X, y);
     y += 4.5;
     doc.setFont('DVSans', 'normal');
     doc.setFontSize(7.2);
     pdfColor(doc, PDF_MUTED);
-    doc.text('Q1–Q20 Section-A MCQs (+4/−1)  ·  Q21–Q25 Mandatory Section-B Numericals (+4/0)', MARGIN_X, y);
+    doc.text(
+      `Q1–Q${chMcqCount} Section-A MCQs (+4/−1)  ·  Q${chMcqCount + 1}–Q${ch.questions.length} Section-B Numericals (+4/0)`,
+      MARGIN_X,
+      y
+    );
     y += 5;
 
     for (const q of ch.questions) {
-      const img = q.diagramId ? imgCache[q.diagramId] : undefined;
+      const img = q.diagramId ? imgCache[`qdiag:${q.diagramId}`] ?? imgCache[q.diagramId] : undefined;
       const stemW = img ? CONTENT_W - 58 : CONTENT_W - 8;
       const stemLines = splitRichTextPdf(doc, q.stem, stemW, 7.6, 'DVSans', 'normal');
+      const stemH = pdfLinesHeight(stemLines, 3.7);
 
       const matchRows = q.matchLeft && q.matchRight ? Math.max(q.matchLeft.length, q.matchRight.length) : 0;
       const matchH = matchRows ? matchRows * 3.8 + 5 : 0;
 
       const halfW = (CONTENT_W - 14) / 2;
-      const row1 = q.options
+      const row1H = q.options
         ? Math.max(
-            splitRichTextPdf(doc, `(A) ${q.options.A}`, halfW, 7.2).length,
-            splitRichTextPdf(doc, `(B) ${q.options.B}`, halfW, 7.2).length
+            pdfLinesHeight(splitRichTextPdf(doc, `(A) ${q.options.A}`, halfW, 7.2), 3.6),
+            pdfLinesHeight(splitRichTextPdf(doc, `(B) ${q.options.B}`, halfW, 7.2), 3.6)
           )
         : 0;
-      const row2 = q.options
+      const row2H = q.options
         ? Math.max(
-            splitRichTextPdf(doc, `(C) ${q.options.C}`, halfW, 7.2).length,
-            splitRichTextPdf(doc, `(D) ${q.options.D}`, halfW, 7.2).length
+            pdfLinesHeight(splitRichTextPdf(doc, `(C) ${q.options.C}`, halfW, 7.2), 3.6),
+            pdfLinesHeight(splitRichTextPdf(doc, `(D) ${q.options.D}`, halfW, 7.2), 3.6)
           )
         : 0;
-      const optsH = q.options ? (row1 + row2) * 3.6 + 5 : 8;
+      const optsH = q.options ? row1H + row2H + 5 : 8;
       const imgH = img ? fitPdfImage(img, 48, 30).h + 2 : 0;
-      const bodyH = Math.max(stemLines.length * 3.7 + matchH + 2, imgH);
+      const bodyH = Math.max(stemH + matchH + 2, imgH);
       const qH = 9 + bodyH + optsH + 2.5;
 
-      y = ensureSpace(y, qH, hLeft, `${hRight} · 25 Practice Questions`);
+      y = ensureSpace(y, qH, hLeft, qHeader);
 
       pdfFill(doc, [255, 255, 255]);
       pdfDraw(doc, PDF_RULE);
@@ -393,7 +416,7 @@ export async function generatePhysicsTutorPdf(
       pdfColor(doc, PDF_INK);
       stemLines.forEach((ln) => {
         drawRichLinePdf(doc, ln, MARGIN_X + 4, qy, 7.6, 'DVSans', 'normal');
-        qy += 3.7;
+        qy += pdfLineHeight(ln, 3.7);
       });
 
       if (q.matchLeft && q.matchRight) {
@@ -418,7 +441,7 @@ export async function generatePhysicsTutorPdf(
           const col = i % 2;
           const row = Math.floor(i / 2);
           const ox = MARGIN_X + 4 + col * (halfW + 6);
-          const rowY = oy + (row === 0 ? 0 : row1 * 3.6 + 1.2);
+          const rowY = oy + (row === 0 ? 0 : row1H + 1.5);
           drawRichParagraphPdf(doc, `(${k}) ${q.options![k]}`, ox, rowY + 2.5, halfW, 7.2, 3.6);
         });
       } else {
@@ -431,7 +454,7 @@ export async function generatePhysicsTutorPdf(
       y += qH + 2.8;
     }
 
-    // Part 3: Answer Key & Worked Solutions (5x5 Grid)
+    // Part 3: Answer Key & Worked Solutions (5-column dynamic Grid)
     doc.addPage();
     drawPdfHeader(doc, hLeft, `${hRight} · Answer Key & Solutions`);
     y = 17;
@@ -439,7 +462,7 @@ export async function generatePhysicsTutorPdf(
     doc.setFont('DVSerif', 'bold');
     doc.setFontSize(13.5);
     pdfColor(doc, PDF_INK);
-    doc.text(`${ch.shortTitle}: Answer Key & Solutions (25 Qs)`, MARGIN_X, y);
+    doc.text(`${ch.shortTitle}: Answer Key & Solutions (${ch.questions.length} Qs)`, MARGIN_X, y);
     y += 5;
 
     const gW = CONTENT_W / 5;
@@ -459,14 +482,15 @@ export async function generatePhysicsTutorPdf(
       pdfColor(doc, PDF_NAVY);
       doc.text(q.answer, gx + 12.5, gy + 4.4);
     });
-    y += 37;
+    const gridRows = Math.ceil(ch.questions.length / 5);
+    y += gridRows * 6.5 + 4.5;
 
     for (const q of ch.questions) {
       const stepLinesAll = q.solutionSteps.flatMap((s, i) =>
         splitRichTextPdf(doc, `${i + 1}. ${s}`, CONTENT_W - 8, 7, 'DVSans', 'normal')
       );
       const trapLines = splitRichTextPdf(doc, `Trap: ${q.trap}`, CONTENT_W - 8, 6.8, 'DVSans', 'bold');
-      const sH = 6 + stepLinesAll.length * 3.3 + trapLines.length * 3.2 + 3.2;
+      const sH = 6 + pdfLinesHeight(stepLinesAll, 3.3) + pdfLinesHeight(trapLines, 3.2) + 3.2;
 
       y = ensureSpace(y, sH, hLeft, `${hRight} · Answer Key & Solutions`);
 
@@ -485,12 +509,12 @@ export async function generatePhysicsTutorPdf(
       pdfColor(doc, PDF_INK);
       stepLinesAll.forEach((ln) => {
         drawRichLinePdf(doc, ln, MARGIN_X + 4, sy, 7, 'DVSans', 'normal');
-        sy += 3.3;
+        sy += pdfLineHeight(ln, 3.3);
       });
       pdfColor(doc, PDF_CRIMSON);
       trapLines.forEach((ln) => {
         drawRichLinePdf(doc, ln, MARGIN_X + 4, sy + 0.5, 6.8, 'DVSans', 'bold');
-        sy += 3.2;
+        sy += pdfLineHeight(ln, 3.2);
       });
 
       y += sH + 1.4;

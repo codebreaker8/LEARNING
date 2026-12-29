@@ -207,7 +207,7 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="border border-blue-200 bg-blue-50/50 rounded-md p-5">
                 <h3 className="text-xs font-semibold text-[#1E3A8A] mb-2">
-                  Exact 2025/2026 NTA Blueprint (25 Qs / Unit)
+                  2020–2026 PYQ-Calibrated Blueprint (31 Qs / Unit)
                 </h3>
                 <p className="text-xs text-slate-700 leading-relaxed">{meta.focusNote}</p>
               </div>
@@ -236,7 +236,7 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                 <Download className="w-4 h-4" />
                 {isGeneratingPdf
                   ? 'Generating PDF…'
-                  : `Download ${meta.id === 'maths' ? 'Maths 100-Q' : 'Physical Chem 75-Q'} PDF`}
+                  : `Download ${meta.id === 'maths' ? 'Maths 124-Q' : 'Physical Chem 93-Q'} PDF`}
               </button>
             </div>
           </div>
@@ -433,11 +433,15 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                 {activeSection !== 'all' && (
                   <div className="no-print flex flex-wrap items-center justify-between gap-3">
                     <div className="flex flex-wrap gap-1.5">
-                      {[
-                        { id: 'all' as const, label: `All ${chapter.questions.length}` },
-                        { id: 'mcq' as const, label: 'MCQs 1–20' },
-                        { id: 'numerical' as const, label: 'Numerical 21–25' },
-                      ].map((tab) => (
+                      {(() => {
+                        const numCount = chapter.questions.filter((q) => q.isNumerical).length;
+                        const mcqCount = chapter.questions.length - numCount;
+                        return [
+                          { id: 'all' as const, label: `All ${chapter.questions.length}` },
+                          { id: 'mcq' as const, label: `MCQs 1–${mcqCount}` },
+                          { id: 'numerical' as const, label: `Numerical ${mcqCount + 1}–${chapter.questions.length}` },
+                        ];
+                      })().map((tab) => (
                         <button
                           key={tab.id}
                           type="button"
@@ -532,7 +536,7 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                             caption={q.typeTag}
                             className="max-w-sm border border-slate-200 rounded-md p-2.5 bg-white"
                           >
-                            <TutorDiagram id={q.diagramId} />
+                            <TutorDiagram id={q.diagramId} mode="question" />
                           </ZoomableFrame>
                         )}
 

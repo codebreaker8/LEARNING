@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./generatePhysicsTutorPdf-D6Qo_s7g.js","./Diagrams-DnFEPYFb.js","./pdfShared-CY0lVnZ3.js","./generateOrganicPdf-Cz4I7UhR.js","./generateTutorSubjectPdf-CFBekgVH.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./generatePhysicsTutorPdf-Dj5O6n3A.js","./Diagrams-DJsI_NZ8.js","./pdfShared-MdMF14rp.js","./generateOrganicPdf-CSsfF72f.js","./generateTutorSubjectPdf-DvKmTpqx.js"])))=>i.map(i=>d[i]);
 // \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -11683,8 +11683,8 @@ var ZoomIn = createLucideIcon("zoom-in", [
 var import_client = require_client();
 var ORGANIC_META = {
 	title: "JEE Main Organic Chemistry",
-	subtitle: "Visual Bond-Line Reaction Atlas & 80-Question Practice Bank",
-	edition: "Latest NTA Syllabus Edition · Units 13–20 · 2022–2026 Pattern",
+	subtitle: "Visual Bond-Line Reaction Atlas & 120-Question Practice Bank",
+	edition: "Latest NTA Syllabus Edition · Units 13–20 · 2020–2026 PYQ Pattern",
 	excludedNote: "Strictly aligned with the latest rationalized NTA JEE Main syllabus. Deleted chapters — Polymers and Chemistry in Everyday Life — are completely excluded.",
 	dailyWorkflow: [
 		{
@@ -11697,7 +11697,7 @@ var ORGANIC_META = {
 			step: "02",
 			time: "45 min",
 			title: "Timed Set",
-			detail: "Solve the assigned block from the 80-Q Bank without peeking at products or solutions."
+			detail: "Solve the assigned block from the 120-Q Bank without peeking at products or solutions."
 		},
 		{
 			step: "03",
@@ -11709,7 +11709,7 @@ var ORGANIC_META = {
 			step: "04",
 			time: "25 min",
 			title: "PYQ Drill",
-			detail: "Cross-check Sheet A (Reagents) & Sheet C (Lab Tests) alongside 2022–2026 shift PYQs."
+			detail: "Cross-check Sheet A (Reagents) & Sheet C (Lab Tests) alongside 2020–2026 shift PYQs."
 		}
 	]
 };
@@ -15183,12 +15183,303 @@ var QUESTIONS_EXTRA_20 = [
 		solution: "DNA uses A, G, C, T (4 bases); RNA uses A, G, C, U (4 bases). Combined distinct bases = {A, G, C, T, U} = 5.\nTrap: Purines (A, G) have 2 rings; pyrimidines (C, T, U) have 1 ring — T is exclusive to DNA and U to RNA."
 	}
 ];
+// src/data/organic/questionsPyq20.ts
+/**
+* 20 JEE Main 2020–2026 PYQ-Pattern Organic Chemistry questions (Q101–Q120)
+* +5 per section across A-1, A-2, A-3, and B (expanding bank from 100 to 120 Qs).
+* Strictly aligned with JEE Main 2027 rationalized NTA syllabus.
+*/
+var QUESTIONS_PYQ_20 = [
+	{
+		number: 101,
+		section: "A-1",
+		unit: "Unit 15",
+		typeTag: "2020–2026 PYQ Pattern · Monohalogenation",
+		stem: "How many distinct structural monochlorination products (excluding stereoisomers) are obtained when isopentane (2-methylbutane) reacts with Cl₂/hν?",
+		options: {
+			A: "2",
+			B: "3",
+			C: "4",
+			D: "5"
+		},
+		answer: "C",
+		solution: "In (CH₃)₂CH–CH₂–CH₃, there are 4 distinct sets of equivalent hydrogens: the two equivalent –CH₃ groups on C-2, the 3° CH on C-2, the 2° CH₂ on C-3, and the terminal CH₃ on C-4.\nTrap: Always count structurally non-equivalent H sets first; stereoisomers are counted ONLY when specifically asked!"
+	},
+	{
+		number: 102,
+		section: "A-1",
+		unit: "Unit 14",
+		typeTag: "2020–2026 PYQ Pattern · Acidity Order",
+		stem: "Which of the following is the correct INCREASING order of acidic strength (weakest first, strongest last)?",
+		options: {
+			A: "Phenol < p-cresol < p-nitrophenol < picric acid",
+			B: "p-cresol < phenol < p-nitrophenol < picric acid",
+			C: "p-nitrophenol < p-cresol < phenol < picric acid",
+			D: "p-cresol < p-nitrophenol < phenol < picric acid"
+		},
+		answer: "B",
+		solution: "Electron-donating +I/+H group (–CH₃) destabilizes phenoxide (p-cresol < phenol). Electron-withdrawing –NO₂ (−M/−I) strongly stabilizes phenoxide, increasing sharply from 1 to 3 nitro groups.\nTrap: Never place p-cresol above phenol; even a weak +I group lowers phenol acidity!"
+	},
+	{
+		number: 103,
+		section: "A-1",
+		unit: "Unit 19",
+		typeTag: "2024–2026 Shift Trend · Aniline Basicity",
+		stem: "In aqueous solution, which is the correct DECREASING order of basic strength for methylamines (R = –CH₃)?",
+		options: {
+			A: "Me₃N > Me₂NH > MeNH₂ > NH₃",
+			B: "Me₂NH > MeNH₂ > Me₃N > NH₃",
+			C: "Me₂NH > Me₃N > MeNH₂ > NH₃",
+			D: "NH₃ > MeNH₂ > Me₂NH > Me₃N"
+		},
+		answer: "B",
+		solution: "In water, +I effect, H-bonding solvation, and steric hindrance balance to give the classic NTA order for methylamines: 2° > 1° > 3° > NH₃ (Me₂NH > MeNH₂ > Me₃N > NH₃).\nTrap: For ETHYLamines in water, the order flips between 1° and 3°: 2° > 3° > 1° > NH₃ (remember 213 for methyl, 231 for ethyl)!"
+	},
+	{
+		number: 104,
+		section: "A-1",
+		unit: "Unit 16",
+		typeTag: "2020–2026 PYQ Pattern · Sₙ1 vs Sₙ2",
+		stem: "Among the following alkyl halides, which reacts FASTEST via the Sₙ2 mechanism with NaCN in DMSO?",
+		options: {
+			A: "(CH₃)₃C–Br",
+			B: "(CH₃)₂CH–Br",
+			C: "CH₃–Br",
+			D: "C₆H₅–Br"
+		},
+		answer: "C",
+		solution: "Sₙ2 prefers minimal steric hindrance (methyl > 1° > 2° >> 3°). Aryl halides (C₆H₅–Br) resist Sₙ2 due to partial double-bond character from resonance.\nTrap: Reverse your logic for Sₙ1 (where benzyl/allyl and 3° win fastest via carbocation stability)!"
+	},
+	{
+		number: 105,
+		section: "A-1",
+		unit: "Unit 17",
+		typeTag: "2024–2026 Shift Trend · Reimer-Tiemann",
+		stem: "What is the active electrophile formed during the Reimer–Tiemann reaction of phenol with CHCl₃ and aqueous NaOH?",
+		options: {
+			A: ":CCl₂ (dichlorocarbene)",
+			B: "Cl⁺ (chloronium ion)",
+			C: "CHO⁺ (formyl cation)",
+			D: "CCl₃⁻ (trichloromethyl anion)"
+		},
+		answer: "A",
+		solution: "Base abstracts H⁺ from CHCl₃ forming CCl₃⁻, which loses Cl⁻ to generate neutral electron-deficient dichlorocarbene (:CCl₂) that attacks phenoxide ortho-position to give salicylaldehyde.\nTrap: Carbylamine reaction (R–NH₂ + CHCl₃ + KOH) uses the EXACT same :CCl₂ intermediate!"
+	},
+	{
+		number: 106,
+		section: "A-2",
+		unit: "Unit 18",
+		typeTag: "2020–2026 PYQ Pattern · Reagent Sequence",
+		stem: "An alkene CH₃–CH=CH₂ undergoes (i) B₂H₆/THF, (ii) H₂O₂/OH⁻ to give X, which is then treated with PCC/CH₂Cl₂ to give Y. What is Y?",
+		options: {
+			A: "Propanone (CH₃COCH₃)",
+			B: "Propanal (CH₃CH₂CHO)",
+			C: "Propanoic acid (CH₃CH₂COOH)",
+			D: "Propan-2-ol"
+		},
+		answer: "B",
+		solution: "Hydroboration–oxidation gives anti-Markovnikov alcohol X = propan-1-ol (CH₃CH₂CH₂OH). Mild oxidant PCC stops cleanly at the aldehyde Y = propanal (CH₃CH₂CHO).\nTrap: Using KMnO₄ or Jones reagent would over-oxidize propan-1-ol all the way to propanoic acid!"
+	},
+	{
+		number: 107,
+		section: "A-2",
+		unit: "Unit 18",
+		typeTag: "2020–2026 PYQ Pattern · Aldol vs Cannizzaro",
+		stem: "Which pair of carbonyl compounds undergoes a crossed Cannizzaro reaction when heated with concentrated NaOH (50%)?",
+		options: {
+			A: "CH₃CHO + HCHO",
+			B: "C₆H₅CHO + HCHO",
+			C: "CH₃COCH₃ + C₆H₅CHO",
+			D: "CH₃CHO + CH₃COCH₃"
+		},
+		answer: "B",
+		solution: "Cannizzaro requires NO α-hydrogen on BOTH aldehydes. Neither benzaldehyde (C₆H₅CHO) nor formaldehyde (HCHO) has an α-H; HCHO gets oxidized to HCOO⁻ and C₆H₅CHO reduces to benzyl alcohol.\nTrap: Even a single α-H anywhere triggers Aldol condensation instead of Cannizzaro!"
+	},
+	{
+		number: 108,
+		section: "A-2",
+		unit: "Unit 19",
+		typeTag: "2024–2026 Shift Trend · Match Tests",
+		stem: "Match each reagent/test (List I) with the organic class it uniquely identifies (List II).",
+		matchLeft: [
+			"P. Hinsberg reagent (C₆H₅SO₂Cl)",
+			"Q. Neutral FeCl₃",
+			"R. Tollens’ reagent",
+			"S. Lucas reagent (ZnCl₂/conc. HCl)"
+		],
+		matchRight: [
+			"1. Distinguishes 1°, 2°, 3° amines",
+			"2. Violet colour with phenols/enols",
+			"3. Silver mirror with aldehydes (incl. HCOOH)",
+			"4. Instant turbidity with 3° alcohols"
+		],
+		options: {
+			A: "P–1, Q–2, R–3, S–4",
+			B: "P–2, Q–1, R–3, S–4",
+			C: "P–1, Q–3, R–2, S–4",
+			D: "P–4, Q–2, R–3, S–1"
+		},
+		answer: "A",
+		solution: "Hinsberg separates 1° (alkali-soluble), 2° (insoluble), and 3° (no reaction) amines (1). Neutral FeCl₃ gives violet complex with phenols (2). Tollens detects aldehydes & formic acid (3). Lucas gives immediate cloudiness with 3° alcohols (4).\nTrap: Remember benzaldehyde gives positive Tollens’ test, while it gives NEGATIVE Fehling’s test!"
+	},
+	{
+		number: 109,
+		section: "A-2",
+		unit: "Unit 17",
+		typeTag: "2020–2026 PYQ Pattern · Ozonolysis",
+		stem: "Reductive ozonolysis (i) O₃, (ii) Zn/H₂O of an alkene gives ONLY acetone (CH₃COCH₃) as a single product. Identify the alkene.",
+		options: {
+			A: "2-methylbut-2-ene",
+			B: "2,3-dimethylbut-2-ene",
+			C: "2-methylpropene",
+			D: "But-2-ene"
+		},
+		answer: "B",
+		solution: "Join two acetone carbonyl carbons together directly: (CH₃)₂C=O + O=C(CH₃)₂ → (CH₃)₂C=C(CH₃)₂ (2,3-dimethylbut-2-ene).\nTrap: Always do reverse ozonolysis by removing both oxygens and gluing the two C= ends into a C=C double bond!"
+	},
+	{
+		number: 110,
+		section: "A-2",
+		unit: "Unit 20",
+		typeTag: "2024–2026 Shift Trend · Biomolecules",
+		stem: "Which of the following disaccharides is a NON-reducing sugar and does NOT give a positive Tollens’ or Fehling’s test?",
+		options: {
+			A: "Maltose",
+			B: "Lactose",
+			C: "Sucrose",
+			D: "Glucose"
+		},
+		answer: "C",
+		solution: "In sucrose, both anomeric carbons (C-1 of α-D-glucose and C-2 of β-D-fructose) are locked in the glycosidic bond, so no free hemiacetal/aldehyde ring can open.\nTrap: All monosaccharides (glucose, fructose, galactose) and maltose/lactose are reducing sugars; sucrose is the classic exception!"
+	},
+	{
+		number: 111,
+		section: "A-3",
+		unit: "Unit 18",
+		typeTag: "2020–2026 PYQ Pattern · Statement I/II",
+		stem: "Statement I: Both acetaldehyde (CH₃CHO) and acetone (CH₃COCH₃) give a positive Iodoform test (yellow CHI₃ ppt).\nStatement II: Benzaldehyde (C₆H₅CHO) gives a positive Fehling’s test forming red Cu₂O precipitate.",
+		options: {
+			A: "Both Statement I and Statement II are true",
+			B: "Both Statement I and Statement II are false",
+			C: "Statement I is true, Statement II is false",
+			D: "Statement I is false, Statement II is true"
+		},
+		answer: "C",
+		solution: "Iodoform requires a CH₃–C=O or CH₃–CH(OH)– group — both acetaldehyde and acetone have it (Statement I true). Aromatic aldehydes like benzaldehyde do NOT reduce Fehling’s solution (Statement II false).\nTrap: Benzaldehyde passes Tollens’ but fails Fehling’s and Benedict’s!"
+	},
+	{
+		number: 112,
+		section: "A-3",
+		unit: "Unit 19",
+		typeTag: "2020–2026 PYQ Pattern · Assertion-Reason",
+		stem: "Assertion (A): Direct nitration of aniline with conc. HNO₃/H₂SO₄ yields a substantial amount (~47%) of m-nitroaniline.\nReason (R): In strongly acidic medium, aniline is protonated to the anilinium ion (–NH₃⁺), which is strongly meta-directing and deactivating.",
+		options: {
+			A: "Both A and R are true, and R explains A",
+			B: "Both A and R are true, but R does not explain A",
+			C: "A is true, R is false",
+			D: "A is false, R is true"
+		},
+		answer: "A",
+		solution: "Even though –NH₂ is ortho/para-directing, strong acid converts it to –NH₃⁺ (pure −I, meta-directing). To get p-nitroaniline selectively, first protect –NH₂ by acetylation.\nTrap: Exact NCERT yield numbers (51% para, 47% meta, 2% ortho) show up frequently in Statement questions!"
+	},
+	{
+		number: 113,
+		section: "A-3",
+		unit: "Unit 14",
+		typeTag: "2024–2026 Shift Trend · Aromaticity",
+		stem: "Statement I: Cyclopentadienyl anion (C₅H₅⁻) is aromatic and unusually stable.\nStatement II: It is planar, cyclic, fully conjugated, and contains 6 π-electrons obeying Hückel’s (4n + 2) rule.",
+		options: {
+			A: "Both Statement I and Statement II are true",
+			B: "Both Statement I and Statement II are false",
+			C: "Statement I is true, Statement II is false",
+			D: "Statement I is false, Statement II is true"
+		},
+		answer: "A",
+		solution: "C₅H₅⁻ has two double bonds (4 π e⁻) + one lone pair in a p-orbital (2 π e⁻) = 6 π electrons (n = 1 in 4n + 2), making it aromatic.\nTrap: Cyclopentadienyl CATION (C₅H₅⁺) has 4 π electrons and is anti-aromatic (highly unstable)!"
+	},
+	{
+		number: 114,
+		section: "A-3",
+		unit: "Unit 16",
+		typeTag: "2020–2026 PYQ Pattern · Assertion-Reason",
+		stem: "Assertion (A): Chlorobenzene is much less reactive towards nucleophilic substitution than ethyl chloride.\nReason (R): In chlorobenzene, the lone pair on Cl delocalizes into the benzene ring, giving the C–Cl bond partial double-bond character.",
+		options: {
+			A: "Both A and R are true, and R explains A",
+			B: "Both A and R are true, but R does not explain A",
+			C: "A is true, R is false",
+			D: "A is false, R is true"
+		},
+		answer: "A",
+		solution: "Resonance shortens and strengthens C–Cl, plus sp² carbon holds electrons tighter and the phenyl ring repels incoming nucleophiles. Both A and R are true and R explains A.\nTrap: Adding –NO₂ at ortho/para positions activates nucleophilic aromatic substitution (SₙAr)!"
+	},
+	{
+		number: 115,
+		section: "A-3",
+		unit: "Unit 20",
+		typeTag: "2024–2026 Shift Trend · DNA vs RNA",
+		stem: "Which nitrogenous base is present in DNA but ABSENT in RNA?",
+		options: {
+			A: "Adenine",
+			B: "Guanine",
+			C: "Thymine",
+			D: "Uracil"
+		},
+		answer: "C",
+		solution: "DNA uses A, G, C, T (Thymine); RNA replaces Thymine with U (Uracil).\nTrap: Double-check the question direction — \"present in DNA, absent in RNA\" = Thymine; \"present in RNA, absent in DNA\" = Uracil!"
+	},
+	{
+		number: 116,
+		section: "B",
+		unit: "Unit 13",
+		typeTag: "2020–2026 PYQ Pattern · Carius Numerical",
+		stem: "In Carius estimation of bromine, 0.30 g of an organic compound yields 0.282 g of AgBr (molar mass of AgBr = 188 g/mol, atomic mass of Br = 80 g/mol). Calculate the percentage of bromine in the compound (exact integer).",
+		answer: "40",
+		solution: "%Br = (80 ÷ 188) × (mass of AgBr ÷ mass of sample) × 100 = (80 ÷ 188) × (0.282 ÷ 0.30) × 100 = 0.4255 × 0.94 × 100 = 40%.\nTrap: Always keep molar mass of AgBr = 188 (NOT AgCl = 143.5)!"
+	},
+	{
+		number: 117,
+		section: "B",
+		unit: "Unit 13",
+		typeTag: "2020–2026 PYQ Pattern · DBE / IHD",
+		stem: "Calculate the Degree of Unsaturation (Double Bond Equivalent, DBE) for the aromatic compound with molecular formula C₈H₈O.",
+		answer: "5",
+		solution: "DBE = C + 1 − (H ÷ 2) = 8 + 1 − (8 ÷ 2) = 9 − 4 = 5 (oxygen atoms do not change DBE — e.g. acetophenone has 1 ring + 3 ring double bonds + 1 C=O = 5).\nTrap: Subtract halogens as H and ADD nitrogen (DBE = C + 1 − (H + X − N) ÷ 2)!"
+	},
+	{
+		number: 118,
+		section: "B",
+		unit: "Unit 14",
+		typeTag: "2024–2026 Shift Trend · Sigma/Pi Count",
+		stem: "How many π-bonds are present in a single molecule of 1,3-butadiene combined with one molecule of benzene (total sum of π-bonds in both)?",
+		answer: "5",
+		solution: "1,3-butadiene (CH₂=CH–CH=CH₂) has 2 π-bonds; benzene (C₆H₆) has 3 π-bonds. Total = 2 + 3 = 5.\nTrap: Each double bond = 1 π-bond; each triple bond = 2 π-bonds!"
+	},
+	{
+		number: 119,
+		section: "B",
+		unit: "Unit 14",
+		typeTag: "2020–2026 PYQ Pattern · Optical Isomers",
+		stem: "How many total stereoisomers exist for a molecule with 2 dissimilar chiral centres (e.g., 3-chlorobutan-2-ol)?",
+		answer: "4",
+		solution: "For n dissimilar chiral centres with NO plane/centre of symmetry, total stereoisomers = 2ⁿ = 2² = 4 (two pairs of enantiomers).\nTrap: For SYMMETRIC molecules with 2 chiral centres (like tartaric acid), the meso form reduces total from 4 to 3!"
+	},
+	{
+		number: 120,
+		section: "B",
+		unit: "Unit 18",
+		typeTag: "2024–2026 Shift Trend · Stoichiometry",
+		stem: "In the complete iodoform reaction of 1 mole of acetone (CH₃COCH₃) with I₂ and NaOH, how many total moles of I₂ are consumed?",
+		answer: "3",
+		solution: "CH₃COCH₃ + 3 I₂ + 4 NaOH → CHI₃ + CH₃COONa + 3 NaI + 3 H₂O ⇒ exactly 3 moles of I₂ per mole of acetone (1:3:4 ratio).\nTrap: Ethanol requires 4 moles of I₂ (extra 1 mol oxidizes CH₃CH₂OH → CH₃CHO first; ratio 1:4:6)!"
+	}
+];
 // src/data/organic/index.ts
 var ORGANIC_QUESTIONS = [
 	...QUESTIONS_A1,
 	...QUESTIONS_A2,
 	...QUESTIONS_A3_B,
-	...QUESTIONS_EXTRA_20
+	...QUESTIONS_EXTRA_20,
+	...QUESTIONS_PYQ_20
 ];
 // node_modules/react/cjs/react-jsx-runtime.production.js
 /**
@@ -45734,18 +46025,305 @@ var katex = {
 		LineNode
 	}
 };
+// src/utils/inlineMath.ts
+var OPERAND_CHAR_RE = /[A-Za-z0-9ΔΛΦΘΩΣαβγδεζηλμνπρστφωθκ°′₀₁₂₃₄₅₆₇₈₉ₙₐₘᵢⱼₖₓₚₛₜᵣ⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁺⁻_^]/;
+function isWordBoundaryWord(s) {
+	return /^(and|or|to|of|is|in|at|by|for|with|from|the|as|so|then|if|on|vs)$/i.test(s);
+}
+/**
+* Strips one outer matching pair of (...) or [...] only if the opening bracket matches the final char.
+*/
+function stripOuterBrackets(raw) {
+	let s = raw.trim();
+	while (s.length >= 2) {
+		const open = s[0];
+		const close = s[s.length - 1];
+		if (!(open === "(" && close === ")" || open === "[" && close === "]")) break;
+		let depth = 0;
+		let wrapsAll = true;
+		for (let i = 0; i < s.length - 1; i++) {
+			if (s[i] === open) depth++;
+			else if (s[i] === close) depth--;
+			if (depth === 0) {
+				wrapsAll = false;
+				break;
+			}
+		}
+		if (!wrapsAll) break;
+		s = s.slice(1, -1).trim();
+	}
+	return s;
+}
+function findMatchingOpen(text, closeIdx, openCh, closeCh) {
+	let depth = 0;
+	for (let i = closeIdx; i >= 0; i--) {
+		const ch = text[i];
+		if (ch === closeCh) depth++;
+		else if (ch === openCh) {
+			depth--;
+			if (depth === 0) return i;
+		}
+	}
+	return -1;
+}
+function findMatchingClose(text, openIdx, openCh, closeCh) {
+	let depth = 0;
+	for (let i = openIdx; i < text.length; i++) {
+		const ch = text[i];
+		if (ch === openCh) depth++;
+		else if (ch === closeCh) {
+			depth--;
+			if (depth === 0) return i;
+		}
+	}
+	return -1;
+}
+function scanLeftOperand(text, endBeforeSpace) {
+	let i = endBeforeSpace;
+	while (i >= 0 && text[i] === " ") i--;
+	if (i < 0) return endBeforeSpace + 1;
+	let expStart = i;
+	while (expStart >= 0 && /[0-9⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁺⁻]/.test(text[expStart])) expStart--;
+	if (expStart >= 0 && text[expStart] === "^") i = expStart - 1;
+	else if (expStart < i && expStart >= 0 && (text[expStart] === ")" || text[expStart] === "]")) i = expStart;
+	if (text[i] === ")") {
+		const open = findMatchingOpen(text, i, "(", ")");
+		if (open !== -1) {
+			let start = open;
+			if (start > 0 && text[start - 1] === "√") start--;
+			else {
+				let fn = start - 1;
+				while (fn >= 0 && /[A-Za-z]/.test(text[fn])) fn--;
+				const fnWord = text.slice(fn + 1, start);
+				if (/^(log|ln|sin|cos|tan|cot|sec|csc|cosec|det|adj|Tr|max|min|exp)$/i.test(fnWord)) start = fn + 1;
+			}
+			if (start > 0 && (text[start - 1] === "−" || text[start - 1] === "-") && (start === 1 || /[\s=,:;(]/.test(text[start - 2]))) start--;
+			return start;
+		}
+	}
+	if (text[i] === "]") {
+		const open = findMatchingOpen(text, i, "[", "]");
+		if (open !== -1) {
+			let start = open;
+			if (start > 0 && (text[start - 1] === "−" || text[start - 1] === "-") && (start === 1 || /[\s=,:;(]/.test(text[start - 2]))) start--;
+			return start;
+		}
+	}
+	if (text[i] === "|") {
+		let open = i - 1;
+		while (open >= 0 && text[open] !== "|") open--;
+		if (open >= 0) return open;
+	}
+	let start = i;
+	while (start >= 0) {
+		const ch = text[start];
+		if (OPERAND_CHAR_RE.test(ch) || ch === "√" || ch === "." && start > 0 && /\d/.test(text[start - 1]) && start + 1 < text.length && /\d/.test(text[start + 1])) start--;
+		else if (ch === "-" && start > 0 && text[start - 1] === "_") start--;
+		else break;
+	}
+	start++;
+	if (start > 0 && (text[start - 1] === "−" || text[start - 1] === "-") && (start === 1 || /[\s=,:;(]/.test(text[start - 2]))) start--;
+	const word = text.slice(start, i + 1);
+	if (!word || isWordBoundaryWord(word)) return endBeforeSpace + 1;
+	return start;
+}
+function scanRightOperand(text, startAfterSpace) {
+	let i = startAfterSpace;
+	while (i < text.length && text[i] === " ") i++;
+	if (i >= text.length) return startAfterSpace;
+	let end = i;
+	if (text[i] === "√") {
+		if (text[i + 1] === "(") {
+			const close = findMatchingClose(text, i + 1, "(", ")");
+			if (close !== -1) {
+				end = close + 1;
+				return attachTrailingPower(text, end);
+			}
+		}
+		if (text[i + 1] === "[") {
+			const close = findMatchingClose(text, i + 1, "[", "]");
+			if (close !== -1) {
+				end = close + 1;
+				return attachTrailingPower(text, end);
+			}
+		}
+		end = i + 1;
+		while (end < text.length && (OPERAND_CHAR_RE.test(text[end]) || text[end] === "." && /\d/.test(text[end + 1] ?? ""))) end++;
+		return attachTrailingPower(text, end);
+	}
+	if (text[i] === "(") {
+		const close = findMatchingClose(text, i, "(", ")");
+		if (close !== -1) {
+			end = close + 1;
+			return attachTrailingPower(text, end);
+		}
+	}
+	if (text[i] === "[") {
+		const close = findMatchingClose(text, i, "[", "]");
+		if (close !== -1) {
+			end = close + 1;
+			return attachTrailingPower(text, end);
+		}
+	}
+	if (text[i] === "|") {
+		let close = i + 1;
+		while (close < text.length && text[close] !== "|") close++;
+		if (close < text.length) {
+			end = close + 1;
+			return attachTrailingPower(text, end);
+		}
+	}
+	if (text[end] === "−" || text[end] === "-" && OPERAND_CHAR_RE.test(text[end + 1] ?? "")) end++;
+	while (end < text.length) {
+		const ch = text[end];
+		if (OPERAND_CHAR_RE.test(ch) || ch === "√") end++;
+		else if (ch === "." && end + 1 < text.length && /\d/.test(text[end + 1])) end++;
+		else if (ch === "(" && end > i && /^(log|ln|sin|cos|tan|cot|sec|csc|cosec|det|adj|√)/i.test(text.slice(i, end))) {
+			const close = findMatchingClose(text, end, "(", ")");
+			if (close !== -1) {
+				end = close + 1;
+				break;
+			}
+			break;
+		} else if (ch === "{" && end > i && (text[end - 1] === "_" || text[end - 1] === "^")) {
+			const close = findMatchingClose(text, end, "{", "}");
+			if (close !== -1) end = close + 1;
+			else break;
+		} else break;
+	}
+	return attachTrailingPower(text, end);
+}
+function attachTrailingPower(text, idx) {
+	let end = idx;
+	if (text[end] === "^") {
+		if (text[end + 1] === "(") {
+			const close = findMatchingClose(text, end + 1, "(", ")");
+			if (close !== -1) return close + 1;
+		} else if (text[end + 1] === "{") {
+			const close = findMatchingClose(text, end + 1, "{", "}");
+			if (close !== -1) return close + 1;
+		} else {
+			end++;
+			while (end < text.length && /[A-Za-z0-9+\-−]/.test(text[end])) end++;
+			return end;
+		}
+	}
+	while (end < text.length && /[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁺⁻]/.test(text[end])) end++;
+	return end;
+}
+/**
+* Splits a plain string (with NO `$...$` blocks) into prose + structured `frac` + `sqrt` tokens.
+*/
+function tokenizeInlineMath(input) {
+	if (!input.includes("÷") && !input.includes("√")) return [{
+		type: "text",
+		value: input
+	}];
+	const tokens = [];
+	let cursor = 0;
+	let i = 0;
+	while (i < input.length) {
+		const ch = input[i];
+		if (ch === "÷") {
+			const leftStart = scanLeftOperand(input, i - 1);
+			const rightEnd = scanRightOperand(input, i + 1);
+			const rawLeft = input.slice(leftStart, i).trim();
+			const rawRight = input.slice(i + 1, rightEnd).trim();
+			if (leftStart >= cursor && rawLeft.length > 0 && rawRight.length > 0) {
+				if (leftStart > cursor) tokens.push({
+					type: "text",
+					value: input.slice(cursor, leftStart)
+				});
+				tokens.push({
+					type: "frac",
+					num: stripOuterBrackets(rawLeft),
+					den: stripOuterBrackets(rawRight)
+				});
+				cursor = rightEnd;
+				i = rightEnd;
+				continue;
+			}
+		}
+		if (ch === "√") {
+			let after = scanRightOperand(input, i);
+			while (after < input.length && input[after] === " ") after++;
+			if (input[after] === "÷") {
+				i = after;
+				continue;
+			}
+			if (input[i + 1] === "(") {
+				const close = findMatchingClose(input, i + 1, "(", ")");
+				if (close !== -1) {
+					if (i > cursor) tokens.push({
+						type: "text",
+						value: input.slice(cursor, i)
+					});
+					tokens.push({
+						type: "sqrt",
+						inner: input.slice(i + 2, close).trim()
+					});
+					cursor = close + 1;
+					i = close + 1;
+					continue;
+				}
+			} else if (i + 1 < input.length && /[A-Za-z0-9αβγδεθλμνπρστφω]/.test(input[i + 1])) {
+				let end = i + 1;
+				while (end < input.length && (OPERAND_CHAR_RE.test(input[end]) || textHasDigitAfterDot(input, end))) end++;
+				const inner = input.slice(i + 1, end).trim();
+				if (inner) {
+					if (i > cursor) tokens.push({
+						type: "text",
+						value: input.slice(cursor, i)
+					});
+					tokens.push({
+						type: "sqrt",
+						inner
+					});
+					cursor = end;
+					i = end;
+					continue;
+				}
+			}
+		}
+		i++;
+	}
+	if (cursor < input.length) tokens.push({
+		type: "text",
+		value: input.slice(cursor)
+	});
+	return tokens;
+}
+function textHasDigitAfterDot(s, idx) {
+	return s[idx] === "." && idx + 1 < s.length && /\d/.test(s[idx + 1]);
+}
 // src/components/RichMathText.tsx
 /**
 * Safe textbook typography renderer (NO raw HTML injection for prose; KaTeX only for math tokens).
 * Converts:
 *  - $...$ and $$...$$ via KaTeX textbook serif math
+*  - Inline divisions like `q ÷ (24ε₀)`, `(k × Q) ÷ R`, `h ÷ √(2 × m × K)` into stacked KaTeX `\frac{...}{...}`
+*  - Inline radicals like `√(R² + x²)` and `√3` into crisp KaTeX `\sqrt{...}`
 *  - Variable/chemical subscripts like K_H, ΔH_mix, P°_A, x_gas, S_N2, t_1/2, E_cell, T_(r+1), C_{n,r}
 *    into real typographic <sub> elements with zero visible underscores.
 *  - Superscripts like x^2, 2^(n−1), a^{n−r} into real typographic <sup> elements with zero visible carets.
-*  - Preserves Unicode subscripts/superscripts cleanly.
 */
 var TOKEN_RE = /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|([A-Za-z0-9ΔΛΦΘΩΣαβγδεζηλμνπρστφωθκ°′\]₁₂₃₄₅₆₇₈₉₀ₚₙₐₘᵢⱼₖₛᵣ])_(?:\{([^}]+)\}|\(((?:[^()]|\([^()]*\))+)\)|([A-Za-z0-9αβγδεθλμνπρστφω°+−-]+(?:_[A-Za-z0-9αβγδεθλμνπρστφω°+−-]+)*))|([A-Za-z0-9)\]}°′αβγδελμωθσΔΛΦ])?\^(?:\{([^}]+)\}|\(((?:[^()]|\([^()]*\))+)\)|([A-Za-z0-9+\-−]+)))/g;
-function renderRichSegments(input, keyPrefix) {
+function renderKatexInline(latex, key, isFrac = false) {
+	try {
+		const html = katex.renderToString(latex, {
+			displayMode: false,
+			throwOnError: false,
+			strict: "ignore"
+		});
+		return /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+			className: isFrac ? "katex-inline-wrap katex-inline-frac" : "katex-inline-wrap",
+			dangerouslySetInnerHTML: { __html: html }
+		}, key);
+	} catch {
+		return /* @__PURE__ */ import_jsx_runtime.jsx(import_react.Fragment, { children: latex }, key);
+	}
+}
+function renderSubSupSegments(input, keyPrefix) {
 	const out = [];
 	let lastIndex = 0;
 	let match;
@@ -45769,35 +46347,14 @@ function renderRichSegments(input, keyPrefix) {
 			} catch {
 				out.push(/* @__PURE__ */ import_jsx_runtime.jsx(import_react.Fragment, { children: expr }, `${keyPrefix}-kbf-${idx++}`));
 			}
-		} else if (full.startsWith("$") && full.endsWith("$")) {
-			const expr = full.slice(1, -1);
-			try {
-				const html = katex.renderToString(expr, {
-					displayMode: false,
-					throwOnError: false,
-					strict: "ignore"
-				});
-				out.push(/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-					className: "katex-inline-wrap",
-					dangerouslySetInnerHTML: { __html: html }
-				}, `${keyPrefix}-ki-${idx++}`));
-			} catch {
-				out.push(/* @__PURE__ */ import_jsx_runtime.jsx(import_react.Fragment, { children: expr }, `${keyPrefix}-kif-${idx++}`));
-			}
-		} else if (match[2] !== void 0) {
+		} else if (full.startsWith("$") && full.endsWith("$")) out.push(renderKatexInline(full.slice(1, -1), `${keyPrefix}-ki-${idx++}`));
+		else if (match[2] !== void 0) {
 			const base = match[2];
 			const sub = (match[3] ?? match[4] ?? match[5] ?? "").replace(/_/g, ", ");
-			if (base === "S" && (sub === "N1" || sub === "N2") || base === "E" && sub === "1cB") out.push(/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+			out.push(/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 				className: "whitespace-nowrap",
 				children: [base, /* @__PURE__ */ import_jsx_runtime.jsx("sub", {
 					className: "text-[0.72em] leading-none font-normal",
-					children: sub
-				})]
-			}, `${keyPrefix}-s-${idx++}`));
-			else out.push(/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-				className: "whitespace-nowrap",
-				children: [base, /* @__PURE__ */ import_jsx_runtime.jsx("sub", {
-					className: "text-[0.72em] leading-none",
 					children: sub
 				})]
 			}, `${keyPrefix}-s-${idx++}`));
@@ -45817,6 +46374,30 @@ function renderRichSegments(input, keyPrefix) {
 	if (lastIndex < input.length) out.push(/* @__PURE__ */ import_jsx_runtime.jsx(import_react.Fragment, { children: input.slice(lastIndex) }, `${keyPrefix}-end`));
 	return out;
 }
+function renderRichSegments(input, keyPrefix) {
+	if (!input.includes("$")) {
+		if (!input.includes("÷") && !input.includes("√")) return renderSubSupSegments(input, keyPrefix);
+		return tokenizeInlineMath(input).flatMap((tok, i) => {
+			const k = `${keyPrefix}-m-${i}`;
+			if (tok.type === "frac") return [renderKatexInline(`\\dfrac{${formulaLineToLatex(tok.num)}}{${formulaLineToLatex(tok.den)}}`, k, true)];
+			if (tok.type === "sqrt") return [renderKatexInline(`\\sqrt{${formulaLineToLatex(tok.inner)}}`, k, false)];
+			return renderSubSupSegments(tok.value, k);
+		});
+	}
+	const out = [];
+	const mathBlockRe = /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/g;
+	let last = 0;
+	let m;
+	let i = 0;
+	while ((m = mathBlockRe.exec(input)) !== null) {
+		if (m.index > last) out.push(...renderRichSegments(input.slice(last, m.index), `${keyPrefix}-pre-${i}`));
+		out.push(...renderSubSupSegments(m[0], `${keyPrefix}-lat-${i}`));
+		last = mathBlockRe.lastIndex;
+		i++;
+	}
+	if (last < input.length) out.push(...renderRichSegments(input.slice(last), `${keyPrefix}-post`));
+	return out;
+}
 var RichMathText = ({ text, className = "" }) => {
 	const nodes = import_react.useMemo(() => renderRichSegments(text, "rm"), [text]);
 	return /* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -45824,11 +46405,7 @@ var RichMathText = ({ text, className = "" }) => {
 		children: nodes
 	});
 };
-/**
-* Converts a plain/Unicode formula string (e.g. "P_total = (P°_A × x_A) + (P°_B × x_B)")
-* into crisp textbook KaTeX LaTeX so every equation renders in publication serif math.
-*/
-function formulaLineToLatex(raw) {
+function expandRawLatexSymbols(raw) {
 	let s = raw.trim();
 	if (!s) return "";
 	s = s.replace(/(?<!\\)%/g, "\\%");
@@ -45918,8 +46495,6 @@ function formulaLineToLatex(raw) {
 	s = s.replace(/⇒/g, "\\Rightarrow ");
 	s = s.replace(/⇌/g, "\\rightleftharpoons ");
 	s = s.replace(/−/g, "-");
-	s = s.replace(/√\(([^)]+)\)/g, "\\sqrt{$1}");
-	s = s.replace(/√([A-Za-z0-9]+)/g, "\\sqrt{$1}");
 	s = s.replace(/_\(((?:[^()]|\([^()]*\))+)\)/g, "_{$1}");
 	s = s.replace(/\^\(((?:[^()]|\([^()]*\))+)\)/g, "^{$1}");
 	s = s.replace(/\bS_N([12])\b/g, "S_{\\text{N}$1}");
@@ -45928,10 +46503,26 @@ function formulaLineToLatex(raw) {
 	s = s.replace(/_([A-Za-z]{2,})/g, (_, word) => `_{\\text{${word}}}`);
 	s = s.replace(/_([A-Za-z0-9])(?![A-Za-z0-9{])/g, "_{$1}");
 	s = s.replace(/\b(log|ln|sin|cos|tan|cot|sec|cosec|adj|det|Tr)\b/g, (fn) => fn === "cosec" ? "\\csc" : fn === "adj" || fn === "Tr" ? `\\operatorname{${fn}}` : `\\${fn}`);
-	s = s.replace(/\[([^\]]+)\]\s*\\div\s*\[([^\]]+)\]/g, "\\frac{$1}{$2}");
-	s = s.replace(/\(([^()]+)\)\s*\\div\s*\(([^()]+)\)/g, "\\frac{$1}{$2}");
-	s = s.replace(/\(([^()]+)\)\s*\\div\s*([A-Za-z0-9_{}^\\]+)/g, "\\frac{$1}{$2}");
+	s = s.replace(/\[([^\]]+)\]\s*\\div\s*\[([^\]]+)\]/g, "\\dfrac{$1}{$2}");
+	s = s.replace(/\(([^()]+)\)\s*\\div\s*\(([^()]+)\)/g, "\\dfrac{$1}{$2}");
+	s = s.replace(/\(([^()]+)\)\s*\\div\s*([A-Za-z0-9_{}^\\]+)/g, "\\dfrac{$1}{$2}");
 	return s;
+}
+/**
+* Converts a plain/Unicode formula string (e.g. "P_total = (P°_A × x_A) + (P°_B × x_B)" or "h ÷ √(2 × m × K)")
+* into crisp textbook KaTeX LaTeX with real stacked fractions and square roots.
+*/
+function formulaLineToLatex(raw, depth = 0) {
+	const s = raw.trim();
+	if (!s) return "";
+	if (depth > 4 || !s.includes("÷") && !s.includes("√")) return expandRawLatexSymbols(s);
+	const tokens = tokenizeInlineMath(s);
+	if (tokens.length === 1 && tokens[0].type === "text") return expandRawLatexSymbols(s);
+	return tokens.map((tok) => {
+		if (tok.type === "frac") return `\\dfrac{${formulaLineToLatex(tok.num, depth + 1)}}{${formulaLineToLatex(tok.den, depth + 1)}}`;
+		if (tok.type === "sqrt") return `\\sqrt{${formulaLineToLatex(tok.inner, depth + 1)}}`;
+		return expandRawLatexSymbols(tok.value);
+	}).join("");
 }
 /**
 * Renders a single textbook KaTeX display equation safely.
@@ -46170,7 +46761,7 @@ var OPT_KEYS$2 = [
 var SECTION_FILTERS = [
 	{
 		id: "ALL",
-		label: "All (100)"
+		label: "All (120)"
 	},
 	{
 		id: "A-1",
@@ -46186,7 +46777,7 @@ var SECTION_FILTERS = [
 	},
 	{
 		id: "B",
-		label: "B · Numerical (15)"
+		label: "B · Numerical (20)"
 	}
 ];
 function chunkPairs(items) {
@@ -46512,7 +47103,7 @@ var OrganicView = ({ activeSection, mode, selectedAnswers, integerAnswers, flagg
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 							className: "text-sm text-slate-600 mt-4 max-w-2xl leading-relaxed",
-							children: "Crisp vector bond-line skeletal diagrams, 24 high-yield reaction cards with Hinglish mechanism flows, 3 consolidated master revision sheets, and 100 JEE Main-calibrated questions across Units 13–20 (including 20 fresh 2024–2026 pattern questions)."
+							children: "Crisp vector bond-line skeletal diagrams, 24 high-yield reaction cards with Hinglish mechanism flows, 3 consolidated master revision sheets, and 120 JEE Main-calibrated questions across Units 13–20 (including 40 bonus 2020–2026 PYQ-pattern questions)."
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "grid grid-cols-2 sm:grid-cols-4 gap-6 border-y border-slate-200 py-5 my-8",
@@ -46533,14 +47124,14 @@ var OrganicView = ({ activeSection, mode, selectedAnswers, integerAnswers, flagg
 								})] }),
 								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 									className: "font-display text-3xl font-semibold text-[#1E3A8A] tabular-nums",
-									children: "100"
+									children: "120"
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 									className: "text-xs text-slate-500 mt-0.5",
-									children: "85 MCQ + 15 Numerical"
+									children: "100 MCQ + 20 Numerical"
 								})] }),
 								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "font-display text-3xl font-semibold text-[#1E3A8A] tabular-nums",
-									children: [scoreSummary.attempted, "/100"]
+									children: [scoreSummary.attempted, "/120"]
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 									className: "text-xs text-slate-500 mt-0.5",
 									children: "Your practice progress"
@@ -46717,7 +47308,7 @@ var OrganicView = ({ activeSection, mode, selectedAnswers, integerAnswers, flagg
 									children: "Jump Straight In"
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 									className: "text-xs text-slate-600 mt-0.5",
-									children: "Open the 24 bond-line cards or start the 100-question drill."
+									children: "Open the 24 bond-line cards or start the 120-question drill."
 								})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "flex items-center gap-2",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -46729,7 +47320,7 @@ var OrganicView = ({ activeSection, mode, selectedAnswers, integerAnswers, flagg
 										type: "button",
 										onClick: () => onNavigateSection("bank"),
 										className: "px-3 py-1.5 text-xs font-medium text-white bg-[#1E3A8A] rounded hover:bg-[#1e3070] cursor-pointer",
-										children: "Start 100-Q Bank"
+										children: "Start 120-Q Bank"
 									})]
 								})]
 							})]
@@ -46738,7 +47329,7 @@ var OrganicView = ({ activeSection, mode, selectedAnswers, integerAnswers, flagg
 							className: "no-print mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								className: "text-xs text-slate-500",
-								children: "Includes vector bond-line diagrams, Hinglish mechanism flows, NTA Trap alerts, 3 master sheets, and all 100 worked solutions."
+								children: "Includes vector bond-line diagrams, Hinglish mechanism flows, NTA Trap alerts, 3 master sheets, and all 120 worked solutions."
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
 								onClick: onDownloadPdf,
@@ -47075,11 +47666,11 @@ var OrganicView = ({ activeSection, mode, selectedAnswers, integerAnswers, flagg
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
 								className: "font-display text-2xl font-semibold text-slate-900 mt-0.5",
-								children: "Organic Chemistry Practice Bank (100 Questions)"
+								children: "Organic Chemistry Practice Bank (120 Questions)"
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								className: "text-xs text-slate-500 mt-0.5",
-								children: "Section A-1, A-2, A-3: +4 / −1 MCQ (85 Qs) · Section B: +4 / 0 Exact Integer (15 Qs)"
+								children: "Section A-1, A-2, A-3: +4 / −1 MCQ (100 Qs) · Section B: +4 / 0 Exact Integer (20 Qs)"
 							})
 						] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "no-print flex flex-wrap items-center gap-2 text-xs",
@@ -47100,7 +47691,7 @@ var OrganicView = ({ activeSection, mode, selectedAnswers, integerAnswers, flagg
 										scoreSummary.wrong,
 										"W (",
 										scoreSummary.attempted,
-										"/100)"
+										"/120)"
 									]
 								}),
 								mode === "practice" && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -47140,7 +47731,7 @@ var OrganicView = ({ activeSection, mode, selectedAnswers, integerAnswers, flagg
 						className: "border-b border-slate-200 pb-3",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 							className: "text-[11px] font-medium text-[#1E3A8A]",
-							children: "Complete Diagnostic Reference · Q1–Q100"
+							children: "Complete Diagnostic Reference · Q1–Q120"
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("h2", {
 							className: "font-display text-2xl font-semibold text-slate-900 mt-0.5",
 							children: "Answer Key & Trap-Diagnostic Worked Solutions"
@@ -47148,7 +47739,7 @@ var OrganicView = ({ activeSection, mode, selectedAnswers, integerAnswers, flagg
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
 						className: "text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2.5",
-						children: "Compact Answer Grid (85 MCQ · 15 Exact Integer)"
+						children: "Compact Answer Grid (100 MCQ · 20 Exact Integer)"
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						className: "grid grid-cols-5 sm:grid-cols-10 border-t border-l border-slate-200 text-xs font-mono-num",
 						children: ORGANIC_QUESTIONS.map((q) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -51432,6 +52023,937 @@ var PHYSICS_EXTRA_5_TO_8 = {
 		}
 	]
 };
+// src/data/tutor/physicsPyq1to4.ts
+/**
+* 24 JEE Main 2020–2026 PYQ-Pattern questions for Physics Units 1–4 (+6 per unit).
+* Strictly calibrated for JEE Main 2027 rationalized NTA syllabus.
+* All math verified line-by-line; stacked fractions render cleanly via KaTeX (web) and native vectors (PDF).
+*/
+var PHYSICS_PYQ_1_TO_4 = {
+	"u1-units": [
+		{
+			number: 26,
+			category: "direct",
+			typeTag: "2020–2026 PYQ Pattern · Vernier",
+			stem: "In a non-standard Vernier callipers, 1 main scale division is 1 mm, and n Vernier scale divisions coincide with (n − 1) main scale divisions. What is its least count?",
+			options: {
+				A: "1 ÷ (n − 1) mm",
+				B: "1 ÷ n mm",
+				C: "(n − 1) ÷ n mm",
+				D: "1 ÷ n² mm"
+			},
+			answer: "B",
+			solutionSteps: [
+				"Given n VSD = (n − 1) MSD ⇒ 1 VSD = [(n − 1) ÷ n] MSD.",
+				"Least count LC = 1 MSD − 1 VSD = 1 − [(n − 1) ÷ n] = 1 ÷ n MSD.",
+				"Since 1 MSD = 1 mm, LC = 1 ÷ n mm."
+			],
+			trap: "When N VSD = M MSD, use LC = [1 − (M ÷ N)] × 1 MSD; never assume LC is always 0.1 mm."
+		},
+		{
+			number: 27,
+			category: "multi",
+			typeTag: "2024–2026 Shift Trend · Dimensions",
+			stem: "If force (F), acceleration (A), and time (T) are chosen as fundamental physical quantities, what is the dimensional formula of energy (E)?",
+			options: {
+				A: "[F A T²]",
+				B: "[F A⁻¹ T²]",
+				C: "[F A T]",
+				D: "[F A² T⁻¹]"
+			},
+			answer: "A",
+			solutionSteps: [
+				"Energy = Force × displacement, and displacement has dimension [A T²] since s = ½at².",
+				"Multiply directly: [E] = [F] × [A T²] = [F A T²].",
+				"Check in SI: N × (m/s²) × s² = N·m = J (exact match!)."
+			],
+			trap: "Check exponents with SI units right away instead of wasting 2 minutes solving 3×3 simultaneous equations."
+		},
+		{
+			number: 28,
+			category: "multi",
+			typeTag: "2020–2026 PYQ Pattern · Error Combo",
+			stem: "A physical quantity is given by P = (a³ × b²) ÷ (√c × d). If the percentage errors in a, b, c, and d are 1%, 3%, 4%, and 2% respectively, the maximum percentage error in P is:",
+			options: {
+				A: "11%",
+				B: "13%",
+				C: "9%",
+				D: "15%"
+			},
+			answer: "B",
+			solutionSteps: [
+				"Maximum % error adds ALL terms with absolute power weights: ΔP/P% = 3(Δa/a) + 2(Δb/b) + (1 ÷ 2)(Δc/c) + 1(Δd/d).",
+				"Substitute: 3(1%) + 2(3%) + (1 ÷ 2)(4%) + 1(2%) = 3 + 6 + 2 + 2.",
+				"Total maximum percentage error = 13%."
+			],
+			trap: "Denominator variables (√c and d) ALWAYS add to maximum error; never subtract them!"
+		},
+		{
+			number: 29,
+			category: "statement",
+			typeTag: "2020–2026 PYQ Pattern · Statement I/II",
+			stem: "Statement I: A dimensionally correct equation must always be physically correct.\nStatement II: In the formula v = u + at, every term has identical dimensions [L T⁻¹].",
+			options: {
+				A: "Both Statement I and Statement II are true",
+				B: "Both Statement I and Statement II are false",
+				C: "Statement I is true, Statement II is false",
+				D: "Statement I is false, Statement II is true"
+			},
+			answer: "D",
+			solutionSteps: [
+				"Dimensionless constants (like ½ in KE = ½mv²) cannot be verified by dimensions alone, so Statement I is false.",
+				"For Statement II: [v] = [u] = [L T⁻¹] and [at] = [L T⁻²][T] = [L T⁻¹] — true.",
+				"Hence Statement I is false and Statement II is true (D)."
+			],
+			trap: "Dimensional homogeneity is a necessary condition, NOT a sufficient condition for physical truth."
+		},
+		{
+			number: 30,
+			category: "multi",
+			typeTag: "2024–2026 Shift Trend · Match Column",
+			stem: "Match each physical quantity (List I) with its correct SI dimensional formula (List II).",
+			matchLeft: [
+				"P. Coefficient of viscosity (η)",
+				"Q. Surface tension (T)",
+				"R. Angular momentum (L)",
+				"S. Pressure gradient (dP ÷ dx)"
+			],
+			matchRight: [
+				"1. [M L⁻¹ T⁻¹]",
+				"2. [M L⁰ T⁻²]",
+				"3. [M L² T⁻¹]",
+				"4. [M L⁻² T⁻²]"
+			],
+			options: {
+				A: "P–1, Q–2, R–3, S–4",
+				B: "P–2, Q–1, R–3, S–4",
+				C: "P–1, Q–3, R–2, S–4",
+				D: "P–4, Q–2, R–3, S–1"
+			},
+			answer: "A",
+			solutionSteps: [
+				"η = F ÷ (A × dv/dx) ⇒ [M L⁻¹ T⁻¹] (1); T = F ÷ L ⇒ [M L⁰ T⁻²] (2).",
+				"L = mvr ⇒ [M L² T⁻¹] (3); dP/dx = [M L⁻¹ T⁻²] ÷ [L] = [M L⁻² T⁻²] (4).",
+				"Correct match: P–1, Q–2, R–3, S–4."
+			],
+			trap: "Do not confuse Pressure ([M L⁻¹ T⁻²]) with Pressure Gradient (divide by length L once more!)."
+		},
+		{
+			number: 31,
+			category: "numerical",
+			typeTag: "2020–2026 PYQ Pattern · Numerical",
+			stem: "A screw gauge has pitch 0.5 mm and 50 divisions on its circular scale. When the jaws touch, the 4th circular division is above the reference line (zero of CS has NOT crossed the datum line — negative zero error of −4 divisions). While measuring a wire, the main scale reads 2.5 mm and the 28th circular division coincides. Find the true diameter of the wire in hundredths of a millimetre (i.e., value of 100 × d in mm).",
+			answer: "282",
+			solutionSteps: [
+				"Least count LC = 0.5 ÷ 50 = 0.01 mm; negative zero error = −4 × 0.01 = −0.04 mm.",
+				"Observed reading = 2.5 + 28 × 0.01 = 2.78 mm.",
+				"True reading = Observed − (Zero error) = 2.78 − (−0.04) = 2.82 mm ⇒ 100 × d = 282."
+			],
+			trap: "Negative zero error is subtracted as a negative number, so it ADDS to the observed reading!"
+		}
+	],
+	"u2-electrostatics": [
+		{
+			number: 26,
+			category: "direct",
+			typeTag: "2020–2026 PYQ Pattern · Gauss Cube",
+			stem: "A point charge +q is placed at one corner of a cube of edge a. What is the electric flux passing through ONE face of the cube that does NOT touch the corner containing +q?",
+			options: {
+				A: "q ÷ (6ε₀)",
+				B: "q ÷ (8ε₀)",
+				C: "q ÷ (24ε₀)",
+				D: "0"
+			},
+			answer: "C",
+			solutionSteps: [
+				"Imagine 8 identical cubes surrounding the corner charge +q; total flux through the big cube = q ÷ ε₀.",
+				"By symmetry, flux through our single cube = q ÷ (8ε₀); flux through the 3 faces touching +q is 0 (E lies in those planes).",
+				"So flux divides equally among the remaining 3 opposite faces: Φ = q ÷ (3 × 8ε₀) = q ÷ (24ε₀)."
+			],
+			trap: "Flux through the entire cube is q ÷ (8ε₀), NOT through a single face; only 3 faces contribute non-zero flux!"
+		},
+		{
+			number: 27,
+			category: "multi",
+			typeTag: "2020–2026 PYQ Pattern · Charged Drops",
+			stem: "N = 27 identical small spherical drops of water, each charged to potential V₀ = 10 V, coalesce to form a single large drop. What is the electric potential of the large drop?",
+			options: {
+				A: "30 V",
+				B: "90 V",
+				C: "270 V",
+				D: "10 V"
+			},
+			answer: "B",
+			solutionSteps: [
+				"Volume conservation gives big radius R = N^(1/3) × r = 27^(1/3) × r = 3r; charge Q = Nq = 27q.",
+				"Potential scales as V_big = N^(2/3) × V₀ = (27)^(2/3) × 10 = 9 × 10.",
+				"Final potential V_big = 90 V."
+			],
+			trap: "Charge scales as N, capacitance as N^(1/3), field on surface as N^(1/3), and potential as N^(2/3)!"
+		},
+		{
+			number: 28,
+			category: "multi",
+			typeTag: "2024–2026 Shift Trend · Capacitor Energy",
+			stem: "A parallel plate capacitor of capacitance C = 10 μF is charged by a 20 V battery, then disconnected. If the plate separation is now doubled, what is the final electrostatic energy stored in it?",
+			options: {
+				A: "1 mJ",
+				B: "2 mJ",
+				C: "4 mJ",
+				D: "0.5 mJ"
+			},
+			answer: "C",
+			solutionSteps: [
+				"Battery disconnected ⇒ charge Q = CV = 10 × 20 = 200 μC stays constant.",
+				"Initial energy U₁ = (1 ÷ 2) × C × V² = 0.5 × 10 × 10⁻⁶ × 400 = 2 mJ.",
+				"Doubling d halves C (C₂ = C ÷ 2), so U₂ = Q² ÷ (2 × C₂) = 2 × U₁ = 4 mJ."
+			],
+			trap: "Disconnected battery means Q constant (U ∝ 1/C = d); connected battery means V constant (U ∝ C = 1/d)!"
+		},
+		{
+			number: 29,
+			category: "statement",
+			typeTag: "2020–2026 PYQ Pattern · Assertion-Reason",
+			stem: "Assertion (A): The electric field is zero at a point on the equatorial line of an electric dipole.\nReason (R): The electric potential is zero at every point on the equatorial plane of an electric dipole.",
+			options: {
+				A: "Both A and R are true, and R explains A",
+				B: "Both A and R are true, but R does not explain A",
+				C: "A is true, R is false",
+				D: "A is false, R is true"
+			},
+			answer: "D",
+			solutionSteps: [
+				"On the equatorial plane, distance to +q and −q is equal ⇒ V = kq/r − kq/r = 0 (Reason R is TRUE).",
+				"However, the electric field vector is NON-ZERO and points antiparallel to dipole moment: E = k × p ÷ r³ (Assertion A is FALSE).",
+				"Hence A is false and R is true (D)."
+			],
+			trap: "V = 0 does NOT guarantee E = 0; E is the spatial derivative (gradient) of V, not V itself!"
+		},
+		{
+			number: 30,
+			category: "multi",
+			typeTag: "2024–2026 Shift Trend · Dipole Torque",
+			stem: "An electric dipole with dipole moment p = 4 × 10⁻⁹ C·m is aligned at θ = 30° with a uniform electric field E = 5 × 10⁴ N/C. The magnitude of torque on the dipole is:",
+			options: {
+				A: "1 × 10⁻⁴ N·m",
+				B: "2 × 10⁻⁴ N·m",
+				C: "1.73 × 10⁻⁴ N·m",
+				D: "0.5 × 10⁻⁴ N·m"
+			},
+			answer: "A",
+			solutionSteps: [
+				"Formula: τ = p × E × sin(θ).",
+				"Substitute: τ = (4 × 10⁻⁹) × (5 × 10⁴) × sin(30°) = (2 × 10⁻⁴) × (1 ÷ 2).",
+				"τ = 1 × 10⁻⁴ N·m."
+			],
+			trap: "Torque uses sin(θ), whereas dipole potential energy U = −pE cos(θ) uses cos(θ)!"
+		},
+		{
+			number: 31,
+			category: "numerical",
+			typeTag: "2020–2026 PYQ Pattern · Numerical",
+			stem: "Two capacitors C₁ = 6 μF (charged to 100 V) and C₂ = 4 μF (initially uncharged) are connected in parallel with each other. Calculate the heat energy LOST during charge redistribution, in millijoules (mJ).",
+			answer: "12",
+			solutionSteps: [
+				"Use exact loss formula: ΔU = (1 ÷ 2) × [(C₁ × C₂) ÷ (C₁ + C₂)] × (V₁ − V₂)².",
+				"Substitute: ΔU = 0.5 × [(6 × 4) ÷ (6 + 4)] × 10⁻⁶ × (100 − 0)² = 0.5 × 2.4 × 10⁻⁶ × 10⁴.",
+				"ΔU = 1.2 × 10⁻² J = 12 mJ."
+			],
+			trap: "Never forget the factor of (1 ÷ 2) and convert Joules to millijoules (× 10³) cleanly!"
+		}
+	],
+	"u3-current": [
+		{
+			number: 26,
+			category: "direct",
+			typeTag: "2020–2026 PYQ Pattern · Wire Stretch",
+			stem: "A uniform copper wire of resistance 5 Ω is stretched uniformly so that its length increases by 100% (doubles). What is its new resistance?",
+			options: {
+				A: "10 Ω",
+				B: "20 Ω",
+				C: "2.5 Ω",
+				D: "15 Ω"
+			},
+			answer: "B",
+			solutionSteps: [
+				"Volume remains constant on stretching ⇒ R_new = n² × R_old.",
+				"Length increases by 100% ⇒ L_new = 2L ⇒ n = 2.",
+				"R_new = 2² × 5 = 4 × 5 = 20 Ω."
+			],
+			trap: "\"Increases by 100%\" means doubles (n = 2), NOT same length; and area halves simultaneously!"
+		},
+		{
+			number: 27,
+			category: "multi",
+			typeTag: "2020–2026 PYQ Pattern · Bulb Power",
+			stem: "Two electric bulbs rated (220 V, 40 W) and (220 V, 60 W) are connected in SERIES across a 220 V supply. Which statement is true?",
+			options: {
+				A: "60 W bulb glows brighter; total power = 100 W",
+				B: "40 W bulb glows brighter; total power = 24 W",
+				C: "Both glow equally; total power = 50 W",
+				D: "40 W bulb glows brighter; total power = 100 W"
+			},
+			answer: "B",
+			solutionSteps: [
+				"In series, same current I flows ⇒ actual power P = I²R ∝ R. Since R = V² ÷ P_rated, the 40 W bulb has HIGHER resistance and glows brighter!",
+				"Series power formula: P_total = (P₁ × P₂) ÷ (P₁ + P₂) = (40 × 60) ÷ (40 + 60).",
+				"P_total = 2400 ÷ 100 = 24 W."
+			],
+			trap: "Rated wattage applies in PARALLEL; in SERIES the lower-wattage bulb gets more voltage and glows brighter!"
+		},
+		{
+			number: 28,
+			category: "multi",
+			typeTag: "2024–2026 Shift Trend · Ammeter Shunt",
+			stem: "A galvanometer of resistance G = 50 Ω gives full-scale deflection at I_g = 2 mA. What shunt resistance S is needed to convert it into an ammeter of range 0 to 1 A?",
+			options: {
+				A: "0.1 Ω (in series)",
+				B: "0.1 Ω (in parallel)",
+				C: "500 Ω (in series)",
+				D: "1 Ω (in parallel)"
+			},
+			answer: "B",
+			solutionSteps: [
+				"Shunt S connects in PARALLEL with G: S = (I_g × G) ÷ (I − I_g).",
+				"Substitute: S = (0.002 × 50) ÷ (1 − 0.002) = 0.1 ÷ 0.998.",
+				"S ≈ 0.1 Ω connected in parallel."
+			],
+			trap: "Always convert I_g from mA to A (× 10⁻³); series high R makes a voltmeter, parallel low S makes an ammeter."
+		},
+		{
+			number: 29,
+			category: "statement",
+			typeTag: "2020–2026 PYQ Pattern · Statement I/II",
+			stem: "Statement I: An ideal ammeter has zero resistance and an ideal voltmeter has infinite resistance.\nStatement II: In a meter bridge, swapping the positions of the battery and galvanometer alters the null point.",
+			options: {
+				A: "Both Statement I and Statement II are true",
+				B: "Both Statement I and Statement II are false",
+				C: "Statement I is true, Statement II is false",
+				D: "Statement I is false, Statement II is true"
+			},
+			answer: "C",
+			solutionSteps: [
+				"Ideal ammeter drops 0 V (R = 0) and ideal voltmeter draws 0 A (R = ∞) ⇒ Statement I is true.",
+				"By conjugate-arm symmetry of a balanced Wheatstone/meter bridge, swapping cell and galvanometer keeps the balance condition identical ⇒ Statement II is false.",
+				"Correct option: (C)."
+			],
+			trap: "Sensitivity may change when swapping G and cell, but the null balance point itself does NOT shift!"
+		},
+		{
+			number: 30,
+			category: "direct",
+			typeTag: "2024–2026 Shift Trend · Temp Coefficient",
+			stem: "A platinum wire has resistance 5 Ω at 20°C and 5.2 Ω at 100°C. The temperature coefficient of resistance α (in °C⁻¹) is:",
+			options: {
+				A: "5 × 10⁻⁴",
+				B: "2 × 10⁻⁴",
+				C: "4 × 10⁻³",
+				D: "1 × 10⁻³"
+			},
+			answer: "A",
+			solutionSteps: [
+				"Use ΔR = R₀ × α × ΔT ⇒ α = (R₂ − R₁) ÷ (R₁ × ΔT).",
+				"Substitute: α = (5.2 − 5.0) ÷ (5.0 × 80) = 0.2 ÷ 400.",
+				"α = 0.0005 = 5 × 10⁻⁴ °C⁻¹."
+			],
+			trap: "Check ΔT = 100 − 20 = 80°C (NOT 100°C!)."
+		},
+		{
+			number: 31,
+			category: "numerical",
+			typeTag: "2020–2026 PYQ Pattern · Numerical",
+			stem: "A cell of EMF 12 V and internal resistance 2 Ω delivers maximum power to a variable external load resistor R. Find the maximum power delivered to R, in watts (W).",
+			answer: "18",
+			solutionSteps: [
+				"Maximum power transfer theorem: P_max occurs when R = r = 2 Ω.",
+				"Formula: P_max = E² ÷ (4 × r).",
+				"Substitute: P_max = 12² ÷ (4 × 2) = 144 ÷ 8 = 18 W."
+			],
+			trap: "Do not use E² ÷ r (that is 4× too large because half the EMF drops across internal resistance r)!"
+		}
+	],
+	"u4-magnetism": [
+		{
+			number: 26,
+			category: "direct",
+			typeTag: "2020–2026 PYQ Pattern · Velocity Selector",
+			stem: "A charged particle enters a region of mutually perpendicular uniform electric field E = 3 × 10⁴ V/m and magnetic field B = 0.05 T and passes straight undeflected. What is the speed of the particle?",
+			options: {
+				A: "6 × 10⁵ m/s",
+				B: "1.5 × 10³ m/s",
+				C: "6 × 10⁴ m/s",
+				D: "3 × 10⁵ m/s"
+			},
+			answer: "A",
+			solutionSteps: [
+				"Undeflected motion requires net Lorentz force = 0 ⇒ qE = qvB.",
+				"Speed v = E ÷ B = (3 × 10⁴) ÷ 0.05.",
+				"v = 6 × 10⁵ m/s (independent of charge q and mass m!)."
+			],
+			trap: "Notice q and m both cancel — a proton and an alpha particle with this speed pass straight through together!"
+		},
+		{
+			number: 27,
+			category: "multi",
+			typeTag: "2020–2026 PYQ Pattern · Cyclotron Radius",
+			stem: "A proton and an alpha particle (q_α = 2q_p, m_α = 4m_p) are accelerated through the SAME potential difference V and enter a uniform magnetic field B perpendicular to their velocities. What is the ratio of their circular path radii (r_α ÷ r_p)?",
+			options: {
+				A: "1 : 1",
+				B: "√2 : 1",
+				C: "2 : 1",
+				D: "1 : √2"
+			},
+			answer: "B",
+			solutionSteps: [
+				"Radius r = √(2 × m × q × V) ÷ (q × B) = √(2 × m × V ÷ q) ÷ B.",
+				"At same V and B: r ∝ √(m ÷ q).",
+				"Ratio r_α ÷ r_p = √[(4 ÷ 2) ÷ (1 ÷ 1)] = √2 : 1."
+			],
+			trap: "Careful whether the question specifies SAME V (r ∝ √(m/q)), SAME KE (r ∝ √m / q), or SAME speed (r ∝ m/q)!"
+		},
+		{
+			number: 28,
+			category: "direct",
+			typeTag: "2024–2026 Shift Trend · Solenoid Field",
+			stem: "A long solenoid of length 0.5 m has 500 turns and carries a current of 2 A. What is the magnetic field well inside it? (Take μ₀ = 4π × 10⁻⁷ T·m/A)",
+			options: {
+				A: "2.51 × 10⁻³ T",
+				B: "1.26 × 10⁻³ T",
+				C: "5.02 × 10⁻³ T",
+				D: "2.51 × 10⁻⁴ T"
+			},
+			answer: "A",
+			solutionSteps: [
+				"Turn density n = N ÷ L = 500 ÷ 0.5 = 1000 turns/m.",
+				"Formula: B = μ₀ × n × I = (4π × 10⁻⁷) × 1000 × 2 = 8π × 10⁻⁴ T.",
+				"8 × 3.1416 × 10⁻⁴ = 2.51 × 10⁻³ T (half that value at the ends!)."
+			],
+			trap: "Use n = N ÷ L (turns per METRE), never total turns N directly!"
+		},
+		{
+			number: 29,
+			category: "statement",
+			typeTag: "2020–2026 PYQ Pattern · Magnetic Materials",
+			stem: "Match each magnetic material type (List I) with its magnetic susceptibility χ property (List II).",
+			matchLeft: [
+				"P. Diamagnetic (Bi, Cu)",
+				"Q. Paramagnetic (Al, O₂)",
+				"R. Ferromagnetic (Fe, Ni)",
+				"S. Soft iron in MCG core"
+			],
+			matchRight: [
+				"1. Small negative, independent of T",
+				"2. Small positive, χ ∝ 1 ÷ T (Curie law)",
+				"3. Very large positive, hysteresis shown",
+				"4. High permeability, low retentivity"
+			],
+			options: {
+				A: "P–1, Q–2, R–3, S–4",
+				B: "P–2, Q–1, R–3, S–4",
+				C: "P–1, Q–3, R–2, S–4",
+				D: "P–4, Q–2, R–3, S–1"
+			},
+			answer: "A",
+			solutionSteps: [
+				"Diamagnetic: −1 ≤ χ < 0, temperature independent (1); Paramagnetic: small +ve, χ = C ÷ T (2).",
+				"Ferromagnetic: χ >> 1 with domains & hysteresis (3); Soft iron concentrates field lines (4).",
+				"Correct match: P–1, Q–2, R–3, S–4."
+			],
+			trap: "For paramagnetic materials, χ decreases as T increases (Curie law); diamagnetic χ is practically T-independent."
+		},
+		{
+			number: 30,
+			category: "multi",
+			typeTag: "2024–2026 Shift Trend · Wire Loop Ratio",
+			stem: "A straight wire of length L carrying current I is first bent into a single circular coil (1 turn), then into a 2-turn circular coil. The ratio of magnetic field at the centre (B₂ ÷ B₁) is:",
+			options: {
+				A: "2 : 1",
+				B: "4 : 1",
+				C: "1 : 4",
+				D: "1 : 2"
+			},
+			answer: "B",
+			solutionSteps: [
+				"Same wire length L = n × 2πr ⇒ r ∝ 1 ÷ n.",
+				"Field at centre B = (μ₀ × n × I) ÷ (2 × r) ∝ n ÷ (1 ÷ n) = n².",
+				"For n = 2 vs n = 1: B₂ ÷ B₁ = 2² ÷ 1² = 4 : 1."
+			],
+			trap: "Never forget that radius r halves when number of turns doubles for a fixed wire length!"
+		},
+		{
+			number: 31,
+			category: "numerical",
+			typeTag: "2020–2026 PYQ Pattern · Numerical",
+			stem: "A square coil of side 10 cm has 50 turns and carries a current of 2 A. It is held in a uniform magnetic field of 0.4 T with its plane making an angle of 30° with the field. Calculate the torque acting on the coil in N·m (multiply by 100 and report integer value of 100 × τ).",
+			answer: "35",
+			solutionSteps: [
+				"Angle θ between AREA NORMAL and B is 90° − 30° = 60° (NOT 30°!).",
+				"Area A = 0.1 × 0.1 = 0.01 m²; τ = N × B × I × A × sin(60°).",
+				"τ = 50 × 0.4 × 2 × 0.01 × (√3 ÷ 2) = 0.2 × 1.732 = 0.3464 N·m ⇒ 100 × τ ≈ 35."
+			],
+			trap: "CLASSIC NTA TRAP: τ = NBIA sin(θ) uses angle between NORMAL and B; if plane makes angle α with B, use cos(α)!"
+		}
+	]
+};
+// src/data/tutor/physicsPyq5to8.ts
+/**
+* 24 JEE Main 2020–2026 PYQ-Pattern questions for Physics Units 5–8 (+6 per unit).
+* Strictly aligned with JEE Main 2027 rationalized NTA syllabus (no Transistors, no Radioactivity decay laws).
+*/
+var PHYSICS_PYQ_5_TO_8 = {
+	"u5-emi": [
+		{
+			number: 26,
+			category: "direct",
+			typeTag: "2020–2026 PYQ Pattern · Self Inductance",
+			stem: "A coil of self-inductance L = 0.4 H carries a current that drops uniformly from 5 A to 0 A in 0.1 s. What is the magnitude of the induced EMF in the coil?",
+			options: {
+				A: "20 V",
+				B: "2 V",
+				C: "40 V",
+				D: "4 V"
+			},
+			answer: "A",
+			solutionSteps: [
+				"Faraday-Henry self-induction law: |ε| = L × |ΔI ÷ Δt|.",
+				"Substitute: |ε| = 0.4 × (5 ÷ 0.1) = 0.4 × 50.",
+				"|ε| = 20 V."
+			],
+			trap: "Convert milliseconds to seconds if Δt is given in ms (0.1 s = 100 ms); sign is positive for magnitude."
+		},
+		{
+			number: 27,
+			category: "multi",
+			typeTag: "2024–2026 Shift Trend · Motional Angle",
+			stem: "A conducting rod of length L = 2 m moves with velocity v = 5 m/s in a uniform magnetic field B = 0.6 T. If v makes an angle of 30° with B (and rod length is perpendicular to both), what is the induced EMF across its ends?",
+			options: {
+				A: "6 V",
+				B: "3 V",
+				C: "3√3 V",
+				D: "1.5 V"
+			},
+			answer: "B",
+			solutionSteps: [
+				"Only the perpendicular component of velocity cuts flux: ε = B × L × v × sin(θ).",
+				"Substitute: ε = 0.6 × 2 × 5 × sin(30°) = 6 × (1 ÷ 2).",
+				"ε = 3 V."
+			],
+			trap: "If velocity is parallel to B (θ = 0°) or parallel to the rod itself, induced EMF is strictly ZERO!"
+		},
+		{
+			number: 28,
+			category: "multi",
+			typeTag: "2020–2026 PYQ Pattern · LR Energy",
+			stem: "In a series LR circuit (L = 2 H, R = 10 Ω) connected to a 20 V battery, what is the magnetic energy stored in the inductor at steady state (t → ∞)?",
+			options: {
+				A: "2 J",
+				B: "4 J",
+				C: "8 J",
+				D: "1 J"
+			},
+			answer: "B",
+			solutionSteps: [
+				"At steady state, inductor behaves as a short wire ⇒ I_max = E ÷ R = 20 ÷ 10 = 2 A.",
+				"Energy formula: U = (1 ÷ 2) × L × I².",
+				"Substitute: U = (1 ÷ 2) × 2 × 2² = 4 J."
+			],
+			trap: "Inductor acts as OPEN circuit at t = 0 (I = 0) and SHORT wire at t → ∞ (I = E/R)!"
+		},
+		{
+			number: 29,
+			category: "statement",
+			typeTag: "2020–2026 PYQ Pattern · Assertion-Reason",
+			stem: "Assertion (A): Lenz’s law is a direct consequence of the law of conservation of energy.\nReason (R): The induced current always opposes the change in magnetic flux that produces it, requiring mechanical work to be done.",
+			options: {
+				A: "Both A and R are true, and R explains A",
+				B: "Both A and R are true, but R does not explain A",
+				C: "A is true, R is false",
+				D: "A is false, R is true"
+			},
+			answer: "A",
+			solutionSteps: [
+				"If induced current aided flux change, a magnet would self-accelerate and create free energy — violating conservation of energy.",
+				"Mechanical work done against the opposing force converts into electrical/Joule energy (R explains A).",
+				"Correct option: (A)."
+			],
+			trap: "Remember the classic distinction: Faraday gives MAGNITUDE (|ε| = dΦ/dt), Lenz gives DIRECTION (conservation of energy)."
+		},
+		{
+			number: 30,
+			category: "multi",
+			typeTag: "2024–2026 Shift Trend · Mutual Inductance",
+			stem: "Two coaxial coils have self-inductances L₁ = 4 mH and L₂ = 9 mH with a coupling coefficient k = 0.5. What is their mutual inductance M?",
+			options: {
+				A: "6 mH",
+				B: "3 mH",
+				C: "1.5 mH",
+				D: "4.5 mH"
+			},
+			answer: "B",
+			solutionSteps: [
+				"General coupling formula: M = k × √(L₁ × L₂).",
+				"Substitute: M = 0.5 × √(4 × 9) = 0.5 × √36 = 0.5 × 6.",
+				"M = 3 mH."
+			],
+			trap: "√(L₁L₂) gives M_max only for perfect coupling (k = 1); always multiply by k!"
+		},
+		{
+			number: 31,
+			category: "numerical",
+			typeTag: "2020–2026 PYQ Pattern · Numerical",
+			stem: "The magnetic flux linked with a 10-turn coil varies as Φ(t) = (3t² + 4t + 5) Wb. Calculate the magnitude of induced EMF in the coil at t = 2 s, in volts (V).",
+			answer: "160",
+			solutionSteps: [
+				"Differentiate flux: |dΦ ÷ dt| = 6t + 4.",
+				"At t = 2 s: |dΦ ÷ dt| = 6(2) + 4 = 16 Wb/s.",
+				"Multiply by N = 10 turns: |ε| = N × |dΦ ÷ dt| = 10 × 16 = 160 V."
+			],
+			trap: "Don’t forget to multiply by N = 10 turns! Single-turn answers (16 V) are the #1 distractor."
+		}
+	],
+	"u6-emwaves": [
+		{
+			number: 26,
+			category: "direct",
+			typeTag: "2020–2026 PYQ Pattern · Direction Cross Product",
+			stem: "At a point in vacuum, the electric field vector of an EM wave points along +ĵ and the magnetic field vector points along −k̂. Along which axis does the wave propagate?",
+			options: {
+				A: "+î (positive x-axis)",
+				B: "−î (negative x-axis)",
+				C: "+k̂ (positive z-axis)",
+				D: "−ĵ (negative y-axis)"
+			},
+			answer: "B",
+			solutionSteps: [
+				"Direction of EM wave propagation is always along E × B.",
+				"Compute cross product: (+ĵ) × (−k̂) = −(ĵ × k̂) = −î.",
+				"The wave travels along the negative x-axis (−î)."
+			],
+			trap: "Always do E × B (NOT B × E), and remember the cyclic order î → ĵ → k̂ → î."
+		},
+		{
+			number: 27,
+			category: "direct",
+			typeTag: "2020–2026 PYQ Pattern · Displacement Current",
+			stem: "A parallel plate capacitor is charged by a steady current of 2 A. What is the displacement current I_d between its plates inside the gap?",
+			options: {
+				A: "0 A",
+				B: "1 A",
+				C: "2 A",
+				D: "4 A"
+			},
+			answer: "C",
+			solutionSteps: [
+				"By Ampère-Maxwell continuity, displacement current I_d = ε₀ × (dΦ_E ÷ dt) equals the conduction current I_c in the connecting wires.",
+				"Since I_c = 2 A flows onto the plates, I_d = 2 A between them.",
+				"Total current stays continuous around the entire circuit loop."
+			],
+			trap: "Never think current is zero inside the dielectric/air gap — I_d bridges the capacitor plates!"
+		},
+		{
+			number: 28,
+			category: "multi",
+			typeTag: "2024–2026 Shift Trend · Medium Speed",
+			stem: "An EM wave enters a non-magnetic dielectric medium of relative permittivity ε_r = 4 (and μ_r = 1). What happens to its speed v and wavelength λ?",
+			options: {
+				A: "Both v and λ double",
+				B: "Both v and λ halve; frequency stays constant",
+				C: "v halves, λ stays constant",
+				D: "Frequency halves, λ stays constant"
+			},
+			answer: "B",
+			solutionSteps: [
+				"Refractive index n = √(μ_r × ε_r) = √(1 × 4) = 2.",
+				"Speed v = c ÷ n = c ÷ 2 and wavelength λ_med = λ₀ ÷ n = λ₀ ÷ 2.",
+				"Frequency ν is fixed by the source and NEVER changes on refraction."
+			],
+			trap: "Frequency is a source property — it never changes across media boundaries!"
+		},
+		{
+			number: 29,
+			category: "statement",
+			typeTag: "2020–2026 PYQ Pattern · Match Column",
+			stem: "Match each electromagnetic radiation (List I) with its primary practical application (List II).",
+			matchLeft: [
+				"P. Microwaves",
+				"Q. Infrared (IR)",
+				"R. Ultraviolet (UV)",
+				"S. Gamma rays"
+			],
+			matchRight: [
+				"1. RADAR & speed guns",
+				"2. Greenhouse warmth & TV remotes",
+				"3. LASIK eye surgery & water sterilization",
+				"4. Cancer radiotherapy"
+			],
+			options: {
+				A: "P–1, Q–2, R–3, S–4",
+				B: "P–2, Q–1, R–3, S–4",
+				C: "P–1, Q–3, R–2, S–4",
+				D: "P–4, Q–2, R–3, S–1"
+			},
+			answer: "A",
+			solutionSteps: [
+				"Microwaves → RADAR/ovens (1); IR → heat/remotes (2).",
+				"UV → LASIK/sterilization/ozone absorption (3); Gamma → nuclear medicine/cancer therapy (4).",
+				"Correct match: P–1, Q–2, R–3, S–4."
+			],
+			trap: "NTA asks at least one direct NCERT EM-spectrum usage match every single session!"
+		},
+		{
+			number: 30,
+			category: "multi",
+			typeTag: "2024–2026 Shift Trend · Energy Density",
+			stem: "In a plane EM wave propagating in vacuum, the ratio of average electric energy density (u_E) to average magnetic energy density (u_B) is:",
+			options: {
+				A: "c",
+				B: "1 ÷ c",
+				C: "1 : 1",
+				D: "2 : 1"
+			},
+			answer: "C",
+			solutionSteps: [
+				"In vacuum, u_E = (1 ÷ 4) × ε₀ × E₀² and u_B = B₀² ÷ (4 × μ₀).",
+				"Since E₀ = c × B₀ and c² = 1 ÷ (μ₀ × ε₀), both expressions become identical.",
+				"Hence u_E ÷ u_B = 1 : 1 (energy splits 50% electric, 50% magnetic)."
+			],
+			trap: "Remember total average energy density u_avg = (1 ÷ 2) × ε₀ × E₀² = B₀² ÷ (2 × μ₀) = u_E + u_B."
+		},
+		{
+			number: 31,
+			category: "numerical",
+			typeTag: "2020–2026 PYQ Pattern · Numerical",
+			stem: "A plane EM wave of intensity I = 180 W/m² is completely absorbed by a flat surface of area A = 2 m². Find the radiation force exerted on the surface in nanonewtons (nN). (Take c = 3 × 10⁸ m/s)",
+			answer: "1200",
+			solutionSteps: [
+				"For complete absorption: Force F = (I × A) ÷ c.",
+				"Substitute: F = (180 × 2) ÷ (3 × 10⁸) = 360 ÷ (3 × 10⁸) = 1.2 × 10⁻⁶ N.",
+				"Convert to nanonewtons (× 10⁹): 1.2 × 10⁻⁶ × 10⁹ = 1200 nN."
+			],
+			trap: "For a PERFECT REFLECTOR, the force doubles to (2 × I × A) ÷ c!"
+		}
+	],
+	"u7-modern": [
+		{
+			number: 26,
+			category: "direct",
+			typeTag: "2020–2026 PYQ Pattern · de Broglie Voltage",
+			stem: "An electron is accelerated from rest through a potential difference of V = 100 V. What is its approximate de Broglie wavelength?",
+			options: {
+				A: "1.227 Å",
+				B: "12.27 Å",
+				C: "0.123 Å",
+				D: "2.45 Å"
+			},
+			answer: "A",
+			solutionSteps: [
+				"Use the JEE shortcut for electrons: λ = 12.27 ÷ √V Å.",
+				"Substitute V = 100 V: λ = 12.27 ÷ √100 = 12.27 ÷ 10.",
+				"λ = 1.227 Å (= 0.1227 nm)."
+			],
+			trap: "Do NOT apply 12.27 ÷ √V to protons or alpha particles — that shortcut is ONLY for electron mass!"
+		},
+		{
+			number: 27,
+			category: "multi",
+			typeTag: "2020–2026 PYQ Pattern · Photoelectric hc/λ",
+			stem: "Light of wavelength λ = 310 nm falls on a metal of work function Φ₀ = 2.5 eV. What is the stopping potential V₀? (Use hc = 1240 eV·nm)",
+			options: {
+				A: "1.5 V",
+				B: "2.5 V",
+				C: "4.0 V",
+				D: "0.5 V"
+			},
+			answer: "A",
+			solutionSteps: [
+				"Photon energy E = 1240 ÷ λ(nm) = 1240 ÷ 310 = 4.0 eV.",
+				"Einstein equation: K_max = E − Φ₀ = 4.0 − 2.5 = 1.5 eV.",
+				"Stopping potential V₀ = K_max ÷ e = 1.5 V."
+			],
+			trap: "Remember the golden value: hc ≈ 1240 eV·nm (or 12400 eV·Å) — saves huge calculation time!"
+		},
+		{
+			number: 28,
+			category: "multi",
+			typeTag: "2024–2026 Shift Trend · Bohr Spectral Lines",
+			stem: "In a sample of hydrogen atoms excited to the n = 4 energy level, what is the maximum number of distinct spectral lines emitted during de-excitation to the ground state?",
+			options: {
+				A: "3",
+				B: "4",
+				C: "6",
+				D: "10"
+			},
+			answer: "C",
+			solutionSteps: [
+				"For a SAMPLE (many atoms) dropping from level n to n = 1, lines = [n × (n − 1)] ÷ 2.",
+				"Substitute n = 4: [4 × 3] ÷ 2 = 12 ÷ 2.",
+				"Maximum distinct emission lines = 6."
+			],
+			trap: "For a SINGLE hydrogen atom, max lines = n − 1 = 3; for a SAMPLE, use n(n − 1) ÷ 2 = 6!"
+		},
+		{
+			number: 29,
+			category: "statement",
+			typeTag: "2020–2026 PYQ Pattern · Statement I/II",
+			stem: "Statement I: Increasing the intensity of incident light (above threshold frequency) increases the stopping potential.\nStatement II: Increasing intensity increases the number of photons hitting the metal per second, raising photoelectric current.",
+			options: {
+				A: "Both Statement I and Statement II are true",
+				B: "Both Statement I and Statement II are false",
+				C: "Statement I is true, Statement II is false",
+				D: "Statement I is false, Statement II is true"
+			},
+			answer: "D",
+			solutionSteps: [
+				"Stopping potential V₀ depends only on photon frequency ν and work function Φ₀ — NOT intensity (Statement I is false).",
+				"Intensity controls photon flux (photons/sec), so saturation photocurrent ∝ intensity (Statement II is true).",
+				"Correct option: (D)."
+			],
+			trap: "Classic NTA split: Frequency → K_max & V₀; Intensity → saturation current (at fixed ν)."
+		},
+		{
+			number: 30,
+			category: "multi",
+			typeTag: "2024–2026 Shift Trend · Nuclear Radius",
+			stem: "Two nuclei have mass numbers A₁ = 27 and A₂ = 64. What is the ratio of their nuclear radii (R₁ ÷ R₂) and nuclear densities (ρ₁ ÷ ρ₂) respectively?",
+			options: {
+				A: "3 : 4 and 1 : 1",
+				B: "3 : 4 and 27 : 64",
+				C: "9 : 16 and 1 : 1",
+				D: "4 : 3 and 1 : 1"
+			},
+			answer: "A",
+			solutionSteps: [
+				"Nuclear radius R = R₀ × A^(1/3) ⇒ R₁ ÷ R₂ = (27 ÷ 64)^(1/3) = 3 : 4.",
+				"Since volume ∝ R³ ∝ A and mass ∝ A, nuclear density ρ = mass ÷ volume is CONSTANT for all nuclei.",
+				"Hence ρ₁ ÷ ρ₂ = 1 : 1."
+			],
+			trap: "Nuclear density (~2.3 × 10¹⁷ kg/m³) is completely independent of mass number A!"
+		},
+		{
+			number: 31,
+			category: "numerical",
+			typeTag: "2020–2026 PYQ Pattern · Numerical",
+			stem: "If the binding energy per nucleon of a deuterium nucleus (²H) is 1.1 MeV and that of a helium nucleus (⁴He) is 7.0 MeV, find the energy released (Q-value) when two deuterium nuclei fuse to form one helium nucleus, in MeV (nearest integer).",
+			answer: "24",
+			solutionSteps: [
+				"Total BE of products (1 × ⁴He): 4 × 7.0 = 28.0 MeV.",
+				"Total BE of reactants (2 × ²H): 2 × (2 × 1.1) = 4.4 MeV.",
+				"Energy released Q = BE_products − BE_reactants = 28.0 − 4.4 = 23.6 MeV ≈ 24 MeV."
+			],
+			trap: "Always compute (BE_products − BE_reactants), NOT reactant minus product; multiply BE/A by A!"
+		}
+	],
+	"u8-semiconductors": [
+		{
+			number: 26,
+			category: "direct",
+			typeTag: "2020–2026 PYQ Pattern · Diode Resistance",
+			stem: "An ideal diode has zero resistance in forward bias and infinite resistance in reverse bias. If a 10 V battery connects in series with a forward-biased ideal Si diode and a 5 Ω resistor, the current is:",
+			options: {
+				A: "0 A",
+				B: "1 A",
+				C: "2 A",
+				D: "5 A"
+			},
+			answer: "C",
+			solutionSteps: [
+				"An ideal diode in forward bias acts as a zero-resistance closed switch (no 0.7 V drop unless stated non-ideal).",
+				"I = V ÷ R = 10 ÷ 5 = 2 A.",
+				"If the diode were reverse biased, I would be 0 A."
+			],
+			trap: "Check the question wording: \"ideal diode\" = 0 V drop; \"practical Si diode\" = 0.7 V drop."
+		},
+		{
+			number: 27,
+			category: "multi",
+			typeTag: "2020–2026 PYQ Pattern · Boolean Simplify",
+			stem: "Using De Morgan’s law, simplify the Boolean expression Y = NOT(Ā + B) where Ā means NOT A.",
+			options: {
+				A: "A · B̄",
+				B: "Ā · B",
+				C: "A + B̄",
+				D: "Ā + B̄"
+			},
+			answer: "A",
+			solutionSteps: [
+				"Apply De Morgan’s theorem: NOT(X + Y) = (NOT X) · (NOT Y).",
+				"Here X = Ā and Y = B ⇒ NOT(Ā + B) = NOT(Ā) · NOT(B).",
+				"Double inversion cancels: Y = A · B̄."
+			],
+			trap: "Break the bar, change the sign (+ flips to ·, and · flips to +)!"
+		},
+		{
+			number: 28,
+			category: "direct",
+			typeTag: "2024–2026 Shift Trend · Rectifier Frequency",
+			stem: "An AC input of frequency 50 Hz is applied to (i) a half-wave rectifier and (ii) a full-wave rectifier. What are the fundamental ripple frequencies of their outputs respectively?",
+			options: {
+				A: "50 Hz and 50 Hz",
+				B: "50 Hz and 100 Hz",
+				C: "100 Hz and 50 Hz",
+				D: "25 Hz and 50 Hz"
+			},
+			answer: "B",
+			solutionSteps: [
+				"Half-wave rectifier passes 1 pulse per AC cycle ⇒ output frequency = f_in = 50 Hz.",
+				"Full-wave rectifier flips the negative half-cycle upward (2 pulses per AC cycle) ⇒ output frequency = 2 × f_in = 100 Hz.",
+				"Hence 50 Hz and 100 Hz."
+			],
+			trap: "One of the most repeated 10-second MCQs in JEE Main 2022–2026 shifts!"
+		},
+		{
+			number: 29,
+			category: "statement",
+			typeTag: "2020–2026 PYQ Pattern · Statement I/II",
+			stem: "Statement I: On increasing temperature, the electrical conductivity of a pure semiconductor increases.\nStatement II: In a pure (intrinsic) semiconductor, the number density of electrons equals the number density of holes (n_e = n_h = n_i).",
+			options: {
+				A: "Both Statement I and Statement II are true",
+				B: "Both Statement I and Statement II are false",
+				C: "Statement I is true, Statement II is false",
+				D: "Statement I is false, Statement II is true"
+			},
+			answer: "A",
+			solutionSteps: [
+				"Heating breaks more covalent bonds, exponentially raising carrier density n_i ⇒ conductivity rises (Statement I is true).",
+				"Each broken bond releases one free electron and one hole ⇒ n_e = n_h = n_i (Statement II is true).",
+				"Correct option: (A)."
+			],
+			trap: "Metals and semiconductors behave oppositely with temperature: heat ↑ makes metal ρ ↑, semiconductor ρ ↓!"
+		},
+		{
+			number: 30,
+			category: "multi",
+			typeTag: "2024–2026 Shift Trend · Zener Power",
+			stem: "In a Zener diode voltage regulator, V_in = 20 V, V_Z = 10 V, R_s = 250 Ω, and load resistor R_L = 500 Ω. What is the current I_Z through the Zener diode?",
+			options: {
+				A: "20 mA",
+				B: "40 mA",
+				C: "60 mA",
+				D: "10 mA"
+			},
+			answer: "A",
+			solutionSteps: [
+				"Series current I_s = (V_in − V_Z) ÷ R_s = (20 − 10) ÷ 250 = 0.04 A = 40 mA.",
+				"Load current I_L = V_Z ÷ R_L = 10 ÷ 500 = 0.02 A = 20 mA.",
+				"By KCL at node: I_Z = I_s − I_L = 40 − 20 = 20 mA."
+			],
+			trap: "Load voltage stays clamped at V_Z = 10 V — NEVER divide V_in by R_L!"
+		},
+		{
+			number: 31,
+			category: "numerical",
+			typeTag: "2020–2026 PYQ Pattern · Numerical",
+			stem: "An n-type silicon semiconductor has donor electron concentration n_e = 5 × 10²² m⁻³ and intrinsic carrier concentration n_i = 1.5 × 10¹⁶ m⁻³. Using the mass action law n_e × n_h = n_i², calculate the hole concentration n_h in units of 10⁹ m⁻³ (round to one decimal place).",
+			answer: "4.5",
+			solutionSteps: [
+				"Mass action law: n_h = n_i² ÷ n_e.",
+				"Substitute: n_h = (1.5 × 10¹⁶)² ÷ (5 × 10²²) = (2.25 × 10³²) ÷ (5 × 10²²).",
+				"n_h = 0.45 × 10¹⁰ = 4.5 × 10⁹ m⁻³ ⇒ answer is 4.5."
+			],
+			trap: "Check the power of 10 carefully: (10¹⁶)² = 10³², NOT 10²⁵⁶!"
+		}
+	]
+};
 // src/data/tutor/physicalChem.ts
 var PHYSICAL_CHEM_CHAPTERS$1 = [
 	{
@@ -52936,6 +54458,343 @@ var PHYS_CHEM_EXTRA_QS = {
 				"E_a(forward) = 30 + 40 = 70 kJ/mol."
 			],
 			trap: "For any endothermic reaction, E_a(forward) is ALWAYS greater than ΔH and E_a(backward)."
+		}
+	]
+};
+// src/data/tutor/physChemPyq.ts
+/**
+* 18 JEE Main 2020–2026 PYQ-Pattern questions for Physical Chemistry (+6 per unit).
+* Strictly aligned with JEE Main 2027 rationalized NTA syllabus.
+*/
+var PHYS_CHEM_PYQ = {
+	"pc-solutions": [
+		{
+			number: 26,
+			isNumerical: false,
+			typeTag: "2020–2026 PYQ Pattern · Van’t Hoff",
+			stem: "Arrange the following 0.1 M aqueous solutions in INCREASING order of freezing point (highest freezing point last): (I) Glucose, (II) NaCl, (III) BaCl₂, (IV) Al₂(SO₄)₃ (assume 100% dissociation).",
+			options: {
+				A: "IV < III < II < I",
+				B: "I < II < III < IV",
+				C: "IV < II < III < I",
+				D: "III < IV < II < I"
+			},
+			answer: "A",
+			solutionSteps: [
+				"Van’t Hoff factor i: Glucose = 1, NaCl = 2, BaCl₂ = 3, Al₂(SO₄)₃ = 5.",
+				"Depression ΔT_f = i × K_f × m ⇒ highest i gives the LARGEST drop, hence the LOWEST freezing point (T_f = 0 − ΔT_f).",
+				"Increasing freezing point order: Al₂(SO₄)₃ < BaCl₂ < NaCl < Glucose (IV < III < II < I)."
+			],
+			trap: "Freezing point order is REVERSE of ΔT_f / boiling point / osmotic pressure order!"
+		},
+		{
+			number: 27,
+			isNumerical: false,
+			typeTag: "2024–2026 Shift Trend · Association",
+			stem: "When benzoic acid dimerizes in benzene with degree of association α = 0.8 (2A ⇌ A₂), what is its van’t Hoff factor i?",
+			options: {
+				A: "0.6",
+				B: "0.4",
+				C: "1.8",
+				D: "0.2"
+			},
+			answer: "A",
+			solutionSteps: [
+				"For association (n molecules forming 1): i = 1 − α + (α ÷ n).",
+				"Here n = 2 (dimer) and α = 0.8: i = 1 − 0.8 + (0.8 ÷ 2) = 0.2 + 0.4.",
+				"i = 0.6 (observed molar mass becomes M ÷ 0.6 = 1.67 × M_true)."
+			],
+			trap: "For association, i < 1 and observed molar mass is GREATER than theoretical molar mass!"
+		},
+		{
+			number: 28,
+			isNumerical: false,
+			typeTag: "2020–2026 PYQ Pattern · Vapour Phase",
+			stem: "An ideal liquid mixture has equal moles of A and B (x_A = 0.5, x_B = 0.5). If P°_A = 100 mmHg and P°_B = 300 mmHg, what is the mole fraction of A in the VAPOUR phase (y_A)?",
+			options: {
+				A: "0.50",
+				B: "0.25",
+				C: "0.75",
+				D: "0.33"
+			},
+			answer: "B",
+			solutionSteps: [
+				"Partial pressures: p_A = 0.5 × 100 = 50 mmHg; p_B = 0.5 × 300 = 150 mmHg.",
+				"Total pressure: P_total = 50 + 150 = 200 mmHg.",
+				"Dalton’s law in vapour phase: y_A = p_A ÷ P_total = 50 ÷ 200 = 0.25."
+			],
+			trap: "Vapour is always richer in the MORE volatile component (B here, y_B = 0.75)!"
+		},
+		{
+			number: 29,
+			isNumerical: false,
+			typeTag: "2020–2026 PYQ Pattern · Statement I/II",
+			stem: "Statement I: An ethanol + water mixture shows positive deviation from Raoult’s law and forms a minimum-boiling azeotrope.\nStatement II: A positive deviation occurs when A–B intermolecular interactions are stronger than A–A and B–B interactions.",
+			options: {
+				A: "Both Statement I and Statement II are true",
+				B: "Both Statement I and Statement II are false",
+				C: "Statement I is true, Statement II is false",
+				D: "Statement I is false, Statement II is true"
+			},
+			answer: "C",
+			solutionSteps: [
+				"Ethanol + water disrupts H-bonds, raising vapour pressure ⇒ +ve deviation and minimum-boiling azeotrope (Statement I true).",
+				"Positive deviation happens when A–B bonds are WEAKER (easier escape), NOT stronger (Statement II false).",
+				"Correct option: (C)."
+			],
+			trap: "Weaker A–B → higher VP → lower boiling point (minimum-boiling azeotrope) → +ve deviation!"
+		},
+		{
+			number: 30,
+			isNumerical: false,
+			typeTag: "2024–2026 Shift Trend · Henry’s Law",
+			stem: "According to Henry’s law (p = K_H × x_gas), if gas X has a MUCH higher K_H than gas Y in water at the same temperature and pressure, which statement is correct?",
+			options: {
+				A: "Gas X is more soluble than gas Y",
+				B: "Gas Y is more soluble than gas X",
+				C: "Both have identical solubility",
+				D: "K_H decreases as temperature increases"
+			},
+			answer: "B",
+			solutionSteps: [
+				"Solubility x_gas = p ÷ K_H ⇒ at constant p, solubility is inversely proportional to K_H.",
+				"Higher K_H means LOWER solubility; therefore gas Y (lower K_H) is more soluble.",
+				"Also, K_H increases with temperature (why warm water holds less dissolved O₂!)."
+			],
+			trap: "Higher K_H = lower solubility (never assume higher constant means more dissolved gas!)."
+		},
+		{
+			number: 31,
+			isNumerical: true,
+			typeTag: "2020–2026 PYQ Pattern · Numerical",
+			stem: "Calculate the freezing point depression ΔT_f (in K, multiply by 10 and give nearest integer) of an aqueous solution containing 5.85 g NaCl (M = 58.5 g/mol, assume complete dissociation) in 500 g of water. (Take K_f = 1.86 K·kg/mol)",
+			answer: "7",
+			solutionSteps: [
+				"Moles of NaCl = 5.85 ÷ 58.5 = 0.1 mol; mass of solvent = 0.5 kg ⇒ molality m = 0.1 ÷ 0.5 = 0.2 m.",
+				"NaCl dissociates completely into Na⁺ + Cl⁻ ⇒ van’t Hoff factor i = 2.",
+				"ΔT_f = i × K_f × m = 2 × 1.86 × 0.2 = 0.744 K ⇒ 10 × ΔT_f = 7.44 ≈ 7."
+			],
+			trap: "Forgetting i = 2 for NaCl gives 0.372 K (half the correct answer)!"
+		}
+	],
+	"pc-electrochem": [
+		{
+			number: 26,
+			isNumerical: false,
+			typeTag: "2020–2026 PYQ Pattern · Nernst Equation",
+			stem: "For the cell Zn | Zn²⁺(0.1 M) || Cu²⁺(0.01 M) | Cu at 298 K, given E°_cell = 1.10 V, what is E_cell? (Take 0.059 ÷ 2 ≈ 0.03)",
+			options: {
+				A: "1.13 V",
+				B: "1.07 V",
+				C: "1.16 V",
+				D: "1.04 V"
+			},
+			answer: "B",
+			solutionSteps: [
+				"Reaction: Zn + Cu²⁺ → Zn²⁺ + Cu (n = 2); Q = [Zn²⁺] ÷ [Cu²⁺] = 0.1 ÷ 0.01 = 10.",
+				"Nernst equation: E_cell = E°_cell − (0.059 ÷ n) × log(Q) = 1.10 − (0.03 × log 10).",
+				"E_cell = 1.10 − 0.03 = 1.07 V."
+			],
+			trap: "Put ANODE ion concentration [Zn²⁺] in numerator and CATHODE [Cu²⁺] in denominator!"
+		},
+		{
+			number: 27,
+			isNumerical: false,
+			typeTag: "2020–2026 PYQ Pattern · Faraday Stoich",
+			stem: "How many Faradays of electricity are required to reduce 1 mole of Cr₂O₇²⁻ ions to Cr³⁺ ions in acidic medium?",
+			options: {
+				A: "3 F",
+				B: "6 F",
+				C: "2 F",
+				D: "12 F"
+			},
+			answer: "B",
+			solutionSteps: [
+				"Oxidation state of each Cr drops from +6 (in Cr₂O₇²⁻) to +3 (in Cr³⁺) → ΔO.N. = 3 per Cr atom.",
+				"Since 1 mole of Cr₂O₇²⁻ contains 2 Cr atoms, total electrons = 2 × 3 = 6 mol e⁻.",
+				"Hence 6 Faradays of charge are required."
+			],
+			trap: "3 F is per mole of Cr atoms, NOT per mole of Cr₂O₇²⁻! (Same trap: MnO₄⁻ → Mn²⁺ takes 5 F.)"
+		},
+		{
+			number: 28,
+			isNumerical: false,
+			typeTag: "2024–2026 Shift Trend · Kohlrausch",
+			stem: "Given limiting molar conductivities Λ°_m(HCl) = 426, Λ°_m(NaCl) = 126, and Λ°_m(CH₃COONa) = 91 S·cm²·mol⁻¹, what is Λ°_m(CH₃COOH)?",
+			options: {
+				A: "391 S·cm²·mol⁻¹",
+				B: "209 S·cm²·mol⁻¹",
+				C: "643 S·cm²·mol⁻¹",
+				D: "461 S·cm²·mol⁻¹"
+			},
+			answer: "A",
+			solutionSteps: [
+				"Kohlrausch law: Λ°_m(CH₃COOH) = Λ°_m(CH₃COONa) + Λ°_m(HCl) − Λ°_m(NaCl).",
+				"Substitute: 91 + 426 − 126 = 517 − 126.",
+				"Λ°_m(CH₃COOH) = 391 S·cm²·mol⁻¹."
+			],
+			trap: "Subtract the spectator salt (NaCl), never add all three values!"
+		},
+		{
+			number: 29,
+			isNumerical: false,
+			typeTag: "2020–2026 PYQ Pattern · Assertion-Reason",
+			stem: "Assertion (A): On dilution, specific conductivity (κ) of an electrolyte solution decreases, whereas molar conductivity (Λ_m) increases.\nReason (R): On dilution, number of ions per unit volume decreases, while total volume containing 1 mole of electrolyte increases.",
+			options: {
+				A: "Both A and R are true, and R explains A",
+				B: "Both A and R are true, but R does not explain A",
+				C: "A is true, R is false",
+				D: "A is false, R is true"
+			},
+			answer: "A",
+			solutionSteps: [
+				"κ depends on ions per cm³ → falls on dilution.",
+				"Λ_m = (κ × 1000) ÷ M → volume increase dominates over κ fall, so Λ_m rises sharply for weak and gently for strong electrolytes.",
+				"Both A and R are true and R explains A."
+			],
+			trap: "One of the single most tested conceptual pairs in JEE Main Electrochemistry!"
+		},
+		{
+			number: 30,
+			isNumerical: false,
+			typeTag: "2024–2026 Shift Trend · Gibbs Energy",
+			stem: "For a spontaneous galvanic cell reaction with n = 2 and E°_cell = +0.50 V, what is ΔG° (in kJ/mol)? (Take F = 96500 C/mol)",
+			options: {
+				A: "+96.5 kJ/mol",
+				B: "−96.5 kJ/mol",
+				C: "−48.25 kJ/mol",
+				D: "−193 kJ/mol"
+			},
+			answer: "B",
+			solutionSteps: [
+				"Formula: ΔG° = −n × F × E°_cell.",
+				"Substitute: ΔG° = −2 × 96500 × 0.50 = −96500 J/mol.",
+				"Convert to kJ/mol: −96.5 kJ/mol."
+			],
+			trap: "Spontaneous cell ⇒ E°_cell > 0 and ΔG° < 0 (never drop the minus sign or J→kJ conversion!)."
+		},
+		{
+			number: 31,
+			isNumerical: true,
+			typeTag: "2020–2026 PYQ Pattern · Numerical",
+			stem: "A current of 9.65 A is passed through molten CaCl₂ for 1000 s. Calculate the mass of calcium (atomic mass = 40 g/mol) deposited at the cathode, in grams.",
+			answer: "2",
+			solutionSteps: [
+				"Charge Q = I × t = 9.65 × 1000 = 9650 C = 9650 ÷ 96500 = 0.1 F.",
+				"Reaction: Ca²⁺ + 2e⁻ → Ca (n = 2); equivalent mass E = 40 ÷ 2 = 20 g/eq.",
+				"Mass deposited w = (Q ÷ F) × E = 0.1 × 20 = 2 g."
+			],
+			trap: "Divide atomic mass by n-factor (2 for Ca²⁺, 3 for Al³⁺, 1 for Ag⁺)!"
+		}
+	],
+	"pc-kinetics": [
+		{
+			number: 26,
+			isNumerical: false,
+			typeTag: "2020–2026 PYQ Pattern · 99.9% Rule",
+			stem: "For a first-order reaction, what is the exact ratio of the time required for 99.9% completion (t_99.9%) to its half-life (t_1/2)?",
+			options: {
+				A: "2",
+				B: "3.32",
+				C: "10",
+				D: "6.64"
+			},
+			answer: "C",
+			solutionSteps: [
+				"Remaining fraction at 99.9% = 0.1% = 1 ÷ 1000 = 10⁻³ ⇒ log([A]₀ ÷ [A]) = log(10³) = 3.",
+				"At 50% completion: log(2) ≈ 0.301.",
+				"Ratio t_99.9% ÷ t_1/2 = 3 ÷ 0.301 ≈ 10."
+			],
+			trap: "Memorize the golden trio: t_75% = 2 × t_1/2, t_90% ≈ 3.32 × t_1/2, t_99% ≈ 6.64 × t_1/2, t_99.9% ≈ 10 × t_1/2!"
+		},
+		{
+			number: 27,
+			isNumerical: false,
+			typeTag: "2020–2026 PYQ Pattern · Gas Pressure",
+			stem: "For a first-order gas-phase decomposition A(g) → B(g) + C(g), initial pressure is P₀ and total pressure at time t is P_t. The correct expression for rate constant k is:",
+			options: {
+				A: "(2.303 ÷ t) × log[P₀ ÷ (2P₀ − P_t)]",
+				B: "(2.303 ÷ t) × log[P₀ ÷ P_t]",
+				C: "(2.303 ÷ t) × log[2P₀ ÷ (P_t − P₀)]",
+				D: "(2.303 ÷ t) × log[(2P₀ − P_t) ÷ P₀]"
+			},
+			answer: "A",
+			solutionSteps: [
+				"At time t: P(A) = P₀ − x, P(B) = x, P(C) = x ⇒ total P_t = P₀ + x ⇒ x = P_t − P₀.",
+				"Hence remaining reactant pressure P(A) = P₀ − (P_t − P₀) = 2P₀ − P_t.",
+				"Substitute into first-order law: k = (2.303 ÷ t) × log[P₀ ÷ (2P₀ − P_t)]."
+			],
+			trap: "Never substitute total pressure P_t in place of remaining reactant pressure P(A)!"
+		},
+		{
+			number: 28,
+			isNumerical: false,
+			typeTag: "2024–2026 Shift Trend · Rate Unit",
+			stem: "If the rate constant of a chemical reaction has units mol⁻¹ L s⁻¹, what is the overall order of the reaction?",
+			options: {
+				A: "0",
+				B: "1",
+				C: "2",
+				D: "3"
+			},
+			answer: "C",
+			solutionSteps: [
+				"Universal unit formula for nth order: (mol L⁻¹)^(1−n) s⁻¹.",
+				"Compare exponents: 1 − n = −1 ⇒ n = 2.",
+				"So it is a second-order reaction."
+			],
+			trap: "Quick check: Order 0 = mol L⁻¹ s⁻¹; Order 1 = s⁻¹; Order 2 = L mol⁻¹ s⁻¹."
+		},
+		{
+			number: 29,
+			isNumerical: false,
+			typeTag: "2020–2026 PYQ Pattern · Statement I/II",
+			stem: "Statement I: For a zero-order reaction, half-life t_1/2 is directly proportional to the initial reactant concentration [A]₀.\nStatement II: A catalyst increases the rate constant of a reaction by increasing the enthalpy change ΔH of the reaction.",
+			options: {
+				A: "Both Statement I and Statement II are true",
+				B: "Both Statement I and Statement II are false",
+				C: "Statement I is true, Statement II is false",
+				D: "Statement I is false, Statement II is true"
+			},
+			answer: "C",
+			solutionSteps: [
+				"Zero-order t_1/2 = [A]₀ ÷ (2k) ∝ [A]₀ (Statement I is true).",
+				"A catalyst lowers activation energy E_a via an alternate path — it NEVER alters ΔH, ΔG, or equilibrium constant K (Statement II is false).",
+				"Correct option: (C)."
+			],
+			trap: "Catalyst changes k (and speeds up both forward & reverse equally), NEVER ΔH or K_eq!"
+		},
+		{
+			number: 30,
+			isNumerical: false,
+			typeTag: "2024–2026 Shift Trend · First-Order t½",
+			stem: "A first-order reaction has a rate constant k = 6.93 × 10⁻³ s⁻¹. Its half-life is:",
+			options: {
+				A: "10 s",
+				B: "100 s",
+				C: "1000 s",
+				D: "69.3 s"
+			},
+			answer: "B",
+			solutionSteps: [
+				"First-order half-life: t_1/2 = 0.693 ÷ k.",
+				"Substitute: t_1/2 = 0.693 ÷ (6.93 × 10⁻³) = 10⁻¹ ÷ 10⁻³.",
+				"t_1/2 = 100 s."
+			],
+			trap: "Match units cleanly: if k is in s⁻¹, t_1/2 is in s (not min!)."
+		},
+		{
+			number: 31,
+			isNumerical: true,
+			typeTag: "2020–2026 PYQ Pattern · Numerical",
+			stem: "The rate constant of a reaction doubles when temperature increases from 300 K to 310 K. Calculate the activation energy E_a in kJ/mol (nearest integer). (Take R = 8.314 J mol⁻¹ K⁻¹, log 2 = 0.301, 2.303 × 8.314 × 0.301 ≈ 5.76)",
+			answer: "54",
+			solutionSteps: [
+				"Arrhenius two-temperature law: log(k₂ ÷ k₁) = [E_a ÷ (2.303 × R)] × [(T₂ − T₁) ÷ (T₁ × T₂)].",
+				"Substitute: 0.301 = [E_a ÷ (2.303 × 8.314)] × [10 ÷ (300 × 310)].",
+				"E_a = 5.76 × 9300 = 53,568 J/mol ≈ 53.6 kJ/mol ≈ 54 kJ/mol."
+			],
+			trap: "Convert T to Kelvin and divide final J/mol answer by 1000 for kJ/mol!"
 		}
 	]
 };
@@ -54899,6 +56758,453 @@ var MATHS_EXTRA_QS = {
 		}
 	]
 };
+// src/data/tutor/mathsPyq.ts
+/**
+* 24 JEE Main 2020–2026 PYQ-Pattern questions for Mathematics (+6 per unit).
+* Strictly aligned with JEE Main 2027 rationalized NTA syllabus (no Planes in 3D, no Mathematical Reasoning).
+*/
+var MATHS_PYQ = {
+	"ma-matrices": [
+		{
+			number: 26,
+			isNumerical: false,
+			typeTag: "2020–2026 PYQ Pattern · Adjoint Det",
+			stem: "If A is a square matrix of order 3 such that |A| = 2, then the value of |adj(adj(A))| is:",
+			options: {
+				A: "8",
+				B: "16",
+				C: "4",
+				D: "32"
+			},
+			answer: "B",
+			solutionSteps: [
+				"Identity: |adj(adj(A))| = |A|^((n − 1)²) for an n × n matrix.",
+				"For n = 3: exponent is (3 − 1)² = 2² = 4.",
+				"Substitute |A| = 2: |adj(adj(A))| = 2⁴ = 16."
+			],
+			trap: "Do NOT confuse |adj(A)| = |A|^(n−1) = 4 with |adj(adj(A))| = |A|^((n−1)²) = 16!"
+		},
+		{
+			number: 27,
+			isNumerical: false,
+			typeTag: "2024–2026 Shift Trend · Scalar Inverse",
+			stem: "If A is an invertible 3 × 3 matrix with |A| = 4, what is the value of |2A⁻¹|?",
+			options: {
+				A: "1 ÷ 2",
+				B: "2",
+				C: "1 ÷ 8",
+				D: "8"
+			},
+			answer: "B",
+			solutionSteps: [
+				"For an n × n matrix: |k × B| = kⁿ × |B|.",
+				"Here n = 3 and k = 2: |2A⁻¹| = 2³ × |A⁻¹| = 8 ÷ |A|.",
+				"Substitute |A| = 4: 8 ÷ 4 = 2."
+			],
+			trap: "Always pull scalar k out as kⁿ (2³ = 8 here), NEVER as plain k!"
+		},
+		{
+			number: 28,
+			isNumerical: false,
+			typeTag: "2020–2026 PYQ Pattern · Skew-Symmetric",
+			stem: "If A is any 3 × 3 skew-symmetric matrix with real entries (Aᵀ = −A), what is |A| ALWAYS equal to?",
+			options: {
+				A: "1",
+				B: "−1",
+				C: "0",
+				D: "Depends on entries"
+			},
+			answer: "C",
+			solutionSteps: [
+				"Take determinant on both sides of Aᵀ = −A: |Aᵀ| = |(−1) × A|.",
+				"Since |Aᵀ| = |A| and order n = 3 (odd): |A| = (−1)³ × |A| = −|A|.",
+				"Therefore 2|A| = 0 ⇒ |A| = 0 for every ODD-order skew-symmetric matrix."
+			],
+			trap: "Odd-order skew-symmetric det = 0; EVEN-order skew-symmetric det is a non-negative perfect square!"
+		},
+		{
+			number: 29,
+			isNumerical: false,
+			typeTag: "2020–2026 PYQ Pattern · Linear Consistency",
+			stem: "For what value of k does the system x + y + z = 2, 2x + y − z = 3, 3x + 2y + kz = 5 have INFINITELY many solutions?",
+			options: {
+				A: "k = 0",
+				B: "k = 1",
+				C: "k = −1",
+				D: "k = 2"
+			},
+			answer: "A",
+			solutionSteps: [
+				"Coefficient determinant D = 1(k + 2) − 1(2k + 3) + 1(4 − 3) = −k.",
+				"Set D = 0 ⇒ k = 0.",
+				"Check at k = 0: adding Eq. 1 and Eq. 2 gives 3x + 2y = 5, identical to Eq. 3 ⇒ infinitely many solutions!"
+			],
+			trap: "D = 0 only proves \"not unique\"; always check consistency (D₁ = D₂ = D₃ = 0) vs inconsistency!"
+		},
+		{
+			number: 30,
+			isNumerical: false,
+			typeTag: "2024–2026 Shift Trend · Statement I/II",
+			stem: "Statement I: Every square matrix A can be uniquely written as the sum of a symmetric matrix and a skew-symmetric matrix.\nStatement II: For any two square matrices A and B of order 3, (AB)⁻¹ = A⁻¹ B⁻¹.",
+			options: {
+				A: "Both Statement I and Statement II are true",
+				B: "Both Statement I and Statement II are false",
+				C: "Statement I is true, Statement II is false",
+				D: "Statement I is false, Statement II is true"
+			},
+			answer: "C",
+			solutionSteps: [
+				"Decomposition: A = [(A + Aᵀ) ÷ 2] + [(A − Aᵀ) ÷ 2] — symmetric + skew-symmetric (Statement I is true).",
+				"Reversal law for inverses & transposes: (AB)⁻¹ = B⁻¹ A⁻¹ (NOT A⁻¹ B⁻¹) ⇒ Statement II is false.",
+				"Correct option: (C)."
+			],
+			trap: "Matrix multiplication is non-commutative — ALWAYS reverse order in (AB)⁻¹ = B⁻¹A⁻¹ and (AB)ᵀ = BᵀAᵀ!"
+		},
+		{
+			number: 31,
+			isNumerical: true,
+			typeTag: "2020–2026 PYQ Pattern · Numerical",
+			stem: "Let A be a 3 × 3 matrix with diagonal entries 2, 5, and −1. Find the trace Tr(2A − I₃), where I₃ is the 3 × 3 identity matrix.",
+			answer: "9",
+			solutionSteps: [
+				"Trace is the sum of main diagonal entries: Tr(A) = 2 + 5 + (−1) = 6.",
+				"Use linearity of trace: Tr(2A − I₃) = 2 × Tr(A) − Tr(I₃).",
+				"Since Tr(I₃) = 3: Tr(2A − I₃) = 2(6) − 3 = 12 − 3 = 9."
+			],
+			trap: "Tr(I₃) = 3 (the order of the matrix), NOT 1!"
+		}
+	],
+	"ma-vectors": [
+		{
+			number: 26,
+			isNumerical: false,
+			typeTag: "2020–2026 PYQ Pattern · Lagrange Identity",
+			stem: "If |a| = 3, |b| = 4, and a · b = 6, what is the magnitude of the cross product |a × b|?",
+			options: {
+				A: "6√3",
+				B: "6",
+				C: "12",
+				D: "3√3"
+			},
+			answer: "A",
+			solutionSteps: [
+				"Lagrange identity: |a × b|² + (a · b)² = |a|² × |b|².",
+				"Substitute: |a × b|² + 6² = 3² × 4² = 9 × 16 = 144.",
+				"|a × b|² = 144 − 36 = 108 ⇒ |a × b| = √108 = 6√3."
+			],
+			trap: "Lagrange identity avoids computing θ explicitly — huge time-saver in JEE Main!"
+		},
+		{
+			number: 27,
+			isNumerical: false,
+			typeTag: "2020–2026 PYQ Pattern · Projection",
+			stem: "What is the scalar projection of vector a = 2î + 3ĵ + 6k̂ on vector b = 2î − ĵ + 2k̂?",
+			options: {
+				A: "13 ÷ 7",
+				B: "13 ÷ 3",
+				C: "11 ÷ 3",
+				D: "13 ÷ 9"
+			},
+			answer: "B",
+			solutionSteps: [
+				"Scalar projection of a on b = (a · b) ÷ |b|.",
+				"Dot product: a · b = (2)(2) + (3)(−1) + (6)(2) = 4 − 3 + 12 = 13.",
+				"Magnitude |b| = √(2² + (−1)² + 2²) = √9 = 3 ⇒ projection = 13 ÷ 3."
+			],
+			trap: "Divide by the magnitude of the vector you project ON (|b| = 3), NOT |a| = 7!"
+		},
+		{
+			number: 28,
+			isNumerical: false,
+			typeTag: "2024–2026 Shift Trend · Unit Vector Trick",
+			stem: "If a, b, and c are three unit vectors such that a + b + c = 0, what is the value of (a · b) + (b · c) + (c · a)?",
+			options: {
+				A: "−3 ÷ 2",
+				B: "3 ÷ 2",
+				C: "−3",
+				D: "0"
+			},
+			answer: "A",
+			solutionSteps: [
+				"Square both sides: |a + b + c|² = |a|² + |b|² + |c|² + 2(a · b + b · c + c · a) = 0.",
+				"Since each is a unit vector: 1 + 1 + 1 + 2(a · b + b · c + c · a) = 0.",
+				"Solve: a · b + b · c + c · a = −3 ÷ 2."
+			],
+			trap: "By symmetry, angle between every pair is 120° (cos 120° = −½), giving 3 × (−½) = −3 ÷ 2!"
+		},
+		{
+			number: 29,
+			isNumerical: false,
+			typeTag: "2020–2026 PYQ Pattern · Statement I/II",
+			stem: "Statement I: If a × b = a × c (with a ≠ 0), then b must equal c.\nStatement II: The area of a parallelogram with diagonals d₁ and d₂ is (1 ÷ 2) × |d₁ × d₂|.",
+			options: {
+				A: "Both Statement I and Statement II are true",
+				B: "Both Statement I and Statement II are false",
+				C: "Statement I is true, Statement II is false",
+				D: "Statement I is false, Statement II is true"
+			},
+			answer: "D",
+			solutionSteps: [
+				"a × (b − c) = 0 means b − c is PARALLEL to a (b = c + λa), NOT necessarily zero (Statement I is false).",
+				"Area of parallelogram from diagonals = (1 ÷ 2) × |d₁ × d₂| (Statement II is true).",
+				"Correct option: (D)."
+			],
+			trap: "Never cancel vector cross or dot products like ordinary numbers!"
+		},
+		{
+			number: 30,
+			isNumerical: false,
+			typeTag: "2024–2026 Shift Trend · Coplanarity",
+			stem: "If the vectors a = î + ĵ + k̂, b = 2î + λĵ + k̂, and c = î + 2ĵ + 3k̂ are coplanar, find λ.",
+			options: {
+				A: "2",
+				B: "3 ÷ 2",
+				C: "1",
+				D: "1 ÷ 2"
+			},
+			answer: "B",
+			solutionSteps: [
+				"Coplanar ⇔ scalar triple product [a b c] = det = 0.",
+				"Expand row 1: 1(3λ − 2) − 1(6 − 1) + 1(4 − λ) = 0.",
+				"Simplify: 2λ − 3 = 0 ⇒ λ = 3 ÷ 2."
+			],
+			trap: "Careful with the minus sign on the middle cofactor when expanding the 3×3 determinant!"
+		},
+		{
+			number: 31,
+			isNumerical: true,
+			typeTag: "2020–2026 PYQ Pattern · Numerical",
+			stem: "A triangle has adjacent side vectors a = 3î + 4ĵ and b = 4k̂. Find the exact area of the triangle (in square units).",
+			answer: "10",
+			solutionSteps: [
+				"Since a lies in the xy-plane and b lies along the z-axis, a ⊥ b.",
+				"|a| = √(3² + 4²) = 5 and |b| = 4 ⇒ |a × b| = 5 × 4 = 20.",
+				"Area of triangle = (1 ÷ 2) × |a × b| = (1 ÷ 2) × 20 = 10."
+			],
+			trap: "Parallelogram area is |a × b| (20), while triangle area has the (1 ÷ 2) factor (10)!"
+		}
+	],
+	"ma-3d": [
+		{
+			number: 26,
+			isNumerical: false,
+			typeTag: "2020–2026 PYQ Pattern · Parallel Lines",
+			stem: "What is the shortest distance between the parallel lines r = (î + 2ĵ + 3k̂) + λî and r = (2î + 4ĵ + 5k̂) + μî?",
+			options: {
+				A: "2√2",
+				B: "3",
+				C: "2",
+				D: "√5"
+			},
+			answer: "A",
+			solutionSteps: [
+				"Both lines share direction vector b = î (|b| = 1); a₂ − a₁ = î + 2ĵ + 2k̂.",
+				"Parallel distance formula: d = |(a₂ − a₁) × b| ÷ |b|.",
+				"(î + 2ĵ + 2k̂) × î = 2(ĵ × î) + 2(k̂ × î) = −2k̂ + 2ĵ ⇒ magnitude = √(4 + 4) = 2√2."
+			],
+			trap: "For PARALLEL lines, b₁ × b₂ = 0 — never plug parallel lines into the skew-line formula!"
+		},
+		{
+			number: 27,
+			isNumerical: false,
+			typeTag: "2020–2026 PYQ Pattern · Cartesian Form",
+			stem: "What are the direction ratios (DRs) of the line written in non-standard form: (2x − 4) ÷ 6 = (3 − y) ÷ 2 = z ÷ 5?",
+			options: {
+				A: "(6, 2, 5)",
+				B: "(3, −2, 5)",
+				C: "(3, 2, 5)",
+				D: "(6, −2, 5)"
+			},
+			answer: "B",
+			solutionSteps: [
+				"Standard symmetric form requires coefficients of x, y, and z to be +1.",
+				"Rewrite: (x − 2) ÷ 3 = (y − 3) ÷ (−2) = (z − 0) ÷ 5.",
+				"Hence the true direction ratios are (3, −2, 5)."
+			],
+			trap: "ALWAYS normalize to +x, +y, +z first! NTA sets (3 − y) and (2x − 4) in nearly every 3D shift."
+		},
+		{
+			number: 28,
+			isNumerical: false,
+			typeTag: "2024–2026 Shift Trend · Direction Cosines",
+			stem: "If a line makes angles α = 60° and β = 60° with the positive x-axis and y-axis respectively, what acute angle γ does it make with the positive z-axis?",
+			options: {
+				A: "30°",
+				B: "45°",
+				C: "60°",
+				D: "90°"
+			},
+			answer: "B",
+			solutionSteps: [
+				"Identity: cos²α + cos²β + cos²γ = 1.",
+				"Substitute: (1 ÷ 2)² + (1 ÷ 2)² + cos²γ = 1 ⇒ 1 ÷ 4 + 1 ÷ 4 + cos²γ = 1.",
+				"cos²γ = 1 ÷ 2 ⇒ cos γ = 1 ÷ √2 ⇒ acute angle γ = 45°."
+			],
+			trap: "Notice cos α + cos β + cos γ ≠ 1; it is the SUM OF SQUARES that equals 1!"
+		},
+		{
+			number: 29,
+			isNumerical: false,
+			typeTag: "2020–2026 PYQ Pattern · Image in Line",
+			stem: "If the foot of the perpendicular from point P(1, 3, 5) onto a line L is M(2, 1, 4), what are the coordinates of the mirror image P′ of P in line L?",
+			options: {
+				A: "(3, −1, 3)",
+				B: "(3, 1, 3)",
+				C: "(1.5, 2, 4.5)",
+				D: "(−1, 5, 6)"
+			},
+			answer: "A",
+			solutionSteps: [
+				"The foot M is always the exact midpoint of P and its mirror image P′.",
+				"Shortcut formula: P′ = 2M − P.",
+				"Compute: (2×2 − 1, 2×1 − 3, 2×4 − 5) = (3, −1, 3)."
+			],
+			trap: "Check midpoint: [(1+3)/2, (3−1)/2, (5+3)/2] = (2, 1, 4) = M — instant 2-second verification!"
+		},
+		{
+			number: 30,
+			isNumerical: false,
+			typeTag: "2024–2026 Shift Trend · Angle Between Lines",
+			stem: "Two lines have direction ratios (1, 1, 2) and (√3 − 1, −√3 − 1, 4). What is the value of cos θ between them?",
+			options: {
+				A: "1 ÷ 2",
+				B: "√3 ÷ 2",
+				C: "1 ÷ √2",
+				D: "0"
+			},
+			answer: "A",
+			solutionSteps: [
+				"Dot product: b₁ · b₂ = (√3 − 1) + (−√3 − 1) + 8 = 6.",
+				"Magnitudes: |b₁| = √(1 + 1 + 4) = √6; |b₂| = √(4 − 2√3 + 4 + 2√3 + 16) = √24 = 2√6.",
+				"cos θ = |b₁ · b₂| ÷ (|b₁| × |b₂|) = 6 ÷ (√6 × 2√6) = 6 ÷ 12 = 1 ÷ 2 (θ = 60°)."
+			],
+			trap: "Cancel ±2√3 symmetrically before adding squares under the radical!"
+		},
+		{
+			number: 31,
+			isNumerical: true,
+			typeTag: "2020–2026 PYQ Pattern · Numerical",
+			stem: "If d is the shortest distance between the skew lines (x − 1) ÷ 2 = (y − 2) ÷ 3 = (z − 3) ÷ 4 and (x − 2) ÷ 3 = (y − 4) ÷ 4 = (z − 5) ÷ 5, find the value of 6 × d².",
+			answer: "1",
+			solutionSteps: [
+				"a₂ − a₁ = (1, 2, 2); cross product b₁ × b₂ = (2, 3, 4) × (3, 4, 5) = (−1, 2, −1).",
+				"Numerator |(a₂ − a₁) · (b₁ × b₂)| = |−1 + 4 − 2| = 1; denominator |b₁ × b₂| = √(1 + 4 + 1) = √6.",
+				"Hence d = 1 ÷ √6 ⇒ d² = 1 ÷ 6 ⇒ 6 × d² = 1."
+			],
+			trap: "Classic JEE Main arithmetic progression DRs: check sign of the ĵ component carefully in the 3×3 determinant!"
+		}
+	],
+	"ma-binomial": [
+		{
+			number: 26,
+			isNumerical: false,
+			typeTag: "2020–2026 PYQ Pattern · Independent Term",
+			stem: "What is the term independent of x (constant term) in the expansion of (x² + 1 ÷ x)⁹?",
+			options: {
+				A: "36",
+				B: "84",
+				C: "126",
+				D: "42"
+			},
+			answer: "B",
+			solutionSteps: [
+				"General term: T_(r+1) = ⁹C_r × (x²)^(9−r) × (x⁻¹)^r = ⁹C_r × x^(18 − 3r).",
+				"For independent term, set exponent to 0: 18 − 3r = 0 ⇒ r = 6.",
+				"Coefficient = ⁹C₆ = ⁹C₃ = (9 × 8 × 7) ÷ (3 × 2 × 1) = 84."
+			],
+			trap: "If solving for r gives a fraction or negative integer, the independent term does NOT exist (0)!"
+		},
+		{
+			number: 27,
+			isNumerical: false,
+			typeTag: "2020–2026 PYQ Pattern · Remainder",
+			stem: "What is the remainder when 7¹⁰³ is divided by 25?",
+			options: {
+				A: "7",
+				B: "18",
+				C: "1",
+				D: "24"
+			},
+			answer: "B",
+			solutionSteps: [
+				"Notice 7² = 49 = 50 − 1 (one away from a multiple of 25!).",
+				"Rewrite: 7¹⁰³ = 7 × (7²)⁵¹ = 7 × (50 − 1)⁵¹.",
+				"Binomial mod 25: 7 × (−1)⁵¹ = −7 ⇒ add 25 to make positive remainder: 25 − 7 = 18."
+			],
+			trap: "A remainder can NEVER be negative! Always add the divisor (25) to convert −7 into +18."
+		},
+		{
+			number: 28,
+			isNumerical: false,
+			typeTag: "2024–2026 Shift Trend · Sum of Coefficients",
+			stem: "In the binomial expansion of (2x − 3y)¹⁰, what is the sum of ALL numerical coefficients?",
+			options: {
+				A: "1",
+				B: "0",
+				C: "−1",
+				D: "5¹⁰"
+			},
+			answer: "A",
+			solutionSteps: [
+				"Set every variable equal to 1 (x = 1, y = 1) to get the sum of all coefficients.",
+				"Substitute: (2(1) − 3(1))¹⁰ = (−1)¹⁰.",
+				"(−1)¹⁰ = 1."
+			],
+			trap: "If the exponent were odd (say 11), the sum would be −1; check even vs odd parity!"
+		},
+		{
+			number: 29,
+			isNumerical: false,
+			typeTag: "2020–2026 PYQ Pattern · Middle Term",
+			stem: "Which term is the unique middle term in the expansion of (x + 1 ÷ x)²⁰, and what is its coefficient?",
+			options: {
+				A: "10th term, ²⁰C₉",
+				B: "11th term, ²⁰C₁₀",
+				C: "11th term, ²⁰C₁₁",
+				D: "10th and 11th terms"
+			},
+			answer: "B",
+			solutionSteps: [
+				"Number of terms = n + 1 = 21 (odd), so there is ONE middle term: T_((n÷2) + 1) = T₁₁.",
+				"General term T₁₁ = T_(10+1) ⇒ r = 10.",
+				"Coefficient = ²⁰C₁₀ (also the single greatest binomial coefficient!)."
+			],
+			trap: "For even n, the middle term number is (n ÷ 2) + 1, which corresponds to r = n ÷ 2!"
+		},
+		{
+			number: 30,
+			isNumerical: false,
+			typeTag: "2024–2026 Shift Trend · Ratio Check",
+			stem: "Statement I: The number of terms in (x + a)ⁿ + (x − a)ⁿ when n = 10 is 6.\nStatement II: The sum of binomial coefficients ⁿC₀ + ⁿC₂ + ⁿC₄ + … equals 2^(n−1).",
+			options: {
+				A: "Both Statement I and Statement II are true",
+				B: "Both Statement I and Statement II are false",
+				C: "Statement I is true, Statement II is false",
+				D: "Statement I is false, Statement II is true"
+			},
+			answer: "A",
+			solutionSteps: [
+				"For even n in (x + a)ⁿ + (x − a)ⁿ, count = (n ÷ 2) + 1 = (10 ÷ 2) + 1 = 6 terms (Statement I true).",
+				"Sum of even-indexed binomial coefficients = 2^(n−1) (Statement II true).",
+				"Correct option: (A)."
+			],
+			trap: "For (x + a)ⁿ − (x − a)ⁿ with even n, count drops to n ÷ 2 = 5 terms!"
+		},
+		{
+			number: 31,
+			isNumerical: true,
+			typeTag: "2020–2026 PYQ Pattern · Numerical",
+			stem: "Find the exact remainder when 3²⁰²⁵ is divided by 8.",
+			answer: "3",
+			solutionSteps: [
+				"Group powers of 3 using 3² = 9 = 8 + 1.",
+				"Rewrite: 3²⁰²⁵ = 3 × (3²)¹⁰¹² = 3 × (8 + 1)¹⁰¹².",
+				"Expand mod 8: every term with 8 vanishes, leaving 3 × 1¹⁰¹² = 3."
+			],
+			trap: "Pull out the single odd factor of 3 first so the remaining exponent (2024) is even!"
+		}
+	]
+};
 // src/data/tutor/theoryPhysics.ts
 var PHYSICS_DEEP_THEORY = {
 	"u1-units": {
@@ -56533,9 +58839,14 @@ function mergeSubjectChapters(base, extras) {
 		};
 	});
 }
-var PHYSICS_TUTOR_CHAPTERS = [...mergePhysicsChapters(PHYSICS_UNITS_1_TO_4, PHYSICS_EXTRA_1_TO_4), ...mergePhysicsChapters(PHYSICS_UNITS_5_TO_8, PHYSICS_EXTRA_5_TO_8)];
-var PHYSICAL_CHEM_CHAPTERS = mergeSubjectChapters(PHYSICAL_CHEM_CHAPTERS$1, PHYS_CHEM_EXTRA_QS);
-var MATHEMATICS_CHAPTERS = mergeSubjectChapters(MATHEMATICS_CHAPTERS$1, MATHS_EXTRA_QS);
+function mergeQuestionMaps(...maps) {
+	const out = {};
+	for (const map of maps) for (const [k, list] of Object.entries(map)) out[k] = [...out[k] ?? [], ...list];
+	return out;
+}
+var PHYSICS_TUTOR_CHAPTERS = [...mergePhysicsChapters(PHYSICS_UNITS_1_TO_4, mergeQuestionMaps(PHYSICS_EXTRA_1_TO_4, PHYSICS_PYQ_1_TO_4)), ...mergePhysicsChapters(PHYSICS_UNITS_5_TO_8, mergeQuestionMaps(PHYSICS_EXTRA_5_TO_8, PHYSICS_PYQ_5_TO_8))];
+var PHYSICAL_CHEM_CHAPTERS = mergeSubjectChapters(PHYSICAL_CHEM_CHAPTERS$1, mergeQuestionMaps(PHYS_CHEM_EXTRA_QS, PHYS_CHEM_PYQ));
+var MATHEMATICS_CHAPTERS = mergeSubjectChapters(MATHEMATICS_CHAPTERS$1, mergeQuestionMaps(MATHS_EXTRA_QS, MATHS_PYQ));
 var BASE_DEEP_THEORY = {
 	...PHYSICS_DEEP_THEORY,
 	...CHEM_MATHS_DEEP_THEORY
@@ -56550,10 +58861,10 @@ var ALL_DEEP_THEORY = Object.fromEntries(Object.entries(BASE_DEEP_THEORY).map(([
 }]));
 var PHYSICS_TUTOR_META = {
 	edition: "NTA JEE Main 2027 Textbook Edition · 8 High-ROI Units",
-	title: "JEE Main Physics: Complete Theory & 200-Q Bank",
-	subtitle: "Crisp textbook KaTeX equations, full NCERT + JEE special cases, graph-slope rules, exam shortcuts, vector diagrams, and 200 calibrated questions (exact 25/unit NTA blueprint: 20 MCQs + 5 mandatory Numericals).",
-	pdfFilename: "JEE_Main_Physics_8Unit_Handbook_200Q.pdf",
-	footerLabel: "JEE Main Physics · Complete Theory & 200-Q Bank (2022–2026 Pattern)",
+	title: "JEE Main Physics: Complete Theory & 248-Q Bank",
+	subtitle: "Stacked KaTeX textbook equations, full NCERT + JEE special cases, graph-slope rules, exam shortcuts, leak-free vector diagrams, and 248 calibrated questions (31/unit: 25 MCQs + 6 Numericals including 2020–2026 PYQ-pattern drills).",
+	pdfFilename: "JEE_Main_Physics_8Unit_Handbook_248Q.pdf",
+	footerLabel: "JEE Main Physics · Complete Theory & 248-Q Bank (2020–2026 PYQ Pattern)",
 	excludedTopics: [
 		"Potentiometer (applications & internal resistance)",
 		"Carbon Resistor Colour Coding",
@@ -56578,19 +58889,19 @@ var PHYSICS_TUTOR_META = {
 		},
 		{
 			step: 4,
-			title: "25-Q Shift Drill",
-			detail: "Solve 20 MCQs (+4/−1) + 5 mandatory Numericals (+4/0) per unit."
+			title: "31-Q Shift Drill",
+			detail: "Solve 25 MCQs (+4/−1) + 6 Numericals (+4/0) including PYQ-style drills."
 		}
 	]
 };
 var PHYS_CHEM_META = {
 	id: "phys_chem",
 	edition: "NTA JEE Main 2027 Textbook Edition · Physical Chemistry Core",
-	title: "JEE Main Physical Chemistry: Complete Theory & 75-Q Bank",
-	subtitle: "Textbook KaTeX equations with real subscripts, complete non-ideal/electrochemistry/kinetics case tables, zero-skipped-arithmetic solved examples, and 75 calibrated questions (25 per unit: 20 MCQs + 5 Numericals).",
-	pdfFilename: "JEE_Main_Physical_Chemistry_Handbook_75Q.pdf",
-	footerLabel: "JEE Main Physical Chemistry · Complete Theory & 75-Q Bank",
-	focusNote: "Exact NTA 25-question blueprint per unit: 20 MCQs (Core calculations, graphs, Assertion–Reason & Match-the-Column) + 5 mandatory Section-B Numerical Value questions with full worked arithmetic and Trap alerts.",
+	title: "JEE Main Physical Chemistry: Complete Theory & 93-Q Bank",
+	subtitle: "Stacked KaTeX equations with real subscripts, complete non-ideal/electrochemistry/kinetics case tables, zero-skipped-arithmetic solved examples, and 93 calibrated questions (31 per unit: 25 MCQs + 6 Numericals with 2020–2026 PYQ-pattern drills).",
+	pdfFilename: "JEE_Main_Physical_Chemistry_Handbook_93Q.pdf",
+	footerLabel: "JEE Main Physical Chemistry · Complete Theory & 93-Q Bank (2020–2026 PYQ Pattern)",
+	focusNote: "31 calibrated questions per unit: 25 MCQs (core calculations, graphs, Assertion–Reason, Match-the-Column & 2020–2026 PYQ-pattern drills) + 6 Section-B Numerical Value questions with full worked arithmetic and Trap alerts.",
 	excludedTopics: ["Solid State & Surface Chemistry (deleted by NTA)", "States of Matter (deleted as a separate chapter)"],
 	workflow: [
 		{
@@ -56610,19 +58921,19 @@ var PHYS_CHEM_META = {
 		},
 		{
 			step: 4,
-			title: "25-Q Shift Drill",
-			detail: "Attempt 20 MCQs (+4/−1) + 5 mandatory Numericals (+4/0)."
+			title: "31-Q Shift Drill",
+			detail: "Attempt 25 MCQs (+4/−1) + 6 Numericals (+4/0) with PYQ-style sets."
 		}
 	]
 };
 var MATHS_META = {
 	id: "maths",
 	edition: "NTA JEE Main 2027 Textbook Edition · High-ROI Mathematics",
-	title: "JEE Main Mathematics: Complete Theory & 100-Q Bank",
-	subtitle: "Clean KaTeX textbook algebra, complete Cramer/matrix/vector/3D/binomial special-case tables, rapid elimination shortcuts, worked examples, and 100 calibrated questions (25 per unit: 20 MCQs + 5 Numericals).",
-	pdfFilename: "JEE_Main_Mathematics_Handbook_100Q.pdf",
-	footerLabel: "JEE Main Mathematics · Complete Theory & 100-Q Bank",
-	focusNote: "Exact NTA 25-question blueprint per unit: 20 MCQs (Core patterns, parameter conditions, Statement I/II & Match-the-Column) + 5 mandatory Section-B Numerical Value questions with complete worked steps and Trap alerts.",
+	title: "JEE Main Mathematics: Complete Theory & 124-Q Bank",
+	subtitle: "Stacked KaTeX textbook algebra, complete Cramer/matrix/vector/3D/binomial special-case tables, rapid elimination shortcuts, worked examples, and 124 calibrated questions (31 per unit: 25 MCQs + 6 Numericals with 2020–2026 PYQ-pattern drills).",
+	pdfFilename: "JEE_Main_Mathematics_Handbook_124Q.pdf",
+	footerLabel: "JEE Main Mathematics · Complete Theory & 124-Q Bank (2020–2026 PYQ Pattern)",
+	focusNote: "31 calibrated questions per unit: 25 MCQs (core patterns, parameter conditions, Statement I/II, Match-the-Column & 2020–2026 PYQ-pattern drills) + 6 Section-B Numerical Value questions with complete worked steps and Trap alerts.",
 	excludedTopics: ["Mathematical Reasoning & Mathematical Induction (deleted)", "Properties of Planes in 3D Geometry (excluded from core NTA syllabus)"],
 	workflow: [
 		{
@@ -56642,8 +58953,8 @@ var MATHS_META = {
 		},
 		{
 			step: 4,
-			title: "25-Q Shift Drill",
-			detail: "Attempt 20 MCQs (+4/−1) + 5 mandatory Numericals (+4/0)."
+			title: "31-Q Shift Drill",
+			detail: "Attempt 25 MCQs (+4/−1) + 6 Numericals (+4/0) with PYQ-style sets."
 		}
 	]
 };
@@ -56897,7 +59208,7 @@ var renderPhysicsTheoryGraph = (id) => {
 				fontSize: "8.5",
 				fontWeight: "700",
 				fill: BLUE$2,
-				children: "Slope = 4π² ÷ g"
+				children: "Slope = 4π²/g"
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 				x: 102,
@@ -57595,19 +59906,19 @@ var renderPhysicsTheoryGraph = (id) => {
 					},
 					{
 						label: "V",
-						val: "÷ K ↓",
+						val: "1/K ↓",
 						h: 18,
 						col: RED$2
 					},
 					{
 						label: "E",
-						val: "÷ K ↓",
+						val: "1/K ↓",
 						h: 18,
 						col: RED$2
 					},
 					{
 						label: "U",
-						val: "÷ K ↓",
+						val: "1/K ↓",
 						h: 18,
 						col: RED$2
 					}
@@ -57707,7 +60018,7 @@ var renderPhysicsTheoryGraph = (id) => {
 				fontSize: "8",
 				fontWeight: "700",
 				fill: RED$2,
-				children: "I_sc = E ÷ r"
+				children: "I_sc = E/r"
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 				x: 122,
@@ -57779,7 +60090,7 @@ var renderPhysicsTheoryGraph = (id) => {
 				fontSize: "8.2",
 				fontWeight: "700",
 				fill: RED$2,
-				children: "P_max = E² ÷ (4r)"
+				children: "P_max = E²/(4r)"
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 				x: 326,
@@ -58016,7 +60327,7 @@ var renderPhysicsTheoryGraph = (id) => {
 					fontSize: "7.8",
 					fontWeight: "700",
 					fill: INK$2,
-					children: "μ₀I ÷ (2πR)"
+					children: "μ₀I/(2πR)"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 60,
@@ -58097,7 +60408,7 @@ var renderPhysicsTheoryGraph = (id) => {
 					fontSize: "7.6",
 					fontWeight: "700",
 					fill: GREEN$2,
-					children: "μ₀NI ÷ (2R)"
+					children: "μ₀NI/(2R)"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: 321,
@@ -58242,7 +60553,7 @@ var renderPhysicsTheoryGraph = (id) => {
 							fontSize: "7.6",
 							fontWeight: "700",
 							fill: BLUE$2,
-							children: "χ = C ÷ T"
+							children: "χ = C/T"
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 							x: 66,
@@ -58680,7 +60991,7 @@ var renderPhysicsTheoryGraph = (id) => {
 					fontSize: "8.2",
 					fontWeight: "700",
 					fill: BLUE$2,
-					children: "Direction = Ê × B̂  |  E₀ ÷ B₀ = c"
+					children: "Direction = Ê × B̂  |  E₀/B₀ = c"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 360,
@@ -59998,7 +62309,7 @@ var renderChemMathsTheoryGraph = (id) => {
 					fontSize: "8.2",
 					fontWeight: "700",
 					fill: BLUE$1,
-					children: "Slope = −0.059 ÷ n"
+					children: "Slope = −0.059/n"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 230,
@@ -60133,7 +62444,7 @@ var renderChemMathsTheoryGraph = (id) => {
 					fontWeight: "700",
 					fill: BLUE$1,
 					transform: "rotate(36 338 102)",
-					children: "Slope = −k ÷ 2.303"
+					children: "Slope = −k/2.303"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 346,
@@ -60194,7 +62505,7 @@ var renderChemMathsTheoryGraph = (id) => {
 					fontWeight: "700",
 					fill: RED$1,
 					transform: "rotate(35 118 100)",
-					children: "Slope = −Eₐ ÷ R"
+					children: "Slope = −Eₐ/R"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 115,
@@ -60202,7 +62513,7 @@ var renderChemMathsTheoryGraph = (id) => {
 					textAnchor: "middle",
 					fontSize: "7.4",
 					fill: MUTED$1,
-					children: "log₁₀k vs 1/T → slope = −Eₐ ÷ (2.303R)"
+					children: "log₁₀k vs 1/T → slope = −Eₐ/(2.303R)"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: 232,
@@ -60578,7 +62889,7 @@ var renderChemMathsTheoryGraph = (id) => {
 					fontSize: "7.8",
 					fontWeight: "700",
 					fill: GREEN$1,
-					children: "Proj = (a · b) ÷ |b|"
+					children: "Proj = (a · b)/|b|"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 256,
@@ -60679,7 +62990,7 @@ var renderChemMathsTheoryGraph = (id) => {
 					fontSize: "7.6",
 					fontWeight: "700",
 					fill: INK$1,
-					children: "d = |(a₂−a₁)·(b₁×b₂)| ÷ |b₁×b₂|"
+					children: "d = |(a₂−a₁)·(b₁×b₂)|/|b₁×b₂|"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: 232,
@@ -61161,11 +63472,12 @@ var ShellSvg = ({ w = 320, h = 152, children }) => /* @__PURE__ */ import_jsx_ru
 		rx: "4"
 	}), children]
 });
-var TutorDiagram = ({ id }) => {
+var TutorDiagram = ({ id, mode = "theory" }) => {
+	const isQMode = mode === "question";
 	switch (id) {
 		case "u1_vernier_example":
 		case "u1_vernier_q": {
-			const isQ = id === "u1_vernier_q";
+			const isQ = id === "u1_vernier_q" || isQMode;
 			const msrLabel = isQ ? "3" : "2";
 			const msrNext = isQ ? "4" : "3";
 			const zeroOffset = isQ ? 3.2 : 2.4;
@@ -61270,7 +63582,7 @@ var TutorDiagram = ({ id }) => {
 						fontSize: "7.2",
 						fontWeight: "600",
 						fill: BLUE,
-						children: isQ ? "0 of Vernier" : `MSR = ${msrLabel}.${isQ ? 2 : 4} cm`
+						children: isQ ? "0 of Vernier" : `MSR = ${msrLabel}.4 cm`
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 						x1: vernierZeroX + vsrMatch * 9,
@@ -61295,7 +63607,7 @@ var TutorDiagram = ({ id }) => {
 		}
 		case "u1_screw_example":
 		case "u1_screw_q": {
-			const isQ = id === "u1_screw_q";
+			const isQ = id === "u1_screw_q" || isQMode;
 			const psr = isQ ? 4 : 3;
 			const csr = isQ ? 38 : 25;
 			return /* @__PURE__ */ import_jsx_runtime.jsxs(ShellSvg, {
@@ -61308,7 +63620,7 @@ var TutorDiagram = ({ id }) => {
 						fontSize: "8.5",
 						fontWeight: "700",
 						fill: BLUE,
-						children: isQ ? "Screw Gauge (Pitch = 1 mm, 100 circular divisions)" : "Screw Gauge Reading Demo (LC = Pitch ÷ CSD = 0.01 mm)"
+						children: isQ ? "Screw Gauge (Pitch = 1 mm, 100 circular divisions)" : "Screw Gauge Reading Demo (LC = Pitch / CSD = 0.01 mm)"
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 						x: 28,
@@ -61399,117 +63711,231 @@ var TutorDiagram = ({ id }) => {
 				]
 			});
 		}
-		case "u2_shell_graph": return /* @__PURE__ */ import_jsx_runtime.jsxs(ShellSvg, {
-			w: 320,
-			h: 146,
-			children: [
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
-					x: 16,
-					y: 17,
-					fontSize: "8.5",
-					fontWeight: "700",
-					fill: BLUE,
-					children: "Thin Spherical Shell: Field E(r) vs Distance r"
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
-					x1: 48,
-					y1: 120,
-					x2: 292,
-					y2: 120,
-					stroke: INK,
-					strokeWidth: 1.3
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
-					x1: 48,
-					y1: 28,
-					x2: 48,
-					y2: 120,
-					stroke: INK,
-					strokeWidth: 1.3
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
-					x: 294,
-					y: 123,
-					fontSize: "8",
-					fontWeight: "700",
-					fill: INK,
-					children: "r"
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
-					x: 42,
-					y: 28,
-					textAnchor: "end",
-					fontSize: "8",
-					fontWeight: "700",
-					fill: INK,
-					children: "E"
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
-					x1: 48,
-					y1: 120,
-					x2: 126,
-					y2: 120,
-					stroke: RED,
-					strokeWidth: 2.3
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
-					x1: 126,
-					y1: 120,
-					x2: 126,
-					y2: 44,
-					stroke: RED,
-					strokeWidth: 1.3,
-					strokeDasharray: "3 3"
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
-					d: "M 126 44 Q 152 86, 195 102 T 282 114",
-					fill: "none",
-					stroke: BLUE,
-					strokeWidth: 2.3
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
-					cx: 126,
-					cy: 44,
-					r: 3,
-					fill: BLUE
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
-					x: 126,
-					y: 133,
-					textAnchor: "middle",
-					fontSize: "7.6",
-					fontWeight: "700",
-					fill: INK,
-					children: "r = R"
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
-					x: 87,
-					y: 108,
-					textAnchor: "middle",
-					fontSize: "7.2",
-					fill: RED,
-					fontWeight: "600",
-					children: "E = 0 inside"
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
-					x: 212,
-					y: 84,
-					textAnchor: "middle",
-					fontSize: "7.5",
-					fill: BLUE,
-					fontWeight: "600",
-					children: "E = kQ ÷ r²"
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
-					x: 156,
-					y: 40,
-					textAnchor: "start",
-					fontSize: "7",
-					fill: MUTED,
-					children: "Max = kQ ÷ R²"
-				})
-			]
-		});
+		case "u2_shell_graph":
+			if (isQMode) return /* @__PURE__ */ import_jsx_runtime.jsxs(ShellSvg, {
+				w: 320,
+				h: 146,
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 16,
+						y: 17,
+						fontSize: "8.5",
+						fontWeight: "700",
+						fill: BLUE,
+						children: "Thin Conducting Spherical Shell (Radius R, Charge +Q)"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+						cx: 160,
+						cy: 78,
+						r: 46,
+						fill: "#eff6ff",
+						fillOpacity: "0.45",
+						stroke: BLUE,
+						strokeWidth: 2.5
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+						cx: 160,
+						cy: 78,
+						r: 2.5,
+						fill: INK
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 152,
+						y: 76,
+						fontSize: "7.5",
+						fontWeight: "700",
+						fill: INK,
+						children: "O"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+						x1: 160,
+						y1: 78,
+						x2: 198,
+						y2: 52,
+						stroke: INK,
+						strokeWidth: 1.3
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 175,
+						y: 60,
+						fontSize: "7.5",
+						fontWeight: "700",
+						fill: INK,
+						children: "R"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+						x1: 160,
+						y1: 78,
+						x2: 183,
+						y2: 78,
+						stroke: RED,
+						strokeWidth: 1.3,
+						strokeDasharray: "3 2"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+						cx: 183,
+						cy: 78,
+						r: 3.2,
+						fill: RED
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 186,
+						y: 91,
+						fontSize: "7.5",
+						fontWeight: "700",
+						fill: RED,
+						children: "P (r = R/2)"
+					}),
+					[
+						0,
+						45,
+						90,
+						135,
+						180,
+						225,
+						270,
+						315
+					].map((deg) => {
+						const rad = deg * Math.PI / 180;
+						return /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: 160 + 54 * Math.cos(rad),
+							y: 81 + 54 * Math.sin(rad),
+							textAnchor: "middle",
+							fontSize: "8.5",
+							fontWeight: "700",
+							fill: BLUE,
+							children: "+"
+						}, deg);
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 244,
+						y: 56,
+						fontSize: "7.8",
+						fontWeight: "700",
+						fill: BLUE,
+						children: "+Q"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 160,
+						y: 138,
+						textAnchor: "middle",
+						fontSize: "7.1",
+						fill: MUTED,
+						children: "Find electric field E and potential V at point P"
+					})
+				]
+			});
+			return /* @__PURE__ */ import_jsx_runtime.jsxs(ShellSvg, {
+				w: 320,
+				h: 146,
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 16,
+						y: 17,
+						fontSize: "8.5",
+						fontWeight: "700",
+						fill: BLUE,
+						children: "Thin Spherical Shell: Field E(r) vs Distance r"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+						x1: 48,
+						y1: 120,
+						x2: 292,
+						y2: 120,
+						stroke: INK,
+						strokeWidth: 1.3
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+						x1: 48,
+						y1: 28,
+						x2: 48,
+						y2: 120,
+						stroke: INK,
+						strokeWidth: 1.3
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 294,
+						y: 123,
+						fontSize: "8",
+						fontWeight: "700",
+						fill: INK,
+						children: "r"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 42,
+						y: 28,
+						textAnchor: "end",
+						fontSize: "8",
+						fontWeight: "700",
+						fill: INK,
+						children: "E"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+						x1: 48,
+						y1: 120,
+						x2: 126,
+						y2: 120,
+						stroke: RED,
+						strokeWidth: 2.3
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+						x1: 126,
+						y1: 120,
+						x2: 126,
+						y2: 44,
+						stroke: RED,
+						strokeWidth: 1.3,
+						strokeDasharray: "3 3"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+						d: "M 126 44 Q 152 86, 195 102 T 282 114",
+						fill: "none",
+						stroke: BLUE,
+						strokeWidth: 2.3
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+						cx: 126,
+						cy: 44,
+						r: 3,
+						fill: BLUE
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 126,
+						y: 133,
+						textAnchor: "middle",
+						fontSize: "7.6",
+						fontWeight: "700",
+						fill: INK,
+						children: "r = R"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 87,
+						y: 108,
+						textAnchor: "middle",
+						fontSize: "7.2",
+						fill: RED,
+						fontWeight: "600",
+						children: "E = 0 inside"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 212,
+						y: 84,
+						textAnchor: "middle",
+						fontSize: "7.5",
+						fill: BLUE,
+						fontWeight: "600",
+						children: "E = kQ/r²"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 156,
+						y: 40,
+						textAnchor: "start",
+						fontSize: "7",
+						fill: MUTED,
+						children: "Max = kQ/R²"
+					})
+				]
+			});
 		case "u2_dielectric_cap": return /* @__PURE__ */ import_jsx_runtime.jsxs(ShellSvg, {
 			w: 320,
 			h: 138,
@@ -61520,7 +63946,7 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "8.5",
 					fontWeight: "700",
 					fill: BLUE,
-					children: "Capacitor With Half-Filled Dielectric Slab (K)"
+					children: isQMode ? "Parallel Plate Capacitor With Dielectric Slab (K)" : "Capacitor With Partially Filled Dielectric Slab (K)"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: 52,
@@ -61617,7 +64043,7 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "8.5",
 					fontWeight: "700",
 					fill: BLUE,
-					children: "RC Circuit at Steady State (t → ∞, Capacitor = Open)"
+					children: isQMode ? "RC Circuit Diagram (Steady State: t → ∞)" : "RC Circuit at Steady State (t → ∞, Capacitor = Open)"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 					x: 54,
@@ -61717,7 +64143,7 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "7.5",
 					fontWeight: "700",
 					fill: BLUE,
-					children: "C (I = 0)"
+					children: isQMode ? "C" : "C (I = 0)"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 					x: 258,
@@ -61750,7 +64176,7 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "8.5",
 					fontWeight: "700",
 					fill: BLUE,
-					children: isQ ? "Balanced Wheatstone Bridge (Find unknown X)" : "Meter Bridge (Balanced: P ÷ Q = l ÷ (100 − l))"
+					children: isQ ? "Balanced Wheatstone Bridge (Find unknown X)" : isQMode ? "Meter Bridge Setup (Null Point at l cm)" : "Meter Bridge (Balanced: P/Q = l/(100 − l))"
 				}), isQ ? /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
 					/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
 						points: "84,78 160,34 236,78 160,118",
@@ -61892,14 +64318,6 @@ var TutorDiagram = ({ id }) => {
 					/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 						x1: 40,
 						y1: 48,
-						x2: 160,
-						y2: 48,
-						stroke: INK,
-						strokeWidth: 1.4
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("line", {
-						x1: 160,
-						y1: 48,
 						x2: 280,
 						y2: 48,
 						stroke: INK,
@@ -62001,7 +64419,7 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "8.5",
 					fontWeight: "700",
 					fill: BLUE,
-					children: "Galvanometer → Ammeter (Small Shunt S in Parallel)"
+					children: isQMode ? "Galvanometer Shunt Network" : "Galvanometer → Ammeter (Small Shunt S in Parallel)"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: 38,
@@ -62071,13 +64489,13 @@ var TutorDiagram = ({ id }) => {
 					fill: INK,
 					children: "I →"
 				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				!isQMode && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 160,
 					y: 122,
 					textAnchor: "middle",
 					fontSize: "7.1",
 					fill: MUTED,
-					children: "S = (I_g × G) ÷ (I − I_g)"
+					children: "S = (I_g · G) / (I − I_g)"
 				})
 			]
 		});
@@ -62091,7 +64509,7 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "8.5",
 					fontWeight: "700",
 					fill: BLUE,
-					children: "Cell Terminal Voltage V vs Current I (V = E − I × r)"
+					children: isQMode ? "Terminal Voltage V (V) vs Current I (A)" : "Cell Terminal Voltage V vs Current I (V = E − Ir)"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: 52,
@@ -62136,7 +64554,7 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "7.5",
 					fontWeight: "700",
 					fill: RED,
-					children: "E = 6 V"
+					children: isQMode ? "6" : "E = 6 V"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 236,
@@ -62145,9 +64563,17 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "7.5",
 					fontWeight: "700",
 					fill: RED,
-					children: "I = 3 A"
+					children: isQMode ? "3" : "I = 3 A"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 32,
+					y: 32,
+					textAnchor: "end",
+					fontSize: "7.3",
+					fill: INK,
+					children: "V (V)"
+				}),
+				!isQMode && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 166,
 					y: 68,
 					fontSize: "7.3",
@@ -62230,13 +64656,13 @@ var TutorDiagram = ({ id }) => {
 					fill: INK,
 					children: "Soft Iron"
 				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				!isQMode && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 160,
 					y: 126,
 					textAnchor: "middle",
 					fontSize: "7.2",
 					fill: MUTED,
-					children: "τ = N × B × I × A · θ ∝ I (linear scale)"
+					children: "τ = NBIA · θ ∝ I (linear scale)"
 				})
 			]
 		});
@@ -62250,7 +64676,7 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "8.5",
 					fontWeight: "700",
 					fill: BLUE,
-					children: "Force Between Two Parallel Current-Carrying Wires"
+					children: "Two Long Parallel Current-Carrying Wires"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: 108,
@@ -62286,39 +64712,41 @@ var TutorDiagram = ({ id }) => {
 					fill: BLUE,
 					children: "I₂ ↑"
 				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
-					x1: 116,
-					y1: 72,
-					x2: 146,
-					y2: 72,
-					stroke: GREEN,
-					strokeWidth: 2
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
-					points: "150,72 142,68 142,76",
-					fill: GREEN
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
-					x1: 204,
-					y1: 72,
-					x2: 174,
-					y2: 72,
-					stroke: GREEN,
-					strokeWidth: 2
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
-					points: "170,72 178,68 178,76",
-					fill: GREEN
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
-					x: 160,
-					y: 62,
-					textAnchor: "middle",
-					fontSize: "7",
-					fontWeight: "700",
-					fill: GREEN,
-					children: "Same dir → Attract"
-				}),
+				!isQMode && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+						x1: 116,
+						y1: 72,
+						x2: 146,
+						y2: 72,
+						stroke: GREEN,
+						strokeWidth: 2
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+						points: "150,72 142,68 142,76",
+						fill: GREEN
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+						x1: 204,
+						y1: 72,
+						x2: 174,
+						y2: 72,
+						stroke: GREEN,
+						strokeWidth: 2
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+						points: "170,72 178,68 178,76",
+						fill: GREEN
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 160,
+						y: 62,
+						textAnchor: "middle",
+						fontSize: "7",
+						fontWeight: "700",
+						fill: GREEN,
+						children: "Same dir → Attract"
+					})
+				] }),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: 108,
 					y1: 104,
@@ -62334,7 +64762,7 @@ var TutorDiagram = ({ id }) => {
 					textAnchor: "middle",
 					fontSize: "7.4",
 					fill: MUTED,
-					children: "Distance d · Opposite currents → Repel"
+					children: isQMode ? "Separation d = 10 cm (I₁ = 4 A, I₂ = 5 A)" : "Distance d · Opposite currents → Repel"
 				})
 			]
 		});
@@ -62348,7 +64776,7 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "8.5",
 					fontWeight: "700",
 					fill: BLUE,
-					children: "Circular Coil Axial Field: B at distance x"
+					children: "Circular Coil of Radius R (Point P at Axial Distance x)"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("ellipse", {
 					cx: 86,
@@ -62401,13 +64829,13 @@ var TutorDiagram = ({ id }) => {
 					fontWeight: "700",
 					children: "P"
 				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				!isQMode && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 160,
 					y: 122,
 					textAnchor: "middle",
 					fontSize: "7.2",
 					fill: MUTED,
-					children: "B = (μ₀ × N × I × R²) ÷ [2 × (R² + x²)^(3/2)]"
+					children: "B = μ₀NIR² / [2(R² + x²)^(3/2)]"
 				})
 			]
 		});
@@ -62421,7 +64849,7 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "8.5",
 					fontWeight: "700",
 					fill: BLUE,
-					children: "Motional EMF: Rod Moving Across Uniform B (× into page)"
+					children: "Conducting Rod Moving Across Uniform B (× into page)"
 				}),
 				[
 					60,
@@ -62481,14 +64909,14 @@ var TutorDiagram = ({ id }) => {
 					fill: INK,
 					children: "L"
 				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				!isQMode && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 160,
 					y: 126,
 					textAnchor: "middle",
 					fontSize: "7.3",
 					fill: BLUE,
 					fontWeight: "700",
-					children: "ε = B × L × v (when B ⊥ L ⊥ v)"
+					children: "ε = B L v (when B ⊥ L ⊥ v)"
 				})
 			]
 		});
@@ -62502,7 +64930,7 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "8.5",
 					fontWeight: "700",
 					fill: BLUE,
-					children: "Magnetic Flux Φ(t) vs Time t (Induced |ε| = |Slope|)"
+					children: isQMode ? "Magnetic Flux Φ(t) vs Time t" : "Magnetic Flux Φ(t) vs Time t (Induced |ε| = |Slope|)"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: 48,
@@ -62559,7 +64987,7 @@ var TutorDiagram = ({ id }) => {
 					fill: BLUE,
 					children: "10 Wb"
 				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				!isQMode && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 160,
 					y: 33,
 					textAnchor: "middle",
@@ -62632,13 +65060,13 @@ var TutorDiagram = ({ id }) => {
 					fill: RED,
 					children: "ω"
 				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				!isQMode && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 160,
 					y: 128,
 					textAnchor: "middle",
 					fontSize: "7.2",
 					fill: MUTED,
-					children: "ε = (1 ÷ 2) × B × ω × L²  (NOT BωL²)"
+					children: "ε = ½ BωL² (NOT BωL²)"
 				})
 			]
 		});
@@ -62652,7 +65080,7 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "8.5",
 					fontWeight: "700",
 					fill: BLUE,
-					children: "LR Growth Circuit (Time Constant τ = L ÷ R)"
+					children: isQMode ? "Series LR Circuit" : "LR Growth Circuit (Time Constant τ = L/R)"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 					x: 58,
@@ -62729,13 +65157,13 @@ var TutorDiagram = ({ id }) => {
 					fill: BLUE,
 					children: "L"
 				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				!isQMode && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 160,
 					y: 124,
 					textAnchor: "middle",
 					fontSize: "7.1",
 					fill: MUTED,
-					children: "t = 0: Inductor = OPEN · t → ∞: Inductor = Short wire"
+					children: "t = 0: Inductor = OPEN · t → ∞: Short wire"
 				})
 			]
 		});
@@ -62749,7 +65177,7 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "8.5",
 					fontWeight: "700",
 					fill: BLUE,
-					children: "Orthogonal EM Wave: E ⊥ B ⊥ c  (Direction = E × B)"
+					children: isQMode ? "Plane Electromagnetic Wave in Vacuum" : "Orthogonal EM Wave: E ⊥ B ⊥ c (Direction = E × B)"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: 42,
@@ -62803,106 +65231,157 @@ var TutorDiagram = ({ id }) => {
 					fill: BLUE,
 					children: "B (z-axis)"
 				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				!isQMode && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 160,
 					y: 132,
 					textAnchor: "middle",
 					fontSize: "7.2",
 					fill: MUTED,
-					children: "E₀ ÷ B₀ = c = 3 × 10⁸ m/s  (in vacuum)"
+					children: "E₀/B₀ = c = 3 × 10⁸ m/s (in vacuum)"
 				})
 			]
 		});
-		case "u6_em_spectrum": return /* @__PURE__ */ import_jsx_runtime.jsxs(ShellSvg, {
-			w: 320,
-			h: 108,
-			children: [
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
-					x: 16,
-					y: 17,
-					fontSize: "8.5",
-					fontWeight: "700",
-					fill: BLUE,
-					children: "EM Spectrum (Increasing λ → | Decreasing ν & Energy →)"
-				}),
-				[
-					{
-						name: "Gamma",
-						len: "<10⁻¹² m",
-						color: "#7f1d1d"
-					},
-					{
-						name: "X-Ray",
-						len: "10⁻¹¹–10⁻⁹",
-						color: "#b91c1c"
-					},
-					{
-						name: "UV",
-						len: "10⁻⁸–4×10⁻⁷",
-						color: "#6d28d9"
-					},
-					{
-						name: "Visible",
-						len: "400–700 nm",
-						color: "#059669"
-					},
-					{
-						name: "IR",
-						len: "700 nm–1 mm",
-						color: "#b45309"
-					},
-					{
-						name: "Micro",
-						len: "1 mm–10 cm",
-						color: "#1d4ed8"
-					},
-					{
-						name: "Radio",
-						len: ">0.1 m",
-						color: "#0f172a"
-					}
-				].map((b, i) => {
-					const bx = 14 + i * 42;
-					return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
-						/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+		case "u6_em_spectrum":
+			if (isQMode) return /* @__PURE__ */ import_jsx_runtime.jsxs(ShellSvg, {
+				w: 320,
+				h: 98,
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 16,
+						y: 17,
+						fontSize: "8.5",
+						fontWeight: "700",
+						fill: BLUE,
+						children: "Electromagnetic Spectrum Bands (Order Not Shown)"
+					}),
+					[
+						"#7f1d1d",
+						"#b91c1c",
+						"#6d28d9",
+						"#059669",
+						"#b45309",
+						"#1d4ed8",
+						"#0f172a"
+					].map((color, i) => {
+						const bx = 14 + i * 42;
+						return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 							x: bx,
-							y: 32,
+							y: 30,
 							width: 39,
-							height: 34,
-							fill: b.color,
+							height: 32,
+							fill: color,
 							rx: "2",
-							opacity: "0.9"
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							opacity: "0.88"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("text", {
 							x: bx + 19.5,
-							y: 52,
+							y: 49,
 							textAnchor: "middle",
-							fontSize: "6.7",
+							fontSize: "7.2",
 							fontWeight: "700",
 							fill: "#ffffff",
-							children: b.name
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
-							x: bx + 19.5,
-							y: 78,
-							textAnchor: "middle",
-							fontSize: "5.6",
-							fill: MUTED,
-							children: b.len
-						})
-					] }, b.name);
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
-					x: 160,
-					y: 96,
-					textAnchor: "middle",
-					fontSize: "7",
-					fontWeight: "600",
-					fill: INK,
-					children: "Memory: G–X–U–V–I–M–R (Left = highest frequency)"
-				})
-			]
-		});
+							children: "?"
+						})] }, i);
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 160,
+						y: 82,
+						textAnchor: "middle",
+						fontSize: "7",
+						fill: MUTED,
+						children: "Arrange the given radiations from shortest λ to longest λ"
+					})
+				]
+			});
+			return /* @__PURE__ */ import_jsx_runtime.jsxs(ShellSvg, {
+				w: 320,
+				h: 108,
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 16,
+						y: 17,
+						fontSize: "8.5",
+						fontWeight: "700",
+						fill: BLUE,
+						children: "EM Spectrum (Increasing λ → | Decreasing ν & Energy →)"
+					}),
+					[
+						{
+							name: "Gamma",
+							len: "<10⁻¹² m",
+							color: "#7f1d1d"
+						},
+						{
+							name: "X-Ray",
+							len: "10⁻¹¹–10⁻⁹",
+							color: "#b91c1c"
+						},
+						{
+							name: "UV",
+							len: "10⁻⁸–4×10⁻⁷",
+							color: "#6d28d9"
+						},
+						{
+							name: "Visible",
+							len: "400–700 nm",
+							color: "#059669"
+						},
+						{
+							name: "IR",
+							len: "700 nm–1 mm",
+							color: "#b45309"
+						},
+						{
+							name: "Micro",
+							len: "1 mm–10 cm",
+							color: "#1d4ed8"
+						},
+						{
+							name: "Radio",
+							len: ">0.1 m",
+							color: "#0f172a"
+						}
+					].map((b, i) => {
+						const bx = 14 + i * 42;
+						return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+								x: bx,
+								y: 32,
+								width: 39,
+								height: 34,
+								fill: b.color,
+								rx: "2",
+								opacity: "0.9"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+								x: bx + 19.5,
+								y: 52,
+								textAnchor: "middle",
+								fontSize: "6.7",
+								fontWeight: "700",
+								fill: "#ffffff",
+								children: b.name
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+								x: bx + 19.5,
+								y: 78,
+								textAnchor: "middle",
+								fontSize: "5.6",
+								fill: MUTED,
+								children: b.len
+							})
+						] }, b.name);
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 160,
+						y: 96,
+						textAnchor: "middle",
+						fontSize: "7",
+						fontWeight: "600",
+						fill: INK,
+						children: "Memory: G–X–U–V–I–M–R (Left = highest frequency)"
+					})
+				]
+			});
 		case "u7_photoelectric_graph": return /* @__PURE__ */ import_jsx_runtime.jsxs(ShellSvg, {
 			w: 320,
 			h: 138,
@@ -62913,7 +65392,7 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "8.5",
 					fontWeight: "700",
 					fill: BLUE,
-					children: "Stopping Potential V₀ vs Frequency ν  (Slope = h ÷ e)"
+					children: isQMode ? "Stopping Potential V₀ vs Frequency ν (Two Metals)" : "Stopping Potential V₀ vs Frequency ν (Slope = h/e)"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: 48,
@@ -62966,11 +65445,25 @@ var TutorDiagram = ({ id }) => {
 					children: "ν₀₂"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 286,
+					y: 120,
+					textAnchor: "end",
+					fontSize: "7.4",
+					fill: INK,
+					children: "ν"
+				}),
+				isQMode ? /* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 242,
 					y: 88,
 					fontSize: "7",
 					fill: MUTED,
-					children: "Parallel! Same slope = h ÷ e"
+					children: "Metal 1 & Metal 2"
+				}) : /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 242,
+					y: 88,
+					fontSize: "7",
+					fill: MUTED,
+					children: "Parallel! Same slope = h/e"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 38,
@@ -62992,27 +65485,27 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "8.5",
 					fontWeight: "700",
 					fill: BLUE,
-					children: "Hydrogen Atom Energy Levels: Eₙ = −13.6 ÷ n² eV"
+					children: isQMode ? "Hydrogen Atom Energy Levels (Schematic)" : "Hydrogen Atom Energy Levels: Eₙ = −13.6/n² eV"
 				}),
 				[
 					{
 						n: "n = ∞",
-						e: "0 eV",
+						e: isQMode ? "" : "0 eV",
 						y: 34
 					},
 					{
 						n: "n = 3",
-						e: "−1.51 eV",
+						e: isQMode ? "" : "−1.51 eV",
 						y: 56
 					},
 					{
 						n: "n = 2",
-						e: "−3.40 eV",
+						e: isQMode ? "" : "−3.40 eV",
 						y: 80
 					},
 					{
 						n: "n = 1",
-						e: "−13.6 eV",
+						e: isQMode ? "" : "−13.6 eV",
 						y: 114
 					}
 				].map((lvl) => /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
@@ -63033,7 +65526,7 @@ var TutorDiagram = ({ id }) => {
 						fill: BLUE,
 						children: lvl.n
 					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					lvl.e && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
 						x: 244,
 						y: lvl.y + 3,
 						fontSize: "7",
@@ -63042,47 +65535,70 @@ var TutorDiagram = ({ id }) => {
 						children: lvl.e
 					})
 				] }, lvl.n)),
-				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
-					x1: 134,
-					y1: 56,
-					x2: 134,
-					y2: 77,
-					stroke: RED,
-					strokeWidth: 1.6
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
-					points: "134,80 130,73 138,73",
-					fill: RED
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
-					x: 142,
-					y: 70,
-					fontSize: "6.7",
-					fontWeight: "700",
-					fill: RED,
-					children: "Balmer (1.89 eV)"
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
-					x1: 196,
-					y1: 80,
-					x2: 196,
-					y2: 111,
-					stroke: GREEN,
-					strokeWidth: 1.6
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
-					points: "196,114 192,107 200,107",
-					fill: GREEN
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
-					x: 190,
-					y: 99,
-					textAnchor: "end",
-					fontSize: "6.7",
-					fontWeight: "700",
-					fill: GREEN,
-					children: "Lyman (10.2 eV)"
-				})
+				isQMode ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+						x1: 152,
+						y1: 114,
+						x2: 152,
+						y2: 83,
+						stroke: RED,
+						strokeWidth: 1.8
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+						points: "152,80 148,87 156,87",
+						fill: RED
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 162,
+						y: 99,
+						fontSize: "7.2",
+						fontWeight: "700",
+						fill: RED,
+						children: "ΔE = ?"
+					})
+				] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+						x1: 134,
+						y1: 56,
+						x2: 134,
+						y2: 77,
+						stroke: RED,
+						strokeWidth: 1.6
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+						points: "134,80 130,73 138,73",
+						fill: RED
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 142,
+						y: 70,
+						fontSize: "6.7",
+						fontWeight: "700",
+						fill: RED,
+						children: "Balmer (1.89 eV)"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+						x1: 196,
+						y1: 80,
+						x2: 196,
+						y2: 111,
+						stroke: GREEN,
+						strokeWidth: 1.6
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+						points: "196,114 192,107 200,107",
+						fill: GREEN
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 190,
+						y: 99,
+						textAnchor: "end",
+						fontSize: "6.7",
+						fontWeight: "700",
+						fill: GREEN,
+						children: "Lyman (10.2 eV)"
+					})
+				] })
 			]
 		});
 		case "u7_binding_curve": return /* @__PURE__ */ import_jsx_runtime.jsxs(ShellSvg, {
@@ -63095,7 +65611,7 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "8.5",
 					fontWeight: "700",
 					fill: BLUE,
-					children: "Binding Energy per Nucleon (BE ÷ A) vs Mass Number A"
+					children: isQMode ? "Binding Energy per Nucleon (BE/A) vs A" : "Binding Energy per Nucleon (BE/A) vs Mass Number A"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: 46,
@@ -63125,31 +65641,33 @@ var TutorDiagram = ({ id }) => {
 					r: 3.5,
 					fill: RED
 				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
-					x: 108,
-					y: 32,
-					textAnchor: "middle",
-					fontSize: "6.8",
-					fontWeight: "700",
-					fill: RED,
-					children: "Fe-56 (~8.8 MeV)"
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
-					x: 68,
-					y: 84,
-					fontSize: "6.6",
-					fill: GREEN,
-					fontWeight: "600",
-					children: "Fusion →"
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
-					x: 242,
-					y: 70,
-					fontSize: "6.6",
-					fill: AMBER,
-					fontWeight: "600",
-					children: "← Fission"
-				}),
+				!isQMode && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 108,
+						y: 32,
+						textAnchor: "middle",
+						fontSize: "6.8",
+						fontWeight: "700",
+						fill: RED,
+						children: "Fe-56 (~8.8 MeV)"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 68,
+						y: 84,
+						fontSize: "6.6",
+						fill: GREEN,
+						fontWeight: "600",
+						children: "Fusion →"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 242,
+						y: 70,
+						fontSize: "6.6",
+						fill: AMBER,
+						fontWeight: "600",
+						children: "← Fission"
+					})
+				] }),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 168,
 					y: 124,
@@ -63170,7 +65688,7 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "8.5",
 					fontWeight: "700",
 					fill: BLUE,
-					children: "Zener Diode Voltage Regulator (Reverse Breakdown Mode)"
+					children: isQMode ? "Zener Diode Regulator Circuit" : "Zener Diode Voltage Regulator (Reverse Breakdown Mode)"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: 44,
@@ -63281,13 +65799,13 @@ var TutorDiagram = ({ id }) => {
 					fill: BLUE,
 					children: "R_L"
 				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				!isQMode && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 160,
 					y: 134,
 					textAnchor: "middle",
 					fontSize: "7.1",
 					fill: MUTED,
-					children: "I_s = (V_in − V_Z) ÷ R_s  |  I_s = I_Z + I_L"
+					children: "I_s = (V_in − V_Z)/R_s  |  I_s = I_Z + I_L"
 				})
 			]
 		});
@@ -63301,7 +65819,7 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "8.5",
 					fontWeight: "700",
 					fill: BLUE,
-					children: "p–n Junction & Zener Diode I–V Characteristic"
+					children: "p–n Junction Diode I–V Characteristic"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: 38,
@@ -63331,37 +65849,63 @@ var TutorDiagram = ({ id }) => {
 					stroke: RED,
 					strokeWidth: 2.2
 				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
-					x: 236,
-					y: 48,
-					fontSize: "7",
-					fontWeight: "700",
-					fill: GREEN,
-					children: "Forward (mA)"
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
-					x: 218,
-					y: 96,
-					fontSize: "6.8",
-					fill: MUTED,
-					children: "Knee ~0.7 V (Si)"
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
-					x: 68,
-					y: 108,
-					textAnchor: "end",
-					fontSize: "7",
-					fontWeight: "700",
-					fill: RED,
-					children: "−V_Z"
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
-					x: 96,
-					y: 76,
-					fontSize: "6.8",
-					fill: MUTED,
-					children: "Reverse (μA)"
-				})
+				!isQMode && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 236,
+						y: 48,
+						fontSize: "7",
+						fontWeight: "700",
+						fill: GREEN,
+						children: "Forward (mA)"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 218,
+						y: 96,
+						fontSize: "6.8",
+						fill: MUTED,
+						children: "Knee ~0.7 V (Si)"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 68,
+						y: 108,
+						textAnchor: "end",
+						fontSize: "7",
+						fontWeight: "700",
+						fill: RED,
+						children: "−V_Z"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 96,
+						y: 76,
+						fontSize: "6.8",
+						fill: MUTED,
+						children: "Reverse (μA)"
+					})
+				] }),
+				isQMode && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 286,
+						y: 93,
+						textAnchor: "end",
+						fontSize: "7",
+						fill: INK,
+						children: "+V"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 42,
+						y: 93,
+						fontSize: "7",
+						fill: INK,
+						children: "−V"
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 170,
+						y: 34,
+						fontSize: "7",
+						fill: INK,
+						children: "+I"
+					})
+				] })
 			]
 		});
 		case "u8_logic_symbols": return /* @__PURE__ */ import_jsx_runtime.jsxs(ShellSvg, {
@@ -63390,7 +65934,7 @@ var TutorDiagram = ({ id }) => {
 						fontSize: "7",
 						fontWeight: "700",
 						fill: INK,
-						children: "AND (A·B)"
+						children: isQMode ? "AND" : "AND (A·B)"
 					})]
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
@@ -63407,7 +65951,7 @@ var TutorDiagram = ({ id }) => {
 						fontSize: "7",
 						fontWeight: "700",
 						fill: INK,
-						children: "OR (A+B)"
+						children: isQMode ? "OR" : "OR (A+B)"
 					})]
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("g", {
@@ -63466,7 +66010,7 @@ var TutorDiagram = ({ id }) => {
 						})
 					]
 				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				!isQMode && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 160,
 					y: 106,
 					textAnchor: "middle",
@@ -63754,7 +66298,7 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "8.5",
 					fontWeight: "700",
 					fill: BLUE,
-					children: "Raoult’s Law: Ideal vs Positive & Negative Deviations"
+					children: isQMode ? "Vapour Pressure vs Mole Fraction (Curves I & II)" : "Raoult’s Law: Ideal vs Positive & Negative Deviations"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: 52,
@@ -63801,7 +66345,7 @@ var TutorDiagram = ({ id }) => {
 					stroke: BLUE,
 					strokeWidth: 2
 				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				!isQMode ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 160,
 					y: 40,
 					textAnchor: "middle",
@@ -63809,8 +66353,7 @@ var TutorDiagram = ({ id }) => {
 					fontWeight: "700",
 					fill: RED,
 					children: "+ve dev (ΔH > 0)"
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 160,
 					y: 89,
 					textAnchor: "middle",
@@ -63818,7 +66361,23 @@ var TutorDiagram = ({ id }) => {
 					fontWeight: "700",
 					fill: BLUE,
 					children: "−ve dev (ΔH < 0)"
-				}),
+				})] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 160,
+					y: 40,
+					textAnchor: "middle",
+					fontSize: "6.9",
+					fontWeight: "700",
+					fill: RED,
+					children: "Curve I"
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 160,
+					y: 89,
+					textAnchor: "middle",
+					fontSize: "6.9",
+					fontWeight: "700",
+					fill: BLUE,
+					children: "Curve II"
+				})] }),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 52,
 					y: 123,
@@ -63847,7 +66406,7 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "8.5",
 					fontWeight: "700",
 					fill: BLUE,
-					children: "Daniell Galvanic Cell (LOAN: Left Oxidation Anode Negative)"
+					children: isQMode ? "Daniell Cell Schematic (Zn | Zn²⁺ || Cu²⁺ | Cu)" : "Daniell Galvanic Cell (LOAN: Left Oxidation Anode Negative)"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 					x: 42,
@@ -63874,7 +66433,7 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "7",
 					fontWeight: "700",
 					fill: RED,
-					children: "Anode (−) Zn²⁺"
+					children: isQMode ? "Zn / Zn²⁺" : "Anode (−) Zn²⁺"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 					x: 200,
@@ -63901,7 +66460,7 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "7",
 					fontWeight: "700",
 					fill: GREEN,
-					children: "Cathode (+) Cu²⁺"
+					children: isQMode ? "Cu / Cu²⁺" : "Cathode (+) Cu²⁺"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
 					d: "M 96 76 L 96 48 L 224 48 L 224 76",
@@ -63925,7 +66484,7 @@ var TutorDiagram = ({ id }) => {
 					stroke: INK,
 					strokeWidth: 1.3
 				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				!isQMode && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 160,
 					y: 24,
 					textAnchor: "middle",
@@ -63949,7 +66508,7 @@ var TutorDiagram = ({ id }) => {
 						fontSize: "8.5",
 						fontWeight: "700",
 						fill: BLUE,
-						children: isZero ? "Zero Order Graph: [A] vs Time t  (Slope = −k)" : "First Order Graph: ln[A] vs Time t  (Slope = −k)"
+						children: isQMode ? isZero ? "Concentration [A] vs Time t" : "ln[A] vs Time t" : isZero ? "Zero Order Graph: [A] vs Time t (Slope = −k)" : "First Order Graph: ln[A] vs Time t (Slope = −k)"
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 						x1: 52,
@@ -63985,21 +66544,28 @@ var TutorDiagram = ({ id }) => {
 						children: isZero ? "[A]₀" : "ln[A]₀"
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 274,
+						y: 121,
+						textAnchor: "end",
+						fontSize: "7.1",
+						fill: INK,
+						children: "Time t"
+					}),
+					!isQMode && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 						x: 160,
 						y: 62,
 						fontSize: "7.2",
 						fontWeight: "700",
 						fill: isZero ? BLUE : RED,
 						children: "Slope = −k"
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("text", {
 						x: 160,
 						y: 122,
 						textAnchor: "middle",
 						fontSize: "7",
 						fill: MUTED,
-						children: isZero ? "t₁/₂ = [A]₀ ÷ (2k)  (∝ [A]₀)" : "t₁/₂ = 0.693 ÷ k  (independent of [A]₀!)"
-					})
+						children: isZero ? "t₁/₂ = [A]₀/(2k)  (∝ [A]₀)" : "t₁/₂ = 0.693/k  (independent of [A]₀!)"
+					})] })
 				]
 			});
 		}
@@ -64013,7 +66579,7 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "8.5",
 					fontWeight: "700",
 					fill: BLUE,
-					children: "Arrhenius Plot: log k vs (1 ÷ T)"
+					children: isQMode ? "Arrhenius Plot: y-axis vs 1/T" : "Arrhenius Plot: log k vs 1/T"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: 54,
@@ -64039,7 +66605,7 @@ var TutorDiagram = ({ id }) => {
 					stroke: BLUE,
 					strokeWidth: 2.2
 				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				!isQMode && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 46,
 					y: 42,
 					textAnchor: "end",
@@ -64047,22 +66613,21 @@ var TutorDiagram = ({ id }) => {
 					fontWeight: "700",
 					fill: INK,
 					children: "log A"
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 176,
 					y: 64,
 					fontSize: "7.1",
 					fontWeight: "700",
 					fill: RED,
-					children: "Slope = −E_a ÷ (2.303 × R)"
-				}),
+					children: "Slope = −E_a/(2.303 R)"
+				})] }),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 274,
 					y: 122,
 					textAnchor: "end",
 					fontSize: "7.2",
 					fill: INK,
-					children: "1 ÷ T (K⁻¹)"
+					children: "1/T (K⁻¹)"
 				})
 			]
 		});
@@ -64143,7 +66708,7 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "7.3",
 					fontWeight: "700",
 					fill: RED,
-					children: "(a · b) ÷ |b|"
+					children: isQMode ? "Projection = ?" : "(a · b) / |b|"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 94,
@@ -64164,7 +66729,7 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "8.5",
 					fontWeight: "700",
 					fill: BLUE,
-					children: "Shortest Distance Between Two Skew Lines (L₁ & L₂)"
+					children: "Two Lines in 3D Space (L₁ & L₂)"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: 44,
@@ -64225,7 +66790,7 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "7.2",
 					fontWeight: "700",
 					fill: RED,
-					children: "d = |(a₂−a₁)·(b₁×b₂)| ÷ |b₁×b₂|"
+					children: isQMode ? "d = ?" : "d = |(a₂−a₁)·(b₁×b₂)| / |b₁×b₂|"
 				})
 			]
 		});
@@ -64290,7 +66855,7 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "7.6",
 					fontWeight: "700",
 					fill: RED,
-					children: "M (Foot — Midpoint of PP′)"
+					children: isQMode ? "M (Foot)" : "M (Foot — Midpoint of PP′)"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 170,
@@ -64298,7 +66863,7 @@ var TutorDiagram = ({ id }) => {
 					fontSize: "7.6",
 					fontWeight: "700",
 					fill: GREEN,
-					children: "P′ (Image = 2M − P)"
+					children: isQMode ? "P′ (Image = ?)" : "P′ (Image = 2M − P)"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: 44,
@@ -64333,23 +66898,23 @@ var OPT_KEYS$1 = [
 var FILTER_TABS = [
 	{
 		id: "all",
-		label: "All 25"
+		label: "All"
 	},
 	{
 		id: "direct",
-		label: "Direct 1–8"
+		label: "Direct"
 	},
 	{
 		id: "multi",
-		label: "Multi 9–15"
+		label: "Multi-Concept"
 	},
 	{
 		id: "statement",
-		label: "Statement & Match 16–20"
+		label: "Statement & Match"
 	},
 	{
 		id: "numerical",
-		label: "Numerical 21–25"
+		label: "Numerical"
 	}
 ];
 var PhysicsTutorView = ({ activeSection, mode, selectedAnswers, integerAnswers, flaggedQuestions, onSelectAnswer, onChangeInteger, onToggleFlag, onResetChapter, onNavigateSection, onDownloadPdf, isGeneratingPdf, showSolutionsInPractice, onToggleShowSolutions }) => {
@@ -64539,26 +67104,26 @@ var PhysicsTutorView = ({ activeSection, mode, selectedAnswers, integerAnswers, 
 								className: "border border-blue-200 bg-blue-50/50 rounded-md p-5",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
 									className: "text-xs font-semibold text-[#1E3A8A] mb-2",
-									children: "Exact 2025/2026 NTA Blueprint (25 Qs / Unit)"
+									children: "2020–2026 PYQ-Calibrated Blueprint (31 Qs / Unit)"
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("ul", {
 									className: "space-y-1.5 text-xs text-slate-700 leading-relaxed",
 									children: [
 										/* @__PURE__ */ import_jsx_runtime.jsxs("li", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 											className: "font-semibold text-slate-900",
-											children: "Q1–Q8 (8):"
-										}), " Direct formula, units & graph MCQs (+4/−1)"] }),
+											children: "Direct MCQs:"
+										}), " Formula, units & graph reading (+4/−1)"] }),
 										/* @__PURE__ */ import_jsx_runtime.jsxs("li", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 											className: "font-semibold text-slate-900",
-											children: "Q9–Q15 (7):"
-										}), " Multi-concept, ratio, circuit & logic-gate MCQs (+4/−1)"] }),
+											children: "Multi-Concept MCQs:"
+										}), " Circuits, ratios, logic gates & PYQ twists (+4/−1)"] }),
 										/* @__PURE__ */ import_jsx_runtime.jsxs("li", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 											className: "font-semibold text-slate-900",
-											children: "Q16–Q20 (5):"
+											children: "Statement & Match:"
 										}), " Statement I/II, Assertion–Reason & Match Column (+4/−1)"] }),
 										/* @__PURE__ */ import_jsx_runtime.jsxs("li", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 											className: "font-semibold text-slate-900",
-											children: "Q21–Q25 (5):"
-										}), " Mandatory Section-B Numerical Value (+4/0)"] })
+											children: "Section-B Numericals:"
+										}), " 6 exact numerical value drills per unit (+4/0)"] })
 									]
 								})]
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -64582,7 +67147,7 @@ var PhysicsTutorView = ({ activeSection, mode, selectedAnswers, integerAnswers, 
 								onClick: onDownloadPdf,
 								disabled: isGeneratingPdf,
 								className: "inline-flex items-center gap-2 px-5 py-2.5 text-xs font-medium text-white bg-[#1E3A8A] rounded-md hover:bg-[#1e3070] disabled:opacity-60 transition-colors cursor-pointer",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Download, { className: "w-4 h-4" }), isGeneratingPdf ? "Generating PDF…" : "Download Physics 200-Q PDF"]
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Download, { className: "w-4 h-4" }), isGeneratingPdf ? "Generating PDF…" : "Download Physics 248-Q PDF"]
 							})]
 						})
 					]
@@ -64807,12 +67372,20 @@ var PhysicsTutorView = ({ activeSection, mode, selectedAnswers, integerAnswers, 
 										className: "no-print flex flex-wrap items-center justify-between gap-3",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 											className: "flex flex-wrap gap-1.5",
-											children: FILTER_TABS.map((tab) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-												type: "button",
-												onClick: () => setFilterCat(tab.id),
-												className: `px-3 py-1.5 text-xs font-medium rounded-md border transition-colors cursor-pointer ${filterCat === tab.id ? "border-[#1E3A8A] bg-[#1E3A8A] text-white" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,
-												children: tab.label
-											}, tab.id))
+											children: FILTER_TABS.map((tab) => {
+												const cnt = tab.id === "all" ? chapter.questions.length : chapter.questions.filter((q) => q.category === tab.id).length;
+												return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+													type: "button",
+													onClick: () => setFilterCat(tab.id),
+													className: `px-3 py-1.5 text-xs font-medium rounded-md border transition-colors cursor-pointer ${filterCat === tab.id ? "border-[#1E3A8A] bg-[#1E3A8A] text-white" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,
+													children: [
+														tab.label,
+														" (",
+														cnt,
+														")"
+													]
+												}, tab.id);
+											})
 										}), mode === "practice" && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 											type: "button",
 											onClick: onToggleShowSolutions,
@@ -64897,7 +67470,10 @@ var PhysicsTutorView = ({ activeSection, mode, selectedAnswers, integerAnswers, 
 														title: `${chapter.shortTitle} · Q${q.number} Diagram`,
 														caption: q.typeTag,
 														className: "max-w-sm border border-slate-200 rounded-md p-2.5 bg-white",
-														children: /* @__PURE__ */ import_jsx_runtime.jsx(TutorDiagram, { id: q.diagramId })
+														children: /* @__PURE__ */ import_jsx_runtime.jsx(TutorDiagram, {
+															id: q.diagramId,
+															mode: "question"
+														})
 													}),
 													!isNum && q.options ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 														className: "grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1",
@@ -65218,7 +67794,7 @@ var TutorSubjectView = ({ meta, chapters, activeSection, mode, selectedAnswers, 
 							className: "border border-blue-200 bg-blue-50/50 rounded-md p-5",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
 								className: "text-xs font-semibold text-[#1E3A8A] mb-2",
-								children: "Exact 2025/2026 NTA Blueprint (25 Qs / Unit)"
+								children: "2020–2026 PYQ-Calibrated Blueprint (31 Qs / Unit)"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								className: "text-xs text-slate-700 leading-relaxed",
 								children: meta.focusNote
@@ -65244,7 +67820,7 @@ var TutorSubjectView = ({ meta, chapters, activeSection, mode, selectedAnswers, 
 							onClick: onDownloadPdf,
 							disabled: isGeneratingPdf,
 							className: "inline-flex items-center gap-2 px-5 py-2.5 text-xs font-medium text-white bg-[#1E3A8A] rounded-md hover:bg-[#1e3070] disabled:opacity-60 transition-colors cursor-pointer",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Download, { className: "w-4 h-4" }), isGeneratingPdf ? "Generating PDF…" : `Download ${meta.id === "maths" ? "Maths 100-Q" : "Physical Chem 75-Q"} PDF`]
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Download, { className: "w-4 h-4" }), isGeneratingPdf ? "Generating PDF…" : `Download ${meta.id === "maths" ? "Maths 124-Q" : "Physical Chem 93-Q"} PDF`]
 						})]
 					})
 				]
@@ -65476,20 +68052,24 @@ var TutorSubjectView = ({ meta, chapters, activeSection, mode, selectedAnswers, 
 									className: "no-print flex flex-wrap items-center justify-between gap-3",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 										className: "flex flex-wrap gap-1.5",
-										children: [
-											{
-												id: "all",
-												label: `All ${chapter.questions.length}`
-											},
-											{
-												id: "mcq",
-												label: "MCQs 1–20"
-											},
-											{
-												id: "numerical",
-												label: "Numerical 21–25"
-											}
-										].map((tab) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										children: (() => {
+											const numCount = chapter.questions.filter((q) => q.isNumerical).length;
+											const mcqCount = chapter.questions.length - numCount;
+											return [
+												{
+													id: "all",
+													label: `All ${chapter.questions.length}`
+												},
+												{
+													id: "mcq",
+													label: `MCQs 1–${mcqCount}`
+												},
+												{
+													id: "numerical",
+													label: `Numerical ${mcqCount + 1}–${chapter.questions.length}`
+												}
+											];
+										})().map((tab) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 											type: "button",
 											onClick: () => setFilterType(tab.id),
 											className: `px-3 py-1.5 text-xs font-medium rounded-md border transition-colors cursor-pointer ${filterType === tab.id ? "border-[#1E3A8A] bg-[#1E3A8A] text-white" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`,
@@ -65578,7 +68158,10 @@ var TutorSubjectView = ({ meta, chapters, activeSection, mode, selectedAnswers, 
 													title: `${chapter.shortTitle} · Q${q.number} Diagram`,
 													caption: q.typeTag,
 													className: "max-w-sm border border-slate-200 rounded-md p-2.5 bg-white",
-													children: /* @__PURE__ */ import_jsx_runtime.jsx(TutorDiagram, { id: q.diagramId })
+													children: /* @__PURE__ */ import_jsx_runtime.jsx(TutorDiagram, {
+														id: q.diagramId,
+														mode: "question"
+													})
 												}),
 												!q.isNumerical && q.options ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 													className: "grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1",
@@ -65851,7 +68434,7 @@ var ORGANIC_NAV = [
 	},
 	{
 		id: "bank",
-		label: "100-Q Bank"
+		label: "120-Q Bank"
 	},
 	{
 		id: "solutions",
@@ -65861,25 +68444,25 @@ var ORGANIC_NAV = [
 var SUBJECT_TABS = [
 	{
 		id: "physics",
-		label: "Physics (200Q)",
+		label: "Physics (248Q)",
 		brand: "JEE Physics Handbook",
 		viewAllLabel: "View All 8 Units"
 	},
 	{
 		id: "organic",
-		label: "Organic (100Q)",
+		label: "Organic (120Q)",
 		brand: "JEE Organic Atlas",
 		viewAllLabel: "View All Sections"
 	},
 	{
 		id: "phys_chem",
-		label: "Physical Chem (75Q)",
+		label: "Physical Chem (93Q)",
 		brand: "JEE Physical Chem",
 		viewAllLabel: "View All 3 Units"
 	},
 	{
 		id: "maths",
-		label: "Maths (100Q)",
+		label: "Maths (124Q)",
 		brand: "JEE Maths Handbook",
 		viewAllLabel: "View All 4 Units"
 	}
@@ -66015,7 +68598,7 @@ function App() {
 		setPdfStatus("Loading 8-unit Physics PDF engine…");
 		try {
 			const { generatePhysicsTutorPdf } = await __vitePreload(async () => {
-				const { generatePhysicsTutorPdf } = await import("./generatePhysicsTutorPdf-D6Qo_s7g.js");
+				const { generatePhysicsTutorPdf } = await import("./generatePhysicsTutorPdf-Dj5O6n3A.js");
 				return { generatePhysicsTutorPdf };
 			}, __vite__mapDeps([0,1,2]), import.meta.url);
 			await generatePhysicsTutorPdf(phySvgRefs.current, (msg) => setPdfStatus(msg));
@@ -66033,7 +68616,7 @@ function App() {
 		setPdfStatus("Loading Organic Chemistry PDF engine…");
 		try {
 			const { generateOrganicPdf } = await __vitePreload(async () => {
-				const { generateOrganicPdf } = await import("./generateOrganicPdf-Cz4I7UhR.js");
+				const { generateOrganicPdf } = await import("./generateOrganicPdf-CSsfF72f.js");
 				return { generateOrganicPdf };
 			}, __vite__mapDeps([3,1]), import.meta.url);
 			await generateOrganicPdf(orgSvgRefs.current, (msg) => setPdfStatus(msg));
@@ -66051,7 +68634,7 @@ function App() {
 		setPdfStatus("Loading Physical Chemistry PDF engine…");
 		try {
 			const { generateTutorSubjectPdf } = await __vitePreload(async () => {
-				const { generateTutorSubjectPdf } = await import("./generateTutorSubjectPdf-CFBekgVH.js");
+				const { generateTutorSubjectPdf } = await import("./generateTutorSubjectPdf-DvKmTpqx.js");
 				return { generateTutorSubjectPdf };
 			}, __vite__mapDeps([4,1,2]), import.meta.url);
 			await generateTutorSubjectPdf(PHYS_CHEM_META, PHYSICAL_CHEM_CHAPTERS, pcSvgRefs.current, (msg) => setPdfStatus(msg));
@@ -66069,7 +68652,7 @@ function App() {
 		setPdfStatus("Loading Mathematics PDF engine…");
 		try {
 			const { generateTutorSubjectPdf } = await __vitePreload(async () => {
-				const { generateTutorSubjectPdf } = await import("./generateTutorSubjectPdf-CFBekgVH.js");
+				const { generateTutorSubjectPdf } = await import("./generateTutorSubjectPdf-DvKmTpqx.js");
 				return { generateTutorSubjectPdf };
 			}, __vite__mapDeps([4,1,2]), import.meta.url);
 			await generateTutorSubjectPdf(MATHS_META, MATHEMATICS_CHAPTERS, maSvgRefs.current, (msg) => setPdfStatus(msg));
@@ -66602,10 +69185,10 @@ function App() {
 				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "max-w-[960px] mx-auto px-5 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
-						subject === "physics" && "JEE Main 2027 Physics · Complete Theory & 200-Q Bank",
-						subject === "organic" && "JEE Main 2027 Organic Chemistry · Bond-Line Atlas & 100-Q Bank",
-						subject === "phys_chem" && "JEE Main 2027 Physical Chemistry · Complete Theory & 75-Q Bank",
-						subject === "maths" && "JEE Main 2027 Mathematics · Complete Theory & 100-Q Bank"
+						subject === "physics" && "JEE Main 2027 Physics · Complete Theory & 248-Q Bank",
+						subject === "organic" && "JEE Main 2027 Organic Chemistry · Bond-Line Atlas & 120-Q Bank",
+						subject === "phys_chem" && "JEE Main 2027 Physical Chemistry · Complete Theory & 93-Q Bank",
+						subject === "maths" && "JEE Main 2027 Mathematics · Complete Theory & 124-Q Bank"
 					] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-center gap-4",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -66625,12 +69208,23 @@ function App() {
 			subject === "physics" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				"aria-hidden": "true",
 				className: "no-print pointer-events-none fixed -left-[9999px] top-0 w-[340px] opacity-0",
-				children: [PHYSICS_DIAG_IDS.map((id) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				children: [PHYSICS_DIAG_IDS.map((id) => /* @__PURE__ */ import_jsx_runtime.jsxs(import_react.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					ref: (node) => {
 						phySvgRefs.current[id] = node ? node.querySelector("svg") : null;
 					},
-					children: /* @__PURE__ */ import_jsx_runtime.jsx(TutorDiagram, { id })
-				}, id)), PHYSICS_GRAPH_IDS.map((id) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(TutorDiagram, {
+						id,
+						mode: "theory"
+					})
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					ref: (node) => {
+						phySvgRefs.current[`qdiag:${id}`] = node ? node.querySelector("svg") : null;
+					},
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(TutorDiagram, {
+						id,
+						mode: "question"
+					})
+				})] }, id)), PHYSICS_GRAPH_IDS.map((id) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "w-[460px]",
 					ref: (node) => {
 						phySvgRefs.current[id] = node ? node.querySelector("svg") : null;
@@ -66667,12 +69261,23 @@ function App() {
 			subject === "phys_chem" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				"aria-hidden": "true",
 				className: "no-print pointer-events-none fixed -left-[9999px] top-0 w-[340px] opacity-0",
-				children: [PHYS_CHEM_DIAG_IDS.map((id) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				children: [PHYS_CHEM_DIAG_IDS.map((id) => /* @__PURE__ */ import_jsx_runtime.jsxs(import_react.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					ref: (node) => {
 						pcSvgRefs.current[id] = node ? node.querySelector("svg") : null;
 					},
-					children: /* @__PURE__ */ import_jsx_runtime.jsx(TutorDiagram, { id })
-				}, id)), PHYS_CHEM_GRAPH_IDS.map((id) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(TutorDiagram, {
+						id,
+						mode: "theory"
+					})
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					ref: (node) => {
+						pcSvgRefs.current[`qdiag:${id}`] = node ? node.querySelector("svg") : null;
+					},
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(TutorDiagram, {
+						id,
+						mode: "question"
+					})
+				})] }, id)), PHYS_CHEM_GRAPH_IDS.map((id) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "w-[460px]",
 					ref: (node) => {
 						pcSvgRefs.current[id] = node ? node.querySelector("svg") : null;
@@ -66683,12 +69288,23 @@ function App() {
 			subject === "maths" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				"aria-hidden": "true",
 				className: "no-print pointer-events-none fixed -left-[9999px] top-0 w-[340px] opacity-0",
-				children: [MATHS_DIAG_IDS.map((id) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				children: [MATHS_DIAG_IDS.map((id) => /* @__PURE__ */ import_jsx_runtime.jsxs(import_react.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					ref: (node) => {
 						maSvgRefs.current[id] = node ? node.querySelector("svg") : null;
 					},
-					children: /* @__PURE__ */ import_jsx_runtime.jsx(TutorDiagram, { id })
-				}, id)), MATHS_GRAPH_IDS.map((id) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(TutorDiagram, {
+						id,
+						mode: "theory"
+					})
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					ref: (node) => {
+						maSvgRefs.current[`qdiag:${id}`] = node ? node.querySelector("svg") : null;
+					},
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(TutorDiagram, {
+						id,
+						mode: "question"
+					})
+				})] }, id)), MATHS_GRAPH_IDS.map((id) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "w-[460px]",
 					ref: (node) => {
 						maSvgRefs.current[id] = node ? node.querySelector("svg") : null;
@@ -66750,4 +69366,4 @@ var ErrorBoundary = class extends import_react.Component {
 // src/main.tsx
 var rootEl = document.getElementById("root");
 if (rootEl) import_client.createRoot(rootEl).render(/* @__PURE__ */ import_jsx_runtime.jsx(ErrorBoundary, { children: /* @__PURE__ */ import_jsx_runtime.jsx(App, {}) }));
-export { TREND_TABLE as _, collectPhysicsDiagramIds as a, __toESM as b, require_jsx_runtime as c, LASSAIGNE_TABLE as d, OFFICIAL_PREPARATIONS as f, SEVEN_SESSION_PLAN as g, ORGANIC_META as h, PHYSICS_TUTOR_META as i, ORGANIC_QUESTIONS as l, ATLAS_CARDS as m, ALL_DEEP_THEORY as n, collectSubjectDiagramIds as o, REAGENT_MASTER_SHEET as p, PHYSICS_TUTOR_CHAPTERS as r, collectTheoryGraphIds as s, __vitePreload as t, FUNCTIONAL_GROUP_TESTS as u, require_react as v, __commonJSMin as y };
+export { SEVEN_SESSION_PLAN as _, collectPhysicsDiagramIds as a, __commonJSMin as b, tokenizeInlineMath as c, FUNCTIONAL_GROUP_TESTS as d, LASSAIGNE_TABLE as f, ORGANIC_META as g, ATLAS_CARDS as h, PHYSICS_TUTOR_META as i, require_jsx_runtime as l, REAGENT_MASTER_SHEET as m, ALL_DEEP_THEORY as n, collectSubjectDiagramIds as o, OFFICIAL_PREPARATIONS as p, PHYSICS_TUTOR_CHAPTERS as r, collectTheoryGraphIds as s, __vitePreload as t, ORGANIC_QUESTIONS as u, TREND_TABLE as v, __toESM as x, require_react as y };

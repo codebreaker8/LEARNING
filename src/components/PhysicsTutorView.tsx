@@ -42,11 +42,11 @@ interface PhysicsTutorViewProps {
 }
 
 const FILTER_TABS: { id: 'all' | PhysicsQCategory; label: string }[] = [
-  { id: 'all', label: 'All 25' },
-  { id: 'direct', label: 'Direct 1–8' },
-  { id: 'multi', label: 'Multi 9–15' },
-  { id: 'statement', label: 'Statement & Match 16–20' },
-  { id: 'numerical', label: 'Numerical 21–25' },
+  { id: 'all', label: 'All' },
+  { id: 'direct', label: 'Direct' },
+  { id: 'multi', label: 'Multi-Concept' },
+  { id: 'statement', label: 'Statement & Match' },
+  { id: 'numerical', label: 'Numerical' },
 ];
 
 export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
@@ -227,13 +227,13 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="border border-blue-200 bg-blue-50/50 rounded-md p-5">
                 <h3 className="text-xs font-semibold text-[#1E3A8A] mb-2">
-                  Exact 2025/2026 NTA Blueprint (25 Qs / Unit)
+                  2020–2026 PYQ-Calibrated Blueprint (31 Qs / Unit)
                 </h3>
                 <ul className="space-y-1.5 text-xs text-slate-700 leading-relaxed">
-                  <li><span className="font-semibold text-slate-900">Q1–Q8 (8):</span> Direct formula, units &amp; graph MCQs (+4/−1)</li>
-                  <li><span className="font-semibold text-slate-900">Q9–Q15 (7):</span> Multi-concept, ratio, circuit &amp; logic-gate MCQs (+4/−1)</li>
-                  <li><span className="font-semibold text-slate-900">Q16–Q20 (5):</span> Statement I/II, Assertion–Reason &amp; Match Column (+4/−1)</li>
-                  <li><span className="font-semibold text-slate-900">Q21–Q25 (5):</span> Mandatory Section-B Numerical Value (+4/0)</li>
+                  <li><span className="font-semibold text-slate-900">Direct MCQs:</span> Formula, units &amp; graph reading (+4/−1)</li>
+                  <li><span className="font-semibold text-slate-900">Multi-Concept MCQs:</span> Circuits, ratios, logic gates &amp; PYQ twists (+4/−1)</li>
+                  <li><span className="font-semibold text-slate-900">Statement &amp; Match:</span> Statement I/II, Assertion–Reason &amp; Match Column (+4/−1)</li>
+                  <li><span className="font-semibold text-slate-900">Section-B Numericals:</span> 6 exact numerical value drills per unit (+4/0)</li>
                 </ul>
               </div>
               <div className="border border-red-200 bg-red-50/60 rounded-md p-5">
@@ -259,7 +259,7 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
                 className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-medium text-white bg-[#1E3A8A] rounded-md hover:bg-[#1e3070] disabled:opacity-60 transition-colors cursor-pointer"
               >
                 <Download className="w-4 h-4" />
-                {isGeneratingPdf ? 'Generating PDF…' : 'Download Physics 200-Q PDF'}
+                {isGeneratingPdf ? 'Generating PDF…' : 'Download Physics 248-Q PDF'}
               </button>
             </div>
           </div>
@@ -457,20 +457,26 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
                 {activeSection !== 'all' && (
                   <div className="no-print flex flex-wrap items-center justify-between gap-3">
                     <div className="flex flex-wrap gap-1.5">
-                      {FILTER_TABS.map((tab) => (
-                        <button
-                          key={tab.id}
-                          type="button"
-                          onClick={() => setFilterCat(tab.id)}
-                          className={`px-3 py-1.5 text-xs font-medium rounded-md border transition-colors cursor-pointer ${
-                            filterCat === tab.id
-                              ? 'border-[#1E3A8A] bg-[#1E3A8A] text-white'
-                              : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-                          }`}
-                        >
-                          {tab.label}
-                        </button>
-                      ))}
+                      {FILTER_TABS.map((tab) => {
+                        const cnt =
+                          tab.id === 'all'
+                            ? chapter.questions.length
+                            : chapter.questions.filter((q) => q.category === tab.id).length;
+                        return (
+                          <button
+                            key={tab.id}
+                            type="button"
+                            onClick={() => setFilterCat(tab.id)}
+                            className={`px-3 py-1.5 text-xs font-medium rounded-md border transition-colors cursor-pointer ${
+                              filterCat === tab.id
+                                ? 'border-[#1E3A8A] bg-[#1E3A8A] text-white'
+                                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                            }`}
+                          >
+                            {tab.label} ({cnt})
+                          </button>
+                        );
+                      })}
                     </div>
                     {mode === 'practice' && (
                       <button
@@ -553,7 +559,7 @@ export const PhysicsTutorView: React.FC<PhysicsTutorViewProps> = ({
                             caption={q.typeTag}
                             className="max-w-sm border border-slate-200 rounded-md p-2.5 bg-white"
                           >
-                            <TutorDiagram id={q.diagramId} />
+                            <TutorDiagram id={q.diagramId} mode="question" />
                           </ZoomableFrame>
                         )}
 

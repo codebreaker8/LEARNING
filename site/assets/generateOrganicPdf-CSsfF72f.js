@@ -1,5 +1,5 @@
-import { n as E, t as rasterizeSvgElement } from "./Diagrams-DnFEPYFb.js";
-import { _ as TREND_TABLE, d as LASSAIGNE_TABLE, f as OFFICIAL_PREPARATIONS, g as SEVEN_SESSION_PLAN, h as ORGANIC_META, l as ORGANIC_QUESTIONS, m as ATLAS_CARDS, p as REAGENT_MASTER_SHEET, u as FUNCTIONAL_GROUP_TESTS } from "./index-BrYcNmqx.js";
+import { n as E, t as rasterizeSvgElement } from "./Diagrams-DJsI_NZ8.js";
+import { _ as SEVEN_SESSION_PLAN, d as FUNCTIONAL_GROUP_TESTS, f as LASSAIGNE_TABLE, g as ORGANIC_META, h as ATLAS_CARDS, m as REAGENT_MASTER_SHEET, p as OFFICIAL_PREPARATIONS, u as ORGANIC_QUESTIONS, v as TREND_TABLE } from "./index-hRWZtTJK.js";
 // src/utils/generateOrganicPdf.ts
 var PAGE_W = 210;
 var MARGIN_X = 12;
@@ -815,6 +815,8 @@ function renderSheetC(doc) {
 	});
 }
 function sectionBannerTitle(sec, qNum) {
+	if (qNum && qNum >= 101 && qNum <= 115) return "Bonus 2020–2026 PYQ-Pattern Set (Q101–Q115): High-Yield Trap MCQs";
+	if (qNum && qNum >= 116) return "Bonus Section B (Q116–Q120): 2020–2026 PYQ Numerical Value Questions (+4 / 0)";
 	if (qNum && qNum >= 81 && qNum <= 95) return "Bonus 2024–2026 Pattern Set (Q81–Q95): High-Yield Trap MCQs";
 	if (qNum && qNum >= 96) return "Bonus Section B (Q96–Q100): Numerical Value Integer Questions (+4 / 0)";
 	if (sec === "A-1") return "Section A-1 (Q1–Q25): Mechanism, Acidity/Basicity Orders & Named Reactions";

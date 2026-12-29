@@ -1,20 +1,41 @@
 import React from 'react';
 import katex from 'katex';
+import { tokenizeInlineMath } from '../utils/inlineMath';
 
 /**
  * Safe textbook typography renderer (NO raw HTML injection for prose; KaTeX only for math tokens).
  * Converts:
  *  - $...$ and $$...$$ via KaTeX textbook serif math
+ *  - Inline divisions like `q ÷ (24ε₀)`, `(k × Q) ÷ R`, `h ÷ √(2 × m × K)` into stacked KaTeX `\frac{...}{...}`
+ *  - Inline radicals like `√(R² + x²)` and `√3` into crisp KaTeX `\sqrt{...}`
  *  - Variable/chemical subscripts like K_H, ΔH_mix, P°_A, x_gas, S_N2, t_1/2, E_cell, T_(r+1), C_{n,r}
  *    into real typographic <sub> elements with zero visible underscores.
  *  - Superscripts like x^2, 2^(n−1), a^{n−r} into real typographic <sup> elements with zero visible carets.
- *  - Preserves Unicode subscripts/superscripts cleanly.
  */
 
 const TOKEN_RE =
   /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|([A-Za-z0-9ΔΛΦΘΩΣαβγδεζηλμνπρστφωθκ°′\]₁₂₃₄₅₆₇₈₉₀ₚₙₐₘᵢⱼₖₛᵣ])_(?:\{([^}]+)\}|\(((?:[^()]|\([^()]*\))+)\)|([A-Za-z0-9αβγδεθλμνπρστφω°+−-]+(?:_[A-Za-z0-9αβγδεθλμνπρστφω°+−-]+)*))|([A-Za-z0-9)\]}°′αβγδελμωθσΔΛΦ])?\^(?:\{([^}]+)\}|\(((?:[^()]|\([^()]*\))+)\)|([A-Za-z0-9+\-−]+)))/g;
 
-function renderRichSegments(input: string, keyPrefix: string): React.ReactNode[] {
+function renderKatexInline(latex: string, key: string, isFrac = false): React.ReactNode {
+  try {
+    const html = katex.renderToString(latex, {
+      displayMode: false,
+      throwOnError: false,
+      strict: 'ignore',
+    });
+    return (
+      <span
+        key={key}
+        className={isFrac ? 'katex-inline-wrap katex-inline-frac' : 'katex-inline-wrap'}
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+    );
+  } catch {
+    return <React.Fragment key={key}>{latex}</React.Fragment>;
+  }
+}
+
+function renderSubSupSegments(input: string, keyPrefix: string): React.ReactNode[] {
   const out: React.ReactNode[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
@@ -54,44 +75,18 @@ function renderRichSegments(input: string, keyPrefix: string): React.ReactNode[]
     }
     // Inline KaTeX $...$
     else if (full.startsWith('$') && full.endsWith('$')) {
-      const expr = full.slice(1, -1);
-      try {
-        const html = katex.renderToString(expr, {
-          displayMode: false,
-          throwOnError: false,
-          strict: 'ignore',
-        });
-        out.push(
-          <span
-            key={`${keyPrefix}-ki-${idx++}`}
-            className="katex-inline-wrap"
-            dangerouslySetInnerHTML={{ __html: html }}
-          />
-        );
-      } catch {
-        out.push(<React.Fragment key={`${keyPrefix}-kif-${idx++}`}>{expr}</React.Fragment>);
-      }
+      out.push(renderKatexInline(full.slice(1, -1), `${keyPrefix}-ki-${idx++}`));
     }
     // Subscript token: base_sub
     else if (match[2] !== undefined) {
       const base = match[2];
       const sub = (match[3] ?? match[4] ?? match[5] ?? '').replace(/_/g, ', ');
-      // Special case: S_N1 / S_N2 should render cleanly as S_N with upright N and 1/2
-      if ((base === 'S' && (sub === 'N1' || sub === 'N2')) || (base === 'E' && sub === '1cB')) {
-        out.push(
-          <span key={`${keyPrefix}-s-${idx++}`} className="whitespace-nowrap">
-            {base}
-            <sub className="text-[0.72em] leading-none font-normal">{sub}</sub>
-          </span>
-        );
-      } else {
-        out.push(
-          <span key={`${keyPrefix}-s-${idx++}`} className="whitespace-nowrap">
-            {base}
-            <sub className="text-[0.72em] leading-none">{sub}</sub>
-          </span>
-        );
-      }
+      out.push(
+        <span key={`${keyPrefix}-s-${idx++}`} className="whitespace-nowrap">
+          {base}
+          <sub className="text-[0.72em] leading-none font-normal">{sub}</sub>
+        </span>
+      );
     }
     // Superscript token: base^sup
     else if (match[7] !== undefined || match[8] !== undefined || match[9] !== undefined) {
@@ -121,6 +116,47 @@ function renderRichSegments(input: string, keyPrefix: string): React.ReactNode[]
   return out;
 }
 
+function renderRichSegments(input: string, keyPrefix: string): React.ReactNode[] {
+  // Fast path: no $ delimiters -> tokenize inline ÷ / √ first
+  if (!input.includes('$')) {
+    if (!input.includes('÷') && !input.includes('√')) {
+      return renderSubSupSegments(input, keyPrefix);
+    }
+    const tokens = tokenizeInlineMath(input);
+    return tokens.flatMap((tok, i) => {
+      const k = `${keyPrefix}-m-${i}`;
+      if (tok.type === 'frac') {
+        const latex = `\\dfrac{${formulaLineToLatex(tok.num)}}{${formulaLineToLatex(tok.den)}}`;
+        return [renderKatexInline(latex, k, true)];
+      }
+      if (tok.type === 'sqrt') {
+        const latex = `\\sqrt{${formulaLineToLatex(tok.inner)}}`;
+        return [renderKatexInline(latex, k, false)];
+      }
+      return renderSubSupSegments(tok.value, k);
+    });
+  }
+
+  // Has explicit $...$ / $$...$$ blocks -> split around them so we never break explicit LaTeX
+  const out: React.ReactNode[] = [];
+  const mathBlockRe = /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  let i = 0;
+  while ((m = mathBlockRe.exec(input)) !== null) {
+    if (m.index > last) {
+      out.push(...renderRichSegments(input.slice(last, m.index), `${keyPrefix}-pre-${i}`));
+    }
+    out.push(...renderSubSupSegments(m[0], `${keyPrefix}-lat-${i}`));
+    last = mathBlockRe.lastIndex;
+    i++;
+  }
+  if (last < input.length) {
+    out.push(...renderRichSegments(input.slice(last), `${keyPrefix}-post`));
+  }
+  return out;
+}
+
 export const RichMathText: React.FC<{ text: string; className?: string }> = ({
   text,
   className = '',
@@ -129,11 +165,7 @@ export const RichMathText: React.FC<{ text: string; className?: string }> = ({
   return <span className={className}>{nodes}</span>;
 };
 
-/**
- * Converts a plain/Unicode formula string (e.g. "P_total = (P°_A × x_A) + (P°_B × x_B)")
- * into crisp textbook KaTeX LaTeX so every equation renders in publication serif math.
- */
-export function formulaLineToLatex(raw: string): string {
+function expandRawLatexSymbols(raw: string): string {
   let s = raw.trim();
   if (!s) return '';
 
@@ -207,10 +239,8 @@ export function formulaLineToLatex(raw: string): string {
   s = s.replace(/⇒/g, '\\Rightarrow ');
   s = s.replace(/⇌/g, '\\rightleftharpoons ');
   s = s.replace(/−/g, '-');
-  s = s.replace(/√\(([^)]+)\)/g, '\\sqrt{$1}');
-  s = s.replace(/√([A-Za-z0-9]+)/g, '\\sqrt{$1}');
 
-  // Protect balanced nested parens in ^(...) and _(...) BEFORE expanding inner Unicode superscripts
+  // Protect balanced nested parens in ^(...) and _(...) BEFORE expanding inner subscripts
   s = s.replace(/_\(((?:[^()]|\([^()]*\))+)\)/g, '_{$1}');
   s = s.replace(/\^\(((?:[^()]|\([^()]*\))+)\)/g, '^{$1}');
 
@@ -226,12 +256,39 @@ export function formulaLineToLatex(raw: string): string {
     fn === 'cosec' ? '\\csc' : fn === 'adj' || fn === 'Tr' ? `\\operatorname{${fn}}` : `\\${fn}`
   );
 
-  // Convert simple parenthesized fraction "(num) \div (den)" inside single line into \frac
-  s = s.replace(/\[([^\]]+)\]\s*\\div\s*\[([^\]]+)\]/g, '\\frac{$1}{$2}');
-  s = s.replace(/\(([^()]+)\)\s*\\div\s*\(([^()]+)\)/g, '\\frac{$1}{$2}');
-  s = s.replace(/\(([^()]+)\)\s*\\div\s*([A-Za-z0-9_{}^\\]+)/g, '\\frac{$1}{$2}');
+  // Fallback for any leftover simple parenthesized fractions
+  s = s.replace(/\[([^\]]+)\]\s*\\div\s*\[([^\]]+)\]/g, '\\dfrac{$1}{$2}');
+  s = s.replace(/\(([^()]+)\)\s*\\div\s*\(([^()]+)\)/g, '\\dfrac{$1}{$2}');
+  s = s.replace(/\(([^()]+)\)\s*\\div\s*([A-Za-z0-9_{}^\\]+)/g, '\\dfrac{$1}{$2}');
 
   return s;
+}
+
+/**
+ * Converts a plain/Unicode formula string (e.g. "P_total = (P°_A × x_A) + (P°_B × x_B)" or "h ÷ √(2 × m × K)")
+ * into crisp textbook KaTeX LaTeX with real stacked fractions and square roots.
+ */
+export function formulaLineToLatex(raw: string, depth = 0): string {
+  const s = raw.trim();
+  if (!s) return '';
+  if (depth > 4 || (!s.includes('÷') && !s.includes('√'))) {
+    return expandRawLatexSymbols(s);
+  }
+  const tokens = tokenizeInlineMath(s);
+  if (tokens.length === 1 && tokens[0].type === 'text') {
+    return expandRawLatexSymbols(s);
+  }
+  return tokens
+    .map((tok) => {
+      if (tok.type === 'frac') {
+        return `\\dfrac{${formulaLineToLatex(tok.num, depth + 1)}}{${formulaLineToLatex(tok.den, depth + 1)}}`;
+      }
+      if (tok.type === 'sqrt') {
+        return `\\sqrt{${formulaLineToLatex(tok.inner, depth + 1)}}`;
+      }
+      return expandRawLatexSymbols(tok.value);
+    })
+    .join('');
 }
 
 /**

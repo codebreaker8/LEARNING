@@ -1,4 +1,5 @@
-import { t as rasterizeSvgElement } from "./Diagrams-DnFEPYFb.js";
+import { t as rasterizeSvgElement } from "./Diagrams-DJsI_NZ8.js";
+import { c as tokenizeInlineMath } from "./index-hRWZtTJK.js";
 var FOOTER_Y = 288.5;
 var PDF_INK = [
 	15,
@@ -269,22 +270,28 @@ function parsePdfRichRuns(input) {
 	});
 	return runs;
 }
-/** Strips raw _ and ^ for line-wrapping width estimation */
-function cleanPdfPlainText(input) {
-	return parsePdfRichRuns(input).map((r) => r.text).join("");
+function measurePlainRunsWidth(doc, text, fontSize, fontName, fontStyle) {
+	const runs = parsePdfRichRuns(text);
+	let w = 0;
+	const subSize = fontSize * .68;
+	doc.setFont(fontName, fontStyle);
+	for (const r of runs) {
+		if (!r.text) continue;
+		doc.setFontSize(r.script === "normal" ? fontSize : subSize);
+		w += doc.getTextWidth(r.text);
+	}
+	doc.setFontSize(fontSize);
+	return w;
 }
-/**
-* Renders a single line of text with genuine scaled, vertically offset subscripts and superscripts.
-*/
-function drawRichLinePdf(doc, text, x, y, fontSize, fontName = "DVSans", fontStyle = "normal") {
+function drawPlainRunsPdf(doc, text, x, y, fontSize, fontName, fontStyle) {
 	const runs = parsePdfRichRuns(text);
 	let curX = x;
 	const subSize = fontSize * .68;
 	const subOffset = fontSize * .14;
 	const supOffset = -fontSize * .16;
+	doc.setFont(fontName, fontStyle);
 	for (const r of runs) {
 		if (!r.text) continue;
-		doc.setFont(fontName, fontStyle);
 		if (r.script === "normal") {
 			doc.setFontSize(fontSize);
 			doc.text(r.text, curX, y);
@@ -302,35 +309,127 @@ function drawRichLinePdf(doc, text, x, y, fontSize, fontName = "DVSans", fontSty
 	doc.setFontSize(fontSize);
 	return curX - x;
 }
+function measureInlineTokenWidth(doc, text, fontSize, fontName, fontStyle, depth = 0) {
+	if (depth > 3 || !text.includes("÷") && !text.includes("√")) return measurePlainRunsWidth(doc, text, fontSize, fontName, fontStyle);
+	const tokens = tokenizeInlineMath(text);
+	let total = 0;
+	for (const tok of tokens) if (tok.type === "text") total += measurePlainRunsWidth(doc, tok.value, fontSize, fontName, fontStyle);
+	else if (tok.type === "sqrt") total += 1.9 + measureInlineTokenWidth(doc, tok.inner, fontSize, fontName, fontStyle, depth + 1) + .5;
+	else {
+		const fSize = fontSize * .78;
+		const nw = measureInlineTokenWidth(doc, tok.num, fSize, "DVSerif", fontStyle, depth + 1);
+		const dw = measureInlineTokenWidth(doc, tok.den, fSize, "DVSerif", fontStyle, depth + 1);
+		total += Math.max(nw, dw) + 2.4;
+	}
+	return total;
+}
+/** Returns true if the line contains a stacked fraction (`÷`) needing extra vertical headroom. */
+function lineHasStackedFrac(line) {
+	if (!line.includes("÷")) return false;
+	return tokenizeInlineMath(line).some((t) => t.type === "frac");
+}
+/** Exact vertical line advance (mm) accounting for inline stacked fractions. */
+function pdfLineHeight(line, baseLineH) {
+	return lineHasStackedFrac(line) ? baseLineH + 2.9 : baseLineH;
+}
+/** Total height (mm) of a wrapped list of rich lines. */
+function pdfLinesHeight(lines, baseLineH) {
+	return lines.reduce((sum, ln) => sum + pdfLineHeight(ln, baseLineH), 0);
+}
+function drawSqrtPdf(doc, inner, x, y, fontSize, fontName, fontStyle, depth = 0) {
+	const innerW = measureInlineTokenWidth(doc, inner, fontSize, fontName, fontStyle, depth + 1);
+	const topY = y - fontSize * .29;
+	const botY = y + fontSize * .05;
+	const prevLw = doc.getLineWidth();
+	doc.setLineWidth(Math.max(.16, fontSize * .025));
+	const curTextColor = doc.getTextColor();
+	doc.setDrawColor(curTextColor);
+	doc.line(x + .15, y - fontSize * .09, x + .55, botY);
+	doc.line(x + .55, botY, x + 1.45, topY);
+	doc.line(x + 1.45, topY, x + 1.45 + innerW + .55, topY);
+	doc.setLineWidth(prevLw);
+	drawRichTokensPdf(doc, inner, x + 1.75, y, fontSize, fontName, fontStyle, depth + 1);
+	return 1.75 + innerW + .7;
+}
+function drawRichTokensPdf(doc, text, x, y, fontSize, fontName, fontStyle, depth = 0) {
+	if (depth > 3 || !text.includes("÷") && !text.includes("√")) return drawPlainRunsPdf(doc, text, x, y, fontSize, fontName, fontStyle);
+	const tokens = tokenizeInlineMath(text);
+	let curX = x;
+	for (const tok of tokens) if (tok.type === "text") curX += drawPlainRunsPdf(doc, tok.value, curX, y, fontSize, fontName, fontStyle);
+	else if (tok.type === "sqrt") curX += drawSqrtPdf(doc, tok.inner, curX, y, fontSize, fontName, fontStyle, depth);
+	else {
+		const fSize = Math.max(4.8, fontSize * .78);
+		const nw = measureInlineTokenWidth(doc, tok.num, fSize, "DVSerif", fontStyle, depth + 1);
+		const dw = measureInlineTokenWidth(doc, tok.den, fSize, "DVSerif", fontStyle, depth + 1);
+		const barW = Math.max(nw, dw) + 1.6;
+		const axisY = y - fontSize * .11;
+		const nx = curX + .4 + (barW - nw) / 2;
+		const dx = curX + .4 + (barW - dw) / 2;
+		const numY = axisY - fSize * .16;
+		const denY = axisY + fSize * .34;
+		drawRichTokensPdf(doc, tok.num, nx, numY, fSize, "DVSerif", fontStyle, depth + 1);
+		const curTextColor = doc.getTextColor();
+		doc.setDrawColor(curTextColor);
+		doc.setLineWidth(Math.max(.18, fontSize * .026));
+		doc.line(curX + .35, axisY, curX + .35 + barW, axisY);
+		drawRichTokensPdf(doc, tok.den, dx, denY, fSize, "DVSerif", fontStyle, depth + 1);
+		curX += barW + 1;
+	}
+	doc.setFontSize(fontSize);
+	return curX - x;
+}
 /**
-* Word-wraps text containing sub/superscripts cleanly and returns wrapped raw lines.
+* Renders a single line of text with genuine sub/superscripts, square-root radicals,
+* and native vector stacked fractions (`÷` -> numerator / bar / denominator).
+*/
+function drawRichLinePdf(doc, text, x, y, fontSize, fontName = "DVSans", fontStyle = "normal") {
+	return drawRichTokensPdf(doc, text, x, lineHasStackedFrac(text) ? y + 1.15 : y, fontSize, fontName, fontStyle, 0);
+}
+/**
+* Word-wraps text containing sub/superscripts, radicals, and stacked fractions cleanly,
+* keeping every `÷` fraction and `√(...)` atomic so fractions are never split across lines.
 */
 function splitRichTextPdf(doc, text, maxW, fontSize, fontName = "DVSans", fontStyle = "normal") {
-	doc.setFont(fontName, fontStyle);
-	doc.setFontSize(fontSize);
-	const words = text.split(" ");
+	const rawTokens = text.includes("÷") || text.includes("√") ? tokenizeInlineMath(text) : [{
+		type: "text",
+		value: text
+	}];
+	const pieces = [];
+	for (const tok of rawTokens) if (tok.type === "frac") pieces.push(`(${tok.num}) ÷ (${tok.den})`);
+	else if (tok.type === "sqrt") pieces.push(`√(${tok.inner})`);
+	else {
+		const parts = tok.value.split(/( +)/);
+		for (const p of parts) if (p) pieces.push(p);
+	}
 	const lines = [];
 	let cur = "";
-	for (const w of words) {
-		const candidate = cur ? `${cur} ${w}` : w;
-		if (doc.getTextWidth(cleanPdfPlainText(candidate)) <= maxW || !cur) cur = candidate;
+	for (const piece of pieces) {
+		if (/^ +$/.test(piece)) {
+			if (cur && !cur.endsWith(" ")) cur += " ";
+			continue;
+		}
+		const candidate = cur ? `${cur}${piece}` : piece;
+		if (measureInlineTokenWidth(doc, candidate, fontSize, fontName, fontStyle) <= maxW || !cur.trim()) cur = candidate;
 		else {
-			lines.push(cur);
-			cur = w;
+			lines.push(cur.trimEnd());
+			cur = piece;
 		}
 	}
-	if (cur) lines.push(cur);
+	if (cur.trim()) lines.push(cur.trimEnd());
 	return lines;
 }
 /**
-* Renders multi-line rich text with true sub/superscripts. Returns consumed height in mm.
+* Renders multi-line rich text with true sub/superscripts, radicals, and stacked fractions.
+* Returns total consumed height in mm.
 */
 function drawRichParagraphPdf(doc, text, x, y, maxW, fontSize, lineH, fontName = "DVSans", fontStyle = "normal") {
 	const lines = splitRichTextPdf(doc, text, maxW, fontSize, fontName, fontStyle);
-	lines.forEach((ln, i) => {
-		drawRichLinePdf(doc, ln, x, y + i * lineH, fontSize, fontName, fontStyle);
-	});
-	return lines.length * lineH;
+	let curY = y;
+	for (const ln of lines) {
+		drawRichLinePdf(doc, ln, x, curY, fontSize, fontName, fontStyle);
+		curY += pdfLineHeight(ln, lineH);
+	}
+	return curY - y;
 }
 /**
 * Splits pipe-separated formulas into separate clean textbook rows for PDF rendering.
@@ -357,7 +456,7 @@ function renderDeepTheoryPdf(doc, deep, shortTitle, hLeft, hRight, imgCache, ens
 	y += drawRichParagraphPdf(doc, deep.coreSummary, 12, y, 186, 7.3, 3.5, "DVSans", "normal") + 3.5;
 	if (deep.detailedNotes && deep.detailedNotes.length > 0) for (const block of deep.detailedNotes) {
 		const ptLines = block.points.flatMap((p) => splitRichTextPdf(doc, `• ${p}`, 178, 6.8, "DVSans", "normal"));
-		const bH = 7.5 + ptLines.length * 3.35;
+		const bH = 7.8 + pdfLinesHeight(ptLines, 3.35) + 1.5;
 		y = ensureSpace(y, bH, hLeft, theoryRight);
 		pdfFill(doc, PDF_SOFT_BG);
 		pdfDraw(doc, PDF_RULE);
@@ -367,7 +466,11 @@ function renderDeepTheoryPdf(doc, deep, shortTitle, hLeft, hRight, imgCache, ens
 		pdfColor(doc, PDF_NAVY);
 		doc.text(block.heading, 15.5, y + 4.7);
 		pdfColor(doc, PDF_INK);
-		ptLines.forEach((ln, i) => drawRichLinePdf(doc, ln, 15.5, y + 8.6 + i * 3.35, 6.8, "DVSans", "normal"));
+		let py = y + 8.6;
+		for (const ln of ptLines) {
+			drawRichLinePdf(doc, ln, 15.5, py, 6.8, "DVSans", "normal");
+			py += pdfLineHeight(ln, 3.35);
+		}
 		y += bH + 3.2;
 	}
 	if (deep.visualGraphs && deep.visualGraphs.length > 0) for (const g of deep.visualGraphs) {
@@ -377,7 +480,7 @@ function renderDeepTheoryPdf(doc, deep, shortTitle, hLeft, hRight, imgCache, ens
 			h: 0
 		};
 		const takeLines = splitRichTextPdf(doc, `Takeaway: ${g.keyTakeaway}`, 178, 6.6, "DVSans", "normal");
-		const cardH = 8 + (img ? fit.h + 3 : 0) + takeLines.length * 3.1 + 3.5;
+		const cardH = 8 + (img ? fit.h + 3 : 0) + pdfLinesHeight(takeLines, 3.1) + 4;
 		y = ensureSpace(y, cardH, hLeft, theoryRight);
 		pdfFill(doc, [
 			255,
@@ -397,7 +500,11 @@ function renderDeepTheoryPdf(doc, deep, shortTitle, hLeft, hRight, imgCache, ens
 			gy += fit.h + 2.8;
 		}
 		pdfColor(doc, PDF_NAVY);
-		takeLines.forEach((ln, i) => drawRichLinePdf(doc, ln, 15.5, gy + 2 + i * 3.1, 6.6, "DVSans", "normal"));
+		let ty = gy + 2;
+		for (const ln of takeLines) {
+			drawRichLinePdf(doc, ln, 15.5, ty, 6.6, "DVSans", "normal");
+			ty += pdfLineHeight(ln, 3.1);
+		}
 		y += cardH + 3.8;
 	}
 	doc.setFont("DVSans", "bold");
@@ -410,7 +517,7 @@ function renderDeepTheoryPdf(doc, deep, shortTitle, hLeft, hRight, imgCache, ens
 		const c1 = splitRichTextPdf(doc, row.condition, 50, 6.7, "DVSans", "bold");
 		const c2 = splitRichTextPdf(doc, row.formulaOrResult, 70, 6.9, "DVSerif", "normal");
 		const c3 = splitRichTextPdf(doc, row.examNote, 58, 6.6, "DVSans", "normal");
-		const rH = Math.max(c1.length, c2.length, c3.length) * 3.25 + 3.8;
+		const rH = Math.max(pdfLinesHeight(c1, 3.25), pdfLinesHeight(c2, 3.25), pdfLinesHeight(c3, 3.25)) + 4.2;
 		y = ensureSpace(y, rH, hLeft, theoryRight);
 		pdfFill(doc, [
 			255,
@@ -420,11 +527,23 @@ function renderDeepTheoryPdf(doc, deep, shortTitle, hLeft, hRight, imgCache, ens
 		pdfDraw(doc, PDF_RULE);
 		doc.rect(12, y, 186, rH, "FD");
 		pdfColor(doc, PDF_INK);
-		c1.forEach((ln, i) => drawRichLinePdf(doc, ln, 14, y + 3.6 + i * 3.25, 6.7, "DVSans", "bold"));
+		let cy = y + 3.6;
+		for (const ln of c1) {
+			drawRichLinePdf(doc, ln, 14, cy, 6.7, "DVSans", "bold");
+			cy += pdfLineHeight(ln, 3.25);
+		}
 		pdfColor(doc, PDF_NAVY);
-		c2.forEach((ln, i) => drawRichLinePdf(doc, ln, 66, y + 3.6 + i * 3.25, 6.9, "DVSerif", "normal"));
+		cy = y + 3.6;
+		for (const ln of c2) {
+			drawRichLinePdf(doc, ln, 66, cy, 6.9, "DVSerif", "normal");
+			cy += pdfLineHeight(ln, 3.25);
+		}
 		pdfColor(doc, PDF_MUTED);
-		c3.forEach((ln, i) => drawRichLinePdf(doc, ln, 138, y + 3.6 + i * 3.25, 6.6, "DVSans", "normal"));
+		cy = y + 3.6;
+		for (const ln of c3) {
+			drawRichLinePdf(doc, ln, 138, cy, 6.6, "DVSans", "normal");
+			cy += pdfLineHeight(ln, 3.25);
+		}
 		y += rH;
 	}
 	if (deep.graphs.length > 0) {
@@ -439,16 +558,28 @@ function renderDeepTheoryPdf(doc, deep, shortTitle, hLeft, hRight, imgCache, ens
 			const g1 = splitRichTextPdf(doc, g.plot, 54, 6.7, "DVSans", "bold");
 			const g2 = splitRichTextPdf(doc, g.shape, 56, 6.7, "DVSans", "normal");
 			const g3 = splitRichTextPdf(doc, g.slopeOrIntercept, 68, 6.7, "DVSans", "normal");
-			const rH = Math.max(g1.length, g2.length, g3.length) * 3.25 + 3.8;
+			const rH = Math.max(pdfLinesHeight(g1, 3.25), pdfLinesHeight(g2, 3.25), pdfLinesHeight(g3, 3.25)) + 4.2;
 			y = ensureSpace(y, rH, hLeft, theoryRight);
 			pdfFill(doc, PDF_SOFT_BG);
 			pdfDraw(doc, PDF_RULE);
 			doc.rect(12, y, 186, rH, "FD");
 			pdfColor(doc, PDF_INK);
-			g1.forEach((ln, i) => drawRichLinePdf(doc, ln, 14, y + 3.6 + i * 3.25, 6.7, "DVSans", "bold"));
+			let cy = y + 3.6;
+			for (const ln of g1) {
+				drawRichLinePdf(doc, ln, 14, cy, 6.7, "DVSans", "bold");
+				cy += pdfLineHeight(ln, 3.25);
+			}
 			pdfColor(doc, PDF_MUTED);
-			g2.forEach((ln, i) => drawRichLinePdf(doc, ln, 70, y + 3.6 + i * 3.25, 6.7, "DVSans", "normal"));
-			g3.forEach((ln, i) => drawRichLinePdf(doc, ln, 128, y + 3.6 + i * 3.25, 6.7, "DVSans", "normal"));
+			cy = y + 3.6;
+			for (const ln of g2) {
+				drawRichLinePdf(doc, ln, 70, cy, 6.7, "DVSans", "normal");
+				cy += pdfLineHeight(ln, 3.25);
+			}
+			cy = y + 3.6;
+			for (const ln of g3) {
+				drawRichLinePdf(doc, ln, 128, cy, 6.7, "DVSans", "normal");
+				cy += pdfLineHeight(ln, 3.25);
+			}
 			y += rH;
 		}
 	}
@@ -463,7 +594,7 @@ function renderDeepTheoryPdf(doc, deep, shortTitle, hLeft, hRight, imgCache, ens
 		for (const m of deep.commonMistakes) {
 			const wl = splitRichTextPdf(doc, `✗ Wrong: ${m.wrong}`, 88, 6.5, "DVSans", "normal");
 			const rl = splitRichTextPdf(doc, `✓ Right: ${m.right} (${m.why})`, 88, 6.5, "DVSans", "normal");
-			const rH = Math.max(wl.length, rl.length) * 3.15 + 4;
+			const rH = Math.max(pdfLinesHeight(wl, 3.15), pdfLinesHeight(rl, 3.15)) + 4.4;
 			y = ensureSpace(y, rH, hLeft, theoryRight);
 			pdfFill(doc, PDF_CRIMSON_SOFT);
 			pdfDraw(doc, PDF_CRIMSON_BORDER);
@@ -472,16 +603,24 @@ function renderDeepTheoryPdf(doc, deep, shortTitle, hLeft, hRight, imgCache, ens
 			pdfDraw(doc, PDF_EMERALD_BORDER);
 			doc.rect(105, y, 93, rH, "FD");
 			pdfColor(doc, PDF_CRIMSON);
-			wl.forEach((ln, i) => drawRichLinePdf(doc, ln, 14.5, y + 3.6 + i * 3.15, 6.5, "DVSans", "normal"));
+			let cy = y + 3.6;
+			for (const ln of wl) {
+				drawRichLinePdf(doc, ln, 14.5, cy, 6.5, "DVSans", "normal");
+				cy += pdfLineHeight(ln, 3.15);
+			}
 			pdfColor(doc, PDF_EMERALD);
-			rl.forEach((ln, i) => drawRichLinePdf(doc, ln, 107.5, y + 3.6 + i * 3.15, 6.5, "DVSans", "normal"));
+			cy = y + 3.6;
+			for (const ln of rl) {
+				drawRichLinePdf(doc, ln, 107.5, cy, 6.5, "DVSans", "normal");
+				cy += pdfLineHeight(ln, 3.15);
+			}
 			y += rH;
 		}
 	}
 	if (deep.specialFacts && deep.specialFacts.length > 0) {
 		y += 4.5;
 		const sfLines = deep.specialFacts.flatMap((f) => splitRichTextPdf(doc, `★ ${f}`, 178, 6.7, "DVSans", "normal"));
-		const sfH = 7 + sfLines.length * 3.3;
+		const sfH = 7.4 + pdfLinesHeight(sfLines, 3.3) + 1.5;
 		y = ensureSpace(y, sfH, hLeft, theoryRight);
 		pdfFill(doc, [
 			255,
@@ -503,12 +642,16 @@ function renderDeepTheoryPdf(doc, deep, shortTitle, hLeft, hRight, imgCache, ens
 		]);
 		doc.text("SPECIAL FACTS & TOP-RANKER HIGHLIGHTS", 16, y + 4.7);
 		pdfColor(doc, PDF_INK);
-		sfLines.forEach((ln, i) => drawRichLinePdf(doc, ln, 16, y + 8.6 + i * 3.3, 6.7, "DVSans", "normal"));
+		let cy = y + 8.6;
+		for (const ln of sfLines) {
+			drawRichLinePdf(doc, ln, 16, cy, 6.7, "DVSans", "normal");
+			cy += pdfLineHeight(ln, 3.3);
+		}
 		y += sfH + 3.5;
 	}
 	y += 2;
 	const shLines = deep.shortcuts.flatMap((s) => splitRichTextPdf(doc, `• ${s}`, 178, 6.8, "DVSans", "normal"));
-	const shH = 7 + shLines.length * 3.3;
+	const shH = 7.4 + pdfLinesHeight(shLines, 3.3) + 1.5;
 	y = ensureSpace(y, shH, hLeft, theoryRight);
 	pdfFill(doc, PDF_NAVY_SOFT);
 	pdfDraw(doc, PDF_NAVY_BORDER);
@@ -518,10 +661,14 @@ function renderDeepTheoryPdf(doc, deep, shortTitle, hLeft, hRight, imgCache, ens
 	pdfColor(doc, PDF_NAVY);
 	doc.text("FAST EXAM SHORTCUTS", 16, y + 4.7);
 	pdfColor(doc, PDF_INK);
-	shLines.forEach((ln, i) => drawRichLinePdf(doc, ln, 16, y + 8.6 + i * 3.3, 6.8, "DVSans", "normal"));
+	let cy = y + 8.6;
+	for (const ln of shLines) {
+		drawRichLinePdf(doc, ln, 16, cy, 6.8, "DVSans", "normal");
+		cy += pdfLineHeight(ln, 3.3);
+	}
 	y += shH + 3.5;
 	const exLines = deep.exceptions.flatMap((e) => splitRichTextPdf(doc, `• ${e}`, 178, 6.8, "DVSans", "normal"));
-	const exH = 7 + exLines.length * 3.3;
+	const exH = 7.4 + pdfLinesHeight(exLines, 3.3) + 1.5;
 	y = ensureSpace(y, exH, hLeft, theoryRight);
 	pdfFill(doc, PDF_CRIMSON_SOFT);
 	pdfDraw(doc, PDF_CRIMSON_BORDER);
@@ -531,6 +678,10 @@ function renderDeepTheoryPdf(doc, deep, shortTitle, hLeft, hRight, imgCache, ens
 	pdfColor(doc, PDF_CRIMSON);
 	doc.text("CRITICAL EXCEPTIONS & SYLLABUS ALERTS", 16, y + 4.7);
 	pdfColor(doc, PDF_INK);
-	exLines.forEach((ln, i) => drawRichLinePdf(doc, ln, 16, y + 8.6 + i * 3.3, 6.8, "DVSans", "normal"));
+	cy = y + 8.6;
+	for (const ln of exLines) {
+		drawRichLinePdf(doc, ln, 16, cy, 6.8, "DVSans", "normal");
+		cy += pdfLineHeight(ln, 3.3);
+	}
 }
-export { renderDeepTheoryPdf as C, stampPdfFooters as E, registerSharedFonts as S, splitRichTextPdf as T, loadSharedPdfFonts as _, PDF_EMERALD as a, pdfFill as b, PDF_MUTED as c, PDF_SOFT_BG as d, drawPdfHeader as f, fitPdfImage as g, drawStackedFractionPdf as h, PDF_CRIMSON_SOFT as i, PDF_NAVY as l, drawRichParagraphPdf as m, PDF_CRIMSON as n, PDF_INK as o, drawRichLinePdf as p, PDF_CRIMSON_BORDER as r, PDF_LIGHT_MUTED as s, FOOTER_Y as t, PDF_RULE as u, pdfColor as v, splitFormulaEquations as w, rasterizeSvgPoolFast as x, pdfDraw as y };
+export { rasterizeSvgPoolFast as C, splitRichTextPdf as D, splitFormulaEquations as E, stampPdfFooters as O, pdfLinesHeight as S, renderDeepTheoryPdf as T, loadSharedPdfFonts as _, PDF_EMERALD as a, pdfFill as b, PDF_MUTED as c, PDF_SOFT_BG as d, drawPdfHeader as f, fitPdfImage as g, drawStackedFractionPdf as h, PDF_CRIMSON_SOFT as i, PDF_NAVY as l, drawRichParagraphPdf as m, PDF_CRIMSON as n, PDF_INK as o, drawRichLinePdf as p, PDF_CRIMSON_BORDER as r, PDF_LIGHT_MUTED as s, FOOTER_Y as t, PDF_RULE as u, pdfColor as v, registerSharedFonts as w, pdfLineHeight as x, pdfDraw as y };

@@ -25,6 +25,8 @@ import {
   pdfColor,
   pdfDraw,
   pdfFill,
+  pdfLineHeight,
+  pdfLinesHeight,
   rasterizeSvgPoolFast,
   registerSharedFonts,
   renderDeepTheoryPdf,
@@ -49,10 +51,9 @@ export async function generateTutorSubjectPdf(
   const fonts = await loadSharedPdfFonts();
 
   onProgress?.('Rendering vector plots & theory graphs…');
-  const keys = [
-    ...collectSubjectDiagramIds(chapters),
-    ...collectTheoryGraphIds(chapters.map((c) => c.id)),
-  ];
+  const diagIds = collectSubjectDiagramIds(chapters);
+  const graphIds = collectTheoryGraphIds(chapters.map((c) => c.id));
+  const keys = [...diagIds, ...diagIds.map((id) => `qdiag:${id}`), ...graphIds];
   const imgCache = await rasterizeSvgPoolFast(svgPool, keys, 2.5);
 
   onProgress?.(`Building ${meta.id === 'maths' ? 'Mathematics' : 'Physical Chemistry'} textbook PDF…`);
@@ -67,6 +68,9 @@ export async function generateTutorSubjectPdf(
   };
 
   const totalQs = chapters.reduce((a, ch) => a + ch.questions.length, 0);
+  const sampleCh = chapters[0];
+  const sampleNumCount = sampleCh.questions.filter((q) => q.isNumerical).length;
+  const sampleMcqCount = sampleCh.questions.length - sampleNumCount;
 
   /* ==================== COVER PAGE ==================== */
   pdfFill(doc, PDF_NAVY);
@@ -99,8 +103,8 @@ export async function generateTutorSubjectPdf(
   const stats = [
     [String(chapters.length), 'High-ROI Units'],
     [String(totalQs), 'Practice Questions'],
-    [String(keys.length), 'Vector Plots & Diagrams'],
-    ['25 / Unit', '20 MCQs + 5 Numericals'],
+    [String(diagIds.length + graphIds.length), 'Vector Plots & Diagrams'],
+    [`${sampleCh.questions.length} / Unit`, `${sampleMcqCount} MCQs + ${sampleNumCount} Numericals`],
   ];
   const colW = CONTENT_W / 4;
   stats.forEach(([val, lbl], i) => {
@@ -229,17 +233,22 @@ export async function generateTutorSubjectPdf(
       const eqLines = splitFormulaEquations(f.formula);
       const noteLines = f.unitOrNote ? splitRichTextPdf(doc, f.unitOrNote, topW - 6, 6.7, 'DVSans', 'normal') : [];
       const fracH = f.fraction ? 10.5 : 0;
-      const fBoxH = 5 + (f.fraction ? fracH : eqLines.length * 4.7) + (noteLines.length ? noteLines.length * 3.2 + 1.5 : 1);
+      const intH = pdfLinesHeight(intLines, 3.5);
+      const eqH = f.fraction ? fracH : pdfLinesHeight(eqLines, 4.7);
+      const noteH = noteLines.length ? pdfLinesHeight(noteLines, 3.2) + 1.5 : 1;
+      const fBoxH = 5 + eqH + noteH;
 
       const exQ = splitRichTextPdf(doc, f.solvedExample.question, CONTENT_W - 14, 7.2, 'DVSans', 'bold');
       const exSteps = f.solvedExample.steps.flatMap((s, i) =>
         splitRichTextPdf(doc, `${i + 1}. ${s}`, CONTENT_W - 16, 7, 'DVSans', 'normal')
       );
-      const exBoxH = 10 + exQ.length * 3.4 + exSteps.length * 3.3 + 5;
+      const exQH = pdfLinesHeight(exQ, 3.4);
+      const exStepsH = pdfLinesHeight(exSteps, 3.3);
+      const exBoxH = 10 + exQH + exStepsH + 5;
       const trapLines = splitRichTextPdf(doc, `NTA Trap Alert: ${f.ntaTrap}`, CONTENT_W - 14, 6.9, 'DVSans', 'bold');
-      const trapH = trapLines.length * 3.4 + 4.5;
+      const trapH = pdfLinesHeight(trapLines, 3.4) + 4.5;
 
-      const topLeftH = 4 + intLines.length * 3.5 + 2.5 + fBoxH;
+      const topLeftH = 4 + intH + 2.5 + fBoxH;
       const imgBoxH = img ? fitPdfImage(img, 50, 38).h + 8 : 0;
       const cardH = 12 + Math.max(topLeftH, imgBoxH) + 3.5 + exBoxH + 3 + trapH + 4;
 
@@ -264,7 +273,7 @@ export async function generateTutorSubjectPdf(
       pdfColor(doc, PDF_INK);
       intLines.forEach((ln) => {
         drawRichLinePdf(doc, ln, MARGIN_X + 4, ly, 7.4, 'DVSans', 'normal');
-        ly += 3.5;
+        ly += pdfLineHeight(ln, 3.5);
       });
       ly += 2;
 
@@ -279,14 +288,14 @@ export async function generateTutorSubjectPdf(
         pdfColor(doc, PDF_INK);
         eqLines.forEach((eq) => {
           drawRichLinePdf(doc, eq, MARGIN_X + 6.5, fy + 2.4, 8.6, 'DVSerif', 'normal');
-          fy += 4.7;
+          fy += pdfLineHeight(eq, 4.7);
         });
       }
       if (noteLines.length) {
         pdfColor(doc, PDF_MUTED);
         noteLines.forEach((ln) => {
           drawRichLinePdf(doc, ln, MARGIN_X + 6.5, fy + 2.4, 6.7, 'DVSans', 'normal');
-          fy += 3.2;
+          fy += pdfLineHeight(ln, 3.2);
         });
       }
 
@@ -315,11 +324,17 @@ export async function generateTutorSubjectPdf(
       pdfColor(doc, PDF_EMERALD);
       doc.text('STEP-BY-STEP SOLVED EXAMPLE', MARGIN_X + 7, exY + 4.2);
       pdfColor(doc, PDF_INK);
-      exQ.forEach((ln, i) => drawRichLinePdf(doc, ln, MARGIN_X + 7, exY + 8 + i * 3.4, 7.2, 'DVSans', 'bold'));
+      let ey = exY + 8;
+      exQ.forEach((ln) => {
+        drawRichLinePdf(doc, ln, MARGIN_X + 7, ey, 7.2, 'DVSans', 'bold');
+        ey += pdfLineHeight(ln, 3.4);
+      });
+      ey += 0.5;
       pdfColor(doc, PDF_MUTED);
-      exSteps.forEach((ln, i) =>
-        drawRichLinePdf(doc, ln, MARGIN_X + 8.5, exY + 8.5 + exQ.length * 3.4 + i * 3.3, 7, 'DVSans', 'normal')
-      );
+      exSteps.forEach((ln) => {
+        drawRichLinePdf(doc, ln, MARGIN_X + 8.5, ey, 7, 'DVSans', 'normal');
+        ey += pdfLineHeight(ln, 3.3);
+      });
       pdfColor(doc, PDF_EMERALD);
       drawRichLinePdf(doc, `Final Answer: ${f.solvedExample.finalAnswer}`, MARGIN_X + 7, exY + exBoxH - 2.6, 7.1, 'DVSans', 'bold');
 
@@ -328,7 +343,11 @@ export async function generateTutorSubjectPdf(
       pdfDraw(doc, PDF_CRIMSON_BORDER);
       doc.roundedRect(MARGIN_X + 4, ty, CONTENT_W - 8, trapH, 1, 1, 'FD');
       pdfColor(doc, PDF_CRIMSON);
-      trapLines.forEach((ln, i) => drawRichLinePdf(doc, ln, MARGIN_X + 7, ty + 4.3 + i * 3.4, 6.9, 'DVSans', 'bold'));
+      let trY = ty + 4.3;
+      trapLines.forEach((ln) => {
+        drawRichLinePdf(doc, ln, MARGIN_X + 7, trY, 6.9, 'DVSans', 'bold');
+        trY += pdfLineHeight(ln, 3.4);
+      });
 
       y += cardH + 4.5;
     }
@@ -339,49 +358,57 @@ export async function generateTutorSubjectPdf(
       renderDeepTheoryPdf(doc, deep, ch.shortTitle, hLeft, hRight, imgCache, ensureSpace);
     }
 
-    // Part 2: 25 Practice Questions
+    // Part 2: Practice Questions (leak-free qdiag: SVGs + stacked fractions)
+    const chNumCount = ch.questions.filter((q) => q.isNumerical).length;
+    const chMcqCount = ch.questions.length - chNumCount;
+    const qHeader = `${hRight} · ${ch.questions.length} Practice Questions`;
     doc.addPage();
-    drawPdfHeader(doc, hLeft, `${hRight} · 25 Practice Questions`);
+    drawPdfHeader(doc, hLeft, qHeader);
     y = 17;
 
     doc.setFont('DVSerif', 'bold');
     doc.setFontSize(14);
     pdfColor(doc, PDF_INK);
-    doc.text(`${ch.shortTitle}: 25 Calibrated Shift Questions`, MARGIN_X, y);
+    doc.text(`${ch.shortTitle}: ${ch.questions.length} Calibrated Shift & PYQ-Pattern Questions`, MARGIN_X, y);
     y += 4.5;
     doc.setFont('DVSans', 'normal');
     doc.setFontSize(7.2);
     pdfColor(doc, PDF_MUTED);
-    doc.text('Q1–Q20 Section-A MCQs (+4/−1)  ·  Q21–Q25 Mandatory Section-B Numericals (+4/0)', MARGIN_X, y);
+    doc.text(
+      `Q1–Q${chMcqCount} Section-A MCQs (+4/−1)  ·  Q${chMcqCount + 1}–Q${ch.questions.length} Section-B Numericals (+4/0)`,
+      MARGIN_X,
+      y
+    );
     y += 5;
 
     for (const q of ch.questions) {
-      const img = q.diagramId ? imgCache[q.diagramId] : undefined;
+      const img = q.diagramId ? imgCache[`qdiag:${q.diagramId}`] ?? imgCache[q.diagramId] : undefined;
       const stemW = img ? CONTENT_W - 58 : CONTENT_W - 8;
       const stemLines = splitRichTextPdf(doc, q.stem, stemW, 7.6, 'DVSans', 'normal');
+      const stemH = pdfLinesHeight(stemLines, 3.7);
 
       const matchRows = q.matchLeft && q.matchRight ? Math.max(q.matchLeft.length, q.matchRight.length) : 0;
       const matchH = matchRows ? matchRows * 3.8 + 5 : 0;
 
       const halfW = (CONTENT_W - 14) / 2;
-      const row1 = q.options
+      const row1H = q.options
         ? Math.max(
-            splitRichTextPdf(doc, `(A) ${q.options.A}`, halfW, 7.2).length,
-            splitRichTextPdf(doc, `(B) ${q.options.B}`, halfW, 7.2).length
+            pdfLinesHeight(splitRichTextPdf(doc, `(A) ${q.options.A}`, halfW, 7.2), 3.6),
+            pdfLinesHeight(splitRichTextPdf(doc, `(B) ${q.options.B}`, halfW, 7.2), 3.6)
           )
         : 0;
-      const row2 = q.options
+      const row2H = q.options
         ? Math.max(
-            splitRichTextPdf(doc, `(C) ${q.options.C}`, halfW, 7.2).length,
-            splitRichTextPdf(doc, `(D) ${q.options.D}`, halfW, 7.2).length
+            pdfLinesHeight(splitRichTextPdf(doc, `(C) ${q.options.C}`, halfW, 7.2), 3.6),
+            pdfLinesHeight(splitRichTextPdf(doc, `(D) ${q.options.D}`, halfW, 7.2), 3.6)
           )
         : 0;
-      const optsH = q.options ? (row1 + row2) * 3.6 + 5 : 8;
+      const optsH = q.options ? row1H + row2H + 5 : 8;
       const imgH = img ? fitPdfImage(img, 48, 30).h + 2 : 0;
-      const bodyH = Math.max(stemLines.length * 3.7 + matchH + 2, imgH);
+      const bodyH = Math.max(stemH + matchH + 2, imgH);
       const qH = 9 + bodyH + optsH + 2.5;
 
-      y = ensureSpace(y, qH, hLeft, `${hRight} · 25 Practice Questions`);
+      y = ensureSpace(y, qH, hLeft, qHeader);
 
       pdfFill(doc, [255, 255, 255]);
       pdfDraw(doc, PDF_RULE);
@@ -401,7 +428,7 @@ export async function generateTutorSubjectPdf(
       pdfColor(doc, PDF_INK);
       stemLines.forEach((ln) => {
         drawRichLinePdf(doc, ln, MARGIN_X + 4, qy, 7.6, 'DVSans', 'normal');
-        qy += 3.7;
+        qy += pdfLineHeight(ln, 3.7);
       });
 
       if (q.matchLeft && q.matchRight) {
@@ -426,7 +453,7 @@ export async function generateTutorSubjectPdf(
           const col = i % 2;
           const row = Math.floor(i / 2);
           const ox = MARGIN_X + 4 + col * (halfW + 6);
-          const rowY = oy + (row === 0 ? 0 : row1 * 3.6 + 1.2);
+          const rowY = oy + (row === 0 ? 0 : row1H + 1.5);
           drawRichParagraphPdf(doc, `(${k}) ${q.options![k]}`, ox, rowY + 2.5, halfW, 7.2, 3.6);
         });
       } else {
@@ -439,7 +466,7 @@ export async function generateTutorSubjectPdf(
       y += qH + 2.8;
     }
 
-    // Part 3: Answer Key & Worked Solutions (5x5 Grid)
+    // Part 3: Answer Key & Worked Solutions (5-column dynamic Grid)
     doc.addPage();
     drawPdfHeader(doc, hLeft, `${hRight} · Answer Key & Solutions`);
     y = 17;
@@ -447,7 +474,7 @@ export async function generateTutorSubjectPdf(
     doc.setFont('DVSerif', 'bold');
     doc.setFontSize(13.5);
     pdfColor(doc, PDF_INK);
-    doc.text(`${ch.shortTitle}: Answer Key & Full Worked Solutions (25 Qs)`, MARGIN_X, y);
+    doc.text(`${ch.shortTitle}: Answer Key & Full Worked Solutions (${ch.questions.length} Qs)`, MARGIN_X, y);
     y += 5;
 
     const gW = CONTENT_W / 5;
@@ -467,14 +494,15 @@ export async function generateTutorSubjectPdf(
       pdfColor(doc, PDF_NAVY);
       doc.text(q.answer, gx + 12.5, gy + 4.4);
     });
-    y += 37;
+    const gridRows = Math.ceil(ch.questions.length / 5);
+    y += gridRows * 6.5 + 4.5;
 
     for (const q of ch.questions) {
       const stepLinesAll = q.solutionSteps.flatMap((s, i) =>
         splitRichTextPdf(doc, `${i + 1}. ${s}`, CONTENT_W - 8, 7, 'DVSans', 'normal')
       );
       const trapLines = splitRichTextPdf(doc, `Trap: ${q.trap}`, CONTENT_W - 8, 6.8, 'DVSans', 'bold');
-      const sH = 6 + stepLinesAll.length * 3.3 + trapLines.length * 3.2 + 3.2;
+      const sH = 6 + pdfLinesHeight(stepLinesAll, 3.3) + pdfLinesHeight(trapLines, 3.2) + 3.2;
 
       y = ensureSpace(y, sH, hLeft, `${hRight} · Answer Key & Solutions`);
 
@@ -493,12 +521,12 @@ export async function generateTutorSubjectPdf(
       pdfColor(doc, PDF_INK);
       stepLinesAll.forEach((ln) => {
         drawRichLinePdf(doc, ln, MARGIN_X + 4, sy, 7, 'DVSans', 'normal');
-        sy += 3.3;
+        sy += pdfLineHeight(ln, 3.3);
       });
       pdfColor(doc, PDF_CRIMSON);
       trapLines.forEach((ln) => {
         drawRichLinePdf(doc, ln, MARGIN_X + 4, sy + 0.5, 6.8, 'DVSans', 'bold');
-        sy += 3.2;
+        sy += pdfLineHeight(ln, 3.2);
       });
 
       y += sH + 1.4;

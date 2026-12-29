@@ -1,7 +1,7 @@
-import { n as E } from "./Diagrams-DnFEPYFb.js";
-import { C as renderDeepTheoryPdf, E as stampPdfFooters, S as registerSharedFonts, T as splitRichTextPdf, _ as loadSharedPdfFonts, a as PDF_EMERALD, b as pdfFill, c as PDF_MUTED, d as PDF_SOFT_BG, f as drawPdfHeader, g as fitPdfImage, h as drawStackedFractionPdf, i as PDF_CRIMSON_SOFT, l as PDF_NAVY, m as drawRichParagraphPdf, n as PDF_CRIMSON, o as PDF_INK, p as drawRichLinePdf, r as PDF_CRIMSON_BORDER, s as PDF_LIGHT_MUTED, t as FOOTER_Y, u as PDF_RULE, v as pdfColor, w as splitFormulaEquations, x as rasterizeSvgPoolFast, y as pdfDraw } from "./pdfShared-CY0lVnZ3.js";
-import { a as collectPhysicsDiagramIds, i as PHYSICS_TUTOR_META, n as ALL_DEEP_THEORY, r as PHYSICS_TUTOR_CHAPTERS, s as collectTheoryGraphIds } from "./index-BrYcNmqx.js";
-// src/utils/generatePhysicsTutorPdf.ts
+import { n as E } from "./Diagrams-DJsI_NZ8.js";
+import { C as rasterizeSvgPoolFast, D as splitRichTextPdf, E as splitFormulaEquations, O as stampPdfFooters, S as pdfLinesHeight, T as renderDeepTheoryPdf, _ as loadSharedPdfFonts, a as PDF_EMERALD, b as pdfFill, c as PDF_MUTED, d as PDF_SOFT_BG, f as drawPdfHeader, g as fitPdfImage, h as drawStackedFractionPdf, i as PDF_CRIMSON_SOFT, l as PDF_NAVY, m as drawRichParagraphPdf, n as PDF_CRIMSON, o as PDF_INK, p as drawRichLinePdf, r as PDF_CRIMSON_BORDER, s as PDF_LIGHT_MUTED, t as FOOTER_Y, u as PDF_RULE, v as pdfColor, w as registerSharedFonts, x as pdfLineHeight, y as pdfDraw } from "./pdfShared-MdMF14rp.js";
+import { n as ALL_DEEP_THEORY, o as collectSubjectDiagramIds, s as collectTheoryGraphIds } from "./index-hRWZtTJK.js";
+// src/utils/generateTutorSubjectPdf.ts
 var OPT_KEYS = [
 	"A",
 	"B",
@@ -9,13 +9,19 @@ var OPT_KEYS = [
 	"D"
 ];
 var SAFE_BOTTOM = FOOTER_Y - 7;
-async function generatePhysicsTutorPdf(svgPool, onProgress) {
+async function generateTutorSubjectPdf(meta, chapters, svgPool, onProgress) {
 	onProgress?.("Loading textbook Unicode fonts…");
 	const fonts = await loadSharedPdfFonts();
-	onProgress?.("Rendering vector diagrams & theory graphs…");
-	const keys = [...collectPhysicsDiagramIds(PHYSICS_TUTOR_CHAPTERS), ...collectTheoryGraphIds(PHYSICS_TUTOR_CHAPTERS.map((c) => c.id))];
+	onProgress?.("Rendering vector plots & theory graphs…");
+	const diagIds = collectSubjectDiagramIds(chapters);
+	const graphIds = collectTheoryGraphIds(chapters.map((c) => c.id));
+	const keys = [
+		...diagIds,
+		...diagIds.map((id) => `qdiag:${id}`),
+		...graphIds
+	];
 	const imgCache = await rasterizeSvgPoolFast(svgPool, keys, 2.5);
-	onProgress?.("Building Physics 200-Q textbook PDF…");
+	onProgress?.(`Building ${meta.id === "maths" ? "Mathematics" : "Physical Chemistry"} textbook PDF…`);
 	const doc = new E({
 		orientation: "portrait",
 		unit: "mm",
@@ -29,33 +35,37 @@ async function generatePhysicsTutorPdf(svgPool, onProgress) {
 		drawPdfHeader(doc, headerLeft, headerRight);
 		return 17;
 	};
+	const totalQs = chapters.reduce((a, ch) => a + ch.questions.length, 0);
+	const sampleCh = chapters[0];
+	const sampleNumCount = sampleCh.questions.filter((q) => q.isNumerical).length;
+	const sampleMcqCount = sampleCh.questions.length - sampleNumCount;
 	pdfFill(doc, PDF_NAVY);
 	doc.rect(0, 0, 210, 5, "F");
 	doc.setFont("DVSans", "bold");
 	doc.setFontSize(8.2);
 	pdfColor(doc, PDF_NAVY);
-	doc.text(PHYSICS_TUTOR_META.edition.toUpperCase(), 12, 20);
+	doc.text(meta.edition.toUpperCase(), 12, 20);
 	doc.setFont("DVSerif", "bold");
 	doc.setFontSize(25);
 	pdfColor(doc, PDF_INK);
-	const titleLines = doc.splitTextToSize(PHYSICS_TUTOR_META.title, 186);
+	const titleLines = doc.splitTextToSize(meta.title, 186);
 	doc.text(titleLines, 12, 33);
 	let y = 33 + titleLines.length * 10 + 2;
 	doc.setFont("DVSans", "normal");
 	doc.setFontSize(9.2);
 	pdfColor(doc, PDF_MUTED);
-	const subLines = doc.splitTextToSize(PHYSICS_TUTOR_META.subtitle, 186);
+	const subLines = doc.splitTextToSize(meta.subtitle, 186);
 	doc.text(subLines, 12, y);
-	y += subLines.length * 4.7 + 7;
+	y += subLines.length * 4.7 + 8;
 	pdfDraw(doc, PDF_RULE);
 	doc.setLineWidth(.3);
 	doc.line(12, y, 198, y);
 	doc.line(12, y + 18, 198, y + 18);
 	const stats = [
-		["8", "High-ROI Physics Units"],
-		["200", "Calibrated Questions"],
-		["28", "Vector Diagrams & Plots"],
-		["25 / Unit", "20 MCQs + 5 Numericals"]
+		[String(chapters.length), "High-ROI Units"],
+		[String(totalQs), "Practice Questions"],
+		[String(diagIds.length + graphIds.length), "Vector Plots & Diagrams"],
+		[`${sampleCh.questions.length} / Unit`, `${sampleMcqCount} MCQs + ${sampleNumCount} Numericals`]
 	];
 	const colW = 46.5;
 	stats.forEach(([val, lbl], i) => {
@@ -69,14 +79,14 @@ async function generatePhysicsTutorPdf(svgPool, onProgress) {
 		pdfColor(doc, PDF_LIGHT_MUTED);
 		doc.text(lbl, sx + 2, y + 14);
 	});
-	y += 26;
+	y += 28;
 	doc.setFont("DVSans", "bold");
 	doc.setFontSize(9);
 	pdfColor(doc, PDF_INK);
-	doc.text("8-Unit Syllabus Directory", 12, y);
+	doc.text("Chapter Directory", 12, y);
 	y += 4;
-	PHYSICS_TUTOR_CHAPTERS.forEach((ch, idx) => {
-		const rowH = 10.5;
+	chapters.forEach((ch, idx) => {
+		const rowH = 12.5;
 		if (idx % 2 === 0) {
 			pdfFill(doc, PDF_SOFT_BG);
 			doc.rect(12, y, 186, rowH, "F");
@@ -85,25 +95,29 @@ async function generatePhysicsTutorPdf(svgPool, onProgress) {
 		doc.setLineWidth(.2);
 		doc.rect(12, y, 186, rowH);
 		doc.setFont("DVSans", "bold");
-		doc.setFontSize(8.2);
+		doc.setFontSize(8.6);
 		pdfColor(doc, PDF_NAVY);
-		doc.text(`U${ch.index}.`, 15, y + 6.5);
+		doc.text(`${ch.index}.`, 15, y + 7.2);
 		pdfColor(doc, PDF_INK);
-		doc.text(ch.title, 24, y + 6.5);
+		doc.text(ch.title, 22, y + 5.7);
 		doc.setFont("DVSans", "normal");
-		doc.setFontSize(7.2);
+		doc.setFontSize(6.8);
 		pdfColor(doc, PDF_MUTED);
-		doc.text(`${ch.weightage} · ${ch.questions.length} Qs`, 195, y + 6.5, { align: "right" });
+		doc.text(ch.focusLine.slice(0, 88), 22, y + 10);
+		doc.setFont("DVSans", "bold");
+		doc.setFontSize(7);
+		pdfColor(doc, PDF_NAVY);
+		doc.text(`${ch.weightage} · ${ch.questions.length} Qs`, 195, y + 6.8, { align: "right" });
 		y += rowH;
 	});
-	y += 9;
+	y += 10;
 	doc.setFont("DVSans", "bold");
 	doc.setFontSize(8.8);
 	pdfColor(doc, PDF_INK);
 	doc.text("JEE Main 2027 4-Step Workflow", 12, y);
 	y += 4;
 	const wfW = 44.25;
-	PHYSICS_TUTOR_META.workflow.forEach((w, i) => {
+	meta.workflow.forEach((w, i) => {
 		const wx = 12 + i * 47.25;
 		pdfFill(doc, PDF_SOFT_BG);
 		pdfDraw(doc, PDF_RULE);
@@ -120,61 +134,67 @@ async function generatePhysicsTutorPdf(svgPool, onProgress) {
 		pdfColor(doc, PDF_MUTED);
 		doc.text(doc.splitTextToSize(w.detail, 38.25), wx + 3, y + 15);
 	});
-	y += 31;
+	y += 32;
 	pdfFill(doc, PDF_CRIMSON_SOFT);
 	pdfDraw(doc, PDF_CRIMSON_BORDER);
-	doc.roundedRect(12, y, 186, 25, 1.5, 1.5, "FD");
+	doc.roundedRect(12, y, 186, 22, 1.5, 1.5, "FD");
 	doc.setFont("DVSans", "bold");
 	doc.setFontSize(7.6);
 	pdfColor(doc, PDF_CRIMSON);
-	doc.text("STRICTLY EXCLUDED (DELETED BY NTA)", 16, y + 5.8);
+	doc.text("SYLLABUS ALIGNMENT & EXCLUDED TOPICS", 16, y + 6);
 	doc.setFont("DVSans", "normal");
 	doc.setFontSize(7.1);
 	pdfColor(doc, PDF_INK);
-	PHYSICS_TUTOR_META.excludedTopics.forEach((ex, i) => {
-		doc.text(`• ${ex}`, 17, y + 10.8 + i * 3.8);
+	meta.excludedTopics.forEach((ex, i) => {
+		doc.text(`• ${ex}`, 17, y + 11.2 + i * 4);
 	});
-	for (const ch of PHYSICS_TUTOR_CHAPTERS) {
+	for (const ch of chapters) {
 		const hLeft = `Unit ${ch.index}: ${ch.shortTitle}`;
-		const hRight = "JEE Main 2027 Physics Textbook";
+		const hRight = meta.id === "maths" ? "JEE Main 2027 Maths Textbook" : "JEE Main 2027 Physical Chem Textbook";
 		doc.addPage();
-		drawPdfHeader(doc, hLeft, `${hRight} · Concept Builder`);
+		drawPdfHeader(doc, hLeft, `${hRight} · Formula Builder`);
 		y = 17;
 		doc.setFont("DVSans", "bold");
 		doc.setFontSize(7.4);
 		pdfColor(doc, PDF_NAVY);
-		doc.text(`UNIT ${ch.index} OF 8  ·  ${ch.weightage.toUpperCase()}`, 12, y);
+		doc.text(`UNIT ${ch.index} OF ${chapters.length}  ·  ${ch.weightage.toUpperCase()}`, 12, y);
 		y += 6.5;
 		doc.setFont("DVSerif", "bold");
 		doc.setFontSize(16.5);
 		pdfColor(doc, PDF_INK);
-		const chTitleLines = doc.splitTextToSize(ch.title, 186);
-		doc.text(chTitleLines, 12, y);
-		y += chTitleLines.length * 6.5 + 1;
+		doc.text(ch.title, 12, y);
+		y += 5.5;
 		doc.setFont("DVSans", "normal");
-		doc.setFontSize(7.2);
+		doc.setFontSize(7.3);
 		pdfColor(doc, PDF_MUTED);
-		doc.text(`Excluded: ${ch.excludedTopics.join(", ")}`, 12, y);
+		doc.text(ch.focusLine, 12, y);
 		y += 4.5;
 		pdfDraw(doc, PDF_RULE);
 		doc.line(12, y, 198, y);
 		y += 6;
-		for (let idx = 0; idx < ch.concepts.length; idx++) {
-			const c = ch.concepts[idx];
-			const img = c.diagramId ? imgCache[c.diagramId] : void 0;
-			const textW = img ? 126 : 178;
-			const s1Lines = splitRichTextPdf(doc, c.step1Intuition, textW, 7.4, "DVSans", "normal");
-			const eqLines = splitFormulaEquations(c.step2Formula);
-			const unitLines = splitRichTextPdf(doc, c.step2Unit, textW - 6, 6.8, "DVSans", "normal");
-			const s3Lines = splitRichTextPdf(doc, c.step3Twist, textW, 7.4, "DVSans", "normal");
-			const trapLines = splitRichTextPdf(doc, `NTA Trap Alert: ${c.ntaTrap}`, 172, 7, "DVSans", "bold");
-			const fracH = c.fraction ? 10.5 : 0;
-			const formulaBoxH = 5 + (c.fraction ? fracH : eqLines.length * 4.7) + unitLines.length * 3.2 + 2;
-			const leftH = 12.5 + s1Lines.length * 3.5 + 2.5 + formulaBoxH + 3.5 + 3.5 + s3Lines.length * 3.5;
-			const trapH = trapLines.length * 3.4 + 4.5;
-			const imgBoxH = img ? fitPdfImage(img, 50, 38).h + 9 : 0;
-			const cardH = Math.max(leftH, imgBoxH + 9) + trapH + 8;
-			y = ensureSpace(y, cardH, hLeft, `${hRight} · Concept Builder`);
+		for (let idx = 0; idx < ch.formulas.length; idx++) {
+			const f = ch.formulas[idx];
+			const img = f.diagramId ? imgCache[f.diagramId] : void 0;
+			const topW = img ? 126 : 178;
+			const intLines = splitRichTextPdf(doc, f.intuition, topW, 7.4, "DVSans", "normal");
+			const eqLines = splitFormulaEquations(f.formula);
+			const noteLines = f.unitOrNote ? splitRichTextPdf(doc, f.unitOrNote, topW - 6, 6.7, "DVSans", "normal") : [];
+			const fracH = f.fraction ? 10.5 : 0;
+			const intH = pdfLinesHeight(intLines, 3.5);
+			const eqH = f.fraction ? fracH : pdfLinesHeight(eqLines, 4.7);
+			const noteH = noteLines.length ? pdfLinesHeight(noteLines, 3.2) + 1.5 : 1;
+			const fBoxH = 5 + eqH + noteH;
+			const exQ = splitRichTextPdf(doc, f.solvedExample.question, 172, 7.2, "DVSans", "bold");
+			const exSteps = f.solvedExample.steps.flatMap((s, i) => splitRichTextPdf(doc, `${i + 1}. ${s}`, 170, 7, "DVSans", "normal"));
+			const exQH = pdfLinesHeight(exQ, 3.4);
+			const exStepsH = pdfLinesHeight(exSteps, 3.3);
+			const exBoxH = 10 + exQH + exStepsH + 5;
+			const trapLines = splitRichTextPdf(doc, `NTA Trap Alert: ${f.ntaTrap}`, 172, 6.9, "DVSans", "bold");
+			const trapH = pdfLinesHeight(trapLines, 3.4) + 4.5;
+			const topLeftH = 4 + intH + 2.5 + fBoxH;
+			const imgBoxH = img ? fitPdfImage(img, 50, 38).h + 8 : 0;
+			const cardH = 12 + Math.max(topLeftH, imgBoxH) + 3.5 + exBoxH + 3 + trapH + 4;
+			y = ensureSpace(y, cardH, hLeft, `${hRight} · Formula Builder`);
 			pdfFill(doc, [
 				255,
 				255,
@@ -184,49 +204,40 @@ async function generatePhysicsTutorPdf(svgPool, onProgress) {
 			doc.setLineWidth(.25);
 			doc.roundedRect(12, y, 186, cardH, 1.5, 1.5, "FD");
 			pdfColor(doc, PDF_INK);
-			drawRichLinePdf(doc, `${ch.index}.${idx + 1}  ${c.title}`, 16, y + 6, 9, "DVSans", "bold");
+			drawRichLinePdf(doc, `${ch.index}.${idx + 1}  ${f.title}`, 16, y + 6, 9, "DVSans", "bold");
 			pdfDraw(doc, PDF_RULE);
 			doc.line(16, y + 8, 194, y + 8);
 			let ly = y + 12;
 			doc.setFont("DVSans", "bold");
 			doc.setFontSize(6.4);
 			pdfColor(doc, PDF_LIGHT_MUTED);
-			doc.text("STEP 1 · BASIC MEANING & INTUITION", 16, ly);
+			doc.text("KYA HAI & KAB LAGANA HAI?", 16, ly);
 			ly += 3.5;
 			pdfColor(doc, PDF_INK);
-			s1Lines.forEach((ln) => {
+			intLines.forEach((ln) => {
 				drawRichLinePdf(doc, ln, 16, ly, 7.4, "DVSans", "normal");
-				ly += 3.5;
+				ly += pdfLineHeight(ln, 3.5);
 			});
 			ly += 2;
 			pdfFill(doc, PDF_SOFT_BG);
 			pdfDraw(doc, PDF_RULE);
-			doc.roundedRect(16, ly, textW, formulaBoxH, 1.2, 1.2, "FD");
+			doc.roundedRect(16, ly, topW, fBoxH, 1.2, 1.2, "FD");
 			let fy = ly + 2.5;
-			if (c.fraction) fy += drawStackedFractionPdf(doc, c.fraction, 18.5, fy, textW - 5) + .5;
+			if (f.fraction) fy += drawStackedFractionPdf(doc, f.fraction, 18.5, fy, topW - 5) + .5;
 			else {
 				pdfColor(doc, PDF_INK);
 				eqLines.forEach((eq) => {
 					drawRichLinePdf(doc, eq, 18.5, fy + 2.4, 8.6, "DVSerif", "normal");
-					fy += 4.7;
+					fy += pdfLineHeight(eq, 4.7);
 				});
 			}
-			pdfColor(doc, PDF_MUTED);
-			unitLines.forEach((u) => {
-				drawRichLinePdf(doc, u, 18.5, fy + 2.4, 6.8, "DVSans", "normal");
-				fy += 3.2;
-			});
-			ly += formulaBoxH + 3.5;
-			doc.setFont("DVSans", "bold");
-			doc.setFontSize(6.4);
-			pdfColor(doc, PDF_LIGHT_MUTED);
-			doc.text("STEP 3 · HOW JEE MAIN TWISTS IT", 16, ly);
-			ly += 3.5;
-			pdfColor(doc, PDF_INK);
-			s3Lines.forEach((ln) => {
-				drawRichLinePdf(doc, ln, 16, ly, 7.4, "DVSans", "normal");
-				ly += 3.5;
-			});
+			if (noteLines.length) {
+				pdfColor(doc, PDF_MUTED);
+				noteLines.forEach((ln) => {
+					drawRichLinePdf(doc, ln, 18.5, fy + 2.4, 6.7, "DVSans", "normal");
+					fy += pdfLineHeight(ln, 3.2);
+				});
+			}
 			if (img) {
 				const fitted = fitPdfImage(img, 50, 38);
 				const dx = 144;
@@ -235,52 +246,80 @@ async function generatePhysicsTutorPdf(svgPool, onProgress) {
 				pdfDraw(doc, PDF_RULE);
 				doc.roundedRect(dx, dy, 52, fitted.h + 7, 1.2, 1.2, "FD");
 				doc.addImage(img.dataUrl, "PNG", dx + (52 - fitted.w) / 2, dy + 2, fitted.w, fitted.h);
-				if (c.diagramCaption) {
+				if (f.diagramCaption) {
 					doc.setFont("DVSans", "normal");
 					doc.setFontSize(5.7);
 					pdfColor(doc, PDF_LIGHT_MUTED);
-					doc.text(c.diagramCaption.slice(0, 48), 170, dy + fitted.h + 5, { align: "center" });
+					doc.text(f.diagramCaption.slice(0, 48), 170, dy + fitted.h + 5, { align: "center" });
 				}
 			}
-			const ty = y + cardH - trapH - 3;
+			const exY = y + 12 + Math.max(topLeftH, imgBoxH) + 2;
+			pdfFill(doc, PDF_SOFT_BG);
+			pdfDraw(doc, PDF_RULE);
+			doc.roundedRect(16, exY, 178, exBoxH, 1.1, 1.1, "FD");
+			doc.setFont("DVSans", "bold");
+			doc.setFontSize(6.5);
+			pdfColor(doc, PDF_EMERALD);
+			doc.text("STEP-BY-STEP SOLVED EXAMPLE", 19, exY + 4.2);
+			pdfColor(doc, PDF_INK);
+			let ey = exY + 8;
+			exQ.forEach((ln) => {
+				drawRichLinePdf(doc, ln, 19, ey, 7.2, "DVSans", "bold");
+				ey += pdfLineHeight(ln, 3.4);
+			});
+			ey += .5;
+			pdfColor(doc, PDF_MUTED);
+			exSteps.forEach((ln) => {
+				drawRichLinePdf(doc, ln, 20.5, ey, 7, "DVSans", "normal");
+				ey += pdfLineHeight(ln, 3.3);
+			});
+			pdfColor(doc, PDF_EMERALD);
+			drawRichLinePdf(doc, `Final Answer: ${f.solvedExample.finalAnswer}`, 19, exY + exBoxH - 2.6, 7.1, "DVSans", "bold");
+			const ty = exY + exBoxH + 2.5;
 			pdfFill(doc, PDF_CRIMSON_SOFT);
 			pdfDraw(doc, PDF_CRIMSON_BORDER);
 			doc.roundedRect(16, ty, 178, trapH, 1, 1, "FD");
 			pdfColor(doc, PDF_CRIMSON);
-			trapLines.forEach((ln, i) => {
-				drawRichLinePdf(doc, ln, 19, ty + 4.3 + i * 3.4, 7, "DVSans", "bold");
+			let trY = ty + 4.3;
+			trapLines.forEach((ln) => {
+				drawRichLinePdf(doc, ln, 19, trY, 6.9, "DVSans", "bold");
+				trY += pdfLineHeight(ln, 3.4);
 			});
-			y += cardH + 4;
+			y += cardH + 4.5;
 		}
 		const deep = ALL_DEEP_THEORY[ch.id];
 		if (deep) renderDeepTheoryPdf(doc, deep, ch.shortTitle, hLeft, hRight, imgCache, ensureSpace);
+		const chNumCount = ch.questions.filter((q) => q.isNumerical).length;
+		const chMcqCount = ch.questions.length - chNumCount;
+		const qHeader = `${hRight} · ${ch.questions.length} Practice Questions`;
 		doc.addPage();
-		drawPdfHeader(doc, hLeft, `${hRight} · 25 Practice Questions`);
+		drawPdfHeader(doc, hLeft, qHeader);
 		y = 17;
 		doc.setFont("DVSerif", "bold");
 		doc.setFontSize(14);
 		pdfColor(doc, PDF_INK);
-		doc.text(`${ch.shortTitle}: 25 Calibrated Shift Questions`, 12, y);
+		doc.text(`${ch.shortTitle}: ${ch.questions.length} Calibrated Shift & PYQ-Pattern Questions`, 12, y);
 		y += 4.5;
 		doc.setFont("DVSans", "normal");
 		doc.setFontSize(7.2);
 		pdfColor(doc, PDF_MUTED);
-		doc.text("Q1–Q20 Section-A MCQs (+4/−1)  ·  Q21–Q25 Mandatory Section-B Numericals (+4/0)", 12, y);
+		doc.text(`Q1–Q${chMcqCount} Section-A MCQs (+4/−1)  ·  Q${chMcqCount + 1}–Q${ch.questions.length} Section-B Numericals (+4/0)`, 12, y);
 		y += 5;
 		for (const q of ch.questions) {
-			const img = q.diagramId ? imgCache[q.diagramId] : void 0;
+			const img = q.diagramId ? imgCache[`qdiag:${q.diagramId}`] ?? imgCache[q.diagramId] : void 0;
 			const stemW = img ? 128 : 178;
 			const stemLines = splitRichTextPdf(doc, q.stem, stemW, 7.6, "DVSans", "normal");
+			const stemH = pdfLinesHeight(stemLines, 3.7);
 			const matchRows = q.matchLeft && q.matchRight ? Math.max(q.matchLeft.length, q.matchRight.length) : 0;
 			const matchH = matchRows ? matchRows * 3.8 + 5 : 0;
 			const halfW = 86;
-			const row1 = q.options ? Math.max(splitRichTextPdf(doc, `(A) ${q.options.A}`, halfW, 7.2).length, splitRichTextPdf(doc, `(B) ${q.options.B}`, halfW, 7.2).length) : 0;
-			const row2 = q.options ? Math.max(splitRichTextPdf(doc, `(C) ${q.options.C}`, halfW, 7.2).length, splitRichTextPdf(doc, `(D) ${q.options.D}`, halfW, 7.2).length) : 0;
-			const optsH = q.options ? (row1 + row2) * 3.6 + 5 : 8;
+			const row1H = q.options ? Math.max(pdfLinesHeight(splitRichTextPdf(doc, `(A) ${q.options.A}`, halfW, 7.2), 3.6), pdfLinesHeight(splitRichTextPdf(doc, `(B) ${q.options.B}`, halfW, 7.2), 3.6)) : 0;
+			const row2H = q.options ? Math.max(pdfLinesHeight(splitRichTextPdf(doc, `(C) ${q.options.C}`, halfW, 7.2), 3.6), pdfLinesHeight(splitRichTextPdf(doc, `(D) ${q.options.D}`, halfW, 7.2), 3.6)) : 0;
+			const optsH = q.options ? row1H + row2H + 5 : 8;
 			const imgH = img ? fitPdfImage(img, 48, 30).h + 2 : 0;
-			const bodyH = Math.max(stemLines.length * 3.7 + matchH + 2, imgH);
+			const bodyH = Math.max(stemH + matchH + 2, imgH);
 			const qH = 9 + bodyH + optsH + 2.5;
-			y = ensureSpace(y, qH, hLeft, `${hRight} · 25 Practice Questions`);
+			y = ensureSpace(y, qH, hLeft, qHeader);
 			pdfFill(doc, [
 				255,
 				255,
@@ -296,12 +335,12 @@ async function generatePhysicsTutorPdf(svgPool, onProgress) {
 			doc.setFont("DVSans", "normal");
 			doc.setFontSize(6.6);
 			pdfColor(doc, PDF_LIGHT_MUTED);
-			doc.text(`${q.typeTag}  ·  ${q.category === "numerical" ? "+4 / 0" : "+4 / −1"}`, 24, y + 5.2);
+			doc.text(`${q.typeTag}  ·  ${q.isNumerical ? "+4 / 0" : "+4 / −1"}`, 24, y + 5.2);
 			let qy = y + 9.4;
 			pdfColor(doc, PDF_INK);
 			stemLines.forEach((ln) => {
 				drawRichLinePdf(doc, ln, 16, qy, 7.6, "DVSans", "normal");
-				qy += 3.7;
+				qy += pdfLineHeight(ln, 3.7);
 			});
 			if (q.matchLeft && q.matchRight) {
 				pdfFill(doc, PDF_SOFT_BG);
@@ -323,7 +362,7 @@ async function generatePhysicsTutorPdf(svgPool, onProgress) {
 					const col = i % 2;
 					const row = Math.floor(i / 2);
 					const ox = 16 + col * 92;
-					const rowY = oy + (row === 0 ? 0 : row1 * 3.6 + 1.2);
+					const rowY = oy + (row === 0 ? 0 : row1H + 1.5);
 					drawRichParagraphPdf(doc, `(${k}) ${q.options[k]}`, ox, rowY + 2.5, halfW, 7.2, 3.6);
 				});
 			} else {
@@ -340,7 +379,7 @@ async function generatePhysicsTutorPdf(svgPool, onProgress) {
 		doc.setFont("DVSerif", "bold");
 		doc.setFontSize(13.5);
 		pdfColor(doc, PDF_INK);
-		doc.text(`${ch.shortTitle}: Answer Key & Solutions (25 Qs)`, 12, y);
+		doc.text(`${ch.shortTitle}: Answer Key & Full Worked Solutions (${ch.questions.length} Qs)`, 12, y);
 		y += 5;
 		const gW = 37.2;
 		ch.questions.forEach((q, idx) => {
@@ -359,11 +398,12 @@ async function generatePhysicsTutorPdf(svgPool, onProgress) {
 			pdfColor(doc, PDF_NAVY);
 			doc.text(q.answer, gx + 12.5, gy + 4.4);
 		});
-		y += 37;
+		const gridRows = Math.ceil(ch.questions.length / 5);
+		y += gridRows * 6.5 + 4.5;
 		for (const q of ch.questions) {
 			const stepLinesAll = q.solutionSteps.flatMap((s, i) => splitRichTextPdf(doc, `${i + 1}. ${s}`, 178, 7, "DVSans", "normal"));
 			const trapLines = splitRichTextPdf(doc, `Trap: ${q.trap}`, 178, 6.8, "DVSans", "bold");
-			const sH = 6 + stepLinesAll.length * 3.3 + trapLines.length * 3.2 + 3.2;
+			const sH = 6 + pdfLinesHeight(stepLinesAll, 3.3) + pdfLinesHeight(trapLines, 3.2) + 3.2;
 			y = ensureSpace(y, sH, hLeft, `${hRight} · Answer Key & Solutions`);
 			pdfDraw(doc, PDF_RULE);
 			doc.setLineWidth(.2);
@@ -378,17 +418,17 @@ async function generatePhysicsTutorPdf(svgPool, onProgress) {
 			pdfColor(doc, PDF_INK);
 			stepLinesAll.forEach((ln) => {
 				drawRichLinePdf(doc, ln, 16, sy, 7, "DVSans", "normal");
-				sy += 3.3;
+				sy += pdfLineHeight(ln, 3.3);
 			});
 			pdfColor(doc, PDF_CRIMSON);
 			trapLines.forEach((ln) => {
 				drawRichLinePdf(doc, ln, 16, sy + .5, 6.8, "DVSans", "bold");
-				sy += 3.2;
+				sy += pdfLineHeight(ln, 3.2);
 			});
 			y += sH + 1.4;
 		}
 	}
-	stampPdfFooters(doc, PHYSICS_TUTOR_META.footerLabel);
-	doc.save(PHYSICS_TUTOR_META.pdfFilename);
+	stampPdfFooters(doc, meta.footerLabel);
+	doc.save(meta.pdfFilename);
 }
-export { generatePhysicsTutorPdf };
+export { generateTutorSubjectPdf };
