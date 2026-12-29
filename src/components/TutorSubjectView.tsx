@@ -16,6 +16,8 @@ import { RichMathText } from './RichMathText';
 import { DeepTheorySection } from './DeepTheorySection';
 import { TutorDiagram } from './TutorDiagrams';
 import { ZoomableFrame } from './ZoomLightbox';
+import { AnswerKeyTable, optionLetterToNtaNumber } from './AnswerKeyTable';
+import { PyqSectionBand } from '../types/tutor';
 
 const OPT_KEYS: TutorOptionKey[] = ['A', 'B', 'C', 'D'];
 
@@ -68,7 +70,7 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
   showSolutionsInPractice,
   onToggleShowSolutions,
 }) => {
-  const [filterType, setFilterType] = useState<'all' | 'mcq' | 'numerical'>('all');
+  const [filterType, setFilterType] = useState<'all' | PyqSectionBand>('all');
 
   const totalQs = chapters.reduce((a, ch) => a + ch.questions.length, 0);
   const totalDiagrams = chapters.reduce((acc, ch) => {
@@ -126,7 +128,7 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                 <div className="font-display text-3xl font-semibold text-[#1E3A8A] tabular-nums">
                   {totalQs}
                 </div>
-                <div className="text-xs text-slate-500 mt-0.5">Practice Qs (25/unit)</div>
+                <div className="text-xs text-slate-500 mt-0.5">Selective PYQs (30/unit)</div>
               </div>
               <div>
                 <div className="font-display text-3xl font-semibold text-[#1E3A8A] tabular-nums">
@@ -248,9 +250,10 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
         const filteredQuestions =
           filterType === 'all' || activeSection === 'all'
             ? chapter.questions
-            : chapter.questions.filter((q) =>
-                filterType === 'numerical' ? q.isNumerical : !q.isNumerical
-              );
+            : chapter.questions.filter((q) => {
+                if (q.sectionBand) return q.sectionBand === filterType;
+                return filterType === 'numerical' ? q.isNumerical : !q.isNumerical;
+              });
 
         let score = 0;
         let correctCount = 0;
@@ -433,28 +436,33 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                 {activeSection !== 'all' && (
                   <div className="no-print flex flex-wrap items-center justify-between gap-3">
                     <div className="flex flex-wrap gap-1.5">
-                      {(() => {
-                        const numCount = chapter.questions.filter((q) => q.isNumerical).length;
-                        const mcqCount = chapter.questions.length - numCount;
-                        return [
-                          { id: 'all' as const, label: `All ${chapter.questions.length}` },
-                          { id: 'mcq' as const, label: `MCQs 1–${mcqCount}` },
-                          { id: 'numerical' as const, label: `Numerical ${mcqCount + 1}–${chapter.questions.length}` },
-                        ];
-                      })().map((tab) => (
-                        <button
-                          key={tab.id}
-                          type="button"
-                          onClick={() => setFilterType(tab.id)}
-                          className={`px-3 py-1.5 text-xs font-medium rounded-md border transition-colors cursor-pointer ${
-                            filterType === tab.id
-                              ? 'border-[#1E3A8A] bg-[#1E3A8A] text-white'
-                              : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-                          }`}
-                        >
-                          {tab.label}
-                        </button>
-                      ))}
+                      {([
+                        { id: 'all' as const, label: 'All' },
+                        { id: 'multi' as const, label: 'Q1–10 Multi/Graph' },
+                        { id: 'language' as const, label: 'Q11–20 Language' },
+                        { id: 'numerical' as const, label: 'Q21–30 Numerical' },
+                      ]).map((tab) => {
+                        const cnt =
+                          tab.id === 'all'
+                            ? chapter.questions.length
+                            : chapter.questions.filter((q) =>
+                                q.sectionBand ? q.sectionBand === tab.id : tab.id === 'numerical' ? q.isNumerical : !q.isNumerical
+                              ).length;
+                        return (
+                          <button
+                            key={tab.id}
+                            type="button"
+                            onClick={() => setFilterType(tab.id)}
+                            className={`px-3 py-1.5 text-xs font-medium rounded-md border transition-colors cursor-pointer ${
+                              filterType === tab.id
+                                ? 'border-[#1E3A8A] bg-[#1E3A8A] text-white'
+                                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                            }`}
+                          >
+                            {tab.label} ({cnt})
+                          </button>
+                        );
+                      })}
                     </div>
                     {mode === 'practice' && (
                       <button
@@ -482,14 +490,21 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                     return (
                       <div
                         key={key}
-                        className="border border-slate-200 rounded-lg p-5 bg-white space-y-3.5 break-inside-avoid"
+                        id={`subj-q-${chapter.id}-${q.number}`}
+                        className="border border-slate-200 rounded-lg p-5 bg-white space-y-3.5 break-inside-avoid scroll-mt-24"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex items-center gap-2.5 text-xs">
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
                             <span className="font-mono-num font-bold text-[#1E3A8A]">Q{q.number}.</span>
-                            <span className="font-medium text-slate-500">{q.typeTag}</span>
-                            <span className="text-slate-400">·</span>
-                            <span className="text-slate-500">{q.isNumerical ? '+4 / 0' : '+4 / −1'}</span>
+                            <span className="font-medium text-slate-600">{q.typeTag}</span>
+                            {q.yearTag && (
+                              <>
+                                <span className="text-slate-300">·</span>
+                                <span className="text-[#1E3A8A] font-medium">{q.yearTag}</span>
+                              </>
+                            )}
+                            <span className="text-slate-300">·</span>
+                            <span className="text-slate-500 tabular-nums">{q.isNumerical ? '+4 / 0' : '+4 / −1'}</span>
                           </div>
                           <button
                             type="button"
@@ -559,7 +574,9 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                                   onClick={() => onSelectAnswer(key, opt)}
                                   className={`text-left px-3.5 py-2.5 text-[13px] rounded-md border transition-colors flex items-start gap-2.5 cursor-pointer ${cls}`}
                                 >
-                                  <span className="font-mono-num font-bold shrink-0">({opt})</span>
+                                  <span className="font-mono-num font-bold shrink-0">
+                                    {optionLetterToNtaNumber(opt)}
+                                  </span>
                                   <span className="leading-snug">
                                     <RichMathText text={q.options![opt]} />
                                   </span>
@@ -611,26 +628,47 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                     </h3>
                   </header>
 
-                  <div className="grid grid-cols-5 gap-2">
-                    {chapter.questions.map((q) => (
-                      <div
-                        key={`key-${q.number}`}
-                        className="border border-slate-200 rounded px-2.5 py-2 text-center bg-slate-50/70"
-                      >
-                        <span className="text-[11px] text-slate-500 mr-1 font-mono-num">Q{q.number}:</span>
-                        <span className="text-xs font-bold text-[#1E3A8A] font-mono-num">{q.answer}</span>
-                      </div>
-                    ))}
-                  </div>
+                  <AnswerKeyTable
+                    title={`Unit ${chapter.index} Compact Answer Key (${chapter.questions.length} Qs)`}
+                    subtitle="Click any question cell to jump back to the problem."
+                    columns={10}
+                    entries={chapter.questions.map((q) => {
+                      const qKey = `${chapter.id}-${q.number}`;
+                      const userRaw = q.isNumerical ? (integerAnswers[qKey] ?? '').trim() : selectedAnswers[qKey];
+                      const att = Boolean(userRaw);
+                      const ok = att ? (q.isNumerical ? numericMatches(userRaw, q.answer) : userRaw === q.answer) : false;
+                      return {
+                        qNum: q.number,
+                        correctAnswer: q.answer,
+                        displayKey: q.isNumerical ? q.answer : optionLetterToNtaNumber(q.answer),
+                        userAnswer: userRaw,
+                        isAttempted: att,
+                        isCorrect: ok,
+                        sectionTag: q.isNumerical ? 'Num' : q.sectionBand === 'language' ? 'Lang' : 'MCQ',
+                        yearTag: q.yearTag,
+                        onJump: () => {
+                          document.getElementById(`subj-q-${chapter.id}-${q.number}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        },
+                      };
+                    })}
+                  />
 
                   <div className="divide-y divide-slate-200">
                     {chapter.questions.map((q) => (
                       <div key={`sol-${q.number}`} className="py-4 space-y-1.5 break-inside-avoid">
-                        <div className="flex items-center gap-2.5 text-xs">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
                           <span className="font-mono-num font-bold text-[#1E3A8A]">Q{q.number}.</span>
-                          <span className="font-semibold text-emerald-800">Answer: {q.answer}</span>
-                          <span className="text-slate-400">·</span>
+                          <span className="font-semibold text-emerald-800">
+                            Answer: {q.isNumerical ? q.answer : optionLetterToNtaNumber(q.answer)}
+                          </span>
+                          <span className="text-slate-300">·</span>
                           <span className="text-slate-500">{q.typeTag}</span>
+                          {q.yearTag && (
+                            <>
+                              <span className="text-slate-300">·</span>
+                              <span className="text-[#1E3A8A]">{q.yearTag}</span>
+                            </>
+                          )}
                         </div>
                         <ol className="space-y-1 pl-5 list-decimal text-[13px] text-slate-700 leading-relaxed">
                           {q.solutionSteps.map((step, idx) => (
@@ -639,8 +677,8 @@ export const TutorSubjectView: React.FC<TutorSubjectViewProps> = ({
                             </li>
                           ))}
                         </ol>
-                        <div className="pt-1 text-[12px] text-[#B91C1C]">
-                          <span className="font-semibold">Trap: </span>
+                        <div className="pt-1 text-[12px] text-[#B91C1C] bg-red-50/50 border border-red-100 rounded px-3 py-1.5">
+                          <span className="font-semibold">NTA Trap Alert: </span>
                           <RichMathText text={q.trap} />
                         </div>
                       </div>

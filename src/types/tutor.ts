@@ -149,18 +149,22 @@ export interface PhysicsConceptCard {
 
 export type PhysicsQCategory = 'direct' | 'multi' | 'statement' | 'numerical';
 
+export type PyqSectionBand = 'multi' | 'language' | 'numerical';
+
 export interface PhysicsTutorQuestion {
-  number: number; // 1..25 per chapter
+  number: number; // 1..30 per chapter
   category: PhysicsQCategory;
-  typeTag: string; // e.g. "Direct Formula", "Logic Gate", "Statement I/II", "Numerical"
+  sectionBand?: PyqSectionBand; // 'multi' (Q1–10), 'language' (Q11–20), 'numerical' (Q21–30)
+  yearTag?: string; // e.g. "JEE Main 2024 · 27 Jan Shift 1" or "2026-Style Trend"
+  typeTag: string; // e.g. "Ratio / Graph", "Statement I/II", "Numerical"
   stem: string;
   matchLeft?: string[];
   matchRight?: string[];
   diagramId?: TutorDiagramId; // Strictly NO leaked answer inside diagram
   options?: Record<TutorOptionKey, string>; // Present for Q1–Q20
-  answer: string; // 'A'|'B'|'C'|'D' for Q1–Q20; exact integer/number string for Q21–Q25
-  solutionSteps: [string, string, string]; // 3-line step-by-step substitution & unit check
-  trap: string; // Explicit "Trap:" warning
+  answer: string; // 'A'|'B'|'C'|'D' for Q1–Q20; exact integer/number string for Q21–Q30
+  solutionSteps: string[]; // Step-by-step substitution & unit check
+  trap: string; // Explicit "NTA Trap Alert" warning
 }
 
 export interface PhysicsTutorChapter {
@@ -171,7 +175,7 @@ export interface PhysicsTutorChapter {
   weightage: string;
   excludedTopics: string[];
   concepts: PhysicsConceptCard[];
-  questions: PhysicsTutorQuestion[]; // 25: 8 direct, 7 multi, 5 statement, 5 numerical
+  questions: PhysicsTutorQuestion[]; // Exact 30: 10 multi, 10 language, 10 numerical
 }
 
 /* ==================== PHYSICAL CHEMISTRY & MATHEMATICS ==================== */
@@ -196,17 +200,19 @@ export interface TutorFormulaCard {
 }
 
 export interface TutorSubjectQuestion {
-  number: number; // 1..25 per chapter
-  isNumerical: boolean; // Q1–Q20 false (MCQ), Q21–Q25 true (Section-B numerical)
+  number: number; // 1..30 per chapter
+  isNumerical: boolean; // Q1–Q20 false (MCQ), Q21–Q30 true (Section-B numerical)
+  sectionBand?: PyqSectionBand; // 'multi' (Q1–10), 'language' (Q11–20), 'numerical' (Q21–30)
+  yearTag?: string; // e.g. "JEE Main 2024 · 29 Jan Shift 2" or "2026-Style Trend"
   typeTag: string; // e.g. "Single Correct", "Statement I/II", "Match Column", "Numerical"
   stem: string;
   matchLeft?: string[];
   matchRight?: string[];
   diagramId?: TutorDiagramId;
   options?: Record<TutorOptionKey, string>; // Q1–Q20
-  answer: string; // 'A'|'B'|'C'|'D' for Q1–Q20; exact number string for Q21–Q25
+  answer: string; // 'A'|'B'|'C'|'D' for Q1–Q20; exact number string for Q21–Q30
   solutionSteps: string[]; // Full arithmetic step-by-step lines
-  trap: string; // Explicit "Trap:" warning
+  trap: string; // Explicit "NTA Trap Alert" warning
 }
 
 export interface TutorSubjectChapter {
@@ -218,5 +224,5 @@ export interface TutorSubjectChapter {
   weightage: string;
   focusLine: string;
   formulas: TutorFormulaCard[];
-  questions: TutorSubjectQuestion[]; // 25: 20 MCQ + 5 Section-B Numerical
+  questions: TutorSubjectQuestion[]; // Exact 30: 10 multi, 10 language, 10 numerical
 }

@@ -2,15 +2,15 @@ import { AtlasCard, SessionPlanRow, TrendRow } from '../../types/organic';
 
 export const ORGANIC_META = {
   title: 'JEE Main Organic Chemistry',
-  subtitle: 'Visual Bond-Line Reaction Atlas & 120-Question Practice Bank',
-  edition: 'Latest NTA Syllabus Edition · Units 13–20 · 2020–2026 PYQ Pattern',
+  subtitle: 'Visual Bond-Line Reaction Atlas & 120-Q Selective PYQ Bank (4 × 30-Q Blueprint)',
+  edition: 'NTA JEE Main 2027 Syllabus · Units 13–20 · Selective 2022–2026 Shift PYQs',
   excludedNote:
-    'Strictly aligned with the latest rationalized NTA JEE Main syllabus. Deleted chapters — Polymers and Chemistry in Everyday Life — are completely excluded.',
+    'Strictly aligned with the latest rationalized NTA JEE Main 2027 syllabus. Deleted chapters — Polymers and Chemistry in Everyday Life — are completely excluded.',
   dailyWorkflow: [
     { step: '01', time: '30 min', title: 'Read Map', detail: 'Scan 2–3 visual bond-line Atlas cards + read Hinglish Mechanism Flow & crimson NTA Trap box.' },
-    { step: '02', time: '45 min', title: 'Timed Set', detail: 'Solve the assigned block from the 120-Q Bank without peeking at products or solutions.' },
-    { step: '03', time: '20 min', title: 'Trap Log', detail: 'Audit every miss against the Trap: diagnostic and bookmark weak reagents into Error Log.' },
-    { step: '04', time: '25 min', title: 'PYQ Drill', detail: 'Cross-check Sheet A (Reagents) & Sheet C (Lab Tests) alongside 2020–2026 shift PYQs.' },
+    { step: '02', time: '45 min', title: '30-Q Block', detail: 'Attempt one 30-Q block (10 Multi + 10 Language + 10 Numerical) without peeking at solutions.' },
+    { step: '03', time: '20 min', title: 'Trap Log', detail: 'Audit every miss against the compact Answer Key & NTA Trap Alert; bookmark weak reagents.' },
+    { step: '04', time: '25 min', title: 'Sheet Sync', detail: 'Cross-check Sheet A (Reagents) & Sheet C (Lab Tests) alongside 2022–2026 shift PYQs.' },
   ],
 };
 

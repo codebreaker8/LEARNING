@@ -206,18 +206,21 @@ export interface AtlasCard {
 }
 
 export interface OrganicMCQ {
-  number: number; // 1..80
+  number: number; // 1..120 (4 × 30-Q blocks)
   section: OrganicQuestionSection;
+  blockId?: 'org-1' | 'org-2' | 'org-3' | 'org-4';
+  sectionBand?: 'multi' | 'language' | 'numerical';
+  yearTag?: string; // e.g. "JEE Main 2024 · 29 Jan Shift 1" or "2026-Style Trend"
   unit: string;
-  typeTag: string; // e.g., "Mechanism", "Multi-Step", "Statement I/II", "Numerical"
+  typeTag: string; // e.g., "Multi-Concept", "Statement I/II", "Match List", "Numerical"
   stem: string; // Clean Unicode text — ZERO raw LaTeX
   reaction?: ReactionSpec; // Starting substrate(s) + reagents ONLY — NEVER product!
   matchLeft?: string[];
   matchRight?: string[];
-  options?: Record<OrganicOptionKey, string>; // Present for Q1–Q70
+  options?: Record<OrganicOptionKey, string>; // Present for MCQs
   optionMols?: Record<OrganicOptionKey, MoleculeId>; // Optional skeletal option choices
-  answer: string; // 'A'|'B'|'C'|'D' for Q1–Q70; integer string e.g. '4' for Q71–Q80
-  solution: string; // 2–3 crisp lines with explicit "Trap:" explanation
+  answer: string; // 'A'|'B'|'C'|'D' for MCQs; integer string e.g. '4' for numericals
+  solution: string; // Crisp step-by-step lines ending with "Trap:" alert
 }
 
 export interface ReagentRow {

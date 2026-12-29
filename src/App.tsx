@@ -7,9 +7,11 @@ import { TutorSubjectView } from './components/TutorSubjectView';
 import { TutorDiagram } from './components/TutorDiagrams';
 import { TheoryGraph } from './components/TheoryGraphs';
 import { ZoomProvider } from './components/ZoomLightbox';
+import { CBT_STORAGE_KEY, CbtTestSuite } from './components/CbtTestSuite';
 import { ATLAS_CARDS, ORGANIC_QUESTIONS } from './data/organic';
 import { OrganicOptionKey, OrganicSection } from './types/organic';
 import { TheoryGraphId, TutorOptionKey } from './types/tutor';
+import { CbtAttemptRecord } from './types/cbt';
 import {
   MATHEMATICS_CHAPTERS,
   MATHS_META,
@@ -21,7 +23,7 @@ import {
   collectTheoryGraphIds,
 } from './data/tutor';
 
-type Subject = 'physics' | 'organic' | 'phys_chem' | 'maths';
+type Subject = 'physics' | 'organic' | 'phys_chem' | 'maths' | 'cbt';
 
 const ORGANIC_NAV: { id: OrganicSection; label: string }[] = [
   { id: 'overview', label: 'Overview' },
@@ -32,10 +34,11 @@ const ORGANIC_NAV: { id: OrganicSection; label: string }[] = [
 ];
 
 const SUBJECT_TABS: { id: Subject; label: string; brand: string; viewAllLabel: string }[] = [
-  { id: 'physics', label: 'Physics (248Q)', brand: 'JEE Physics Handbook', viewAllLabel: 'View All 8 Units' },
+  { id: 'physics', label: 'Physics (240Q)', brand: 'JEE Physics Handbook', viewAllLabel: 'View All 8 Units' },
   { id: 'organic', label: 'Organic (120Q)', brand: 'JEE Organic Atlas', viewAllLabel: 'View All Sections' },
-  { id: 'phys_chem', label: 'Physical Chem (93Q)', brand: 'JEE Physical Chem', viewAllLabel: 'View All 3 Units' },
-  { id: 'maths', label: 'Maths (124Q)', brand: 'JEE Maths Handbook', viewAllLabel: 'View All 4 Units' },
+  { id: 'phys_chem', label: 'Physical Chem (90Q)', brand: 'JEE Physical Chem', viewAllLabel: 'View All 3 Units' },
+  { id: 'maths', label: 'Maths (120Q)', brand: 'JEE Maths Handbook', viewAllLabel: 'View All 4 Units' },
+  { id: 'cbt', label: '2026 PYP CBT (20 Shifts)', brand: 'JEE Main 2026 CBT', viewAllLabel: 'All 20 Shifts' },
 ];
 
 const ORG_OPT_KEYS: OrganicOptionKey[] = ['A', 'B', 'C', 'D'];
@@ -86,7 +89,7 @@ export default function App() {
     try {
       const saved = localStorage.getItem(STORAGE_SUBJECT_KEY);
       if (saved === 'chemistry' || saved === 'organic') return 'organic';
-      if (saved === 'phys_chem' || saved === 'maths' || saved === 'physics') return saved;
+      if (saved === 'phys_chem' || saved === 'maths' || saved === 'physics' || saved === 'cbt') return saved;
       return 'physics';
     } catch {
       return 'physics';
@@ -103,6 +106,10 @@ export default function App() {
   const [showErrorLog, setShowErrorLog] = useState(false);
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
   const [pdfStatus, setPdfStatus] = useState<string | null>(null);
+  const [isCbtFullscreen, setIsCbtFullscreen] = useState(false);
+  const [cbtAttempts, setCbtAttempts] = useState<Record<string, CbtAttemptRecord>>(() =>
+    readStorage(CBT_STORAGE_KEY, {})
+  );
 
   // Physics 8-Unit state
   const [phyAnswers, setPhyAnswers] = useState<Record<string, TutorOptionKey>>(() =>
@@ -177,6 +184,7 @@ export default function App() {
   useEffect(() => writeStorage(STORAGE_KEYS.maAns, maAnswers), [maAnswers]);
   useEffect(() => writeStorage(STORAGE_KEYS.maNum, maIntegers), [maIntegers]);
   useEffect(() => writeStorage(STORAGE_KEYS.maFlags, maFlags), [maFlags]);
+  useEffect(() => writeStorage(CBT_STORAGE_KEY, cbtAttempts), [cbtAttempts]);
 
   const toggleFlag = (
     setter: React.Dispatch<React.SetStateAction<Record<string, boolean>>>,
@@ -299,7 +307,8 @@ export default function App() {
     if (subject === 'physics') handleDownloadPhysicsPdf();
     else if (subject === 'organic') handleDownloadOrganicPdf();
     else if (subject === 'phys_chem') handleDownloadPhysChemPdf();
-    else handleDownloadMathsPdf();
+    else if (subject === 'maths') handleDownloadMathsPdf();
+    else window.print();
   };
 
   const handlePrintPdf = () => {
@@ -452,6 +461,13 @@ export default function App() {
         })),
       ];
     }
+    if (subject === 'cbt') {
+      return [
+        { label: '20-Shift Hub', active: true, onClick: () => setSubject('cbt') },
+        { label: 'Physics Bank', active: false, onClick: () => setSubject('physics') },
+        { label: 'Organic Bank', active: false, onClick: () => setSubject('organic') },
+      ];
+    }
     return [
       { label: 'Overview', active: maSection === 'overview', onClick: () => setMaSection('overview') },
       ...MATHEMATICS_CHAPTERS.map((ch) => ({
@@ -480,6 +496,7 @@ export default function App() {
     <ZoomProvider>
     <div className="min-h-screen bg-[#F3F4F6] text-slate-900">
       {/* Top Bar Contract: strictly 3 zones */}
+      {!isCbtFullscreen && (
       <header className="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
         <div className="max-w-[1060px] mx-auto px-5 h-16 flex items-center justify-between gap-8">
           <button
@@ -527,10 +544,12 @@ export default function App() {
           </button>
         </div>
       </header>
+      )}
 
       {/* Main Content Workspace */}
-      <main className="print-container max-w-[960px] mx-auto px-4 md:px-6 py-7 space-y-6">
+      <main className={isCbtFullscreen ? 'min-h-screen' : 'print-container max-w-[960px] mx-auto px-4 md:px-6 py-7 space-y-6'}>
         {/* Workspace Utility Toolbar (below header) */}
+        {!isCbtFullscreen && (
         <div className="no-print flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             {/* 4-Subject Switcher */}
@@ -618,8 +637,10 @@ export default function App() {
             </button>
           </div>
         </div>
+        )}
 
         {/* Mobile section switcher */}
+        {!isCbtFullscreen && (
         <div className="no-print flex md:hidden items-center gap-2 overflow-x-auto pb-1">
           {topNavItems.map((item) => (
             <button
@@ -639,6 +660,7 @@ export default function App() {
             </button>
           ))}
         </div>
+        )}
 
         {pdfStatus && (
           <div className="no-print text-xs font-medium text-[#1E3A8A] bg-blue-50 border border-blue-200 rounded-md px-4 py-2.5">
@@ -822,16 +844,26 @@ export default function App() {
             onToggleShowSolutions={() => setShowSolutionsInPractice((v) => !v)}
           />
         )}
+        {/* 2026 PYP TEST SERIES IN AUTHENTIC NTA CBT MODE */}
+        {subject === 'cbt' && (
+          <CbtTestSuite
+            attempts={cbtAttempts}
+            onSaveAttempts={setCbtAttempts}
+            onFullscreenChange={setIsCbtFullscreen}
+          />
+        )}
       </main>
 
       {/* Quiet Footer */}
+      {!isCbtFullscreen && (
       <footer className="no-print border-t border-slate-200 bg-white mt-12">
         <div className="max-w-[960px] mx-auto px-5 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
           <span>
-            {subject === 'physics' && 'JEE Main 2027 Physics · Complete Theory & 248-Q Bank'}
-            {subject === 'organic' && 'JEE Main 2027 Organic Chemistry · Bond-Line Atlas & 120-Q Bank'}
-            {subject === 'phys_chem' && 'JEE Main 2027 Physical Chemistry · Complete Theory & 93-Q Bank'}
-            {subject === 'maths' && 'JEE Main 2027 Mathematics · Complete Theory & 124-Q Bank'}
+            {subject === 'physics' && 'JEE Main 2027 Physics · Complete Theory & 240-Q Selective PYQ Bank'}
+            {subject === 'organic' && 'JEE Main 2027 Organic Chemistry · Bond-Line Atlas & 120-Q Selective PYQ Bank'}
+            {subject === 'phys_chem' && 'JEE Main 2027 Physical Chemistry · Complete Theory & 90-Q Selective PYQ Bank'}
+            {subject === 'maths' && 'JEE Main 2027 Mathematics · Complete Theory & 120-Q Selective PYQ Bank'}
+            {subject === 'cbt' && 'JEE Main 2026 PYP Test Series · 20 Shifts in Authentic NTA CBT Mode'}
           </span>
           <div className="flex items-center gap-4">
             <button
@@ -851,6 +883,7 @@ export default function App() {
           </div>
         </div>
       </footer>
+      )}
 
       {/* Conditional Off-Screen SVG Pools per Active Subject (fast & lightweight PDF export) */}
       {subject === 'physics' && (

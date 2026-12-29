@@ -8,75 +8,87 @@ import {
 } from '../../types/tutor';
 import { PHYSICS_UNITS_1_TO_4 } from './physicsUnits1to4';
 import { PHYSICS_UNITS_5_TO_8 } from './physicsUnits5to8';
-import { PHYSICS_EXTRA_1_TO_4 } from './physicsExtra1to4';
-import { PHYSICS_EXTRA_5_TO_8 } from './physicsExtra5to8';
-import { PHYSICS_PYQ_1_TO_4 } from './physicsPyq1to4';
-import { PHYSICS_PYQ_5_TO_8 } from './physicsPyq5to8';
 import { PHYSICAL_CHEM_CHAPTERS as RAW_PHYS_CHEM } from './physicalChem';
-import { PHYS_CHEM_EXTRA_QS } from './physChemExtraQs';
-import { PHYS_CHEM_PYQ } from './physChemPyq';
 import { MATHEMATICS_CHAPTERS as RAW_MATHS } from './mathematics';
-import { MATHS_EXTRA_QS } from './mathsExtraQs';
-import { MATHS_PYQ } from './mathsPyq';
 import { PHYSICS_DEEP_THEORY } from './theoryPhysics';
 import { CHEM_MATHS_DEEP_THEORY } from './theoryChemMaths';
 import { PHYSICS_THEORY_EXTRAS } from './theoryExtrasPhysics';
 import { CHEM_MATHS_THEORY_EXTRAS } from './theoryExtrasChemMaths';
 
-const PHYSICS_CAT_ORDER: Record<PhysicsTutorQuestion['category'], number> = {
-  direct: 1,
-  multi: 2,
-  statement: 3,
-  numerical: 4,
+import { PHYSICS_U1_PYQ } from '../pyq/physicsU1';
+import { PHYSICS_U2_PYQ } from '../pyq/physicsU2';
+import { PHYSICS_U3_PYQ } from '../pyq/physicsU3';
+import { PHYSICS_U4_PYQ } from '../pyq/physicsU4';
+import { PHYSICS_U5_PYQ } from '../pyq/physicsU5';
+import { PHYSICS_U6_PYQ } from '../pyq/physicsU6';
+import { PHYSICS_U7_PYQ } from '../pyq/physicsU7';
+import { PHYSICS_U8_PYQ } from '../pyq/physicsU8';
+
+import { PC_SOLUTIONS_PYQ } from '../pyq/physChemSolutions';
+import { PC_ELECTRO_PYQ } from '../pyq/physChemElectro';
+import { PC_KINETICS_PYQ } from '../pyq/physChemKinetics';
+
+import { MATHS_MATRICES_PYQ } from '../pyq/mathsMatrices';
+import { MATHS_VECTORS_PYQ } from '../pyq/mathsVectors';
+import { MATHS_3D_PYQ } from '../pyq/maths3d';
+import { MATHS_BINOMIAL_PYQ } from '../pyq/mathsBinomial';
+
+const PHYSICS_PYQ_BANK: Record<string, PhysicsTutorQuestion[]> = {
+  'u1-units': PHYSICS_U1_PYQ,
+  'u2-electrostatics': PHYSICS_U2_PYQ,
+  'u3-current': PHYSICS_U3_PYQ,
+  'u4-magnetism': PHYSICS_U4_PYQ,
+  'u5-emi': PHYSICS_U5_PYQ,
+  'u6-emwaves': PHYSICS_U6_PYQ,
+  'u7-modern': PHYSICS_U7_PYQ,
+  'u8-semiconductors': PHYSICS_U8_PYQ,
 };
 
-function mergePhysicsChapters(
-  base: PhysicsTutorChapter[],
-  extras: Record<string, PhysicsTutorQuestion[]>
-): PhysicsTutorChapter[] {
+const PHYS_CHEM_PYQ_BANK: Record<string, TutorSubjectQuestion[]> = {
+  'pc-solutions': PC_SOLUTIONS_PYQ,
+  'pc-electrochem': PC_ELECTRO_PYQ,
+  'pc-kinetics': PC_KINETICS_PYQ,
+};
+
+const MATHS_PYQ_BANK: Record<string, TutorSubjectQuestion[]> = {
+  'ma-matrices': MATHS_MATRICES_PYQ,
+  'ma-vectors': MATHS_VECTORS_PYQ,
+  'ma-3d': MATHS_3D_PYQ,
+  'ma-binomial': MATHS_BINOMIAL_PYQ,
+};
+
+function attachPhysicsPyq(base: PhysicsTutorChapter[]): PhysicsTutorChapter[] {
   return base.map((ch) => {
-    const combined = [...ch.questions, ...(extras[ch.id] ?? [])];
-    combined.sort((a, b) => PHYSICS_CAT_ORDER[a.category] - PHYSICS_CAT_ORDER[b.category]);
-    const renumbered = combined.map((q, idx) => ({ ...q, number: idx + 1 }));
+    const bank = PHYSICS_PYQ_BANK[ch.id] ?? ch.questions;
+    const renumbered = bank.map((q, idx) => ({ ...q, number: idx + 1 }));
     return { ...ch, questions: renumbered };
   });
 }
 
-function mergeSubjectChapters(
+function attachSubjectPyq(
   base: TutorSubjectChapter[],
-  extras: Record<string, TutorSubjectQuestion[]>
+  bankMap: Record<string, TutorSubjectQuestion[]>
 ): TutorSubjectChapter[] {
   return base.map((ch) => {
-    const mcqs = [...ch.questions.filter((q) => !q.isNumerical), ...(extras[ch.id] ?? []).filter((q) => !q.isNumerical)];
-    const nums = [...ch.questions.filter((q) => q.isNumerical), ...(extras[ch.id] ?? []).filter((q) => q.isNumerical)];
-    const renumbered = [...mcqs, ...nums].map((q, idx) => ({ ...q, number: idx + 1 }));
+    const bank = bankMap[ch.id] ?? ch.questions;
+    const renumbered = bank.map((q, idx) => ({ ...q, number: idx + 1 }));
     return { ...ch, questions: renumbered };
   });
-}
-
-function mergeQuestionMaps<T>(...maps: Record<string, T[]>[]): Record<string, T[]> {
-  const out: Record<string, T[]> = {};
-  for (const map of maps) {
-    for (const [k, list] of Object.entries(map)) {
-      out[k] = [...(out[k] ?? []), ...list];
-    }
-  }
-  return out;
 }
 
 export const PHYSICS_TUTOR_CHAPTERS: PhysicsTutorChapter[] = [
-  ...mergePhysicsChapters(PHYSICS_UNITS_1_TO_4, mergeQuestionMaps(PHYSICS_EXTRA_1_TO_4, PHYSICS_PYQ_1_TO_4)),
-  ...mergePhysicsChapters(PHYSICS_UNITS_5_TO_8, mergeQuestionMaps(PHYSICS_EXTRA_5_TO_8, PHYSICS_PYQ_5_TO_8)),
+  ...attachPhysicsPyq(PHYSICS_UNITS_1_TO_4),
+  ...attachPhysicsPyq(PHYSICS_UNITS_5_TO_8),
 ];
 
-export const PHYSICAL_CHEM_CHAPTERS: TutorSubjectChapter[] = mergeSubjectChapters(
+export const PHYSICAL_CHEM_CHAPTERS: TutorSubjectChapter[] = attachSubjectPyq(
   RAW_PHYS_CHEM,
-  mergeQuestionMaps(PHYS_CHEM_EXTRA_QS, PHYS_CHEM_PYQ)
+  PHYS_CHEM_PYQ_BANK
 );
 
-export const MATHEMATICS_CHAPTERS: TutorSubjectChapter[] = mergeSubjectChapters(
+export const MATHEMATICS_CHAPTERS: TutorSubjectChapter[] = attachSubjectPyq(
   RAW_MATHS,
-  mergeQuestionMaps(MATHS_EXTRA_QS, MATHS_PYQ)
+  MATHS_PYQ_BANK
 );
 
 const BASE_DEEP_THEORY: Record<string, ChapterTheoryDeepDive> = {
@@ -100,58 +112,59 @@ export const ALL_DEEP_THEORY: Record<string, ChapterTheoryDeepDive> = Object.fro
 );
 
 export const PHYSICS_TUTOR_META = {
-  edition: 'NTA JEE Main 2027 Textbook Edition · 8 High-ROI Units',
-  title: 'JEE Main Physics: Complete Theory & 248-Q Bank',
+  edition: 'NTA JEE Main 2027 Syllabus · Selective 2022–2026 Shift PYQ Edition',
+  title: 'JEE Main Physics: Complete Theory & 240-Q Selective PYQ Bank',
   subtitle:
-    'Stacked KaTeX textbook equations, full NCERT + JEE special cases, graph-slope rules, exam shortcuts, leak-free vector diagrams, and 248 calibrated questions (31/unit: 25 MCQs + 6 Numericals including 2020–2026 PYQ-pattern drills).',
-  pdfFilename: 'JEE_Main_Physics_8Unit_Handbook_248Q.pdf',
-  footerLabel: 'JEE Main Physics · Complete Theory & 248-Q Bank (2020–2026 PYQ Pattern)',
+    'Stacked KaTeX textbook equations, graph-slope rules, vector diagrams, and 240 selective JEE Main 2022–2026 shift PYQs (exact 30-Q blueprint per unit: 10 Multi/Graph MCQs + 10 Language MCQs + 10 Numericals with Answer Key & NTA Trap Alerts).',
+  pdfFilename: 'JEE_Main_Physics_8Unit_PYQ_240Q.pdf',
+  footerLabel: 'JEE Main Physics · Selective 240-Q PYQ Bank (2022–2026 Blueprint)',
   excludedTopics: [
     'Potentiometer (applications & internal resistance)',
     'Carbon Resistor Colour Coding',
     'Radioactivity Decay Law derivations (half-life/mean-life)',
+    'Davisson–Germer, Cyclotron, Earth Magnetism & Eddy Currents',
     'Transistors (CE amplifier & switching)',
   ],
   workflow: [
     { step: 1, title: 'Deep Theory', detail: 'Study KaTeX formulas, special cases, graph slopes & exceptions.' },
-    { step: 2, title: 'NTA Twist & Trap', detail: 'Scan crimson alerts for unit conversions (mm²→m², eV→J) & signs.' },
-    { step: 3, title: 'Shortcuts', detail: 'Memorize rapid ratio rules & dimensionless checks for speed.' },
-    { step: 4, title: '31-Q Shift Drill', detail: 'Solve 25 MCQs (+4/−1) + 6 Numericals (+4/0) including PYQ-style drills.' },
+    { step: 2, title: 'Sec A (Q1–10)', detail: 'Solve 10 Multi-Concept / Ratio / Graph MCQs (+4 / −1).' },
+    { step: 3, title: 'Sec A (Q11–20)', detail: 'Master Statement I/II, AR, Multi-Statement & Match List (+4 / −1).' },
+    { step: 4, title: 'Sec B (Q21–30)', detail: 'Finish 10 multi-step Numericals (+4 / 0) & check Answer Key + Trap Alerts.' },
   ],
 };
 
 export const PHYS_CHEM_META = {
   id: 'phys_chem' as const,
-  edition: 'NTA JEE Main 2027 Textbook Edition · Physical Chemistry Core',
-  title: 'JEE Main Physical Chemistry: Complete Theory & 93-Q Bank',
+  edition: 'NTA JEE Main 2027 Syllabus · Selective 2022–2026 Shift PYQ Edition',
+  title: 'JEE Main Physical Chemistry: Complete Theory & 90-Q Selective PYQ Bank',
   subtitle:
-    'Stacked KaTeX equations with real subscripts, complete non-ideal/electrochemistry/kinetics case tables, zero-skipped-arithmetic solved examples, and 93 calibrated questions (31 per unit: 25 MCQs + 6 Numericals with 2020–2026 PYQ-pattern drills).',
-  pdfFilename: 'JEE_Main_Physical_Chemistry_Handbook_93Q.pdf',
-  footerLabel: 'JEE Main Physical Chemistry · Complete Theory & 93-Q Bank (2020–2026 PYQ Pattern)',
+    'Stacked KaTeX equations, non-ideal/electrochemistry/kinetics case tables, and 90 selective JEE Main 2022–2026 shift PYQs (exact 30-Q blueprint per unit: 10 Multi/Graph MCQs + 10 Language MCQs + 10 Numericals with Answer Key & NTA Trap Alerts).',
+  pdfFilename: 'JEE_Main_Physical_Chemistry_PYQ_90Q.pdf',
+  footerLabel: 'JEE Main Physical Chemistry · Selective 90-Q PYQ Bank (2022–2026 Blueprint)',
   focusNote:
-    '31 calibrated questions per unit: 25 MCQs (core calculations, graphs, Assertion–Reason, Match-the-Column & 2020–2026 PYQ-pattern drills) + 6 Section-B Numerical Value questions with full worked arithmetic and Trap alerts.',
+    'Exact 30-Q NTA blueprint per unit: Q1–10 Multi-Concept & Graph MCQs (+4/−1), Q11–20 Statement / AR / Match-List MCQs (+4/−1), Q21–30 multi-step Numerical Value PYQs (+4/0) with Answer Key table and NTA Trap Alerts.',
   excludedTopics: [
     'Solid State & Surface Chemistry (deleted by NTA)',
     'States of Matter (deleted as a separate chapter)',
   ],
   workflow: [
     { step: 1, title: 'Trigger & Formula', detail: 'Read Hinglish cue + clean KaTeX textbook equation per row.' },
-    { step: 2, title: 'Cases & Graphs', detail: 'Master azeotropes, Debye-Hückel & Arrhenius slope tables.' },
-    { step: 3, title: 'Solved Demo', detail: 'Trace every arithmetic step with zero skipped intermediate lines.' },
-    { step: 4, title: '31-Q Shift Drill', detail: 'Attempt 25 MCQs (+4/−1) + 6 Numericals (+4/0) with PYQ-style sets.' },
+    { step: 2, title: 'Cases & Graphs', detail: 'Master azeotropes, Debye–Hückel & Arrhenius slope tables.' },
+    { step: 3, title: 'Language Drill', detail: 'Conquer Q11–20 Statement I/II, AR & Match List PYQs.' },
+    { step: 4, title: 'Numerical & Key', detail: 'Solve Q21–30 (+4/0), then audit Answer Key & Trap Alerts.' },
   ],
 };
 
 export const MATHS_META = {
   id: 'maths' as const,
-  edition: 'NTA JEE Main 2027 Textbook Edition · High-ROI Mathematics',
-  title: 'JEE Main Mathematics: Complete Theory & 124-Q Bank',
+  edition: 'NTA JEE Main 2027 Syllabus · Selective 2022–2026 Shift PYQ Edition',
+  title: 'JEE Main Mathematics: Complete Theory & 120-Q Selective PYQ Bank',
   subtitle:
-    'Stacked KaTeX textbook algebra, complete Cramer/matrix/vector/3D/binomial special-case tables, rapid elimination shortcuts, worked examples, and 124 calibrated questions (31 per unit: 25 MCQs + 6 Numericals with 2020–2026 PYQ-pattern drills).',
-  pdfFilename: 'JEE_Main_Mathematics_Handbook_124Q.pdf',
-  footerLabel: 'JEE Main Mathematics · Complete Theory & 124-Q Bank (2020–2026 PYQ Pattern)',
+    'Stacked KaTeX textbook algebra, matrix/vector/3D/binomial special-case tables, and 120 selective JEE Main 2022–2026 shift PYQs (exact 30-Q blueprint per unit: 10 Multi-Concept MCQs + 10 Language MCQs + 10 Numericals with Answer Key & NTA Trap Alerts).',
+  pdfFilename: 'JEE_Main_Mathematics_PYQ_120Q.pdf',
+  footerLabel: 'JEE Main Mathematics · Selective 120-Q PYQ Bank (2022–2026 Blueprint)',
   focusNote:
-    '31 calibrated questions per unit: 25 MCQs (core patterns, parameter conditions, Statement I/II, Match-the-Column & 2020–2026 PYQ-pattern drills) + 6 Section-B Numerical Value questions with complete worked steps and Trap alerts.',
+    'Exact 30-Q NTA blueprint per unit: Q1–10 Multi-Concept & Ratio MCQs (+4/−1), Q11–20 Statement / AR / Match-List MCQs (+4/−1), Q21–30 multi-step Numerical Value PYQs (+4/0) with Answer Key table and NTA Trap Alerts.',
   excludedTopics: [
     'Mathematical Reasoning & Mathematical Induction (deleted)',
     'Properties of Planes in 3D Geometry (excluded from core NTA syllabus)',
@@ -159,8 +172,8 @@ export const MATHS_META = {
   workflow: [
     { step: 1, title: 'Clean Formula', detail: 'Read one textbook KaTeX equation per row with exact sign checks.' },
     { step: 2, title: 'Cases & Shortcuts', detail: 'Review determinant scaling, Lagrange identity & remainder tricks.' },
-    { step: 3, title: 'Worked Example', detail: 'Follow every row operation, cross product & expansion line.' },
-    { step: 4, title: '31-Q Shift Drill', detail: 'Attempt 25 MCQs (+4/−1) + 6 Numericals (+4/0) with PYQ-style sets.' },
+    { step: 3, title: 'Language Drill', detail: 'Conquer Q11–20 Statement I/II, AR & Match List PYQs.' },
+    { step: 4, title: 'Numerical & Key', detail: 'Solve Q21–30 (+4/0), then audit Answer Key & Trap Alerts.' },
   ],
 };
 

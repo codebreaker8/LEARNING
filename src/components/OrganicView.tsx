@@ -15,6 +15,7 @@ import {
   FUNCTIONAL_GROUP_TESTS,
   LASSAIGNE_TABLE,
   OFFICIAL_PREPARATIONS,
+  ORGANIC_BLOCKS,
   ORGANIC_META,
   ORGANIC_QUESTIONS,
   REAGENT_MASTER_SHEET,
@@ -25,12 +26,12 @@ import {
   AtlasCard,
   OrganicMCQ,
   OrganicOptionKey,
-  OrganicQuestionSection,
   OrganicSection,
 } from '../types/organic';
 import { MoleculeGlyph, ReactionDiagramSvg } from './BondLineSvg';
 import { ZoomableFrame } from './ZoomLightbox';
 import { RichMathText } from './RichMathText';
+import { AnswerKeyTable, optionLetterToNtaNumber } from './AnswerKeyTable';
 
 interface OrganicViewProps {
   activeSection: OrganicSection;
@@ -51,12 +52,14 @@ interface OrganicViewProps {
 
 const OPT_KEYS: OrganicOptionKey[] = ['A', 'B', 'C', 'D'];
 
-const SECTION_FILTERS: { id: 'ALL' | OrganicQuestionSection; label: string }[] = [
-  { id: 'ALL', label: 'All (120)' },
-  { id: 'A-1', label: 'A-1 · Section A-1' },
-  { id: 'A-2', label: 'A-2 · Section A-2' },
-  { id: 'A-3', label: 'A-3 · Section A-3' },
-  { id: 'B', label: 'B · Numerical (20)' },
+type OrgBlockFilter = 'ALL' | 'org-1' | 'org-2' | 'org-3' | 'org-4';
+type OrgBandFilter = 'ALL' | 'multi' | 'language' | 'numerical';
+
+const BAND_FILTERS: { id: OrgBandFilter; label: string }[] = [
+  { id: 'ALL', label: 'All Types' },
+  { id: 'multi', label: 'Multi-Concept' },
+  { id: 'language', label: 'Language (Stmt/AR/Match)' },
+  { id: 'numerical', label: 'Numerical (+4/0)' },
 ];
 
 function chunkPairs<T>(items: T[]): T[][] {
@@ -154,7 +157,8 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
   showSolutionsInPractice,
   onToggleShowSolutions,
 }) => {
-  const [bankFilter, setBankFilter] = useState<'ALL' | OrganicQuestionSection>('ALL');
+  const [blockFilter, setBlockFilter] = useState<OrgBlockFilter>('ALL');
+  const [bandFilter, setBandFilter] = useState<OrgBandFilter>('ALL');
   const [atlasUnitFilter, setAtlasUnitFilter] = useState<string>('ALL');
 
   const showOverview = activeSection === 'overview' || activeSection === 'all';
@@ -178,9 +182,14 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
   const atlasPairs = useMemo(() => chunkPairs(filteredAtlas), [filteredAtlas]);
 
   const filteredQuestions = useMemo(() => {
-    if (activeSection === 'all' || bankFilter === 'ALL') return ORGANIC_QUESTIONS;
-    return ORGANIC_QUESTIONS.filter((q) => q.section === bankFilter);
-  }, [activeSection, bankFilter]);
+    if (activeSection === 'all') return ORGANIC_QUESTIONS;
+    return ORGANIC_QUESTIONS.filter((q) => {
+      const okBlock = blockFilter === 'ALL' || q.blockId === blockFilter;
+      const band = q.sectionBand ?? (q.section === 'B' ? 'numerical' : q.section === 'A-2' ? 'language' : 'multi');
+      const okBand = bandFilter === 'ALL' || band === bandFilter;
+      return okBlock && okBand;
+    });
+  }, [activeSection, blockFilter, bandFilter]);
 
   // Live JEE Main scoring: Q1–Q70 (+4 / −1), Q71–Q80 (+4 / 0)
   const scoreSummary = useMemo(() => {
@@ -232,16 +241,25 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
     return (
       <article
         key={q.number}
-        className="border border-slate-200 rounded-md p-4 md:p-5 bg-white break-inside-avoid"
+        id={`org-q-${q.number}`}
+        className="border border-slate-200 rounded-md p-4 md:p-5 bg-white break-inside-avoid scroll-mt-24"
       >
         {/* Question Header */}
         <div className="flex flex-wrap items-start justify-between gap-2 mb-2.5">
-          <div className="flex items-baseline gap-2 flex-wrap">
+          <div className="flex items-baseline gap-x-2 gap-y-0.5 flex-wrap">
             <span className="font-mono-num text-sm font-bold text-[#1E3A8A]">
               Q{q.number}.
             </span>
-            <span className="text-[11px] font-medium text-slate-500">
+            <span className="text-[11px] font-medium text-slate-600">
               {q.unit} · {q.typeTag}
+            </span>
+            {q.yearTag && (
+              <span className="text-[11px] font-medium text-[#1E3A8A]">
+                · {q.yearTag}
+              </span>
+            )}
+            <span className="text-[11px] text-slate-500 tabular-nums">
+              · {isNum ? '+4 / 0' : '+4 / −1'}
             </span>
           </div>
           <button
@@ -333,7 +351,9 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
                   onClick={() => onSelectAnswer(q.number, k)}
                   className={`text-left px-3 py-2 rounded border transition-colors text-xs leading-snug cursor-pointer flex items-start gap-2.5 ${btnClass}`}
                 >
-                  <span className="font-mono-num font-bold shrink-0">({k})</span>
+                  <span className="font-mono-num font-bold shrink-0">
+                    {optionLetterToNtaNumber(k)}
+                  </span>
                   <div className="flex-1 min-w-0">
                     {q.optionMols?.[k] && (
                       <div className="w-[100px] mb-1">
@@ -859,7 +879,7 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
                 Organic Chemistry Practice Bank (120 Questions)
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
-                Section A-1, A-2, A-3: +4 / −1 MCQ (100 Qs) · Section B: +4 / 0 Exact Integer (20 Qs)
+                4 × 30-Q Selective PYQ Blueprint: 80 MCQs (+4 / −1) · 40 Numericals (+4 / 0)
               </p>
             </div>
 
@@ -897,21 +917,53 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
           </div>
 
           {activeSection !== 'all' && (
-            <div className="no-print flex flex-wrap items-center gap-1.5 mb-5">
-              {SECTION_FILTERS.map((f) => (
+            <div className="no-print space-y-2.5 mb-5">
+              <div className="flex flex-wrap items-center gap-1.5">
                 <button
-                  key={f.id}
                   type="button"
-                  onClick={() => setBankFilter(f.id)}
+                  onClick={() => setBlockFilter('ALL')}
                   className={`px-3 py-1.5 text-xs font-medium rounded border cursor-pointer transition-colors ${
-                    bankFilter === f.id
+                    blockFilter === 'ALL'
                       ? 'border-[#1E3A8A] bg-[#1E3A8A] text-white'
                       : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
                   }`}
                 >
-                  {f.label}
+                  All Blocks (120)
                 </button>
-              ))}
+                {ORGANIC_BLOCKS.map((blk) => (
+                  <button
+                    key={blk.id}
+                    type="button"
+                    onClick={() => setBlockFilter(blk.id)}
+                    className={`px-3 py-1.5 text-xs font-medium rounded border cursor-pointer transition-colors ${
+                      blockFilter === blk.id
+                        ? 'border-[#1E3A8A] bg-[#1E3A8A] text-white'
+                        : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    {blk.shortTitle} ({blk.rangeLabel})
+                  </button>
+                ))}
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {BAND_FILTERS.map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => setBandFilter(f.id)}
+                    className={`px-2.5 py-1 text-[11px] font-medium rounded border cursor-pointer transition-colors ${
+                      bandFilter === f.id
+                        ? 'border-slate-800 bg-slate-800 text-white'
+                        : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+                <span className="text-[11px] text-slate-500 ml-2 tabular-nums">
+                  Showing {filteredQuestions.length} Qs
+                </span>
+              </div>
             </div>
           )}
 
@@ -933,51 +985,77 @@ export const OrganicView: React.FC<OrganicViewProps> = ({
             </h2>
           </div>
 
-          {/* Compact Answer Grid */}
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2.5">
-              Compact Answer Grid (100 MCQ · 20 Exact Integer)
-            </h3>
-            <div className="grid grid-cols-5 sm:grid-cols-10 border-t border-l border-slate-200 text-xs font-mono-num">
-              {ORGANIC_QUESTIONS.map((q) => (
-                <div
-                  key={q.number}
-                  className="border-r border-b border-slate-200 px-2 py-1.5 flex items-center justify-between bg-white"
-                >
-                  <span className="text-slate-500 text-[11px]">{q.number}.</span>
-                  <span className="font-bold text-[#1E3A8A]">{q.answer}</span>
-                </div>
-              ))}
-            </div>
+          {/* Compact Answer Key Tables grouped by 30-Q Block */}
+          <div className="space-y-4">
+            {ORGANIC_BLOCKS.map((blk) => {
+              const blkQs = ORGANIC_QUESTIONS.filter((q) => q.blockId === blk.id);
+              return (
+                <AnswerKeyTable
+                  key={blk.id}
+                  title={`${blk.title} (${blk.rangeLabel})`}
+                  subtitle={`${blk.units} · Click any cell to jump to the question.`}
+                  columns={10}
+                  compact
+                  entries={blkQs.map((q) => {
+                    const isN = q.section === 'B';
+                    const userRaw = isN ? (integerAnswers[q.number] ?? '').trim() : selectedAnswers[q.number];
+                    const att = Boolean(userRaw);
+                    const ok = att ? userRaw === q.answer : false;
+                    return {
+                      qNum: q.number,
+                      correctAnswer: q.answer,
+                      displayKey: isN ? q.answer : optionLetterToNtaNumber(q.answer),
+                      userAnswer: userRaw,
+                      isAttempted: att,
+                      isCorrect: ok,
+                      sectionTag: isN ? 'Num' : q.sectionBand === 'language' ? 'Lang' : 'MCQ',
+                      yearTag: q.yearTag,
+                      onJump: () => {
+                        onNavigateSection('bank');
+                        setBlockFilter('ALL');
+                        setBandFilter('ALL');
+                        setTimeout(() => {
+                          document.getElementById(`org-q-${q.number}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }, 60);
+                      },
+                    };
+                  })}
+                />
+              );
+            })}
           </div>
 
           {/* Worked Solutions List */}
           <div>
             <h3 className="text-sm font-semibold text-slate-900 mb-3">
-              Worked Solutions (with Explicit Trap Diagnostics)
+              Worked Solutions (with NTA Trap Alerts)
             </h3>
             <div className="divide-y divide-slate-200 border border-slate-200 rounded-md overflow-hidden">
               {ORGANIC_QUESTIONS.map((q) => {
                 const { body, trap } = splitSolutionTrap(q.solution);
+                const isN = q.section === 'B';
                 return (
                   <div
                     key={q.number}
-                    className="px-4 py-3 bg-white text-xs leading-relaxed grid grid-cols-[64px_1fr] gap-3 break-inside-avoid"
+                    className="px-4 py-3 bg-white text-xs leading-relaxed grid grid-cols-1 sm:grid-cols-[96px_1fr] gap-3 break-inside-avoid"
                   >
                     <div>
                       <div className="font-mono-num font-bold text-[#1E3A8A]">
-                        Q{q.number} ({q.answer})
+                        Q{q.number} · {isN ? q.answer : optionLetterToNtaNumber(q.answer)}
                       </div>
-                      <div className="text-[10px] text-slate-400 mt-0.5">{q.section}</div>
+                      <div className="text-[10px] text-slate-500 mt-0.5">{q.unit}</div>
+                      {q.yearTag && (
+                        <div className="text-[10px] text-[#1E3A8A]/80 mt-0.5 leading-snug">{q.yearTag}</div>
+                      )}
                     </div>
-                    <div className="space-y-1">
-                      <p className="text-slate-800">
+                    <div className="space-y-1.5">
+                      <p className="text-slate-800 whitespace-pre-line">
                         <RichMathText text={body} />
                       </p>
                       {trap && (
-                        <p className="text-[#B91C1C]">
-                          <strong>Trap:</strong> <RichMathText text={trap} />
-                        </p>
+                        <div className="text-[#B91C1C] bg-red-50/60 border border-red-100 rounded px-2.5 py-1">
+                          <strong>NTA Trap Alert:</strong> <RichMathText text={trap} />
+                        </div>
                       )}
                     </div>
                   </div>

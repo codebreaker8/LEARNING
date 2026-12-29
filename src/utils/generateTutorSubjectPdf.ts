@@ -420,9 +420,12 @@ export async function generateTutorSubjectPdf(
       pdfColor(doc, PDF_NAVY);
       doc.text(`Q${q.number}.`, MARGIN_X + 4, y + 5.2);
       doc.setFont('DVSans', 'normal');
-      doc.setFontSize(6.6);
+      doc.setFontSize(6.4);
       pdfColor(doc, PDF_LIGHT_MUTED);
-      doc.text(`${q.typeTag}  ·  ${q.isNumerical ? '+4 / 0' : '+4 / −1'}`, MARGIN_X + 12, y + 5.2);
+      const metaLine = [q.typeTag, q.yearTag, q.isNumerical ? '+4 / 0' : '+4 / −1']
+        .filter(Boolean)
+        .join('  ·  ');
+      doc.text(metaLine, MARGIN_X + 12, y + 5.2);
 
       let qy = y + 9.4;
       pdfColor(doc, PDF_INK);
@@ -454,7 +457,7 @@ export async function generateTutorSubjectPdf(
           const row = Math.floor(i / 2);
           const ox = MARGIN_X + 4 + col * (halfW + 6);
           const rowY = oy + (row === 0 ? 0 : row1H + 1.5);
-          drawRichParagraphPdf(doc, `(${k}) ${q.options![k]}`, ox, rowY + 2.5, halfW, 7.2, 3.6);
+          drawRichParagraphPdf(doc, `(${i + 1}) ${q.options![k]}`, ox, rowY + 2.5, halfW, 7.2, 3.6);
         });
       } else {
         doc.setFont('DVSans', 'bold');
@@ -492,7 +495,8 @@ export async function generateTutorSubjectPdf(
       doc.text(`Q${q.number}:`, gx + 3, gy + 4.4);
       doc.setFont('DVSans', 'bold');
       pdfColor(doc, PDF_NAVY);
-      doc.text(q.answer, gx + 12.5, gy + 4.4);
+      const keyDisp = q.answer === 'A' ? '(1)' : q.answer === 'B' ? '(2)' : q.answer === 'C' ? '(3)' : q.answer === 'D' ? '(4)' : q.answer;
+      doc.text(keyDisp, gx + 12.5, gy + 4.4);
     });
     const gridRows = Math.ceil(ch.questions.length / 5);
     y += gridRows * 6.5 + 4.5;
@@ -501,7 +505,7 @@ export async function generateTutorSubjectPdf(
       const stepLinesAll = q.solutionSteps.flatMap((s, i) =>
         splitRichTextPdf(doc, `${i + 1}. ${s}`, CONTENT_W - 8, 7, 'DVSans', 'normal')
       );
-      const trapLines = splitRichTextPdf(doc, `Trap: ${q.trap}`, CONTENT_W - 8, 6.8, 'DVSans', 'bold');
+      const trapLines = splitRichTextPdf(doc, `NTA Trap Alert: ${q.trap}`, CONTENT_W - 8, 6.8, 'DVSans', 'bold');
       const sH = 6 + pdfLinesHeight(stepLinesAll, 3.3) + pdfLinesHeight(trapLines, 3.2) + 3.2;
 
       y = ensureSpace(y, sH, hLeft, `${hRight} · Answer Key & Solutions`);
@@ -510,12 +514,13 @@ export async function generateTutorSubjectPdf(
       doc.setLineWidth(0.2);
       doc.line(MARGIN_X, y + sH, PAGE_W - MARGIN_X, y + sH);
 
+      const ansDisp = q.answer === 'A' ? '(1)' : q.answer === 'B' ? '(2)' : q.answer === 'C' ? '(3)' : q.answer === 'D' ? '(4)' : q.answer;
       doc.setFont('DVSans', 'bold');
       doc.setFontSize(7.2);
       pdfColor(doc, PDF_NAVY);
       doc.text(`Q${q.number}.`, MARGIN_X + 2, y + 4.2);
       pdfColor(doc, PDF_EMERALD);
-      doc.text(`Ans: ${q.answer}`, MARGIN_X + 11, y + 4.2);
+      doc.text(`Ans: ${ansDisp}${q.yearTag ? `  ·  ${q.yearTag}` : ''}`, MARGIN_X + 11, y + 4.2);
 
       let sy = y + 7.8;
       pdfColor(doc, PDF_INK);

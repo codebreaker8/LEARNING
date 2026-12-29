@@ -804,23 +804,12 @@ function renderSheetC(doc: jsPDF) {
 }
 
 /* ===================== SECTION 4: 120-QUESTION PRACTICE BANK ===================== */
-function sectionBannerTitle(sec: OrganicMCQ['section'], qNum?: number): string {
-  if (qNum && qNum >= 101 && qNum <= 115) {
-    return 'Bonus 2020–2026 PYQ-Pattern Set (Q101–Q115): High-Yield Trap MCQs';
-  }
-  if (qNum && qNum >= 116) {
-    return 'Bonus Section B (Q116–Q120): 2020–2026 PYQ Numerical Value Questions (+4 / 0)';
-  }
-  if (qNum && qNum >= 81 && qNum <= 95) {
-    return 'Bonus 2024–2026 Pattern Set (Q81–Q95): High-Yield Trap MCQs';
-  }
-  if (qNum && qNum >= 96) {
-    return 'Bonus Section B (Q96–Q100): Numerical Value Integer Questions (+4 / 0)';
-  }
-  if (sec === 'A-1') return 'Section A-1 (Q1–Q25): Mechanism, Acidity/Basicity Orders & Named Reactions';
-  if (sec === 'A-2') return 'Section A-2 (Q26–Q55): Multi-Step Visual Conversions & Match-the-Column';
-  if (sec === 'A-3') return 'Section A-3 (Q56–Q70): Statement I/II, Assertion–Reason & Lab Test Traps';
-  return 'Section B (Q71–Q80): Numerical Value (Exact Integer) Questions (+4 / 0)';
+function sectionBannerTitle(_sec: OrganicMCQ['section'], qNum?: number): string {
+  const n = qNum ?? 1;
+  if (n <= 30) return 'Block 1 (Q1–Q30) · GOC, Isomerism & Hydrocarbons (10 Multi + 10 Language + 10 Numerical)';
+  if (n <= 60) return 'Block 2 (Q31–Q60) · Haloalkanes, Alcohols, Phenols & Ethers (10 Multi + 10 Language + 10 Numerical)';
+  if (n <= 90) return 'Block 3 (Q61–Q90) · Aldehydes, Ketones & Carboxylic Acids (10 Multi + 10 Language + 10 Numerical)';
+  return 'Block 4 (Q91–Q120) · Amines, Diazonium, Biomolecules & POC (10 Multi + 10 Language + 10 Numerical)';
 }
 
 function renderPracticeBank(doc: jsPDF, imgCache: RasterMap) {
@@ -918,7 +907,12 @@ function renderPracticeBank(doc: jsPDF, imgCache: RasterMap) {
     doc.setFont('DVSans', 'normal');
     doc.setFontSize(6.2);
     setColor(doc, LIGHT_MUTED);
-    doc.text(`${q.unit}  ·  ${q.typeTag}`, PAGE_W - MARGIN_X - 3, y + 4.6, { align: 'right' });
+    doc.text(
+      [q.unit, q.typeTag, q.yearTag].filter(Boolean).join('  ·  '),
+      PAGE_W - MARGIN_X - 3,
+      y + 4.6,
+      { align: 'right' }
+    );
 
     doc.setFont('DVSans', 'normal');
     doc.setFontSize(7.4);
@@ -978,7 +972,7 @@ function renderPracticeBank(doc: jsPDF, imgCache: RasterMap) {
           doc.setFont('DVSans', 'bold');
           doc.setFontSize(6.7);
           setColor(doc, INK);
-          doc.text(`(${k})`, ox, cy + 3.5);
+          doc.text(`(${oi + 1})`, ox, cy + 3.5);
           const mImg = imgCache[`qopt:${q.number}:${k}`];
           if (mImg) {
             const mf = fitImage(mImg, ow - 8, 16);
@@ -999,7 +993,7 @@ function renderPracticeBank(doc: jsPDF, imgCache: RasterMap) {
           doc.setFont('DVSans', 'bold');
           doc.setFontSize(6.9);
           setColor(doc, INK);
-          doc.text(`(${k})`, ox, oy);
+          doc.text(`(${oi + 1})`, ox, oy);
           doc.setFont('DVSans', 'normal');
           setColor(doc, MUTED);
           doc.text(doc.splitTextToSize(q.options![k], ow - 9)[0] || '', ox + 6, oy);
@@ -1010,7 +1004,7 @@ function renderPracticeBank(doc: jsPDF, imgCache: RasterMap) {
           doc.setFont('DVSans', 'bold');
           doc.setFontSize(6.8);
           setColor(doc, INK);
-          doc.text(`(${k})`, MARGIN_X + 11, oy);
+          doc.text(`(${oi + 1})`, MARGIN_X + 11, oy);
           doc.setFont('DVSans', 'normal');
           setColor(doc, MUTED);
           doc.text(doc.splitTextToSize(q.options![k], CONTENT_W - 22)[0] || '', MARGIN_X + 17, oy);
@@ -1063,7 +1057,8 @@ function renderAnswerKeyAndSolutions(doc: jsPDF) {
 
     doc.setFont('DVSans', 'bold');
     setColor(doc, q.section === 'B' ? CRIMSON : NAVY);
-    doc.text(q.answer, x + cw - 2.2, y + 4.8, { align: 'right' });
+    const dispAns = q.answer === 'A' ? '(1)' : q.answer === 'B' ? '(2)' : q.answer === 'C' ? '(3)' : q.answer === 'D' ? '(4)' : q.answer;
+    doc.text(dispAns, x + cw - 2.2, y + 4.8, { align: 'right' });
   });
 
   let y = gridY + totalRows * ch + 9;
@@ -1078,7 +1073,7 @@ function renderAnswerKeyAndSolutions(doc: jsPDF) {
     doc.setFont('DVSans', 'normal');
     doc.setFontSize(6.75);
     const bodyLines = doc.splitTextToSize(body, CONTENT_W - 22);
-    const trapLines = trap ? doc.splitTextToSize(`Trap: ${trap}`, CONTENT_W - 22) : [];
+    const trapLines = trap ? doc.splitTextToSize(`NTA Trap Alert: ${trap}`, CONTENT_W - 22) : [];
     const blockH = (bodyLines.length + trapLines.length) * 3.1 + 4.6;
 
     if (y + blockH > PAGE_H - 15) {
@@ -1091,12 +1086,13 @@ function renderAnswerKeyAndSolutions(doc: jsPDF) {
     doc.setLineWidth(0.16);
     doc.line(MARGIN_X, y + blockH, PAGE_W - MARGIN_X, y + blockH);
 
+    const dispSolAns = q.answer === 'A' ? '(1)' : q.answer === 'B' ? '(2)' : q.answer === 'C' ? '(3)' : q.answer === 'D' ? '(4)' : q.answer;
     doc.setFont('DVSans', 'bold');
     doc.setFontSize(6.9);
     setColor(doc, NAVY);
     doc.text(`Q${q.number}`, MARGIN_X + 1, y + 3.9);
     setColor(doc, q.section === 'B' ? CRIMSON : INK);
-    doc.text(`(${q.answer})`, MARGIN_X + 9.5, y + 3.9);
+    doc.text(dispSolAns, MARGIN_X + 9.5, y + 3.9);
 
     doc.setFont('DVSans', 'normal');
     doc.setFontSize(6.7);
