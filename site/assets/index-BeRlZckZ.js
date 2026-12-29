@@ -1,3 +1,4 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./generatePdf-Ctbto5tw.js","./jspdf.es.min-f_e9VGgP.js","./generateOrganicPdf-DotVkeTK.js"])))=>i.map(i=>d[i]);
 // \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -11312,6 +11313,28 @@ var CircleCheck = createLucideIcon("circle-check", [["circle", {
 	d: "m9 12 2 2 4-4",
 	key: "dzmm74"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var CircleX = createLucideIcon("circle-x", [
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "10",
+		key: "1mglay"
+	}],
+	["path", {
+		d: "m15 9-6 6",
+		key: "1uzhvr"
+	}],
+	["path", {
+		d: "m9 9 6 6",
+		key: "z0biqf"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -39960,8 +39983,8 @@ var MathText = ({ text, className = "" }) => {
 	});
 };
 // src/components/Diagrams.tsx
-var INK = "#0f172a";
-var MUTED = "#475569";
+var INK$1 = "#0f172a";
+var MUTED$1 = "#475569";
 var GRID = "#e2e8f0";
 var ACCENT = "#1e3a8a";
 var WARM = "#b45309";
@@ -39976,7 +39999,7 @@ var HResistor = ({ x, y, w = 48, label, labelOffset = -10 }) => {
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("path", {
 		d,
 		fill: "none",
-		stroke: INK,
+		stroke: INK$1,
 		strokeWidth: 1.6,
 		strokeLinejoin: "round"
 	}), label && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -39985,7 +40008,7 @@ var HResistor = ({ x, y, w = 48, label, labelOffset = -10 }) => {
 		textAnchor: "middle",
 		fontSize: "9.5",
 		fontWeight: "600",
-		fill: INK,
+		fill: INK$1,
 		children: label
 	})] });
 };
@@ -39995,7 +40018,7 @@ var VResistor = ({ x, y, h = 44, label, labelSide = "right" }) => {
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("path", {
 		d,
 		fill: "none",
-		stroke: INK,
+		stroke: INK$1,
 		strokeWidth: 1.6,
 		strokeLinejoin: "round"
 	}), label && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -40004,7 +40027,7 @@ var VResistor = ({ x, y, h = 44, label, labelSide = "right" }) => {
 		textAnchor: labelSide === "right" ? "start" : "end",
 		fontSize: "9.5",
 		fontWeight: "600",
-		fill: INK,
+		fill: INK$1,
 		children: label
 	})] });
 };
@@ -40032,7 +40055,7 @@ var VBattery = ({ x, y, label }) => /* @__PURE__ */ import_jsx_runtime.jsxs("g",
 		y1: y - 4,
 		x2: x + 11,
 		y2: y - 4,
-		stroke: INK,
+		stroke: INK$1,
 		strokeWidth: 1.8
 	}),
 	/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -40040,7 +40063,7 @@ var VBattery = ({ x, y, label }) => /* @__PURE__ */ import_jsx_runtime.jsxs("g",
 		y1: y + 4,
 		x2: x + 6,
 		y2: y + 4,
-		stroke: INK,
+		stroke: INK$1,
 		strokeWidth: 2.4
 	}),
 	/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -40049,7 +40072,7 @@ var VBattery = ({ x, y, label }) => /* @__PURE__ */ import_jsx_runtime.jsxs("g",
 		textAnchor: "end",
 		fontSize: "9",
 		fontWeight: "700",
-		fill: INK,
+		fill: INK$1,
 		children: "+"
 	}),
 	label && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -40058,7 +40081,7 @@ var VBattery = ({ x, y, label }) => /* @__PURE__ */ import_jsx_runtime.jsxs("g",
 		textAnchor: "end",
 		fontSize: "9",
 		fontWeight: "600",
-		fill: MUTED,
+		fill: MUTED$1,
 		children: label
 	})
 ] });
@@ -40102,24 +40125,24 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "100",
 					x2: "262",
 					y2: "100",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.4"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
 					points: "262,100 256,96.5 256,103.5",
-					fill: INK
+					fill: INK$1
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: "48",
 					y1: "146",
 					x2: "48",
 					y2: "12",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.4"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
 					points: "48,12 44.5,18 51.5,18",
-					fill: INK
+					fill: INK$1
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: "255",
@@ -40127,7 +40150,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "end",
 					fontSize: "9.5",
 					fontWeight: "600",
-					fill: INK,
+					fill: INK$1,
 					children: "ν (Hz)"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -40136,7 +40159,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "end",
 					fontSize: "9.5",
 					fontWeight: "600",
-					fill: INK,
+					fill: INK$1,
 					children: "V₀"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -40230,7 +40253,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
 					d: "M 145 59 L 175 59 L 175 40.5",
 					fill: "none",
-					stroke: MUTED,
+					stroke: MUTED$1,
 					strokeWidth: "1"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -40238,7 +40261,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y: "55",
 					fontSize: "8.5",
 					fontWeight: "600",
-					fill: MUTED,
+					fill: MUTED$1,
 					children: "Slope = h/e"
 				})
 			]
@@ -40275,24 +40298,24 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "115",
 					x2: "262",
 					y2: "115",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.4"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
 					points: "262,115 256,111.5 256,118.5",
-					fill: INK
+					fill: INK$1
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: "48",
 					y1: "142",
 					x2: "48",
 					y2: "12",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.4"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
 					points: "48,12 44.5,18 51.5,18",
-					fill: INK
+					fill: INK$1
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: "48",
@@ -40329,7 +40352,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "middle",
 					fontSize: "9",
 					fontWeight: "600",
-					fill: INK,
+					fill: INK$1,
 					children: "4"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -40338,7 +40361,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "middle",
 					fontSize: "9",
 					fontWeight: "600",
-					fill: INK,
+					fill: INK$1,
 					children: "10"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -40347,7 +40370,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "end",
 					fontSize: "9",
 					fontWeight: "600",
-					fill: INK,
+					fill: INK$1,
 					children: "2.48 V"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -40355,7 +40378,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y: "118",
 					textAnchor: "end",
 					fontSize: "9",
-					fill: MUTED,
+					fill: MUTED$1,
 					children: "0"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -40364,7 +40387,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "end",
 					fontSize: "9",
 					fontWeight: "600",
-					fill: INK,
+					fill: INK$1,
 					children: "ν (×10¹⁴ Hz)"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -40372,7 +40395,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y: "18",
 					fontSize: "9",
 					fontWeight: "600",
-					fill: INK,
+					fill: INK$1,
 					children: "V₀ (V)"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -40416,24 +40439,24 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "126",
 					x2: "262",
 					y2: "126",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.4"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
 					points: "262,126 256,122.5 256,129.5",
-					fill: INK
+					fill: INK$1
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: "44",
 					y1: "130",
 					x2: "44",
 					y2: "12",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.4"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
 					points: "44,12 40.5,18 47.5,18",
-					fill: INK
+					fill: INK$1
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
 					d: "M 46 116 Q 55 48 64 56 Q 74 36 96 28 Q 145 27 166 35 Q 210 46 244 54",
@@ -40445,7 +40468,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					cx: "96",
 					cy: "28",
 					r: "2.8",
-					fill: INK
+					fill: INK$1
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: "96",
@@ -40453,7 +40476,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "middle",
 					fontSize: "8",
 					fontWeight: "600",
-					fill: INK,
+					fill: INK$1,
 					children: "Fe-56 (8.75)"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
@@ -40528,7 +40551,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "end",
 					fontSize: "8.5",
 					fontWeight: "600",
-					fill: INK,
+					fill: INK$1,
 					children: "BE/A"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -40536,7 +40559,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y: "32",
 					textAnchor: "end",
 					fontSize: "7.5",
-					fill: MUTED,
+					fill: MUTED$1,
 					children: "(MeV)"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -40545,7 +40568,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "end",
 					fontSize: "8.5",
 					fontWeight: "600",
-					fill: INK,
+					fill: INK$1,
 					children: "Mass number A"
 				})
 			]
@@ -40591,7 +40614,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 						y1: lvl.y,
 						x2: "210",
 						y2: lvl.y,
-						stroke: INK,
+						stroke: INK$1,
 						strokeWidth: lvl.label === "n = ∞" ? 1 : 1.4,
 						strokeDasharray: lvl.label === "n = ∞" ? "4 3" : void 0
 					}),
@@ -40601,14 +40624,14 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 						textAnchor: "end",
 						fontSize: "8.5",
 						fontWeight: "600",
-						fill: INK,
+						fill: INK$1,
 						children: lvl.label
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 						x: "218",
 						y: lvl.y + 3,
 						fontSize: "8",
-						fill: MUTED,
+						fill: MUTED$1,
 						children: lvl.e
 					})
 				] }, lvl.label)),
@@ -40691,7 +40714,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y: "34",
 					width: "7",
 					height: "72",
-					fill: INK,
+					fill: INK$1,
 					rx: "1"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -40739,7 +40762,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "middle",
 					fontSize: "8.5",
 					fontWeight: "600",
-					fill: INK,
+					fill: INK$1,
 					children: "ε = Blv"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
@@ -40756,7 +40779,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "70",
 					x2: "236",
 					y2: "48",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "3.2",
 					strokeLinecap: "round"
 				}),
@@ -40786,7 +40809,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "middle",
 					fontSize: "8.5",
 					fontWeight: "600",
-					fill: INK,
+					fill: INK$1,
 					children: "ε = ½BωL²"
 				})
 			]
@@ -40832,24 +40855,24 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "118",
 					x2: "262",
 					y2: "118",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.4"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
 					points: "262,118 256,114.5 256,121.5",
-					fill: INK
+					fill: INK$1
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: "48",
 					y1: "122",
 					x2: "48",
 					y2: "14",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.4"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
 					points: "48,14 44.5,20 51.5,20",
-					fill: INK
+					fill: INK$1
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("polyline", {
 					points: "48,118 120,36 192,36 228,118",
@@ -40882,7 +40905,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "end",
 					fontSize: "9",
 					fontWeight: "600",
-					fill: INK,
+					fill: INK$1,
 					children: "6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -40890,7 +40913,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y: "121",
 					textAnchor: "end",
 					fontSize: "9",
-					fill: MUTED,
+					fill: MUTED$1,
 					children: "0"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -40898,7 +40921,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y: "132",
 					textAnchor: "middle",
 					fontSize: "9",
-					fill: INK,
+					fill: INK$1,
 					children: "2"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -40906,7 +40929,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y: "132",
 					textAnchor: "middle",
 					fontSize: "9",
-					fill: INK,
+					fill: INK$1,
 					children: "4"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -40924,7 +40947,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "end",
 					fontSize: "9",
 					fontWeight: "600",
-					fill: INK,
+					fill: INK$1,
 					children: "t (s)"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -40932,7 +40955,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y: "18",
 					fontSize: "9",
 					fontWeight: "600",
-					fill: INK,
+					fill: INK$1,
 					children: "Φ (Wb)"
 				})
 			]
@@ -40980,7 +41003,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "70",
 					x2: "180",
 					y2: "42",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "3.5",
 					strokeLinecap: "round"
 				}),
@@ -40996,7 +41019,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "end",
 					fontSize: "9.5",
 					fontWeight: "700",
-					fill: INK,
+					fill: INK$1,
 					children: "O (pivot)"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -41004,7 +41027,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y: "42",
 					fontSize: "9.5",
 					fontWeight: "700",
-					fill: INK,
+					fill: INK$1,
 					children: "P"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -41012,7 +41035,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y: "65",
 					fontSize: "9",
 					fontWeight: "600",
-					fill: MUTED,
+					fill: MUTED$1,
 					children: "L = 1 m"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
@@ -41038,7 +41061,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y: "130",
 					fontSize: "8.5",
 					fontWeight: "600",
-					fill: MUTED,
+					fill: MUTED$1,
 					children: "B = 0.5 T (into page)"
 				})
 			]
@@ -41057,7 +41080,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "36",
 					x2: "94",
 					y2: "36",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx(HResistor, {
@@ -41072,7 +41095,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "36",
 					x2: "170",
 					y2: "36",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx(HInductor, {
@@ -41086,7 +41109,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "36",
 					x2: "236",
 					y2: "36",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -41094,7 +41117,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "36",
 					x2: "236",
 					y2: "108",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -41102,7 +41125,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "108",
 					x2: "128",
 					y2: "108",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -41110,20 +41133,20 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "108",
 					x2: "236",
 					y2: "108",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
 					cx: "128",
 					cy: "108",
 					r: "2.8",
-					fill: INK
+					fill: INK$1
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
 					cx: "158",
 					cy: "108",
 					r: "2.8",
-					fill: INK
+					fill: INK$1
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: "128",
@@ -41147,7 +41170,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "36",
 					x2: "56",
 					y2: "68",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx(VBattery, {
@@ -41160,7 +41183,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "76",
 					x2: "56",
 					y2: "108",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				})
 			]
@@ -41207,7 +41230,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					width: "52",
 					height: "52",
 					fill: "none",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "2.1"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -41216,7 +41239,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "middle",
 					fontSize: "9.5",
 					fontWeight: "700",
-					fill: INK,
+					fill: INK$1,
 					children: "a"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -41245,7 +41268,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "120",
 					x2: "206",
 					y2: "120",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.2"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -41253,7 +41276,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "115",
 					x2: "94",
 					y2: "125",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.2"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -41261,7 +41284,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "115",
 					x2: "206",
 					y2: "125",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.2"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -41270,7 +41293,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "middle",
 					fontSize: "9",
 					fontWeight: "600",
-					fill: INK,
+					fill: INK$1,
 					children: "d = 2a (uniform B)"
 				})
 			]
@@ -41289,7 +41312,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "76",
 					x2: "140",
 					y2: "24",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -41297,7 +41320,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "24",
 					x2: "224",
 					y2: "76",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -41305,7 +41328,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "76",
 					x2: "140",
 					y2: "128",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -41313,7 +41336,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "128",
 					x2: "224",
 					y2: "76",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -41345,13 +41368,13 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					cx: "56",
 					cy: "76",
 					r: "3",
-					fill: INK
+					fill: INK$1
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
 					cx: "224",
 					cy: "76",
 					r: "3",
-					fill: INK
+					fill: INK$1
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: "48",
@@ -41359,7 +41382,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "end",
 					fontSize: "9",
 					fontWeight: "700",
-					fill: INK,
+					fill: INK$1,
 					children: "A"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -41367,7 +41390,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y: "80",
 					fontSize: "9",
 					fontWeight: "700",
-					fill: INK,
+					fill: INK$1,
 					children: "B"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -41375,7 +41398,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y: "42",
 					fontSize: "9.5",
 					fontWeight: "700",
-					fill: INK,
+					fill: INK$1,
 					children: "R₁"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -41383,7 +41406,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y: "42",
 					fontSize: "9.5",
 					fontWeight: "700",
-					fill: INK,
+					fill: INK$1,
 					children: "R₂"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -41391,7 +41414,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y: "116",
 					fontSize: "9.5",
 					fontWeight: "700",
-					fill: INK,
+					fill: INK$1,
 					children: "R₃"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -41399,7 +41422,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y: "116",
 					fontSize: "9.5",
 					fontWeight: "700",
-					fill: INK,
+					fill: INK$1,
 					children: "R₄"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -41428,7 +41451,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					width: "22",
 					height: "8",
 					fill: "#cbd5e1",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
@@ -41437,7 +41460,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					width: "56",
 					height: "8",
 					fill: "#cbd5e1",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
@@ -41446,7 +41469,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					width: "22",
 					height: "8",
 					fill: "#cbd5e1",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx(HResistor, {
@@ -41468,7 +41491,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "98",
 					x2: "240",
 					y2: "98",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "2.4"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -41476,7 +41499,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "36",
 					x2: "40",
 					y2: "98",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.4"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -41484,7 +41507,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "36",
 					x2: "240",
 					y2: "98",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.4"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -41528,7 +41551,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "end",
 					fontSize: "9",
 					fontWeight: "700",
-					fill: INK,
+					fill: INK$1,
 					children: "A"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -41536,7 +41559,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y: "102",
 					fontSize: "9",
 					fontWeight: "700",
-					fill: INK,
+					fill: INK$1,
 					children: "B"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -41554,7 +41577,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "middle",
 					fontSize: "8.5",
 					fontWeight: "600",
-					fill: MUTED,
+					fill: MUTED$1,
 					children: "100 − l = 60 cm"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -41562,7 +41585,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "124",
 					x2: "240",
 					y2: "124",
-					stroke: MUTED,
+					stroke: MUTED$1,
 					strokeWidth: "0.9"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -41570,7 +41593,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y: "135",
 					textAnchor: "middle",
 					fontSize: "8",
-					fill: MUTED,
+					fill: MUTED$1,
 					children: "100 cm uniform resistance wire"
 				})
 			]
@@ -41589,7 +41612,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "70",
 					x2: "140",
 					y2: "26",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -41597,7 +41620,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "26",
 					x2: "224",
 					y2: "70",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -41605,7 +41628,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "70",
 					x2: "140",
 					y2: "114",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -41613,7 +41636,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "114",
 					x2: "224",
 					y2: "70",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -41652,7 +41675,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "middle",
 					fontSize: "9",
 					fontWeight: "700",
-					fill: INK,
+					fill: INK$1,
 					children: "3 Ω"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
@@ -41668,7 +41691,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "middle",
 					fontSize: "9",
 					fontWeight: "700",
-					fill: INK,
+					fill: INK$1,
 					children: "6 Ω"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
@@ -41684,7 +41707,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "middle",
 					fontSize: "9",
 					fontWeight: "700",
-					fill: INK,
+					fill: INK$1,
 					children: "6 Ω"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
@@ -41700,19 +41723,19 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "middle",
 					fontSize: "9",
 					fontWeight: "700",
-					fill: INK,
+					fill: INK$1,
 					children: "12 Ω"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("polyline", {
 					points: "56,70 56,138 134,138",
 					fill: "none",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.5"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("polyline", {
 					points: "146,138 224,138 224,70",
 					fill: "none",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.5"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -41720,7 +41743,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "128",
 					x2: "134",
 					y2: "148",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.8"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -41728,7 +41751,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "133",
 					x2: "146",
 					y2: "143",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "2.4"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -41737,7 +41760,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "middle",
 					fontSize: "8.5",
 					fontWeight: "600",
-					fill: INK,
+					fill: INK$1,
 					children: "12 V ideal"
 				})
 			]
@@ -41756,24 +41779,24 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "120",
 					x2: "256",
 					y2: "120",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.4"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
 					points: "256,120 250,116.5 250,123.5",
-					fill: INK
+					fill: INK$1
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: "48",
 					y1: "124",
 					x2: "48",
 					y2: "14",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.4"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
 					points: "48,14 44.5,20 51.5,20",
-					fill: INK
+					fill: INK$1
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: "48",
@@ -41813,7 +41836,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "end",
 					fontSize: "9.5",
 					fontWeight: "600",
-					fill: INK,
+					fill: INK$1,
 					children: "Voltage V"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -41822,14 +41845,14 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "end",
 					fontSize: "9.5",
 					fontWeight: "600",
-					fill: INK,
+					fill: INK$1,
 					children: "I"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
 					x: "130",
 					y: "142",
 					fontSize: "8",
-					fill: MUTED,
+					fill: MUTED$1,
 					children: "(Note axis orientation!)"
 				})
 			]
@@ -41848,7 +41871,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "64",
 					x2: "88",
 					y2: "64",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -41856,13 +41879,13 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "64",
 					x2: "244",
 					y2: "64",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("polyline", {
 					points: "88,64 88,36 128,36",
 					fill: "none",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
@@ -41870,7 +41893,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					cy: "36",
 					r: "12",
 					fill: "#ffffff",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -41879,13 +41902,13 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "middle",
 					fontSize: "9.5",
 					fontWeight: "700",
-					fill: INK,
+					fill: INK$1,
 					children: "G"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("polyline", {
 					points: "152,36 192,36 192,64",
 					fill: "none",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -41894,7 +41917,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "middle",
 					fontSize: "8.5",
 					fontWeight: "600",
-					fill: MUTED,
+					fill: MUTED$1,
 					children: "Ig = 2 mA · G = 50 Ω"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("polyline", {
@@ -41948,24 +41971,24 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "120",
 					x2: "262",
 					y2: "120",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.4"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
 					points: "262,120 256,116.5 256,123.5",
-					fill: INK
+					fill: INK$1
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: "38",
 					y1: "124",
 					x2: "38",
 					y2: "14",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.4"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
 					points: "38,14 34.5,20 41.5,20",
-					fill: INK
+					fill: INK$1
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: "112",
@@ -41982,7 +42005,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "middle",
 					fontSize: "9",
 					fontWeight: "700",
-					fill: INK,
+					fill: INK$1,
 					children: "R"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("path", {
@@ -42020,7 +42043,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "end",
 					fontSize: "8.5",
 					fontWeight: "600",
-					fill: INK,
+					fill: INK$1,
 					children: "r"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -42029,7 +42052,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "end",
 					fontSize: "8.5",
 					fontWeight: "600",
-					fill: INK,
+					fill: INK$1,
 					children: "E, V"
 				})
 			]
@@ -42048,24 +42071,24 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "120",
 					x2: "262",
 					y2: "120",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.4"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
 					points: "262,120 256,116.5 256,123.5",
-					fill: INK
+					fill: INK$1
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: "42",
 					y1: "124",
 					x2: "42",
 					y2: "14",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.4"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
 					points: "42,14 38.5,20 45.5,20",
-					fill: INK
+					fill: INK$1
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: "118",
@@ -42117,7 +42140,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "middle",
 					fontSize: "8.5",
 					fontWeight: "700",
-					fill: INK,
+					fill: INK$1,
 					children: "R"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -42142,7 +42165,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "end",
 					fontSize: "8.5",
 					fontWeight: "600",
-					fill: INK,
+					fill: INK$1,
 					children: "r"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -42151,7 +42174,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "end",
 					fontSize: "8.5",
 					fontWeight: "600",
-					fill: INK,
+					fill: INK$1,
 					children: "E"
 				})
 			]
@@ -42178,21 +42201,21 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					cy: "70",
 					r: "27",
 					fill: "#ffffff",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "2"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
 					cx: "140",
 					cy: "70",
 					r: "2",
-					fill: INK
+					fill: INK$1
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 					x1: "140",
 					y1: "70",
 					x2: "167",
 					y2: "70",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.2"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -42201,7 +42224,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "middle",
 					fontSize: "8.5",
 					fontWeight: "700",
-					fill: INK,
+					fill: INK$1,
 					children: "R"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -42226,7 +42249,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "middle",
 					fontSize: "9",
 					fontWeight: "700",
-					fill: INK,
+					fill: INK$1,
 					children: "+Q"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -42242,7 +42265,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y: "135",
 					textAnchor: "middle",
 					fontSize: "8.5",
-					fill: MUTED,
+					fill: MUTED$1,
 					children: "Thin concentric conducting shells"
 				})
 			]
@@ -42261,14 +42284,14 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y: "24",
 					width: "152",
 					height: "6",
-					fill: INK
+					fill: INK$1
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 					x: "64",
 					y: "86",
 					width: "152",
 					height: "6",
-					fill: INK
+					fill: INK$1
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
 					x: "64",
@@ -42293,7 +42316,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y: "46",
 					textAnchor: "middle",
 					fontSize: "8.5",
-					fill: MUTED,
+					fill: MUTED$1,
 					children: "Air (d/2)"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -42301,7 +42324,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "30",
 					x2: "230",
 					y2: "86",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.1"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -42309,7 +42332,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "30",
 					x2: "235",
 					y2: "30",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.1"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -42317,7 +42340,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "86",
 					x2: "235",
 					y2: "86",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.1"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -42325,7 +42348,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y: "61",
 					fontSize: "9.5",
 					fontWeight: "700",
-					fill: INK,
+					fill: INK$1,
 					children: "d"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -42333,7 +42356,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "8",
 					x2: "140",
 					y2: "24",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -42341,7 +42364,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "92",
 					x2: "140",
 					y2: "112",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
@@ -42349,7 +42372,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y: "125",
 					textAnchor: "middle",
 					fontSize: "8.5",
-					fill: MUTED,
+					fill: MUTED$1,
 					children: "Plate area A · Air capacitance C₀ = ε₀A/d"
 				})
 			]
@@ -42368,7 +42391,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "34",
 					x2: "80",
 					y2: "34",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx(HResistor, {
@@ -42383,7 +42406,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "34",
 					x2: "232",
 					y2: "34",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -42391,7 +42414,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "118",
 					x2: "232",
 					y2: "118",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -42399,7 +42422,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "34",
 					x2: "48",
 					y2: "72",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx(VBattery, {
@@ -42412,7 +42435,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "80",
 					x2: "48",
 					y2: "118",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -42420,7 +42443,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "34",
 					x2: "148",
 					y2: "54",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx(VResistor, {
@@ -42435,7 +42458,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					y1: "98",
 					x2: "148",
 					y2: "118",
-					stroke: INK,
+					stroke: INK$1,
 					strokeWidth: "1.6"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
@@ -42499,7 +42522,7 @@ var PhysicsDiagram = ({ id, className = "", svgId }) => {
 					textAnchor: "middle",
 					fontSize: "8.5",
 					fontWeight: "600",
-					fill: MUTED,
+					fill: MUTED$1,
 					children: "Steady state: IC = 0 through right branch"
 				})
 			]
@@ -42953,6 +42976,8352 @@ var ChapterView = ({ chapter, mode, selectedAnswers, flaggedQuestions, onSelectA
 		]
 	});
 };
+// src/data/organic/atlas.ts
+var ORGANIC_META = {
+	title: "JEE Main Organic Chemistry",
+	subtitle: "Visual Bond-Line Reaction Atlas & 80-Question Practice Bank",
+	edition: "Latest NTA Syllabus Edition · Units 13–20 · 2022–2026 Pattern",
+	excludedNote: "Strictly aligned with the latest rationalized NTA JEE Main syllabus. Deleted chapters — Polymers and Chemistry in Everyday Life — are completely excluded.",
+	dailyWorkflow: [
+		{
+			step: "01",
+			time: "30 min",
+			title: "Read Map",
+			detail: "Scan 2–3 visual bond-line Atlas cards + read Hinglish Mechanism Flow & crimson NTA Trap box."
+		},
+		{
+			step: "02",
+			time: "45 min",
+			title: "Timed Set",
+			detail: "Solve the assigned block from the 80-Q Bank without peeking at products or solutions."
+		},
+		{
+			step: "03",
+			time: "20 min",
+			title: "Trap Log",
+			detail: "Audit every miss against the Trap: diagnostic and bookmark weak reagents into Error Log."
+		},
+		{
+			step: "04",
+			time: "25 min",
+			title: "PYQ Drill",
+			detail: "Cross-check Sheet A (Reagents) & Sheet C (Lab Tests) alongside 2022–2026 shift PYQs."
+		}
+	]
+};
+var TREND_TABLE = [
+	{
+		unit: "Unit 13",
+		chapter: "Purification & Characterisation",
+		qsPerShift: "1 Q",
+		wrapper: "Lassaigne colours, Kjeldahl exception, chromatography",
+		priority: "Core"
+	},
+	{
+		unit: "Unit 14",
+		chapter: "GOC & Isomerism",
+		qsPerShift: "2–3 Qs",
+		wrapper: "Acidity/basicity order, Hückel 4n+2, optical/geometrical",
+		priority: "Must-Do"
+	},
+	{
+		unit: "Unit 15",
+		chapter: "Hydrocarbons",
+		qsPerShift: "1–2 Qs",
+		wrapper: "Ozonolysis, rearrangement, Lindlar/Birch, Friedel–Crafts",
+		priority: "High"
+	},
+	{
+		unit: "Unit 16",
+		chapter: "Haloalkanes & Haloarenes",
+		qsPerShift: "1–2 Qs",
+		wrapper: "Sₙ1/Sₙ2 stereochemistry, Hofmann E2, ambident Nu⁻",
+		priority: "High"
+	},
+	{
+		unit: "Unit 17",
+		chapter: "Alcohols, Phenols & Ethers",
+		qsPerShift: "1–2 Qs",
+		wrapper: "Reimer–Tiemann, Williamson, HI cleavage of 3°/aryl ethers",
+		priority: "High"
+	},
+	{
+		unit: "Unit 18",
+		chapter: "Aldehydes, Ketones & Acids",
+		qsPerShift: "2–3 Qs",
+		wrapper: "Aldol vs Cannizzaro, selective reduction, Haloform, HVZ",
+		priority: "Must-Do"
+	},
+	{
+		unit: "Unit 19",
+		chapter: "Amines & Diazonium Salts",
+		qsPerShift: "1–2 Qs",
+		wrapper: "213/231 basicity, Hoffmann, Diazonium wheel, azo pH",
+		priority: "Must-Do"
+	},
+	{
+		unit: "Unit 20",
+		chapter: "Biomolecules & Practical Org.",
+		qsPerShift: "2 Qs",
+		wrapper: "Reducing sugars, zwitterion pI, DNA/RNA, official preps",
+		priority: "Must-Do"
+	}
+];
+var SEVEN_SESSION_PLAN = [
+	{
+		session: "Session 1",
+		focus: "Unit 13 + Unit 14 (GOC)",
+		target: "Atlas Cards 1–5 + Sheet C (Lassaigne)",
+		drill: "Q1–Q10, Q71–Q73"
+	},
+	{
+		session: "Session 2",
+		focus: "Unit 15 (Hydrocarbons)",
+		target: "Atlas Cards 6–9",
+		drill: "Q11–Q15, Q26–Q33"
+	},
+	{
+		session: "Session 3",
+		focus: "Unit 16 (Haloalkanes/Arenes)",
+		target: "Atlas Cards 10–12",
+		drill: "Q16–Q18, Q34–Q39"
+	},
+	{
+		session: "Session 4",
+		focus: "Unit 17 (Alcohols/Phenols/Ethers)",
+		target: "Atlas Cards 13–15",
+		drill: "Q19–Q20, Q40–Q45"
+	},
+	{
+		session: "Session 5",
+		focus: "Unit 18 (Carbonyls & Acids)",
+		target: "Atlas Cards 16–19 + Sheet A",
+		drill: "Q21–Q23, Q46–Q51"
+	},
+	{
+		session: "Session 6",
+		focus: "Unit 19 (Amines & Diazonium)",
+		target: "Atlas Cards 20–22 + Wheel",
+		drill: "Q24–Q25, Q52–Q55"
+	},
+	{
+		session: "Session 7",
+		focus: "Unit 20 + Practical Org. + Mock",
+		target: "Atlas Cards 23–24 + Sheets B & C",
+		drill: "Q56–Q70, Q74–Q80"
+	}
+];
+var ATLAS_CARDS = [
+	{
+		id: "card-u13-1",
+		unit: "Unit 13",
+		unitTitle: "Purification & Characterisation",
+		title: "Lassaigne’s Test — Extra Elements (N, S, N+S, X)",
+		reaction: {
+			kind: "lassaigne_flow",
+			caption: "Always fuse organic sample gently with dry Na metal first; boil extract with dil. HNO₃ before AgNO₃ test."
+		},
+		mechanismFlow: [
+			"Covalent N, S, X atoms ko dry sodium fusion se ionic NaCN, Na₂S aur NaX mein convert karo.",
+			"Boiling HNO₃ add karke NaCN (as HCN) aur Na₂S (as H₂S) uda do — warna white AgCN / black Ag₂S false ppt banenge.",
+			"Specific complex colour check karo: N → Prussian Blue; S → Violet; N+S → Blood Red; X → AgCl/AgBr/AgI ppt."
+		],
+		ntaTrap: "Hydrazine (NH₂—NH₂) aur NH₄⁺ salts carbon nahi rakhte — isliye Lassaigne N test NEGATIVE dete hain! Thiourea (N + S) mein excess Na na ho to blood-red Fe(SCN)²⁺ aata hai, excess Na se alag NaCN + Na₂S bante hain."
+	},
+	{
+		id: "card-u13-2",
+		unit: "Unit 13",
+		unitTitle: "Purification & Characterisation",
+		title: "Kjeldahl vs Dumas Quantitative N Estimation",
+		reaction: {
+			kind: "row",
+			items: [
+				{
+					mol: "nitrobenzene",
+					label: "Nitro (—NO₂)",
+					tag: "Kjeldahl FAIL"
+				},
+				{
+					mol: "p_aminoazobenzene",
+					label: "Azo (—N=N—)",
+					tag: "Kjeldahl FAIL"
+				},
+				{
+					mol: "pyridine",
+					label: "Ring N (Pyridine)",
+					tag: "Kjeldahl FAIL"
+				},
+				{
+					mol: "aniline",
+					label: "Aniline (—NH₂)",
+					tag: "Both PASS"
+				}
+			]
+		},
+		mechanismFlow: [
+			"Dumas method: Compound ko CuO ke saath heat karke har nitrogen atom ko pure N₂ gas mein collect karke measure karo (Universal!).",
+			"Kjeldahl method: Conc. H₂SO₄ digestion se N ko (NH₄)₂SO₄ mein badlo → NaOH se NH₃ nikal ke back-titrate karo.",
+			"Quick memory: Dumas sabke liye chalta hai; Kjeldahl sirf unhi ke liye jo digest hoke NH₄⁺ de sakein."
+		],
+		ntaTrap: "2022–2026 ka sabse repeated Q: Kjeldahl method —NO₂ (nitro), —N=N— (azo), aur pyridine-type ring N par FAIL hota hai! Direct 4 marks free."
+	},
+	{
+		id: "card-u14-1",
+		unit: "Unit 14",
+		unitTitle: "General Organic Chemistry",
+		title: "Ortho Effect in Benzoic Acids & Nitrophenol H-Bonding",
+		reaction: {
+			kind: "row",
+			items: [
+				{
+					mol: "o_nitrobenzoic",
+					label: "o-Nitrobenzoic",
+					tag: "Strongest acid"
+				},
+				{
+					mol: "o_toluic_acid",
+					label: "o-Toluic acid",
+					tag: "> Benzoic!"
+				},
+				{
+					mol: "o_nitrophenol",
+					label: "o-Nitrophenol",
+					tag: "Steam volatile"
+				},
+				{
+					mol: "p_nitrophenol",
+					label: "p-Nitrophenol",
+					tag: "High b.p."
+				}
+			]
+		},
+		mechanismFlow: [
+			"Substituted benzoic acid mein KOI BHI ortho group (—CH₃, —OH, —NO₂, —Cl) —COOH ko ring plane se twist kar deta hai.",
+			"Cross-conjugation rukne se carboxylate (—COO⁻) zyada stable hota hai → Ortho Effect se ortho-isomer hamesha strongest acid!",
+			"o-Nitrophenol mein intramolecular H-bonding (6-membered chelate) hoti hai → low b.p. & steam volatile; p-isomer mein intermolecular → high b.p."
+		],
+		ntaTrap: "Galti mat karna: —OCH₃ ya —CH₃ electron-donating hain phir bhi o-toluic acid aur o-anisic acid, benzoic acid se ZYADA acidic hote hain (SIR / Ortho Effect). Par o-nitrophenol, p-nitrophenol se halka sa KAM acidic hai (chelation holds H⁺)."
+	},
+	{
+		id: "card-u14-2",
+		unit: "Unit 14",
+		unitTitle: "General Organic Chemistry",
+		title: "Amine Basicity: Aqueous (213 / 231) vs Gas Phase",
+		reaction: {
+			kind: "row",
+			items: [
+				{
+					mol: "methyl_amine",
+					label: "1° (CH₃NH₂)",
+					tag: "Me: #2"
+				},
+				{
+					mol: "dimethyl_amine",
+					label: "2° (Me₂NH)",
+					tag: "Me: #1"
+				},
+				{
+					mol: "trimethyl_amine",
+					label: "3° (Me₃N)",
+					tag: "Me: #3"
+				},
+				{
+					mol: "diethyl_amine",
+					label: "2° (Et₂NH)",
+					tag: "Et: #1 (231)"
+				}
+			]
+		},
+		mechanismFlow: [
+			"Gas phase mein sirf +I effect dekho → basicity hamesha 3° > 2° > 1° > NH₃.",
+			"Aqueous phase mein 3 factors ladte hain: +I effect, H-bond hydration (1° > 2° > 3°), aur steric hindrance.",
+			"Result rat lo: Methyl group → 2° > 1° > 3° > NH₃ (code 213). Ethyl group → 2° > 3° > 1° > NH₃ (code 231)."
+		],
+		ntaTrap: "2023–2026 NTA favourite trap: Aniline mein lone pair ring resonance mein ghoomta hai, isliye aliphatic amines se MUCH weaker base hai. p-Nitroaniline < m-Nitroaniline < Aniline < p-Toluidine."
+	},
+	{
+		id: "card-u14-3",
+		unit: "Unit 14",
+		unitTitle: "General Organic Chemistry",
+		title: "Hückel Aromaticity, Anti-Aromaticity & Non-Aromaticity",
+		reaction: {
+			kind: "row",
+			items: [
+				{
+					mol: "cyclopentadienyl_anion",
+					label: "Cp⁻ Anion",
+					tag: "6π · Aromatic"
+				},
+				{
+					mol: "tropylium_cation",
+					label: "Tropylium⁺",
+					tag: "6π · Aromatic"
+				},
+				{
+					mol: "cyclobutadiene",
+					label: "Cyclobutadiene",
+					tag: "4π · Anti-arom."
+				},
+				{
+					mol: "cyclopropenyl_cation",
+					label: "C₃H₃⁺",
+					tag: "2π · Aromatic"
+				}
+			]
+		},
+		mechanismFlow: [
+			"4 criteria check karo: (1) Cyclic, (2) Planar, (3) Complete conjugation (no sp³ break), (4) π-electron count.",
+			"(4n + 2) πe⁻ (2, 6, 10, 14…) → Aromatic (highly stable). (4n) πe⁻ (4, 8, 12…) → Anti-aromatic (unstable).",
+			"Pyrrole & Furan mein heteroatom ka 1 lone pair ring ke andar count hota hai (6πe⁻), par Pyridine mein N ka lone pair sp² orbital mein BAHAR rehta hai!"
+		],
+		ntaTrap: "Pyridine mein 8π mat ginna! N ka lone pair perpendicular sp² orbital mein hai — sirf 6π electrons aromatic sextet mein hain. Isi liye pyridine pyrrole se zyada basic hai."
+	},
+	{
+		id: "card-u15-1",
+		unit: "Unit 15",
+		unitTitle: "Hydrocarbons",
+		title: "Markovnikov (+ Rearrangement) vs Peroxide Effect (HBr Only)",
+		reaction: {
+			kind: "scheme",
+			nodes: [{
+				mol: "propene",
+				label: "propene"
+			}, {
+				mol: "n_propyl_bromide",
+				label: "1-Br-propane (Anti-M)"
+			}],
+			arrows: [{
+				top: "HBr / ROOR",
+				bottom: "free-radical"
+			}],
+			caption: "With HBr alone (no peroxide): ionic carbocation path → Markovnikov product (+ 1,2-H/Me shift if possible)."
+		},
+		mechanismFlow: [
+			"Bina peroxide (HX): H⁺ add karke most stable carbocation banao; agar bagal wale C pe 2°→3° possible hai to 1,2-shift pakka karo!",
+			"HBr + Peroxide (Kharasch effect): Radical mechanism — Br• terminal carbon pe lagta hai taaki more stable 2°/3° radical bane.",
+			"No rearrangement in radical Anti-Markovnikov addition!"
+		],
+		ntaTrap: "Peroxide effect SIRF HBr ke saath chalta hai! HCl (strong H—Cl bond, endothermic) aur HI (I• radicals I₂ bana dete hain) peroxide ke saath bhi Markovnikov hi dete hain."
+	},
+	{
+		id: "card-u15-2",
+		unit: "Unit 15",
+		unitTitle: "Hydrocarbons",
+		title: "Reductive vs Oxidative Ozonolysis of Alkenes",
+		reaction: {
+			kind: "scheme",
+			nodes: [
+				{
+					mol: "propene",
+					label: "CH₃CH=CH₂"
+				},
+				{
+					mol: "ethanal",
+					label: "CH₃CHO"
+				},
+				{
+					mol: "methanal",
+					label: "HCHO"
+				}
+			],
+			arrows: [{
+				top: "1. O₃",
+				bottom: "2. Zn / H₂O (red.)"
+			}, {
+				top: "+",
+				bottom: ""
+			}],
+			caption: "Oxidative (O₃ + H₂O₂): aldehydes further oxidize to —COOH; HCHO oxidizes to CO₂ + H₂O."
+		},
+		mechanismFlow: [
+			"C=C double bond ko seedha beech se scissor karo aur dono kati hui ends pe “=O” chipka do.",
+			"Reductive (Zn/H₂O ya Me₂S): ruk jaao aldehyde/ketone par hi.",
+			"Oxidative (H₂O₂ ya sirf H₂O without Zn): har —CHO ko —COOH bana do; ketone untouched rehta hai."
+		],
+		ntaTrap: "Reverse question pakadne ka hack: Products ke “=O” hata ke C=C jod do — wahi starting alkene tha! Ring alkene ka ozonolysis hamesha ek hi dicarbonyl chain deta hai (number of carbons unchanged)."
+	},
+	{
+		id: "card-u15-3",
+		unit: "Unit 15",
+		unitTitle: "Hydrocarbons",
+		title: "Stereoselective Alkyne Reduction: Lindlar vs Birch",
+		reaction: {
+			kind: "scheme",
+			nodes: [
+				{
+					mol: "but_2_yne",
+					label: "internal alkyne"
+				},
+				{
+					mol: "but_2_ene_cis",
+					label: "cis-alkene (syn)"
+				},
+				{
+					mol: "but_2_ene_trans",
+					label: "trans-alkene (anti)"
+				}
+			],
+			arrows: [{
+				top: "H₂ / Lindlar",
+				bottom: "Pd/CaCO₃ + quinoline"
+			}, {
+				top: "vs Na / liq. NH₃",
+				bottom: "Birch (from alkyne)"
+			}]
+		},
+		mechanismFlow: [
+			"Lindlar catalyst (poisoned Pd/BaSO₄ or Pd/CaCO₃ + quinoline): dono H ek hi face se add hote hain (SYN) → pure cis-alkene.",
+			"Birch reduction (Na / liq. NH₃): radical-anion intermediate trans geometry leta hai (ANTI) → pure trans-alkene.",
+			"Over-reduction to alkane rokne ke liye catalyst ko poison (quinoline / S) kiya jata hai."
+		],
+		ntaTrap: "Benzene pe Birch (Na/liq. NH₃ + EtOH) 1,4-cyclohexadiene deta hai (1,3-diene nahi!). Terminal alkyne (like 1-butyne) Na/NH₃ mein acid-base salt banata hai, alkene nahi!"
+	},
+	{
+		id: "card-u15-4",
+		unit: "Unit 15",
+		unitTitle: "Hydrocarbons",
+		title: "Friedel–Crafts Alkylation vs Acylation (Traps)",
+		reaction: {
+			kind: "scheme",
+			nodes: [{
+				mol: "benzene",
+				label: "PhH"
+			}, {
+				mol: "isopropyl_benzene",
+				label: "Cumene (MAJOR)"
+			}],
+			arrows: [{
+				top: "CH₃CH₂CH₂Cl",
+				bottom: "anhyd. AlCl₃"
+			}],
+			caption: "Rearrangement gives isopropylbenzene (NOT n-propylbenzene). Use Acylation + Clemmensen for straight chain."
+		},
+		mechanismFlow: [
+			"AlCl₃ halide se Cl⁻ kheench kar carbocation banata hai → 1° n-propyl⁺ turant 1,2-H shift se 2° isopropyl⁺ ban jata hai.",
+			"Acylium ion (R—C≡O⁺) resonance-stabilized hai, isliye acylation mein KABHI rearrangement nahi hota aur poly-alkylation rukta hai.",
+			"Straight-chain alkylbenzene chahiye? Acylation karo, phir Zn-Hg / HCl (Clemmensen) ya NH₂NH₂/KOH (Wolff–Kishner)."
+		],
+		ntaTrap: "Aniline (—NH₂) aur Nitrobenzene (—NO₂) Friedel–Crafts NAHI dete! Aniline AlCl₃ ke saath salt banakar deactivating —NH₂⁺AlCl₃⁻ ban jata hai, aur —NO₂ pehle se hi strongly deactivating hai."
+	},
+	{
+		id: "card-u16-1",
+		unit: "Unit 16",
+		unitTitle: "Haloalkanes & Haloarenes",
+		title: "Sₙ1 vs Sₙ2 — Stereochemistry & Forbidden Substrates",
+		reaction: {
+			kind: "scheme",
+			nodes: [
+				{
+					mol: "bromobutane_2_chiral",
+					label: "(R)-2-Br-butane"
+				},
+				{
+					mol: "butan_2_ol_S",
+					label: "Sₙ2: inversion"
+				},
+				{
+					mol: "but_2_ol_racemic",
+					label: "Sₙ1: (±) racemic"
+				}
+			],
+			arrows: [{
+				top: "aq. KOH / DMSO",
+				bottom: "polar aprotic (Sₙ2)"
+			}, {
+				top: "vs H₂O / EtOH",
+				bottom: "polar protic (Sₙ1)"
+			}]
+		},
+		mechanismFlow: [
+			"Sₙ2 (single-step): Backside attack → 100% Walden inversion. Rate ∝ [R—X][Nu⁻]. Speed order: Me > 1° > 2° >> 3°.",
+			"Sₙ1 (two-step): Planar carbocation banta hai → dono side se attack → racemisation (thodi inversion excess). Speed: 3° > 2° > 1°.",
+			"Allylic & Benzylic halides dono Sₙ1 aur Sₙ2 mein super-fast hote hain!"
+		],
+		ntaTrap: "Bridgehead halide (bicyclo[2.2.1]), Vinyl chloride, aur Bromobenzene — teenon mein Sₙ1 BHI FAIL aur Sₙ2 BHI FAIL (non-planar cation / partial double bond character / backside blocked)."
+	},
+	{
+		id: "card-u16-2",
+		unit: "Unit 16",
+		unitTitle: "Haloalkanes & Haloarenes",
+		title: "Elimination E2: Saytzeff vs Hofmann (t-BuOK) Control",
+		reaction: {
+			kind: "scheme",
+			nodes: [{
+				mol: "bromo_butane_3_me_2",
+				label: "2-Br-3-Me-butane"
+			}, {
+				mol: "but_1_ene",
+				label: "Hofmann (less sub.)"
+			}],
+			arrows: [{
+				top: "t-BuOK / Δ",
+				bottom: "bulky base → β-H"
+			}],
+			caption: "Small base (EtO⁻/alc. KOH): Saytzeff (more substituted alkene). Poor leaving group (—F, —NR₃⁺): Hofmann."
+		},
+		mechanismFlow: [
+			"E2 concerted anti-periplanar elimination hai — β-H aur leaving group 180° opposite hone chahiye.",
+			"Small strong base (alc. KOH, NaOEt) most substituted, stable alkene banata hai (Saytzeff / Zaitsev).",
+			"Bulky base (t-BuOK) ya poor leaving group (—F) accessible less-hindered β-H nikalta hai → Hofmann (terminal alkene)."
+		],
+		ntaTrap: "2-Fluorobutane ko NaOEt ke saath heat karo to BHI Hofmann (1-butene) MAJOR banta hai — kyunki F⁻ poor leaving group hai aur transition state carbanion-like hota hai!"
+	},
+	{
+		id: "card-u16-3",
+		unit: "Unit 16",
+		unitTitle: "Haloalkanes & Haloarenes",
+		title: "Ambident Nucleophiles: KCN vs AgCN & KNO₂ vs AgNO₂",
+		reaction: {
+			kind: "row",
+			items: [
+				{
+					mol: "propionitrile",
+					label: "KCN → —C≡N",
+					tag: "Ionic (C attack)"
+				},
+				{
+					mol: "ethyl_isocyanide",
+					label: "AgCN → —N≡C",
+					tag: "Covalent (N lone pair)"
+				},
+				{
+					mol: "ethyl_nitrite",
+					label: "KNO₂ → —O—N=O",
+					tag: "Ionic (O attack)"
+				},
+				{
+					mol: "nitroethane",
+					label: "AgNO₂ → —NO₂",
+					tag: "Covalent (N attack)"
+				}
+			]
+		},
+		mechanismFlow: [
+			"Ionic salts (KCN, NaCN, KNO₂): C—CN aur O—NO free anion banate hain → zyada stable/electronegative site attack karti hai.",
+			"Covalent salts (AgCN, AgNO₂): Ag—C aur Ag—O bond tootna mushkil hai, sirf Nitrogen ka free lone pair attack karta hai.",
+			"Mnemonic: “K-for-Cyanide/Nitrite (C/O), Ag-for-Iso/Nitro (N)!”"
+		],
+		ntaTrap: "AgCN → Isocyanide (R—NC) banata hai, jiska reduction (LiAlH₄) 2° amine (R—NH—CH₃) deta hai, 1° amine nahi! Ye multi-step PYQ ka classic climax hai."
+	},
+	{
+		id: "card-u17-1",
+		unit: "Unit 17",
+		unitTitle: "Alcohols, Phenols & Ethers",
+		title: "Reimer–Tiemann (CHCl₃ vs CCl₄) & Kolbe–Schmitt",
+		reaction: {
+			kind: "scheme",
+			nodes: [
+				{
+					mol: "phenol",
+					label: "Phenol"
+				},
+				{
+					mol: "salicylaldehyde",
+					label: "o-OH-benzaldehyde"
+				},
+				{
+					mol: "salicylic_acid",
+					label: "Salicylic acid"
+				}
+			],
+			arrows: [{
+				top: "CHCl₃ / aq. NaOH",
+				bottom: "then H⁺ (:CCl₂)"
+			}, {
+				top: "vs CO₂, NaOH",
+				bottom: "4–7 atm, 140 °C"
+			}]
+		},
+		mechanismFlow: [
+			"CHCl₃ + NaOH α-elimination se neutral electrophile dichlorocarbene (:CCl₂) banata hai (6e⁻, electron-deficient).",
+			"Phenoxide ion ortho position pe :CCl₂ ko capture karke hydrolysis se Salicylaldehyde (o-major) banata hai.",
+			"Kolbe–Schmitt mein weak electrophile CO₂ seedha phenoxide ortho position pe lag ke Salicylic acid deta hai."
+		],
+		ntaTrap: "Reimer–Tiemann mein CHCl₃ ki jagah CCl₄ daal diya to Salicylaldehyde NAHI, Salicylic acid banta hai! Aur electrophile ka formula puchte hain → neutral :CCl₂ (NOT CCl₃⁻)."
+	},
+	{
+		id: "card-u17-2",
+		unit: "Unit 17",
+		unitTitle: "Alcohols, Phenols & Ethers",
+		title: "Williamson Ether Synthesis — Best Partner Rule",
+		reaction: {
+			kind: "scheme",
+			nodes: [{
+				mol: "t_butanol",
+				label: "t-BuO⁻Na⁺ (3°)"
+			}, {
+				mol: "t_butyl_methyl_ether",
+				label: "t-Bu—O—CH₃"
+			}],
+			arrows: [{
+				top: "+ CH₃—I (1°)",
+				bottom: "Sₙ2 (clean ether!)"
+			}],
+			caption: "Reversed choice (t-BuBr + CH₃O⁻) undergoes E2 elimination → isobutene (ZERO ether!)."
+		},
+		mechanismFlow: [
+			"Williamson pure Sₙ2 mechanism hai: Alkoxide ion (R—O⁻) primary alkyl halide (R′—X) pe backside attack karta hai.",
+			"Agar bulky 3° ether banana ho, to 3° part ko alkoxide rakho aur 1°/methyl part ko halide.",
+			"Aryl halide (Ph—Br) Sₙ2 nahi deta — Anisole ke liye Ph—O⁻Na⁺ + CH₃—I lena zaroori hai."
+		],
+		ntaTrap: "Student trap: Ph—Br + CH₃ONa → NO reaction! t-BuBr + CH₃ONa → Isobutene (elimination), ether nahi!"
+	},
+	{
+		id: "card-u17-3",
+		unit: "Unit 17",
+		unitTitle: "Alcohols, Phenols & Ethers",
+		title: "HI Cleavage of Ethers — Anisole & 3° Ether Traps",
+		reaction: {
+			kind: "scheme",
+			nodes: [
+				{
+					mol: "anisole",
+					label: "Anisole"
+				},
+				{
+					mol: "phenol",
+					label: "Phenol"
+				},
+				{
+					mol: "methyl_iodide",
+					label: "CH₃I"
+				}
+			],
+			arrows: [{
+				top: "HI (1 eq.)",
+				bottom: "Sₙ2 on Me"
+			}, {
+				top: "+",
+				bottom: ""
+			}],
+			caption: "For t-butyl methyl ether + HI: Sₙ1 path gives t-Bu—I + CH₃OH (opposite bond breaks!)."
+		},
+		mechanismFlow: [
+			"Step 1: Ether O protonate hota hai → R—O⁺(H)—R′ (leaving group tayar).",
+			"Step 2 (both 1°/2°): I⁻ less hindered C pe Sₙ2 attack karta hai → smaller alkyl halide + larger alcohol.",
+			"Exception (3° / benzyl / allyl present): Carbocation Sₙ1 mechanism take-over → 3° iodide + smaller alcohol!"
+		],
+		ntaTrap: "Anisole + excess HI se bhi Iodobenzene KABHI NAHI banta! Ph—O bond mein resonance partial double-bond character hai — hamesha Phenol + CH₃I hi milega."
+	},
+	{
+		id: "card-u18-1",
+		unit: "Unit 18",
+		unitTitle: "Aldehydes, Ketones & Acids",
+		title: "Aldol vs Cannizzaro (α-H Check + Intramolecular)",
+		reaction: {
+			kind: "scheme",
+			nodes: [
+				{
+					mol: "ethanal",
+					label: "α-H present"
+				},
+				{
+					mol: "aldol_beta_hydroxy",
+					label: "β-OH aldehyde"
+				},
+				{
+					mol: "crotonaldehyde",
+					label: "α,β-unsat."
+				}
+			],
+			arrows: [{
+				top: "dil. NaOH",
+				bottom: "Aldol add."
+			}, {
+				top: "Δ (−H₂O)",
+				bottom: "condensation"
+			}],
+			caption: "No α-H (HCHO, PhCHO, Me₃CCHO) + conc. NaOH → Cannizzaro (1 acid salt + 1 alcohol)."
+		},
+		mechanismFlow: [
+			"Golden Rule: Pehle α-H count karo! ≥ 1 α-H + dil. base → Aldol; 0 α-H + conc. base → Cannizzaro disproportionation.",
+			"Cross-Cannizzaro with HCHO: HCHO hamesha oxidize hoke HCOO⁻ banta hai (more reactive C=O); dusra aldehyde alcohol banta hai.",
+			"1,5- ya 1,6-dicarbonyl + base → Intramolecular Aldol karke 5- ya 6-membered cyclic enone banata hai!"
+		],
+		ntaTrap: "2-Methylpropanal (Me₂CH—CHO) sirf 1 α-H hone ke bawajood Aldol deta hai, Cannizzaro nahi! Sirf 2,2-dimethylpropanal (Me₃C—CHO) mein 0 α-H hai."
+	},
+	{
+		id: "card-u18-2",
+		unit: "Unit 18",
+		unitTitle: "Aldehydes, Ketones & Acids",
+		title: "Clemmensen vs Wolff–Kishner (Base/Acid Sensitivity)",
+		reaction: {
+			kind: "scheme",
+			nodes: [{
+				mol: "acetophenone",
+				label: "Acetophenone"
+			}, {
+				mol: "ethyl_benzene",
+				label: "Ethylbenzene"
+			}],
+			arrows: [{
+				top: "Zn-Hg / conc. HCl",
+				bottom: "or NH₂NH₂, KOH/EG"
+			}],
+			caption: "Pick Clemmensen for base-sensitive groups (esters/halides); pick Wolff–Kishner for acid-sensitive groups (—OH, alkene)."
+		},
+		mechanismFlow: [
+			"Dono carbonyl (>C=O) ko seedha methylene (>CH₂) mein reduce karte hain.",
+			"Clemmensen (Zn-Hg / conc. HCl): Strongly acidic medium — —OH (alcohol) ya acid-sensitive double bond destroy ho sakte hain!",
+			"Wolff–Kishner (NH₂NH₂ + KOH / ethylene glycol, Δ): Strongly basic medium — —OH safe, par halo/ester groups hydrolyze ho sakte hain."
+		],
+		ntaTrap: "Acid-sensitive group (jaise —OH ya C=C) molecule mein ho to HAMESHA Wolff–Kishner choose karo! Base-sensitive halide/ester ho to Clemmensen choose karo."
+	},
+	{
+		id: "card-u18-3",
+		unit: "Unit 18",
+		unitTitle: "Aldehydes, Ketones & Acids",
+		title: "Haloform Test & HVZ α-Bromination of Carboxylic Acids",
+		reaction: {
+			kind: "scheme",
+			nodes: [{
+				mol: "propanoic_acid",
+				label: "R—CH₂—COOH"
+			}, {
+				mol: "alpha_bromo_propanoic",
+				label: "α-Br acid (HVZ)"
+			}],
+			arrows: [{
+				top: "1. Br₂ / red P",
+				bottom: "2. H₂O"
+			}],
+			caption: "Haloform (I₂/NaOH): CH₃CO— or CH₃CH(OH)— gives yellow CHI₃ ppt + sodium carboxylate with 1 less C."
+		},
+		mechanismFlow: [
+			"Haloform ke liye CH₃—CO— (ya oxidizable CH₃—CH(OH)—) zaroori hai — ethanol, ethanal, acetone, pentan-2-one POSITIVE; pentan-3-one NEGATIVE.",
+			"HVZ (Red P + X₂ / H₂O) carboxylic acid ke strictly α-carbon pe halogen lagata hai (requires at least 1 α-H).",
+			"Acyl halide intermediate ke enol tautomerism se α-substitution fast hota hai."
+		],
+		ntaTrap: "Acetic acid, ethyl acetate, aur acetamide mein CH₃CO— hai phir bhi Iodoform NEGATIVE dete hain! Resonance lone pair carbonyl reactivity ghata deta hai."
+	},
+	{
+		id: "card-u18-4",
+		unit: "Unit 18",
+		unitTitle: "Aldehydes, Ketones & Acids",
+		title: "Selective Reductions: LiAlH₄ vs NaBH₄ vs DIBAL-H",
+		reaction: {
+			kind: "row",
+			items: [
+				{
+					mol: "ethanoic_acid",
+					label: "LiAlH₄ (Strong)",
+					tag: "Reduces ALL C=O"
+				},
+				{
+					mol: "butan_2_one",
+					label: "NaBH₄ (Mild)",
+					tag: "Only CHO / C=O / COCl"
+				},
+				{
+					mol: "ethyl_acetate",
+					label: "DIBAL-H (−78 °C)",
+					tag: "Ester/CN → Aldehyde"
+				},
+				{
+					mol: "crotonaldehyde",
+					label: "NaBH₄ on enal",
+					tag: "Keeps C=C safe!"
+				}
+			]
+		},
+		mechanismFlow: [
+			"LiAlH₄ (dry ether): Aldehyde, ketone, acid, ester, amide, nitrile, nitro — sabko reduce karta hai (amide/nitrile → amine).",
+			"NaBH₄ (MeOH/H₂O): Mild — sirf aldehyde, ketone, acyl chloride ko alcohol banata hai; ester, acid, amide, nitrile ko touch nahi karta!",
+			"DIBAL-H (low temp, then H₂O): Nitrile ya ester ko aldehyde pe rok deta hai (over-reduction stopped)."
+		],
+		ntaTrap: "Cinnamaldehyde / crotonaldehyde pe NaBH₄ lagao → C=C untouched, sirf —CHO → —CH₂OH banta hai! Par H₂/Ni dono (C=C aur CHO) reduce kar dega."
+	},
+	{
+		id: "card-u19-1",
+		unit: "Unit 19",
+		unitTitle: "Amines & Diazonium Salts",
+		title: "Hoffmann Bromamide (Chiral Retention) & Gabriel Phthalimide",
+		reaction: {
+			kind: "scheme",
+			nodes: [{
+				mol: "chiral_propionic_amide",
+				label: "R—CONH₂ (*)"
+			}, {
+				mol: "chiral_amine_retention",
+				label: "R—NH₂ (1 C less)"
+			}],
+			arrows: [{
+				top: "Br₂ / 4 NaOH",
+				bottom: "isocyanate interm."
+			}],
+			caption: "Gabriel Phthalimide makes pure 1° ALIPHATIC amines ONLY — fails for Aniline (no Sₙ2 on Ph—X)."
+		},
+		mechanismFlow: [
+			"Hoffmann Bromamide: R—CONH₂ → R—N=C=O (isocyanate intermediate via 1,2-migration) → decarboxylation → 1° amine with 1 carbon less.",
+			"Chiral C migrate karte waqt bond geometry preserve karta hai → 100% RETENTION of configuration!",
+			"Gabriel synthesis: Potassium phthalimide + 1° R—X (Sₙ2) → hydrolysis → pure 1° aliphatic amine (zero 2°/3° mixture)."
+		],
+		ntaTrap: "Aniline banana ho to Gabriel Phthalimide FAIL hota hai! Aryl halide Sₙ2 nahi deta. Hoffmann mein mole ratio yaad rakho: 1 amide : 1 Br₂ : 4 NaOH."
+	},
+	{
+		id: "card-u19-2",
+		unit: "Unit 19",
+		unitTitle: "Amines & Diazonium Salts",
+		title: "Diazotisation (0–5 °C) & Complete Diazonium Conversion Wheel",
+		reaction: { kind: "diazonium_wheel" },
+		mechanismFlow: [
+			"Aniline + NaNO₂ + HCl strictly 0–5 °C (273–278 K) pe benzenediazonium chloride (Ph—N₂⁺Cl⁻) banata hai.",
+			"Garm (>10 °C) kar diya to diazonium hydrolyze hoke Phenol + N₂↑ ban jata hai!",
+			"Sandmeyer (CuCl/CuBr/CuCN) vs Gattermann (Cu powder/HX); Fluorobenzene → HBF₄, Δ (Balz–Schiemann); Ph—I → sirf warm KI!"
+		],
+		ntaTrap: "Ph—H banane ke liye best reagent: H₃PO₂ + H₂O ya CH₃CH₂OH (mild reducing agents). Zn/HCl mat lagana — wo wapas aniline bana sakta hai!"
+	},
+	{
+		id: "card-u19-3",
+		unit: "Unit 19",
+		unitTitle: "Amines & Diazonium Salts",
+		title: "Azo Coupling pH Rules (Phenol vs Aniline)",
+		reaction: {
+			kind: "row",
+			items: [{
+				mol: "p_hydroxyazobenzene",
+				label: "Phenol Coupling",
+				tag: "pH 9–10 (mild base)"
+			}, {
+				mol: "p_aminoazobenzene",
+				label: "Aniline Coupling",
+				tag: "pH 4–5 (mild acid)"
+			}]
+		},
+		mechanismFlow: [
+			"Diazonium ion (Ph—N₂⁺) ek weak electrophile hai — ise highly activated ring (Phenoxide ya free Aniline) chahiye.",
+			"Phenol: Mildly basic medium (pH 9–10) mein Phenol → Phenoxide (O⁻) ban ke fast couple karta hai → Orange dye.",
+			"Aniline: Mildly acidic medium (pH 4–5) free —NH₂ rakhta hai → Yellow dye (Aniline Yellow)."
+		],
+		ntaTrap: "Extreme pH TRAP: Phenol mein too much base → Ph—N₂⁺ converts to diazohydroxide (no coupling!). Aniline mein strong acid → —NH₂ protonates to —NH₃⁺ (deactivating, no coupling!)."
+	},
+	{
+		id: "card-u20-1",
+		unit: "Unit 20",
+		unitTitle: "Biomolecules",
+		title: "Reducing vs Non-Reducing Sugars (Sucrose & Fructose Trap)",
+		reaction: {
+			kind: "row",
+			items: [
+				{
+					mol: "glucose_open",
+					label: "Glucose (aldose)",
+					tag: "Reducing · Tollens +"
+				},
+				{
+					mol: "fructose_open",
+					label: "Fructose (ketose)",
+					tag: "Reducing · Trap!"
+				},
+				{
+					mol: "sucrose_glycosidic",
+					label: "Sucrose",
+					tag: "NON-reducing!"
+				}
+			]
+		},
+		mechanismFlow: [
+			"Reducing sugar: Free hemiacetal/hemiketal —OH ho to Tollens & Fehling ko reduce karta hai (Glucose, Fructose, Maltose, Lactose).",
+			"Fructose ketose hone ke bawajood basic Tollens/Fehling mein Lobry de Bruyn–Alberda van Ekenstein tautomerization se Glucose/Mannose banata hai → POSITIVE!",
+			"Sucrose mein C1(α-glucose) aur C2(β-fructose) dono locked glycosidic linkage mein hain → NO free anomeric —OH → NON-reducing!"
+		],
+		ntaTrap: "2022–2026 repeated trap: Fructose = Reducing sugar! Sucrose = Non-reducing (mutarotation bhi NAHI dikhata)."
+	},
+	{
+		id: "card-u20-2",
+		unit: "Unit 20",
+		unitTitle: "Biomolecules",
+		title: "Amino Acids (Zwitterion / pI) & DNA vs RNA Bases",
+		reaction: {
+			kind: "row",
+			items: [{
+				mol: "glycine_zwitterion",
+				label: "Glycine",
+				tag: "Achiral (only one!)"
+			}, {
+				mol: "alanine_chiral",
+				label: "L-Alanine",
+				tag: "1 chiral C (most L)"
+			}]
+		},
+		mechanismFlow: [
+			"Isoelectric point (pI) par amino acid dipolar zwitterion (H₃N⁺—CHR—COO⁻) form mein rehta hai (net charge 0, min solubility, no electrophoresis drift).",
+			"Acidic pH (< pI) → cationic form (+1, migrates to cathode). Basic pH (> pI) → anionic form (−1, migrates to anode).",
+			"Nucleic acids: DNA has A, G, C, Thymine + 2-deoxyribose. RNA has A, G, C, Uracil + ribose."
+		],
+		ntaTrap: "20 natural α-amino acids mein sirf Glycine optically INACTIVE (achiral) hai! Aur DNA vs RNA mein sirf Thymine ↔ Uracil aur 2-deoxyribose ↔ ribose swap hota hai."
+	}
+];
+// src/data/organic/masterSheets.ts
+var REAGENT_MASTER_SHEET = [
+	{
+		reagent: "LiAlH₄ / dry ether",
+		family: "Strong reduction",
+		product: "R—CHO/COR/COOH/COOR → alcohol; —CN/CONH₂ → amine",
+		trap: "Explodes with water; usually leaves isolated C=C safe"
+	},
+	{
+		reagent: "NaBH₄ / MeOH",
+		family: "Mild reduction",
+		product: "Aldehyde, ketone, RCOCl → alcohol",
+		trap: "Does NOT reduce ester, acid, amide, or nitrile"
+	},
+	{
+		reagent: "DIBAL-H (−78 °C), H₂O",
+		family: "Partial reduction",
+		product: "Ester / Nitrile → Aldehyde",
+		trap: "Excess at room temp over-reduces to 1° alcohol"
+	},
+	{
+		reagent: "H₂ / Lindlar (Pd-CaCO₃)",
+		family: "Syn hydrogenation",
+		product: "Internal alkyne → cis-alkene",
+		trap: "Terminal alkene/alkyne also gets hydrogenated if unpoisoned"
+	},
+	{
+		reagent: "Na / liq. NH₃ (Birch)",
+		family: "Anti reduction",
+		product: "Internal alkyne → trans-alkene; ArH → 1,4-diene",
+		trap: "Terminal alkyne forms acetylide salt (no alkene)"
+	},
+	{
+		reagent: "O₃, then Zn / H₂O",
+		family: "Reductive ozonolysis",
+		product: "C=C splits to aldehydes / ketones",
+		trap: "Stops before carboxylic acid stage"
+	},
+	{
+		reagent: "O₃, then H₂O₂",
+		family: "Oxidative ozonolysis",
+		product: "C=C → ketones + carboxylic acids",
+		trap: "Terminal =CH₂ oxidizes fully to CO₂ + H₂O"
+	},
+	{
+		reagent: "HBr / ROOR (peroxide)",
+		family: "Kharasch radical add.",
+		product: "Anti-Markovnikov alkyl bromide",
+		trap: "Works ONLY with HBr (NOT HCl or HI!)"
+	},
+	{
+		reagent: "BH₃·THF, H₂O₂ / OH⁻",
+		family: "Hydroboration-ox.",
+		product: "Syn Anti-Markovnikov alcohol (no shift)",
+		trap: "Zero carbocation rearrangement"
+	},
+	{
+		reagent: "Hg(OAc)₂, H₂O / NaBH₄",
+		family: "Oxymercuration",
+		product: "Markovnikov alcohol (no rearrangement)",
+		trap: "Contrast with dil. H₂SO₄ which rearranges!"
+	},
+	{
+		reagent: "PCC / CH₂Cl₂",
+		family: "Mild oxidation",
+		product: "1° alcohol → aldehyde (stops cleanly)",
+		trap: "Anhydrous — no gem-diol over-oxidation"
+	},
+	{
+		reagent: "Jones (CrO₃/H₂SO₄)",
+		family: "Strong oxidation",
+		product: "1° → —COOH; 2° → ketone",
+		trap: "Leaves isolated C=C mostly intact"
+	},
+	{
+		reagent: "Alk. KMnO₄, Δ",
+		family: "Side-chain oxidation",
+		product: "Any alkylbenzene (≥1 α-H) → benzoic acid",
+		trap: "t-Butylbenzene (0 α-H) gives NO oxidation!"
+	},
+	{
+		reagent: "CrO₂Cl₂ / CS₂ (Etard)",
+		family: "Controlled oxidation",
+		product: "Toluene → Benzaldehyde",
+		trap: "Stops cleanly at —CHO stage"
+	},
+	{
+		reagent: "CO + HCl / anhyd. AlCl₃",
+		family: "Gattermann–Koch",
+		product: "Benzene → Benzaldehyde",
+		trap: "Fails on nitrobenzene / strongly deactivated rings"
+	},
+	{
+		reagent: "Zn-Hg / conc. HCl",
+		family: "Clemmensen red.",
+		product: ">C=O → >CH₂ (acidic medium)",
+		trap: "Avoid if acid-sensitive —OH or C=C present"
+	},
+	{
+		reagent: "NH₂NH₂, KOH / EG, Δ",
+		family: "Wolff–Kishner red.",
+		product: ">C=O → >CH₂ (basic medium)",
+		trap: "Avoid if base-sensitive ester/halide present"
+	},
+	{
+		reagent: "t-BuOK / Δ",
+		family: "Bulky E2 elimination",
+		product: "Hofmann (less substituted) alkene",
+		trap: "Even with F⁻ leaving group, small base gives Hofmann"
+	},
+	{
+		reagent: "KCN vs AgCN",
+		family: "Ambident Nu⁻",
+		product: "KCN → R—CN; AgCN → R—NC",
+		trap: "R—NC reduction gives 2° amine (RNHCH₃)"
+	},
+	{
+		reagent: "KNO₂ vs AgNO₂",
+		family: "Ambident Nu⁻",
+		product: "KNO₂ → R—ONO; AgNO₂ → R—NO₂",
+		trap: "Ionic attacks via O; covalent via N lone pair"
+	},
+	{
+		reagent: "CHCl₃ / aq. NaOH",
+		family: "Reimer–Tiemann",
+		product: "Phenol → Salicylaldehyde (o-major)",
+		trap: "CCl₄ instead of CHCl₃ gives Salicylic acid!"
+	},
+	{
+		reagent: "Br₂ / red P, H₂O",
+		family: "HVZ reaction",
+		product: "R—CH₂COOH → α-bromo acid",
+		trap: "Requires at least 1 α-H on carboxylic acid"
+	},
+	{
+		reagent: "Br₂ / 4 NaOH",
+		family: "Hoffmann Bromamide",
+		product: "R—CONH₂ → R—NH₂ (1 C less)",
+		trap: "100% chiral retention; ratio 1 : 1 : 4"
+	},
+	{
+		reagent: "NaNO₂ / HCl, 0–5 °C",
+		family: "Diazotisation",
+		product: "Aniline → Ph—N₂⁺Cl⁻",
+		trap: "Above 5 °C decomposes rapidly to Phenol + N₂↑"
+	},
+	{
+		reagent: "HBF₄, then Δ",
+		family: "Balz–Schiemann",
+		product: "Ph—N₂⁺Cl⁻ → Fluorobenzene",
+		trap: "Cannot make Ph—F via direct Sandmeyer!"
+	},
+	{
+		reagent: "H₃PO₂ / H₂O (or EtOH)",
+		family: "Deamination",
+		product: "Ph—N₂⁺Cl⁻ → Benzene (Ph—H)",
+		trap: "Mild reductant converts diazonium cleanly to H"
+	}
+];
+var OFFICIAL_PREPARATIONS = [
+	{
+		name: "Acetanilide (C₈H₉NO)",
+		reactants: "Aniline + Acetic anhydride (CH₃CO)₂O + glacial CH₃COOH",
+		conditions: "Reflux gently ~10 min, pour into ice-cold water; recrystallize from hot water / ethanol",
+		appearance: "White / silky flaky crystals (m.p. 114 °C)",
+		precaution: "Acetylation protects strongly activating —NH₂ against oxidation & poly-substitution in next steps."
+	},
+	{
+		name: "p-Nitroacetanilide (C₈H₈N₂O₃)",
+		reactants: "Acetanilide + glacial CH₃COOH + cold nitrating mix (conc. HNO₃ + conc. H₂SO₄)",
+		conditions: "Maintain temperature strictly < 10 °C in ice-salt bath; pour onto crushed ice; recrystallize from ethanol",
+		appearance: "Pale yellow needle-like crystals (m.p. 215 °C)",
+		precaution: "Bulky —NHCOCH₃ directs incoming —NO₂ selectively to para (minimizes ortho); direct nitration of aniline gives tarry oxidation & 47% meta!"
+	},
+	{
+		name: "Aniline Yellow (p-Aminoazobenzene)",
+		reactants: "Aniline + NaNO₂ + conc. HCl → PhN₂⁺Cl⁻, then add excess Aniline + CH₃COONa buffer",
+		conditions: "Diazotisation at 0–5 °C; coupling in mildly acidic medium (pH 4–5)",
+		appearance: "Bright yellow / golden-yellow crystalline dye",
+		precaution: "Keep temp strictly 0–5 °C to prevent phenol formation; strong acid kills coupling by forming —NH₃⁺."
+	},
+	{
+		name: "Iodoform (CHI₃)",
+		reactants: "Acetone (or Ethanol) + I₂ + aq. NaOH",
+		conditions: "Warm gently (60–70 °C) until yellow turbidity settles; cool & filter",
+		appearance: "Canary yellow crystalline ppt with antiseptic odour",
+		precaution: "Never use excess NaOH at boiling temperature (hydrolyzes CHI₃ to formate); stoichiometry: 1 acetone : 3 I₂ : 4 NaOH."
+	}
+];
+var FUNCTIONAL_GROUP_TESTS = [
+	{
+		test: "2,4-DNP Test",
+		reagent: "2,4-Dinitrophenylhydrazine",
+		positiveFor: "All aldehydes & ketones (C=O)",
+		observation: "Yellow / orange / red crystalline ppt",
+		trap: "Carboxylic acids, esters & amides are NEGATIVE"
+	},
+	{
+		test: "Tollens’ Test",
+		reagent: "[Ag(NH₃)₂]⁺ OH⁻ (ammoniacal AgNO₃)",
+		positiveFor: "Aldehydes, HCOOH, α-OH ketones (Fructose!)",
+		observation: "Bright silver mirror on tube wall",
+		trap: "Fructose & Benzaldehyde are POSITIVE; simple ketones NEGATIVE"
+	},
+	{
+		test: "Fehling’s Test",
+		reagent: "CuSO₄ + Rochelle salt + NaOH",
+		positiveFor: "Aliphatic aldehydes & reducing sugars",
+		observation: "Brick-red Cu₂O precipitate",
+		trap: "Benzaldehyde (aromatic) is NEGATIVE!"
+	},
+	{
+		test: "Iodoform Test",
+		reagent: "I₂ + aq. NaOH (warm)",
+		positiveFor: "CH₃CO— & CH₃CH(OH)— groups",
+		observation: "Yellow CHI₃ ppt (antiseptic smell)",
+		trap: "Ethanoic acid, esters & pentan-3-one are NEGATIVE"
+	},
+	{
+		test: "NaHCO₃ Test",
+		reagent: "Sat. aq. NaHCO₃",
+		positiveFor: "—COOH, —SO₃H, Picric acid (trinitrophenol)",
+		observation: "Brisk CO₂ effervescence (turns limewater milky)",
+		trap: "Normal Phenol & alcohols do NOT liberate CO₂!"
+	},
+	{
+		test: "Neutral FeCl₃ Test",
+		reagent: "Neutral aq. FeCl₃",
+		positiveFor: "Phenols & enols (e.g., acetoacetic ester)",
+		observation: "Violet / purple / blue / green complex",
+		trap: "Simple aliphatic alcohols give NO violet colour"
+	},
+	{
+		test: "Bromine Water Test",
+		reagent: "Br₂ / H₂O",
+		positiveFor: "Phenol, Aniline, alkenes/alkynes",
+		observation: "White ppt (2,4,6-tribromo) or decolourisation",
+		trap: "Even without FeBr₃, phenol & aniline give white ppt"
+	},
+	{
+		test: "Lucas Test",
+		reagent: "Conc. HCl + anhyd. ZnCl₂",
+		positiveFor: "1°, 2°, 3° alcohols",
+		observation: "3° instant · 2° ~5 min · 1° heating only",
+		trap: "Benzyl & allyl alcohols give INSTANT turbidity (like 3°)"
+	},
+	{
+		test: "Carbylamine Test",
+		reagent: "CHCl₃ + alc. KOH, Δ",
+		positiveFor: "ALL 1° amines (aliphatic & aromatic)",
+		observation: "Foul-smelling isocyanide (R—NC)",
+		trap: "2° and 3° amines are strictly NEGATIVE"
+	},
+	{
+		test: "Hinsberg Test",
+		reagent: "PhSO₂Cl + aq. KOH, then HCl",
+		positiveFor: "Distinguishes 1°, 2°, 3° amines",
+		observation: "1°: KOH-soluble · 2°: insoluble · 3°: no reaction",
+		trap: "1° product dissolves in KOH due to acidic —SO₂NH— H"
+	}
+];
+var LASSAIGNE_TABLE = [
+	{
+		element: "Nitrogen (N)",
+		reagent: "Fresh FeSO₄, Δ → FeCl₃ + conc. HCl",
+		colour: "Prussian blue / green",
+		species: "Fe₄[Fe(CN)₆]₃",
+		note: "Hydrazine & NH₄Cl give negative (no carbon!)"
+	},
+	{
+		element: "Sulphur (S)",
+		reagent: "Sodium nitroprusside Na₂[Fe(CN)₅NO]",
+		colour: "Deep violet",
+		species: "Na₄[Fe(CN)₅NOS]",
+		note: "Pb(OAc)₂ + AcOH gives black PbS ppt"
+	},
+	{
+		element: "Both N + S",
+		reagent: "Neutral / acidic FeCl₃",
+		colour: "Blood-red",
+		species: "[Fe(SCN)]²⁺",
+		note: "Excess Na splits SCN⁻ → NaCN + Na₂S (gives N & S separately)"
+	},
+	{
+		element: "Chlorine (Cl)",
+		reagent: "Boil dil. HNO₃ + AgNO₃",
+		colour: "White curdy ppt",
+		species: "AgCl",
+		note: "Fully soluble in excess aq. NH₄OH"
+	},
+	{
+		element: "Bromine (Br)",
+		reagent: "Boil dil. HNO₃ + AgNO₃",
+		colour: "Pale yellow ppt",
+		species: "AgBr",
+		note: "Sparingly soluble in excess NH₄OH"
+	},
+	{
+		element: "Iodine (I)",
+		reagent: "Boil dil. HNO₃ + AgNO₃",
+		colour: "Bright yellow ppt",
+		species: "AgI",
+		note: "Completely insoluble in NH₄OH"
+	}
+];
+// src/data/organic/questionsA1.ts
+/**
+* Section A-1 (Q1–Q25): Mechanism, Acidity/Basicity Orders & Named Reactions.
+* STRICT RULE: Zero product leaks in diagrams, zero raw LaTeX, zero markdown stars.
+*/
+var QUESTIONS_A1 = [
+	{
+		number: 1,
+		section: "A-1",
+		unit: "Unit 13",
+		typeTag: "Purification",
+		stem: "Which of the following compounds fails to give a positive Lassaigne’s test for nitrogen even though it contains nitrogen atoms?",
+		reaction: {
+			kind: "row",
+			items: [
+				{
+					mol: "aniline",
+					label: "Aniline"
+				},
+				{
+					mol: "nitrobenzene",
+					label: "Nitrobenzene"
+				},
+				{
+					mol: "p_nitroaniline",
+					label: "p-Nitroaniline"
+				},
+				{
+					mol: "pyridine",
+					label: "Pyridine"
+				}
+			],
+			caption: "Compare carbon-containing samples with inorganic / carbon-free nitrogen compounds."
+		},
+		options: {
+			A: "Aniline",
+			B: "Hydrazine (NH₂—NH₂)",
+			C: "Nitrobenzene",
+			D: "Pyridine"
+		},
+		answer: "B",
+		solution: "Lassaigne’s N test requires forming NaCN during sodium fusion, which needs both C and N. Hydrazine contains no carbon, so NaCN cannot form. Trap: Students often pick pyridine or nitrobenzene, confusing Kjeldahl’s limitation with Lassaigne’s test."
+	},
+	{
+		number: 2,
+		section: "A-1",
+		unit: "Unit 13",
+		typeTag: "Quantitative",
+		stem: "In which nitrogen-containing compound is Kjeldahl’s method NOT applicable for quantitative estimation of nitrogen?",
+		reaction: {
+			kind: "row",
+			items: [
+				{
+					mol: "acetanilide",
+					label: "(I) Acetanilide"
+				},
+				{
+					mol: "aniline",
+					label: "(II) Aniline"
+				},
+				{
+					mol: "nitrobenzene",
+					label: "(III) Nitrobenzene"
+				},
+				{
+					mol: "ethyl_amine",
+					label: "(IV) Ethylamine"
+				}
+			]
+		},
+		options: {
+			A: "Only (I)",
+			B: "Only (II)",
+			C: "Only (III)",
+			D: "Only (IV)"
+		},
+		answer: "C",
+		solution: "Kjeldahl’s method fails for nitro (—NO₂), azo (—N=N—), and ring-nitrogen (pyridine-type) compounds because their N does not convert quantitatively to (NH₄)₂SO₄. Trap: Aniline and acetanilide both digest cleanly to ammonium sulphate."
+	},
+	{
+		number: 3,
+		section: "A-1",
+		unit: "Unit 14",
+		typeTag: "Acidity Order",
+		stem: "Arrange the following benzoic acid derivatives in DECREASING order of acidic strength (highest pKₐ last):",
+		reaction: {
+			kind: "row",
+			items: [
+				{
+					mol: "o_toluic_acid",
+					label: "(I) o-Toluic acid"
+				},
+				{
+					mol: "benzoic_acid",
+					label: "(II) Benzoic acid"
+				},
+				{
+					mol: "p_toluic_acid",
+					label: "(III) p-Toluic acid"
+				}
+			]
+		},
+		options: {
+			A: "(I) > (II) > (III)",
+			B: "(II) > (III) > (I)",
+			C: "(III) > (II) > (I)",
+			D: "(II) > (I) > (III)"
+		},
+		answer: "A",
+		solution: "Due to the Ortho Effect, the ortho —CH₃ twists —COOH out of the benzene plane, inhibiting cross-conjugation and stabilizing —COO⁻, making (I) stronger than benzoic acid (II). In (III), para —CH₃ destabilizes —COO⁻ via +I/+H. Trap: Treating o-methyl purely as electron-donating gives the wrong order (II) > (I)."
+	},
+	{
+		number: 4,
+		section: "A-1",
+		unit: "Unit 14",
+		typeTag: "Acidity & H-Bonding",
+		stem: "Compare the acidic strength and steam volatility of o-nitrophenol (I), p-nitrophenol (II), and phenol (III):",
+		reaction: {
+			kind: "row",
+			items: [
+				{
+					mol: "o_nitrophenol",
+					label: "(I)"
+				},
+				{
+					mol: "p_nitrophenol",
+					label: "(II)"
+				},
+				{
+					mol: "phenol",
+					label: "(III)"
+				}
+			]
+		},
+		options: {
+			A: "Acidity: (I) > (II) > (III); (II) is steam volatile",
+			B: "Acidity: (II) > (I) > (III); (I) is steam volatile",
+			C: "Acidity: (II) > (III) > (I); (I) is steam volatile",
+			D: "Acidity: (I) > (III) > (II); (II) is steam volatile"
+		},
+		answer: "B",
+		solution: "Both (I) and (II) have strong −M/−I —NO₂ groups, so both are far more acidic than phenol. Intramolecular H-bonding in (I) slightly holds the proton (making (II) > (I)) and prevents intermolecular association (making (I) steam volatile). Trap: Applying the benzoic acid Ortho Effect blindly to phenols flips (I) and (II)."
+	},
+	{
+		number: 5,
+		section: "A-1",
+		unit: "Unit 14",
+		typeTag: "Basicity Order",
+		stem: "What is the correct DECREASING order of basic strength of ethyl-substituted amines in aqueous solution?",
+		reaction: {
+			kind: "row",
+			items: [
+				{
+					mol: "ethyl_amine",
+					label: "1° EtNH₂"
+				},
+				{
+					mol: "diethyl_amine",
+					label: "2° Et₂NH"
+				},
+				{
+					mol: "triethyl_amine",
+					label: "3° Et₃N"
+				}
+			]
+		},
+		options: {
+			A: "3° > 2° > 1° > NH₃",
+			B: "2° > 1° > 3° > NH₃",
+			C: "2° > 3° > 1° > NH₃",
+			D: "1° > 2° > 3° > NH₃"
+		},
+		answer: "C",
+		solution: "For ethyl amines in water, +I effect slightly outweighs solvation, giving the 231 order: Et₂NH > Et₃N > EtNH₂ > NH₃. Trap: Option A is the gas-phase order, and Option B (213) is for methyl amines in water."
+	},
+	{
+		number: 6,
+		section: "A-1",
+		unit: "Unit 14",
+		typeTag: "Aromaticity",
+		stem: "Which species among the structures shown is ANTI-AROMATIC according to Hückel’s rule?",
+		reaction: {
+			kind: "row",
+			items: [
+				{
+					mol: "cyclopentadienyl_anion",
+					label: "(I)"
+				},
+				{
+					mol: "tropylium_cation",
+					label: "(II)"
+				},
+				{
+					mol: "cyclobutadiene",
+					label: "(III)"
+				},
+				{
+					mol: "cyclopropenyl_cation",
+					label: "(IV)"
+				}
+			]
+		},
+		options: {
+			A: "(I)",
+			B: "(II)",
+			C: "(III)",
+			D: "(IV)"
+		},
+		answer: "C",
+		solution: "Cyclobutadiene (III) is cyclic, planar, fully conjugated, and has 4π electrons (4n rule, n = 1) — making it anti-aromatic. Species (I), (II) have 6πe⁻ and (IV) has 2πe⁻, all aromatic. Trap: Confusing planar 4π anti-aromatic rings with non-aromatic rings."
+	},
+	{
+		number: 7,
+		section: "A-1",
+		unit: "Unit 14",
+		typeTag: "Basicity · Heterocycles",
+		stem: "Why is pyridine considerably MORE basic than pyrrole in aqueous medium?",
+		reaction: {
+			kind: "row",
+			items: [{
+				mol: "pyridine",
+				label: "Pyridine"
+			}, {
+				mol: "pyrrole",
+				label: "Pyrrole"
+			}]
+		},
+		options: {
+			A: "Pyridine has 8π electrons while pyrrole has 6π electrons",
+			B: "Pyridine’s N lone pair stays localized in an sp² orbital outside the aromatic sextet",
+			C: "Pyrrole’s N is sp³ hybridized and withdraws electrons strongly",
+			D: "Pyridine exhibits strong intramolecular hydrogen bonding"
+		},
+		answer: "B",
+		solution: "In pyridine, the N lone pair lies perpendicular to the p-orbital ring and is free to accept H⁺ without breaking aromaticity. In pyrrole, the lone pair is part of the 6π aromatic sextet, so protonation destroys aromaticity. Trap: Option A wrongly counts pyridine’s localized lone pair into π-electrons."
+	},
+	{
+		number: 8,
+		section: "A-1",
+		unit: "Unit 14",
+		typeTag: "Basicity · Substituted Anilines",
+		stem: "Select the correct INCREASING order of basic strength:",
+		reaction: {
+			kind: "row",
+			items: [
+				{
+					mol: "aniline",
+					label: "(I) Aniline"
+				},
+				{
+					mol: "p_nitroaniline",
+					label: "(II) p-NO₂"
+				},
+				{
+					mol: "m_nitroaniline",
+					label: "(III) m-NO₂"
+				}
+			]
+		},
+		options: {
+			A: "(I) < (II) < (III)",
+			B: "(II) < (III) < (I)",
+			C: "(III) < (II) < (I)",
+			D: "(II) < (I) < (III)"
+		},
+		answer: "B",
+		solution: "At para position (II), —NO₂ withdraws the N lone pair by both −M and −I effects (weakest base). At meta (III), only −I operates (stronger than para, weaker than unsubstituted aniline). Trap: Option C forgets that resonance (−M) does not operate from the meta position."
+	},
+	{
+		number: 9,
+		section: "A-1",
+		unit: "Unit 14",
+		typeTag: "Acidity Order",
+		stem: "Among o-hydroxybenzoic acid (I), p-hydroxybenzoic acid (II), and benzoic acid (III), the strongest acid is:",
+		reaction: {
+			kind: "row",
+			items: [
+				{
+					mol: "o_hydroxybenzoic",
+					label: "(I)"
+				},
+				{
+					mol: "p_hydroxybenzoic",
+					label: "(II)"
+				},
+				{
+					mol: "benzoic_acid",
+					label: "(III)"
+				}
+			]
+		},
+		options: {
+			A: "(I) Salicylic acid",
+			B: "(II) p-Hydroxybenzoic acid",
+			C: "(III) Benzoic acid",
+			D: "All have equal pKₐ values"
+		},
+		answer: "A",
+		solution: "In salicylic acid (I), intramolecular H-bonding strongly stabilizes the salicylate carboxylate anion (—COO⁻), making it far more acidic than benzoic acid (III) and p-hydroxybenzoic acid (II, weakened by +M —OH). Trap: Thinking —OH always reduces acidity via +M overlooks ortho chelation."
+	},
+	{
+		number: 10,
+		section: "A-1",
+		unit: "Unit 14",
+		typeTag: "Carbocation Stability",
+		stem: "When neopentyl alcohol is heated with conc. HBr, the major product is formed via:",
+		reaction: {
+			kind: "scheme",
+			nodes: [{
+				mol: "neopentyl_alcohol",
+				label: "neopentyl alcohol"
+			}, { box: "Major Product" }],
+			arrows: [{ top: "conc. HBr, Δ" }]
+		},
+		options: {
+			A: "Direct Sₙ2 substitution to give neopentyl bromide",
+			B: "1,2-Methyl shift generating a 3° carbocation → 2-bromo-2-methylbutane",
+			C: "1,2-Hydride shift giving 2-bromopentane",
+			D: "No reaction because the alcohol is 1°"
+		},
+		answer: "B",
+		solution: "Steric hindrance blocks Sₙ2 at neopentyl carbon. Loss of H₂O forms an unstable 1° carbocation that undergoes a rapid 1,2-methyl shift to a stable 3° carbocation, trapped by Br⁻ to give 2-bromo-2-methylbutane. Trap: Option A ignores extreme β-branching steric blocking."
+	},
+	{
+		number: 11,
+		section: "A-1",
+		unit: "Unit 15",
+		typeTag: "Peroxide Effect",
+		stem: "Treatment of propene with HCl in the presence of benzoyl peroxide (ROOR) yields predominantly:",
+		reaction: {
+			kind: "scheme",
+			nodes: [{
+				mol: "propene",
+				label: "propene"
+			}, { box: "Major" }],
+			arrows: [{
+				top: "HCl / ROOR",
+				bottom: "check bond E!"
+			}]
+		},
+		options: {
+			A: "1-Chloropropane (Anti-Markovnikov)",
+			B: "2-Chloropropane (Markovnikov)",
+			C: "1,2-Dichloropropane",
+			D: "Propyl chloride radical dimer"
+		},
+		answer: "B",
+		solution: "The peroxide (Kharasch) free-radical effect works ONLY with HBr. With HCl, the strong H—Cl bond makes the hydrogen-abstraction propagation step endothermic, so the ionic Markovnikov path dominates → 2-chloropropane. Trap: Option A blindly applies the peroxide rule to HCl."
+	},
+	{
+		number: 12,
+		section: "A-1",
+		unit: "Unit 15",
+		typeTag: "Ozonolysis",
+		stem: "Reductive ozonolysis (O₃ followed by Zn/H₂O) of 2,3-dimethylbut-2-ene yields:",
+		reaction: {
+			kind: "scheme",
+			nodes: [{
+				mol: "dimethyl_but_2_ene",
+				label: "2,3-diMe-but-2-ene"
+			}, { box: "Products" }],
+			arrows: [{
+				top: "1. O₃",
+				bottom: "2. Zn / H₂O"
+			}]
+		},
+		options: {
+			A: "2 moles of propanal",
+			B: "2 moles of propanone (acetone)",
+			C: "1 mole of ethanoic acid + 1 mole of propanone",
+			D: "1 mole of 2-butanone + 1 mole of ethanal"
+		},
+		answer: "B",
+		solution: "Cleaving the symmetrical tetrasubstituted C=C bond and placing “=O” on both carbons produces two identical molecules of propanone (CH₃COCH₃). Trap: Option A mistakes ketone carbons for terminal aldehyde carbons."
+	},
+	{
+		number: 13,
+		section: "A-1",
+		unit: "Unit 15",
+		typeTag: "Alkyne Reduction",
+		stem: "Which reagent converts but-2-yne cleanly into trans-but-2-ene?",
+		reaction: {
+			kind: "scheme",
+			nodes: [{
+				mol: "but_2_yne",
+				label: "but-2-yne"
+			}, { box: "trans-but-2-ene" }],
+			arrows: [{ top: "?" }]
+		},
+		options: {
+			A: "H₂ / Lindlar catalyst (Pd/CaCO₃ + quinoline)",
+			B: "Na / liquid NH₃ (Birch reduction)",
+			C: "H₂ / Ni at high pressure",
+			D: "HgSO₄ / dil. H₂SO₄"
+		},
+		answer: "B",
+		solution: "Dissolving-metal reduction (Na / liq. NH₃) proceeds via a trans-configured radical anion intermediate, giving anti-addition → trans-but-2-ene. Trap: Lindlar catalyst (Option A) gives cis-but-2-ene (syn), and H₂/Ni over-reduces to butane."
+	},
+	{
+		number: 14,
+		section: "A-1",
+		unit: "Unit 15",
+		typeTag: "Friedel–Crafts",
+		stem: "Benzene reacts with 1-chloropropane in the presence of anhydrous AlCl₃ to give as the MAJOR product:",
+		reaction: {
+			kind: "scheme",
+			nodes: [{
+				mol: "benzene",
+				label: "benzene"
+			}, { box: "Major" }],
+			arrows: [{
+				top: "CH₃CH₂CH₂Cl",
+				bottom: "anhyd. AlCl₃"
+			}]
+		},
+		options: {
+			A: "n-Propylbenzene",
+			B: "Isopropylbenzene (cumene)",
+			C: "Chlorobenzene",
+			D: "Allylbenzene"
+		},
+		answer: "B",
+		solution: "The initially generated 1° n-propyl carbocation rearranges immediately via 1,2-hydride shift to the more stable 2° isopropyl cation, giving cumene as the major product. Trap: Option A forgets carbocation rearrangement in Friedel–Crafts alkylation."
+	},
+	{
+		number: 15,
+		section: "A-1",
+		unit: "Unit 15",
+		typeTag: "Friedel–Crafts Trap",
+		stem: "Which aromatic compound does NOT undergo Friedel–Crafts alkylation with CH₃Cl / anhyd. AlCl₃?",
+		reaction: {
+			kind: "row",
+			items: [
+				{
+					mol: "toluene",
+					label: "Toluene"
+				},
+				{
+					mol: "anisole",
+					label: "Anisole"
+				},
+				{
+					mol: "aniline",
+					label: "Aniline"
+				},
+				{
+					mol: "chlorobenzene",
+					label: "Chlorobenzene"
+				}
+			]
+		},
+		options: {
+			A: "Toluene",
+			B: "Anisole",
+			C: "Aniline",
+			D: "Chlorobenzene"
+		},
+		answer: "C",
+		solution: "Aniline reacts irreversibly with the Lewis acid AlCl₃ to form an insoluble salt carrying a strongly deactivating —NH₂⁺AlCl₃⁻ group, completely halting Friedel–Crafts reaction. Trap: Students expect —NH₂ to react fastest because it is strongly activating in bromination."
+	},
+	{
+		number: 16,
+		section: "A-1",
+		unit: "Unit 16",
+		typeTag: "Mechanism · Sₙ1/Sₙ2",
+		stem: "Which of the following bromides is virtually INERT toward both Sₙ1 and Sₙ2 nucleophilic substitution?",
+		reaction: {
+			kind: "row",
+			items: [
+				{
+					mol: "allyl_bromide",
+					label: "(I)"
+				},
+				{
+					mol: "benzyl_chloride",
+					label: "(II) —Cl"
+				},
+				{
+					mol: "bicyclo_bridgehead_br",
+					label: "(III)"
+				},
+				{
+					mol: "sec_butyl_bromide",
+					label: "(IV)"
+				}
+			]
+		},
+		options: {
+			A: "(I) Allyl bromide",
+			B: "(II) Benzyl chloride",
+			C: "(III) Bridgehead bromide (bicyclo[2.2.1])",
+			D: "(IV) 2-Bromobutane"
+		},
+		answer: "C",
+		solution: "In the rigid bicyclic cage (III), backside attack for Sₙ2 is completely blocked by the ring, and a planar sp² bridgehead carbocation required for Sₙ1 violates Bredt’s rule. Trap: Classifying it simply as a reactive “3° halide” leads to predicting fast Sₙ1."
+	},
+	{
+		number: 17,
+		section: "A-1",
+		unit: "Unit 16",
+		typeTag: "Elimination E2",
+		stem: "Heating 2-bromo-3-methylbutane with bulky base potassium tert-butoxide (t-BuOK) produces mainly:",
+		reaction: {
+			kind: "scheme",
+			nodes: [{
+				mol: "bromo_butane_3_me_2",
+				label: "2-Br-3-Me-butane"
+			}, { box: "Major Alkene" }],
+			arrows: [{
+				top: "t-BuOK / Δ",
+				bottom: "bulky base"
+			}]
+		},
+		options: {
+			A: "2-Methylbut-2-ene (Saytzeff)",
+			B: "3-Methylbut-1-ene (Hofmann)",
+			C: "2-Methylbut-1-ene",
+			D: "Pent-2-ene"
+		},
+		answer: "B",
+		solution: "Sterically bulky t-BuO⁻ selectively abstracts the less hindered terminal β-hydrogen rather than the hindered internal 3° β-H, yielding the Hofmann alkene (3-methylbut-1-ene). Trap: Option A is the major product with small bases like alc. KOH or NaOEt."
+	},
+	{
+		number: 18,
+		section: "A-1",
+		unit: "Unit 16",
+		typeTag: "Ambident Nucleophile",
+		stem: "Identify the major product when ethyl bromide reacts with AgCN in ethanol/water:",
+		reaction: {
+			kind: "scheme",
+			nodes: [{
+				mol: "ethyl_iodide",
+				label: "C₂H₅—I / Br"
+			}, { box: "Major" }],
+			arrows: [{
+				top: "AgCN / EtOH-H₂O",
+				bottom: "Δ"
+			}]
+		},
+		options: {
+			A: "Propanenitrile (C₂H₅—C≡N)",
+			B: "Ethyl isocyanide (C₂H₅—N≡C)",
+			C: "Ethyl nitrite (C₂H₅—ONO)",
+			D: "Propanoic acid"
+		},
+		answer: "B",
+		solution: "AgCN is predominantly covalent, so carbon is tied to Ag while nitrogen’s free lone pair acts as the nucleophilic site → ethyl isocyanide (C₂H₅—NC). Trap: Option A is the major product when ionic KCN is used."
+	},
+	{
+		number: 19,
+		section: "A-1",
+		unit: "Unit 17",
+		typeTag: "Named Reaction",
+		stem: "In the Reimer–Tiemann reaction, if CHCl₃ is replaced by CCl₄ (with aq. NaOH followed by acidification), phenol converts mainly to:",
+		reaction: {
+			kind: "scheme",
+			nodes: [{
+				mol: "phenol",
+				label: "Phenol"
+			}, { box: "Major" }],
+			arrows: [{
+				top: "1. CCl₄ / aq. NaOH",
+				bottom: "2. H₃O⁺"
+			}]
+		},
+		options: {
+			A: "Salicylaldehyde",
+			B: "Salicylic acid",
+			C: "Benzaldehyde",
+			D: "p-Cresol"
+		},
+		answer: "B",
+		solution: "Attack of phenoxide on CCl₄ introduces a —CCl₃ ortho group, which hydrolyzes in aqueous base to an ortho carboxylate (—COO⁻), yielding salicylic acid after acidification. Trap: Option A forms only with CHCl₃ (via :CCl₂)."
+	},
+	{
+		number: 20,
+		section: "A-1",
+		unit: "Unit 17",
+		typeTag: "Ether Cleavage",
+		stem: "What are the products formed when anisole reacts with excess HI on heating?",
+		reaction: {
+			kind: "scheme",
+			nodes: [{
+				mol: "anisole",
+				label: "Anisole"
+			}, { box: "Products" }],
+			arrows: [{ top: "excess HI, Δ" }]
+		},
+		options: {
+			A: "Iodobenzene + CH₃OH",
+			B: "Phenol + CH₃I",
+			C: "Iodobenzene + CH₃I",
+			D: "Benzene + CH₃OH + I₂"
+		},
+		answer: "B",
+		solution: "The C(sp²)—O bond in anisole is stabilized by resonance (partial double-bond character) and resists cleavage. I⁻ attacks the methyl carbon via Sₙ2, yielding exclusively phenol + CH₃I. Trap: Option C incorrectly assumes excess HI cleaves phenol to iodobenzene."
+	},
+	{
+		number: 21,
+		section: "A-1",
+		unit: "Unit 18",
+		typeTag: "Named Reaction",
+		stem: "Which aldehyde undergoes the Cannizzaro disproportionation reaction when treated with concentrated NaOH?",
+		reaction: {
+			kind: "row",
+			items: [
+				{
+					mol: "ethanal",
+					label: "(I) Ethanal"
+				},
+				{
+					mol: "propanal",
+					label: "(II) Propanal"
+				},
+				{
+					mol: "dimethyl_propanal",
+					label: "(III) Me₃C—CHO"
+				}
+			]
+		},
+		options: {
+			A: "(I) only",
+			B: "(II) only",
+			C: "(III) only",
+			D: "Both (I) and (III)"
+		},
+		answer: "C",
+		solution: "Cannizzaro requires ZERO α-hydrogens. Ethanal (3 α-H) and propanal (2 α-H) undergo Aldol condensation, whereas 2,2-dimethylpropanal (III) has 0 α-H and cleanly gives Cannizzaro products. Trap: Confusing bulky isobutyraldehyde (1 α-H, gives Aldol) with pivalaldehyde (0 α-H)."
+	},
+	{
+		number: 22,
+		section: "A-1",
+		unit: "Unit 18",
+		typeTag: "Selective Reduction",
+		stem: "Crotonaldehyde (but-2-enal) reacts with NaBH₄ in methanol to yield mainly:",
+		reaction: {
+			kind: "scheme",
+			nodes: [{
+				mol: "crotonaldehyde",
+				label: "but-2-enal"
+			}, { box: "Major" }],
+			arrows: [{ top: "NaBH₄ / MeOH" }]
+		},
+		options: {
+			A: "Butan-1-ol",
+			B: "But-2-en-1-ol",
+			C: "Butanal",
+			D: "Butanoic acid"
+		},
+		answer: "B",
+		solution: "NaBH₄ is a chemoselective mild hydride donor that reduces the carbonyl (—CHO → —CH₂OH) while leaving the conjugated C=C double bond completely untouched. Trap: Option A results from catalytic hydrogenation (H₂/Ni or Pd)."
+	},
+	{
+		number: 23,
+		section: "A-1",
+		unit: "Unit 18",
+		typeTag: "Haloform Trap",
+		stem: "Which of the following compounds gives a POSITIVE iodoform test (yellow CHI₃ precipitate) with I₂ / aq. NaOH?",
+		reaction: {
+			kind: "row",
+			items: [
+				{
+					mol: "pent_2_one",
+					label: "(I) Pentan-2-one"
+				},
+				{
+					mol: "pent_3_one",
+					label: "(II) Pentan-3-one"
+				},
+				{
+					mol: "ethanoic_acid",
+					label: "(III) CH₃COOH"
+				},
+				{
+					mol: "ethyl_acetate",
+					label: "(IV) Ester"
+				}
+			]
+		},
+		options: {
+			A: "(I) Pentan-2-one",
+			B: "(II) Pentan-3-one",
+			C: "(III) Ethanoic acid",
+			D: "(IV) Ethyl acetate"
+		},
+		answer: "A",
+		solution: "Only pentan-2-one contains a reactive CH₃—CO— (methyl ketone) group. Pentan-3-one lacks CH₃CO—, while acetic acid and ethyl acetate fail because lone-pair resonance deactivates their acyl carbonyl. Trap: Blindly checking for the text substring “CH₃CO” picks (III) and (IV)."
+	},
+	{
+		number: 24,
+		section: "A-1",
+		unit: "Unit 19",
+		typeTag: "Named Reaction",
+		stem: "Which amine CANNOT be prepared using the Gabriel phthalimide synthesis?",
+		reaction: {
+			kind: "scheme",
+			nodes: [{
+				mol: "phthalimide",
+				label: "Phthalimide"
+			}, { box: "1° R—NH₂" }],
+			arrows: [{
+				top: "1. KOH  2. R—X",
+				bottom: "3. H₂O / OH⁻"
+			}]
+		},
+		options: {
+			A: "Ethylamine",
+			B: "Benzylamine",
+			C: "Aniline",
+			D: "Propan-1-amine"
+		},
+		answer: "C",
+		solution: "Gabriel synthesis requires an Sₙ2 displacement on R—X by the phthalimide anion. Aryl halides (like chlorobenzene) do NOT undergo Sₙ2, so aniline cannot be prepared this way. Trap: Benzylamine (PhCH₂NH₂) IS easily made because benzyl halide is super-reactive in Sₙ2."
+	},
+	{
+		number: 25,
+		section: "A-1",
+		unit: "Unit 19",
+		typeTag: "Azo Coupling pH",
+		stem: "To maximize yield of p-hydroxyazobenzene (orange dye) by coupling benzenediazonium chloride with phenol, the optimum pH range is:",
+		reaction: {
+			kind: "scheme",
+			nodes: [{
+				mol: "diazonium_cl",
+				label: "Ph—N₂⁺Cl⁻"
+			}, { box: "Orange Dye" }],
+			arrows: [{
+				top: "Phenol, pH = ?",
+				bottom: "0–5 °C"
+			}]
+		},
+		options: {
+			A: "pH 1–2 (strongly acidic)",
+			B: "pH 4–5 (weakly acidic)",
+			C: "pH 9–10 (weakly alkaline)",
+			D: "pH 14 (strongly alkaline)"
+		},
+		answer: "C",
+		solution: "Weakly basic pH 9–10 converts phenol into the strongly activated phenoxide ion (PhO⁻) without destroying Ph—N₂⁺. Trap: pH 4–5 (Option B) is for aniline coupling, and pH 14 converts diazonium ion into unreactive diazotate."
+	}
+];
+// src/data/organic/questionsA2.ts
+/**
+* Section A-2 (Q26–Q55): Multi-Step Visual Conversions & Match-the-Column.
+* STRICT RULE: Question diagrams show ONLY starting substrate + reagents + dashed [B]/[C] boxes!
+*/
+var QUESTIONS_A2 = [
+	{
+		number: 26,
+		section: "A-2",
+		unit: "Unit 15",
+		typeTag: "Multi-Step",
+		stem: "Identify the final product [C] in the following two-step sequence starting from benzene:",
+		reaction: {
+			kind: "scheme",
+			compact: true,
+			nodes: [
+				{
+					mol: "benzene",
+					label: "A"
+				},
+				{ box: "B" },
+				{ box: "C" }
+			],
+			arrows: [{
+				top: "CH₃COCl",
+				bottom: "anhyd. AlCl₃"
+			}, {
+				top: "Zn-Hg / conc. HCl",
+				bottom: "Δ"
+			}]
+		},
+		options: {
+			A: "Toluene",
+			B: "Ethylbenzene",
+			C: "Cumene",
+			D: "Styrene"
+		},
+		answer: "B",
+		solution: "Friedel–Crafts acylation gives acetophenone [B], followed by Clemmensen reduction (—CO— → —CH₂—) to give ethylbenzene [C] cleanly with no rearrangement. Trap: Option C confuses acylation with n-propyl chloride alkylation."
+	},
+	{
+		number: 27,
+		section: "A-2",
+		unit: "Unit 15",
+		typeTag: "Multi-Step",
+		stem: "Predict the final product [C] obtained from propene in the sequence below:",
+		reaction: {
+			kind: "scheme",
+			compact: true,
+			nodes: [
+				{
+					mol: "propene",
+					label: "A"
+				},
+				{ box: "B" },
+				{ box: "C" }
+			],
+			arrows: [{ top: "HBr / ROOR" }, { top: "alc. KOH, Δ" }]
+		},
+		options: {
+			A: "Propyne",
+			B: "Propene",
+			C: "Propan-1-ol",
+			D: "Isopropyl alcohol"
+		},
+		answer: "B",
+		solution: "HBr/ROOR gives 1-bromopropane [B] (Anti-Markovnikov); alc. KOH drives E2 dehydrohalogenation right back to propene [C]. Trap: Students pick propan-1-ol confusing alc. KOH (elimination) with aq. KOH (substitution)."
+	},
+	{
+		number: 28,
+		section: "A-2",
+		unit: "Unit 15",
+		typeTag: "Multi-Step",
+		stem: "Starting from toluene, identify the final product [C] after side-chain oxidation and nitration:",
+		reaction: {
+			kind: "scheme",
+			compact: true,
+			nodes: [
+				{
+					mol: "toluene",
+					label: "A"
+				},
+				{ box: "B" },
+				{ box: "C" }
+			],
+			arrows: [{
+				top: "KMnO₄ / KOH, Δ",
+				bottom: "then H⁺"
+			}, {
+				top: "HNO₃ / H₂SO₄",
+				bottom: "conc., Δ"
+			}]
+		},
+		options: {
+			A: "o-Nitrobenzoic acid",
+			B: "p-Nitrobenzoic acid",
+			C: "m-Nitrobenzoic acid",
+			D: "2-Nitrotoluene"
+		},
+		answer: "C",
+		solution: "Oxidation converts the o/p-directing —CH₃ into the meta-directing —COOH (benzoic acid [B]); subsequent nitration places —NO₂ selectively at the meta position [C]. Trap: Reversing the step order would give o/p-nitrobenzoic acids."
+	},
+	{
+		number: 29,
+		section: "A-2",
+		unit: "Unit 15",
+		typeTag: "Multi-Step",
+		stem: "Identify the major product [C] formed from acetylene:",
+		reaction: {
+			kind: "scheme",
+			compact: true,
+			nodes: [
+				{
+					mol: "acetylene",
+					label: "A"
+				},
+				{ box: "B" },
+				{ box: "C" }
+			],
+			arrows: [{
+				top: "Red hot Fe",
+				bottom: "873 K"
+			}, {
+				top: "Br₂ / FeBr₃",
+				bottom: "dark"
+			}]
+		},
+		options: {
+			A: "1,2-Dibromoethane",
+			B: "Bromobenzene",
+			C: "Cyclohexane",
+			D: "Hexabromobenzene"
+		},
+		answer: "B",
+		solution: "Cyclic trimerization of 3 moles of acetylene at 873 K over red-hot iron gives benzene [B]; electrophilic bromination gives bromobenzene [C]. Trap: Ignoring the FeBr₃ catalyst role might suggest addition across a double bond."
+	},
+	{
+		number: 30,
+		section: "A-2",
+		unit: "Unit 15",
+		typeTag: "Multi-Step",
+		stem: "Determine product [C] formed from cumene (isopropylbenzene):",
+		reaction: {
+			kind: "scheme",
+			compact: true,
+			nodes: [
+				{
+					mol: "cumene",
+					label: "A"
+				},
+				{ box: "B" },
+				{ box: "C" }
+			],
+			arrows: [{ top: "O₂ (air), Δ" }, {
+				top: "dil. H₂SO₄",
+				bottom: "H₂O"
+			}]
+		},
+		options: {
+			A: "Benzoic acid + CO₂",
+			B: "Phenol + Acetone",
+			C: "Benzaldehyde + Ethanol",
+			D: "Salicylaldehyde + CH₄"
+		},
+		answer: "B",
+		solution: "Industrial cumene process: autoxidation gives cumene hydroperoxide [B], followed by acid-catalyzed rearrangement to phenol + acetone [C]. Trap: Option A assumes KMnO₄-style side-chain oxidation."
+	},
+	{
+		number: 31,
+		section: "A-2",
+		unit: "Unit 15",
+		typeTag: "Multi-Step",
+		stem: "Which carbonyl compound [B] forms on hydration of propyne with HgSO₄ / dil. H₂SO₄?",
+		reaction: {
+			kind: "scheme",
+			compact: true,
+			nodes: [
+				{
+					mol: "propyne",
+					label: "A"
+				},
+				{ box: "B" },
+				{ box: "C" }
+			],
+			arrows: [{
+				top: "HgSO₄ / H₂SO₄",
+				bottom: "H₂O, 333 K"
+			}, { top: "NaBH₄ / MeOH" }]
+		},
+		options: {
+			A: "Propan-1-ol",
+			B: "Propan-2-ol",
+			C: "Propanoic acid",
+			D: "Ethanol"
+		},
+		answer: "B",
+		solution: "Markovnikov hydration of propyne gives acetone [B] (via enol tautomerization). Mild reduction with NaBH₄ converts acetone into propan-2-ol [C]. Trap: Only ethyne (acetylene) hydrates to an aldehyde; higher alkynes always give ketones."
+	},
+	{
+		number: 32,
+		section: "A-2",
+		unit: "Unit 15",
+		typeTag: "Multi-Step",
+		stem: "Predict the final product [C] from cyclohexene:",
+		reaction: {
+			kind: "scheme",
+			compact: true,
+			nodes: [
+				{
+					mol: "cyclohexene",
+					label: "A"
+				},
+				{ box: "B" },
+				{ box: "C" }
+			],
+			arrows: [{ top: "1. O₃  2. H₂O₂" }, {
+				top: "CaO / NaOH",
+				bottom: "Δ (decarbox.)"
+			}]
+		},
+		options: {
+			A: "Hexane-1,6-dial",
+			B: "n-Butane",
+			C: "Cyclopentanone",
+			D: "Hexan-1-ol"
+		},
+		answer: "B",
+		solution: "Oxidative ozonolysis opens cyclohexene to adipic acid (HOOC—(CH₂)₄—COOH) [B]. Double soda-lime decarboxylation removes both —COOH groups → n-butane [C]. Trap: Option A is the reductive ozonolysis product."
+	},
+	{
+		number: 33,
+		section: "A-2",
+		unit: "Unit 15",
+		typeTag: "Multi-Step",
+		stem: "Identify [C] when benzene undergoes Birch reduction:",
+		reaction: {
+			kind: "scheme",
+			compact: true,
+			nodes: [{
+				mol: "benzene",
+				label: "A"
+			}, { box: "B" }],
+			arrows: [{
+				top: "Na / liq. NH₃",
+				bottom: "EtOH"
+			}]
+		},
+		options: {
+			A: "Cyclohexa-1,3-diene",
+			B: "Cyclohexa-1,4-diene",
+			C: "Cyclohexene",
+			D: "Cyclohexane"
+		},
+		answer: "B",
+		solution: "Birch reduction of benzene gives the non-conjugated cyclohexa-1,4-diene because the radical-anion intermediate places electron density at opposite (1,4) carbons to minimize repulsion. Trap: Option A wrongly picks the conjugated 1,3-diene."
+	},
+	{
+		number: 34,
+		section: "A-2",
+		unit: "Unit 16",
+		typeTag: "Multi-Step",
+		stem: "Identify the final amine [C] formed from ethyl iodide via AgCN:",
+		reaction: {
+			kind: "scheme",
+			compact: true,
+			nodes: [
+				{
+					mol: "ethyl_iodide",
+					label: "A"
+				},
+				{ box: "B" },
+				{ box: "C" }
+			],
+			arrows: [{ top: "AgCN / EtOH" }, {
+				top: "LiAlH₄ / ether",
+				bottom: "then H₂O"
+			}]
+		},
+		options: {
+			A: "Propan-1-amine (1°)",
+			B: "N-Methylethanamine (2°)",
+			C: "Ethylamine (1°)",
+			D: "N,N-Dimethylethanamine (3°)"
+		},
+		answer: "B",
+		solution: "AgCN yields ethyl isocyanide (CH₃CH₂—N≡C) [B]. Complete reduction of an isocyanide produces a 2° methyl amine (CH₃CH₂—NH—CH₃) [C]. Trap: Option A assumes KCN was used instead of AgCN."
+	},
+	{
+		number: 35,
+		section: "A-2",
+		unit: "Unit 16",
+		typeTag: "Multi-Step",
+		stem: "Find [C] in this stereochemical sequence starting from (R)-2-bromobutane:",
+		reaction: {
+			kind: "scheme",
+			compact: true,
+			nodes: [
+				{
+					mol: "bromobutane_2_chiral",
+					label: "A (R)"
+				},
+				{ box: "B" },
+				{ box: "C" }
+			],
+			arrows: [{ top: "aq. KOH / DMSO" }, { top: "SOCl₂ / pyridine" }]
+		},
+		options: {
+			A: "(R)-2-Chlorobutane (net retention)",
+			B: "(S)-2-Chlorobutane (single inversion)",
+			C: "Racemic 2-chlorobutane",
+			D: "But-2-ene"
+		},
+		answer: "A",
+		solution: "First Sₙ2 (aq. KOH/DMSO) inverts (R) → (S)-butan-2-ol [B]. Second Sₙ2 with SOCl₂ + pyridine (Darzens with base) inverts again (S) → (R)-2-chlorobutane [C]! Trap: Missing that pyridine reverses the usual SNi retention of neat SOCl₂."
+	},
+	{
+		number: 36,
+		section: "A-2",
+		unit: "Unit 16",
+		typeTag: "Multi-Step",
+		stem: "Identify product [C] in the sequence from toluene:",
+		reaction: {
+			kind: "scheme",
+			compact: true,
+			nodes: [
+				{
+					mol: "toluene",
+					label: "A"
+				},
+				{ box: "B" },
+				{ box: "C" }
+			],
+			arrows: [{
+				top: "excess Cl₂ / hν",
+				bottom: "383 K"
+			}, { top: "H₂O, 373 K" }]
+		},
+		options: {
+			A: "Benzyl alcohol",
+			B: "Benzaldehyde",
+			C: "Benzoic acid",
+			D: "p-Chlorotoluene"
+		},
+		answer: "C",
+		solution: "Exhaustive free-radical side-chain chlorination yields benzotrichloride (Ph—CCl₃) [B]. Hydrolysis replaces all three Cl atoms with —OH and loses H₂O to give benzoic acid [C]. Trap: Option B comes from benzal chloride (2 Cl)."
+	},
+	{
+		number: 37,
+		section: "A-2",
+		unit: "Unit 16",
+		typeTag: "Multi-Step",
+		stem: "What is product [C] formed from chlorobenzene under Dow’s industrial conditions?",
+		reaction: {
+			kind: "scheme",
+			compact: true,
+			nodes: [
+				{
+					mol: "chlorobenzene",
+					label: "A"
+				},
+				{ box: "B" },
+				{ box: "C" }
+			],
+			arrows: [{
+				top: "NaOH, 623 K",
+				bottom: "300 atm"
+			}, { top: "dil. HCl" }]
+		},
+		options: {
+			A: "Aniline",
+			B: "Phenol",
+			C: "Benzene",
+			D: "Benzoic acid"
+		},
+		answer: "B",
+		solution: "Under harsh 623 K / 300 atm conditions, chlorobenzene forms sodium phenoxide [B], acidified by dil. HCl to phenol [C]. Trap: Assuming chlorobenzene is totally unreactive at all temperatures."
+	},
+	{
+		number: 38,
+		section: "A-2",
+		unit: "Unit 16",
+		typeTag: "Multi-Step",
+		stem: "Identify the final hydrocarbon [C] produced via Wurtz coupling:",
+		reaction: {
+			kind: "scheme",
+			compact: true,
+			nodes: [{
+				mol: "iso_propyl_bromide",
+				label: "A"
+			}, { box: "B" }],
+			arrows: [{ top: "2 Na / dry ether" }]
+		},
+		options: {
+			A: "n-Hexane",
+			B: "2,3-Dimethylbutane",
+			C: "2-Methylpentane",
+			D: "Propane"
+		},
+		answer: "B",
+		solution: "Two isopropyl radicals dimerize symmetrically at the secondary (C2) carbons to form 2,3-dimethylbutane. Trap: Option A joins the terminal C1 carbons instead of the carbon bearing Br."
+	},
+	{
+		number: 39,
+		section: "A-2",
+		unit: "Unit 16",
+		typeTag: "Match-the-Column",
+		stem: "Match each reagent condition (Column I) with its major organic transformation product (Column II):",
+		matchLeft: [
+			"P. Ph—CH₂Cl + KCN",
+			"Q. CH₃CH₂Br + KNO₂",
+			"R. CH₃CH₂Br + AgNO₂",
+			"S. 2-Bromopropane + Na / dry ether"
+		],
+		matchRight: [
+			"1. Nitroethane",
+			"2. 2,3-Dimethylbutane",
+			"3. Phenylacetonitrile",
+			"4. Ethyl nitrite"
+		],
+		options: {
+			A: "P–3, Q–4, R–1, S–2",
+			B: "P–3, Q–1, R–4, S–2",
+			C: "P–4, Q–3, R–1, S–2",
+			D: "P–1, Q–4, R–3, S–2"
+		},
+		answer: "A",
+		solution: "KCN → nitrile (P–3); ionic KNO₂ → O-attack nitrite (Q–4); covalent AgNO₂ → N-attack nitroalkane (R–1); Wurtz → 2,3-dimethylbutane (S–2). Trap: Option B swaps KNO₂ and AgNO₂."
+	},
+	{
+		number: 40,
+		section: "A-2",
+		unit: "Unit 17",
+		typeTag: "Multi-Step",
+		stem: "Determine the products [B] when tert-butyl methyl ether is cleaved with cold 1 eq. HI:",
+		reaction: {
+			kind: "scheme",
+			compact: true,
+			nodes: [{
+				mol: "t_butyl_methyl_ether",
+				label: "t-Bu—O—Me"
+			}, { box: "Products" }],
+			arrows: [{
+				top: "HI (1 eq.)",
+				bottom: "check Sₙ1 vs Sₙ2!"
+			}]
+		},
+		options: {
+			A: "t-Butyl alcohol + CH₃I",
+			B: "t-Butyl iodide + CH₃OH",
+			C: "t-Butyl iodide + CH₃I",
+			D: "Isobutene + CH₄"
+		},
+		answer: "B",
+		solution: "When a 3° alkyl group is attached to oxygen, protonated ether cleaves via an Sₙ1 mechanism forming the stable 3° carbocation → t-butyl iodide + CH₃OH. Trap: Option A applies the 1°/2° Sₙ2 rule blindly."
+	},
+	{
+		number: 41,
+		section: "A-2",
+		unit: "Unit 17",
+		typeTag: "Multi-Step",
+		stem: "Identify the final drug precursor [C] synthesized from phenol (Aspirin pathway):",
+		reaction: {
+			kind: "scheme",
+			compact: true,
+			nodes: [
+				{
+					mol: "phenol",
+					label: "Phenol"
+				},
+				{ box: "B" },
+				{ box: "C" }
+			],
+			arrows: [{
+				top: "NaOH, CO₂",
+				bottom: "140 °C, H⁺"
+			}, {
+				top: "(CH₃CO)₂O",
+				bottom: "conc. H₂SO₄"
+			}]
+		},
+		options: {
+			A: "Salicylaldehyde",
+			B: "Aspirin (acetylsalicylic acid)",
+			C: "Methyl salicylate",
+			D: "Picric acid"
+		},
+		answer: "B",
+		solution: "Kolbe–Schmitt gives salicylic acid [B]; acetylation of its phenolic —OH with acetic anhydride produces acetylsalicylic acid (Aspirin) [C]. Trap: Methyl salicylate (Oil of Wintergreen) needs CH₃OH/H⁺, not acetic anhydride."
+	},
+	{
+		number: 42,
+		section: "A-2",
+		unit: "Unit 17",
+		typeTag: "Multi-Step",
+		stem: "Identify the final product [C] when phenol is treated with Zn dust followed by nitration:",
+		reaction: {
+			kind: "scheme",
+			compact: true,
+			nodes: [
+				{
+					mol: "phenol",
+					label: "Phenol"
+				},
+				{ box: "B" },
+				{ box: "C" }
+			],
+			arrows: [{ top: "Zn dust, Δ" }, {
+				top: "conc. HNO₃",
+				bottom: "conc. H₂SO₄"
+			}]
+		},
+		options: {
+			A: "Picric acid",
+			B: "Nitrobenzene",
+			C: "p-Nitrophenol",
+			D: "Aniline"
+		},
+		answer: "B",
+		solution: "Zn dust deoxygenates phenol cleanly to benzene [B]; nitrating mix converts benzene to nitrobenzene [C]. Trap: Option A (picric acid) forms only if phenol is nitrated directly without Zn dust."
+	},
+	{
+		number: 43,
+		section: "A-2",
+		unit: "Unit 17",
+		typeTag: "Multi-Step",
+		stem: "Which reactant pair is the BEST choice to prepare tert-butyl ethyl ether via Williamson synthesis?",
+		reaction: {
+			kind: "scheme",
+			compact: true,
+			nodes: [{ box: "Best Pair" }, {
+				mol: "t_butyl_methyl_ether",
+				label: "t-Bu—O—R"
+			}],
+			arrows: [{ top: "Sₙ2 (no E2!)" }]
+		},
+		options: {
+			A: "(CH₃)₃C—Br + C₂H₅ONa",
+			B: "(CH₃)₃C—ONa + C₂H₅—Br",
+			C: "(CH₃)₃C—OH + C₂H₅OH (cold)",
+			D: "Ph—Br + C₂H₅ONa"
+		},
+		answer: "B",
+		solution: "Keep the bulky 3° group as the alkoxide nucleophile and the unhindered 1° group as the alkyl halide for clean Sₙ2 ether formation. Trap: Option A causes near-100% E2 elimination to isobutene."
+	},
+	{
+		number: 44,
+		section: "A-2",
+		unit: "Unit 17",
+		typeTag: "Multi-Step",
+		stem: "What product [C] forms from ethanol in this oxidation-reduction pair?",
+		reaction: {
+			kind: "scheme",
+			compact: true,
+			nodes: [
+				{
+					mol: "ethanol",
+					label: "Ethanol"
+				},
+				{ box: "B" },
+				{ box: "C" }
+			],
+			arrows: [{ top: "PCC / CH₂Cl₂" }, { top: "1. CH₃MgBr  2. H₃O⁺" }]
+		},
+		options: {
+			A: "Propan-1-ol",
+			B: "Propan-2-ol",
+			C: "2-Methylpropan-2-ol",
+			D: "Propanone"
+		},
+		answer: "B",
+		solution: "PCC cleanly stops ethanol oxidation at ethanal (CH₃CHO) [B]. Addition of CH₃MgBr yields secondary alcohol propan-2-ol [C]. Trap: Using KMnO₄ would over-oxidize to acetic acid."
+	},
+	{
+		number: 45,
+		section: "A-2",
+		unit: "Unit 17",
+		typeTag: "Match-the-Column",
+		stem: "Match each phenolic reagent (Column I) with the major product (Column II):",
+		matchLeft: [
+			"P. Phenol + Br₂ / H₂O",
+			"Q. Phenol + Br₂ / CS₂ (273 K)",
+			"R. Phenol + dil. HNO₃ (298 K)",
+			"S. Phenol + conc. HNO₃"
+		],
+		matchRight: [
+			"1. o- & p-Nitrophenol",
+			"2. 2,4,6-Tribromophenol (white ppt)",
+			"3. 2,4,6-Trinitrophenol (picric acid)",
+			"4. p-Bromophenol (major)"
+		],
+		options: {
+			A: "P–2, Q–4, R–1, S–3",
+			B: "P–4, Q–2, R–1, S–3",
+			C: "P–2, Q–4, R–3, S–1",
+			D: "P–3, Q–1, R–2, S–4"
+		},
+		answer: "A",
+		solution: "Polar water ionizes phenol to super-activated phenoxide → trisubstitution (P–2). Non-polar CS₂ gives mono-bromination (Q–4). Dil. HNO₃ gives o/p-nitrophenol (R–1), conc. HNO₃ gives picric acid (S–3). Trap: Swapping polar vs non-polar bromination."
+	},
+	{
+		number: 46,
+		section: "A-2",
+		unit: "Unit 18",
+		typeTag: "Multi-Step",
+		stem: "Identify the cyclic enone [C] produced by intramolecular Aldol condensation of heptane-2,6-dione:",
+		reaction: {
+			kind: "scheme",
+			compact: true,
+			nodes: [{
+				mol: "heptanedione_2_6",
+				label: "heptane-2,6-dione"
+			}, { box: "Cyclic Enone" }],
+			arrows: [{
+				top: "dil. NaOH, Δ",
+				bottom: "−H₂O"
+			}]
+		},
+		options: {
+			A: "3-Methylcyclohex-2-en-1-one (6-ring)",
+			B: "Cyclopent-2-en-1-one (5-ring)",
+			C: "Cycloheptanone (7-ring)",
+			D: "Cyclobutenone (4-ring)"
+		},
+		answer: "A",
+		solution: "Deprotonating the terminal C1 methyl attacks C6 carbonyl, closing a strain-free 6-membered ring that dehydrates to 3-methylcyclohex-2-en-1-one. Trap: Attacking from internal C3 would form an unstable 4-membered ring."
+	},
+	{
+		number: 47,
+		section: "A-2",
+		unit: "Unit 18",
+		typeTag: "Cross-Cannizzaro",
+		stem: "In a Cross-Cannizzaro reaction between benzaldehyde and formaldehyde with conc. NaOH, the products are:",
+		reaction: {
+			kind: "scheme",
+			compact: true,
+			nodes: [{
+				mol: "benzaldehyde",
+				label: "Ph—CHO"
+			}, { box: "Products" }],
+			arrows: [{
+				top: "+ HCHO",
+				bottom: "conc. NaOH"
+			}]
+		},
+		options: {
+			A: "Sodium benzoate + Methanol",
+			B: "Benzyl alcohol + Sodium formate",
+			C: "Benzoic acid + CO₂",
+			D: "Benzyl benzoate"
+		},
+		answer: "B",
+		solution: "Smaller, less hindered HCHO is always more electrophilic, so OH⁻ attacks HCHO first and it gets oxidized to HCOO⁻Na⁺ while PhCHO is reduced to benzyl alcohol. Trap: Option A reverses the redox roles."
+	},
+	{
+		number: 48,
+		section: "A-2",
+		unit: "Unit 18",
+		typeTag: "Multi-Step",
+		stem: "Identify product [C] from methyl benzoate using DIBAL-H at −78 °C:",
+		reaction: {
+			kind: "scheme",
+			compact: true,
+			nodes: [
+				{
+					mol: "methyl_benzoate",
+					label: "Ph—COOCH₃"
+				},
+				{ box: "B" },
+				{ box: "C" }
+			],
+			arrows: [{
+				top: "DIBAL-H, −78 °C",
+				bottom: "then H₂O"
+			}, { top: "Tollens’ reagent" }]
+		},
+		options: {
+			A: "Benzyl alcohol",
+			B: "Sodium benzoate + Ag mirror",
+			C: "Toluene",
+			D: "No reaction with Tollens"
+		},
+		answer: "B",
+		solution: "Low-temp DIBAL-H reduces the ester partially to benzaldehyde [B]. Benzaldehyde responds positively to Tollens’ reagent, giving benzoate + silver mirror [C]. Trap: Confusing Tollens (positive for PhCHO) with Fehling (negative for PhCHO)."
+	},
+	{
+		number: 49,
+		section: "A-2",
+		unit: "Unit 18",
+		typeTag: "Multi-Step",
+		stem: "What product [C] forms from propanoic acid via HVZ reaction and NH₃?",
+		reaction: {
+			kind: "scheme",
+			compact: true,
+			nodes: [
+				{
+					mol: "propanoic_acid",
+					label: "Propanoic acid"
+				},
+				{ box: "B" },
+				{ box: "C" }
+			],
+			arrows: [{
+				top: "Br₂ / red P",
+				bottom: "H₂O"
+			}, { top: "excess NH₃" }]
+		},
+		options: {
+			A: "β-Alanine",
+			B: "Alanine (2-aminopropanoic acid)",
+			C: "Propanamide",
+			D: "Ethylamine"
+		},
+		answer: "B",
+		solution: "HVZ selectively brominates the α-carbon to give 2-bromopropanoic acid [B]; excess NH₃ displaces Br to form the α-amino acid Alanine [C]. Trap: Option A places —NH₂ on the wrong (β) carbon."
+	},
+	{
+		number: 50,
+		section: "A-2",
+		unit: "Unit 18",
+		typeTag: "Multi-Step",
+		stem: "Which reagent reduces the ketone (>C=O) of a molecule containing an acid-sensitive —OH group cleanly to >CH₂?",
+		reaction: {
+			kind: "scheme",
+			compact: true,
+			nodes: [{
+				mol: "cyclohexanone",
+				label: "keto-alcohol"
+			}, { box: "Alkane-ol" }],
+			arrows: [{ top: "Best Reagent?" }]
+		},
+		options: {
+			A: "Zn-Hg / conc. HCl (Clemmensen)",
+			B: "NH₂NH₂, KOH / ethylene glycol, Δ (Wolff–Kishner)",
+			C: "H₂SO₄ / Δ",
+			D: "KMnO₄ / H⁺"
+		},
+		answer: "B",
+		solution: "Strongly acidic Clemmensen would protonate and dehydrate/substitute the —OH group. Basic Wolff–Kishner leaves —OH completely safe while reducing C=O → CH₂. Trap: Option A destroys acid-sensitive functional groups."
+	},
+	{
+		number: 51,
+		section: "A-2",
+		unit: "Unit 18",
+		typeTag: "Match-the-Column",
+		stem: "Match each carbonyl named reaction (Column I) with its characteristic reagent (Column II):",
+		matchLeft: [
+			"P. Rosenmund reduction",
+			"Q. Stephen reduction",
+			"R. Etard reaction",
+			"S. Gattermann–Koch"
+		],
+		matchRight: [
+			"1. CrO₂Cl₂ / CS₂",
+			"2. CO + HCl / anhyd. AlCl₃",
+			"3. H₂ / Pd-BaSO₄",
+			"4. SnCl₂ + HCl, then H₂O"
+		],
+		options: {
+			A: "P–3, Q–4, R–1, S–2",
+			B: "P–4, Q–3, R–1, S–2",
+			C: "P–3, Q–4, R–2, S–1",
+			D: "P–1, Q–2, R–3, S–4"
+		},
+		answer: "A",
+		solution: "Rosenmund uses H₂/Pd-BaSO₄ (P–3); Stephen uses SnCl₂/HCl (Q–4); Etard uses chromyl chloride CrO₂Cl₂ (R–1); Gattermann–Koch uses CO + HCl/AlCl₃ (S–2). Trap: Option B swaps Rosenmund and Stephen."
+	},
+	{
+		number: 52,
+		section: "A-2",
+		unit: "Unit 19",
+		typeTag: "Multi-Step",
+		stem: "Starting from nitrobenzene, identify the final product [C] in the classic aromatic conversion:",
+		reaction: {
+			kind: "scheme",
+			compact: true,
+			nodes: [
+				{
+					mol: "nitrobenzene",
+					label: "A"
+				},
+				{ box: "B" },
+				{ box: "C" }
+			],
+			arrows: [{ top: "Sn / HCl" }, {
+				top: "NaNO₂/HCl, 0–5 °C",
+				bottom: "then H₃PO₂/H₂O"
+			}]
+		},
+		options: {
+			A: "Phenol",
+			B: "Benzene",
+			C: "Chlorobenzene",
+			D: "Aniline"
+		},
+		answer: "B",
+		solution: "Sn/HCl reduces nitrobenzene to aniline [B]; diazotisation at 0–5 °C followed by mild reduction with H₃PO₂ replaces —N₂⁺ with —H → Benzene [C]. Trap: Option A forms if heated with H₂O instead of H₃PO₂."
+	},
+	{
+		number: 53,
+		section: "A-2",
+		unit: "Unit 19",
+		typeTag: "Multi-Step",
+		stem: "Predict the stereochemical outcome [B] when chiral (R)-2-methylbutanamide undergoes Hoffmann bromamide degradation:",
+		reaction: {
+			kind: "scheme",
+			compact: true,
+			nodes: [{
+				mol: "chiral_propionic_amide",
+				label: "chiral amide"
+			}, { box: "1° Amine" }],
+			arrows: [{
+				top: "Br₂ / 4 NaOH",
+				bottom: "Δ"
+			}]
+		},
+		options: {
+			A: "100% inversion of configuration",
+			B: "Complete retention of configuration (1 carbon less)",
+			C: "Racemic mixture",
+			D: "No reaction with chiral amides"
+		},
+		answer: "B",
+		solution: "In the rate-determining 1,2-alkyl shift onto nitrogen, the migrating chiral carbon never leaves as a free carbocation or radical — its spatial arrangement is strictly retained! Trap: Confusing Hoffmann rearrangement with Sₙ2 inversion."
+	},
+	{
+		number: 54,
+		section: "A-2",
+		unit: "Unit 19",
+		typeTag: "Multi-Step",
+		stem: "How is fluorobenzene [C] best synthesized from aniline?",
+		reaction: {
+			kind: "scheme",
+			compact: true,
+			nodes: [
+				{
+					mol: "aniline",
+					label: "Aniline"
+				},
+				{ box: "B" },
+				{ box: "C" }
+			],
+			arrows: [{
+				top: "NaNO₂ / HCl",
+				bottom: "0–5 °C"
+			}, { top: "HBF₄, then Δ" }]
+		},
+		options: {
+			A: "Balz–Schiemann gives Ph—F",
+			B: "Gives Ph—OH",
+			C: "Gives p-fluoroaniline",
+			D: "Fails to react"
+		},
+		answer: "A",
+		solution: "Direct fluorination explodes and CuF Sandmeyer fails; treating Ph—N₂⁺Cl⁻ with HBF₄ precipitates diazonium fluoroborate which gently decomposes on heating to pure fluorobenzene (Balz–Schiemann). Trap: Assuming CuCl/CuBr logic applies to F."
+	},
+	{
+		number: 55,
+		section: "A-2",
+		unit: "Unit 19",
+		typeTag: "Match-the-Column",
+		stem: "Match each benzenediazonium chloride conversion (Column I) with its product (Column II):",
+		matchLeft: [
+			"P. CuCN / KCN",
+			"Q. Warm KI",
+			"R. H₂O (warm, >10 °C)",
+			"S. Aniline, pH 4–5"
+		],
+		matchRight: [
+			"1. p-Aminoazobenzene (yellow)",
+			"2. Iodobenzene",
+			"3. Benzonitrile",
+			"4. Phenol"
+		],
+		options: {
+			A: "P–3, Q–2, R–4, S–1",
+			B: "P–2, Q–3, R–4, S–1",
+			C: "P–3, Q–2, R–1, S–4",
+			D: "P–4, Q–1, R–2, S–3"
+		},
+		answer: "A",
+		solution: "Sandmeyer CuCN → Ph—CN (P–3); warm KI needs NO Cu salt → Ph—I (Q–2); warm H₂O hydrolyzes → Ph—OH (R–4); mild acid coupling with aniline → yellow dye (S–1). Trap: Swapping Sandmeyer with Gattermann conditions."
+	}
+];
+// src/data/organic/questionsA3B.ts
+/**
+* Section A-3 (Q56–Q70): Tricky NTA Statement I/II, Assertion–Reason & Lab Test Traps.
+* Section B (Q71–Q80): 10 Numerical Value (Exact Integer) Questions on bond-line structures.
+*/
+var QUESTIONS_A3_B = [
+	{
+		number: 56,
+		section: "A-3",
+		unit: "Unit 20",
+		typeTag: "Statement I/II",
+		stem: "Statement I: Fructose is a ketose yet it gives a positive Tollens’ mirror test and reduces Fehling’s solution.\nStatement II: In alkaline medium, fructose undergoes tautomerization (enediol rearrangement) to form glucose and mannose.",
+		options: {
+			A: "Both Statement I and Statement II are true",
+			B: "Both Statement I and Statement II are false",
+			C: "Statement I is true, Statement II is false",
+			D: "Statement I is false, Statement II is true"
+		},
+		answer: "A",
+		solution: "Under alkaline Tollens/Fehling conditions, fructose isomerizes via an enediol intermediate (Lobry de Bruyn–Alberda van Ekenstein) into aldoses (glucose/mannose), so it reduces both reagents. Trap: Assuming every ketone/ketose gives negative Tollens."
+	},
+	{
+		number: 57,
+		section: "A-3",
+		unit: "Unit 20",
+		typeTag: "Statement I/II",
+		stem: "Statement I: Sucrose is a non-reducing sugar and does not undergo mutarotation in aqueous solution.\nStatement II: In sucrose, the glycosidic linkage connects C1 of α-D-glucose to C2 of β-D-fructose, locking both anomeric carbons.",
+		options: {
+			A: "Both Statement I and Statement II are true",
+			B: "Both Statement I and Statement II are false",
+			C: "Statement I is true, Statement II is false",
+			D: "Statement I is false, Statement II is true"
+		},
+		answer: "A",
+		solution: "Because both anomeric hemiacetal/hemiketal carbons participate in the C1–O–C2 glycosidic bridge, sucrose has no free reducing —OH group and cannot open to an aldehyde/ketone. Trap: Confusing sucrose with maltose or lactose (both reducing)."
+	},
+	{
+		number: 58,
+		section: "A-3",
+		unit: "Unit 20",
+		typeTag: "Assertion–Reason",
+		stem: "Assertion (A): Among the 20 naturally occurring α-amino acids, glycine is the only one that is optically inactive.\nReason (R): Glycine has two identical hydrogen atoms attached to its α-carbon, so it lacks a chiral centre.",
+		options: {
+			A: "Both A and R are true, and R is the correct explanation of A",
+			B: "Both A and R are true, but R is NOT the correct explanation of A",
+			C: "A is true, but R is false",
+			D: "A is false, but R is true"
+		},
+		answer: "A",
+		solution: "Glycine (H₂N—CH₂—COOH) is achiral because the α-carbon carries two H atoms; all other 19 natural amino acids have R ≠ H and are optically active (L-configuration). Trap: Assuming proline or alanine is achiral."
+	},
+	{
+		number: 59,
+		section: "A-3",
+		unit: "Unit 20",
+		typeTag: "Statement I/II",
+		stem: "Statement I: At a pH below its isoelectric point (pI), an amino acid migrates toward the cathode in an electric field.\nStatement II: Below pI, the amino acid exists predominantly as the positively charged cation H₃N⁺—CHR—COOH.",
+		options: {
+			A: "Both Statement I and Statement II are true",
+			B: "Both Statement I and Statement II are false",
+			C: "Statement I is true, Statement II is false",
+			D: "Statement I is false, Statement II is true"
+		},
+		answer: "A",
+		solution: "In acidic medium (pH < pI), high [H⁺] protonates —COO⁻ back to —COOH, leaving a net +1 cation that migrates toward the negative electrode (cathode). Trap: Reversing cathode/anode direction."
+	},
+	{
+		number: 60,
+		section: "A-3",
+		unit: "Unit 20",
+		typeTag: "Statement I/II",
+		stem: "Statement I: Both DNA and RNA contain adenine, guanine, and cytosine.\nStatement II: DNA contains uracil and ribose sugar, whereas RNA contains thymine and 2-deoxyribose.",
+		options: {
+			A: "Both Statement I and Statement II are true",
+			B: "Both Statement I and Statement II are false",
+			C: "Statement I is true, Statement II is false",
+			D: "Statement I is false, Statement II is true"
+		},
+		answer: "C",
+		solution: "Statement II swaps the unique bases and sugars! DNA contains THYMINE + 2-deoxyribose; RNA contains URACIL + ribose. Trap: Reading too fast misses the Thymine/Uracil swap."
+	},
+	{
+		number: 61,
+		section: "A-3",
+		unit: "Unit 20",
+		typeTag: "Lab Prep Trap",
+		stem: "In the official laboratory preparation of p-nitroacetanilide from aniline, direct nitration of aniline is avoided because:",
+		options: {
+			A: "Aniline is insoluble in concentrated acids",
+			B: "It produces significant oxidation tar and ~47% m-nitroaniline via the —NH₃⁺ ion",
+			C: "It produces only o-nitroaniline",
+			D: "Aniline explodes immediately with HNO₃"
+		},
+		answer: "B",
+		solution: "In strongly acidic nitrating mix, —NH₂ protonates to the meta-directing —NH₃⁺ ion, giving ~47% meta product alongside heavy oxidation. Acetylation protects —NH₂ as —NHCOCH₃ to deliver clean para-major p-nitroacetanilide. Trap: Assuming an activating group always yields 100% ortho/para in strong acid."
+	},
+	{
+		number: 62,
+		section: "A-3",
+		unit: "Unit 20",
+		typeTag: "Lab Test Trap",
+		stem: "Which pair of compounds is cleanly distinguished by Fehling’s test?",
+		options: {
+			A: "Propanal and Benzaldehyde",
+			B: "Propanal and Ethanal",
+			C: "Propanone and Pentan-3-one",
+			D: "Sucrose and Starch"
+		},
+		answer: "A",
+		solution: "Fehling’s reagent is milder than Tollens: aliphatic aldehydes (propanal) give a brick-red Cu₂O precipitate, whereas aromatic aldehydes (benzaldehyde) give NO reaction. Trap: Assuming Tollens and Fehling behave identically for Ph—CHO."
+	},
+	{
+		number: 63,
+		section: "A-3",
+		unit: "Unit 17",
+		typeTag: "Lab Test Trap",
+		stem: "Which compound liberates brisk CO₂ effervescence with saturated aqueous NaHCO₃?",
+		reaction: {
+			kind: "row",
+			items: [
+				{
+					mol: "phenol",
+					label: "(I) Phenol"
+				},
+				{
+					mol: "ethanol",
+					label: "(II) Ethanol"
+				},
+				{
+					mol: "picric_acid",
+					label: "(III) Picric acid"
+				},
+				{
+					mol: "p_cresol",
+					label: "(IV) p-Cresol"
+				}
+			]
+		},
+		options: {
+			A: "(I) Phenol",
+			B: "(II) Ethanol",
+			C: "(III) Picric acid",
+			D: "(IV) p-Cresol"
+		},
+		answer: "C",
+		solution: "Picric acid (2,4,6-trinitrophenol, pKₐ ≈ 0.4) is a stronger acid than carbonic acid (pKₐ ≈ 6.3), so it readily releases CO₂ from NaHCO₃. Ordinary phenols (pKₐ ≈ 10) do not. Trap: Assuming only —COOH groups pass the NaHCO₃ test."
+	},
+	{
+		number: 64,
+		section: "A-3",
+		unit: "Unit 19",
+		typeTag: "Lab Test Trap",
+		stem: "In Hinsberg’s test (benzenesulphonyl chloride + excess aq. KOH), a secondary (2°) amine yields a sulphonamide that is:",
+		options: {
+			A: "Soluble in aq. KOH due to acidic N—H hydrogen",
+			B: "Insoluble in aq. KOH because no acidic hydrogen remains on nitrogen",
+			C: "Volatile with antiseptic odour",
+			D: "Unreacted completely"
+		},
+		answer: "B",
+		solution: "1° amine gives PhSO₂—NH—R (has acidic H → dissolves in KOH). 2° amine gives PhSO₂—NR₂ (no N—H → insoluble precipitate!). 3° amine does not react at all. Trap: Confusing 1° and 2° solubility behaviour."
+	},
+	{
+		number: 65,
+		section: "A-3",
+		unit: "Unit 19",
+		typeTag: "Lab Test Trap",
+		stem: "Which amine gives a POSITIVE carbylamine test (CHCl₃ + alc. KOH, Δ) producing foul-smelling isocyanide?",
+		options: {
+			A: "Diethylamine",
+			B: "Triethylamine",
+			C: "Aniline",
+			D: "N-Methylaniline"
+		},
+		answer: "C",
+		solution: "Carbylamine test is exclusively positive for PRIMARY amines (both aliphatic and aromatic like aniline). Trap: Excluding aniline thinking it is only for aliphatic 1° amines."
+	},
+	{
+		number: 66,
+		section: "A-3",
+		unit: "Unit 17",
+		typeTag: "Lab Test Trap",
+		stem: "Which alcohol gives INSTANT turbidity with Lucas reagent (conc. HCl + anhyd. ZnCl₂) at room temperature despite being a primary (1°) alcohol?",
+		reaction: {
+			kind: "row",
+			items: [
+				{
+					mol: "ethanol",
+					label: "Ethanol"
+				},
+				{
+					mol: "benzyl_alcohol",
+					label: "Benzyl alcohol"
+				},
+				{
+					mol: "t_butanol",
+					label: "t-Butanol (3°)"
+				},
+				{
+					mol: "propan_2_ol",
+					label: "Propan-2-ol (2°)"
+				}
+			]
+		},
+		options: {
+			A: "Ethanol",
+			B: "Benzyl alcohol",
+			C: "n-Propanol",
+			D: "2-Methylpropan-1-ol"
+		},
+		answer: "B",
+		solution: "Lucas test speed depends on carbocation stability, NOT merely carbon degree! Benzyl alcohol forms a resonance-stabilized benzylic carbocation instantly, turning cloudy immediately. Trap: Option D (isobutyl alcohol) is 1° and shows no turbidity at room temp."
+	},
+	{
+		number: 67,
+		section: "A-3",
+		unit: "Unit 13",
+		typeTag: "Assertion–Reason",
+		stem: "Assertion (A): Before adding AgNO₃ to test halogens in Lassaigne’s extract, the extract must be boiled with dilute HNO₃.\nReason (R): Boiling with HNO₃ expels NaCN (as HCN) and Na₂S (as H₂S), preventing false AgCN and Ag₂S precipitates.",
+		options: {
+			A: "Both A and R are true, and R is the correct explanation of A",
+			B: "Both A and R are true, but R is NOT the correct explanation of A",
+			C: "A is true, but R is false",
+			D: "A is false, but R is true"
+		},
+		answer: "A",
+		solution: "Without HNO₃ decomposition, Ag⁺ immediately forms white AgCN or black Ag₂S even when zero halogen is present, completely masking AgCl/AgBr/AgI. Trap: Using HCl instead of HNO₃ would itself introduce Cl⁻ ions!"
+	},
+	{
+		number: 68,
+		section: "A-3",
+		unit: "Unit 18",
+		typeTag: "Statement I/II",
+		stem: "Statement I: Neutral FeCl₃ gives a violet colour with phenol as well as ethyl acetoacetate.\nStatement II: Compounds possessing a phenolic —OH or significant enol (=C—OH) content form coloured coordination complexes with Fe³⁺.",
+		options: {
+			A: "Both Statement I and Statement II are true",
+			B: "Both Statement I and Statement II are false",
+			C: "Statement I is true, Statement II is false",
+			D: "Statement I is false, Statement II is true"
+		},
+		answer: "A",
+		solution: "Neutral FeCl₃ detects both phenols and enolizable β-dicarbonyls (like ethyl acetoacetate / acetylacetone) via violet/red coloured chelate complexes. Trap: Thinking simple aliphatic alcohols also test positive."
+	},
+	{
+		number: 69,
+		section: "A-3",
+		unit: "Unit 15",
+		typeTag: "Assertion–Reason",
+		stem: "Assertion (A): tert-Butylbenzene does not oxidize to benzoic acid on heating with alkaline KMnO₄.\nReason (R): Side-chain oxidation by alk. KMnO₄ requires at least one benzylic (α) hydrogen atom attached to the carbon bonded to the ring.",
+		options: {
+			A: "Both A and R are true, and R is the correct explanation of A",
+			B: "Both A and R are true, but R is NOT the correct explanation of A",
+			C: "A is true, but R is false",
+			D: "A is false, but R is true"
+		},
+		answer: "A",
+		solution: "Regardless of alkyl chain length (methyl, ethyl, isopropyl), ≥1 benzylic H permits oxidation all the way to —COOH. t-Butyl has 0 benzylic H, so KMnO₄ fails completely. Trap: Assuming longer chains oxidize even faster."
+	},
+	{
+		number: 70,
+		section: "A-3",
+		unit: "Unit 20",
+		typeTag: "Lab Prep Stoichiometry",
+		stem: "In the laboratory preparation of iodoform (CHI₃) from 1 mole of acetone, how many moles of I₂ and NaOH are consumed respectively?",
+		options: {
+			A: "3 moles I₂ and 3 moles NaOH",
+			B: "3 moles I₂ and 4 moles NaOH",
+			C: "4 moles I₂ and 6 moles NaOH",
+			D: "2 moles I₂ and 3 moles NaOH"
+		},
+		answer: "B",
+		solution: "CH₃COCH₃ + 3 I₂ + 4 NaOH → CHI₃↓ + CH₃COONa + 3 NaI + 3 H₂O. Trap: Option C (4 I₂, 6 NaOH) is the stoichiometry for ETHANOL (extra 1 I₂ + 2 NaOH oxidizes ethanol to ethanal first)."
+	},
+	{
+		number: 71,
+		section: "B",
+		unit: "Unit 14",
+		typeTag: "Numerical · Chiral Count",
+		stem: "Count the total number of chiral (asymmetric) carbon centres in the bond-line structure shown (4-bromo-3-methylpentan-2-ol):",
+		reaction: {
+			kind: "row",
+			items: [{
+				mol: "counting_chiral_1",
+				label: "Find chiral C*"
+			}]
+		},
+		answer: "3",
+		solution: "C2 (bonded to —OH, —H, —CH₃, —CH(Me)CH(Br)Me), C3 (—CH₃, —H, —CH(OH)Me, —CH(Br)Me), and C4 (—Br, —H, —CH₃, —CH(Me)CH(OH)Me) all carry 4 distinct groups → 3 chiral centres. Trap: Terminal C1 and C5 methyls are symmetric."
+	},
+	{
+		number: 72,
+		section: "B",
+		unit: "Unit 14",
+		typeTag: "Numerical · Chiral Count",
+		stem: "How many chiral carbon centres are present in the trisubstituted cyclohexane derivative shown?",
+		reaction: {
+			kind: "row",
+			items: [{
+				mol: "counting_chiral_2",
+				label: "1-OH, 2-Me, 3-Br"
+			}]
+		},
+		answer: "3",
+		solution: "Ring carbons C1 (—OH), C2 (—CH₃), and C3 (—Br) each follow asymmetric paths clockwise vs counter-clockwise around the ring → 3 chiral centres. Trap: Assuming cyclic symmetry cancels chirality."
+	},
+	{
+		number: 73,
+		section: "B",
+		unit: "Unit 14",
+		typeTag: "Numerical · Hybridization",
+		stem: "Count the TOTAL number of sp²-hybridized carbon atoms in the bond-line structure shown (4-phenylbut-3-en-2-one):",
+		reaction: {
+			kind: "row",
+			items: [{
+				mol: "counting_sp2_1",
+				label: "Count sp² Carbons"
+			}]
+		},
+		answer: "9",
+		solution: "6 benzene ring carbons + 2 alkene carbons (C=C) + 1 carbonyl carbon (C=O) = 9 sp² carbons (only the terminal —CH₃ is sp³). Trap: Forgetting the carbonyl carbon C=O or counting oxygen."
+	},
+	{
+		number: 74,
+		section: "B",
+		unit: "Unit 14",
+		typeTag: "Numerical · π-Electrons",
+		stem: "How many TOTAL π-electrons are present in the structure shown (3-phenylprop-2-ynenitrile)?",
+		reaction: {
+			kind: "row",
+			items: [{
+				mol: "counting_pi_1",
+				label: "Count total πe⁻"
+			}]
+		},
+		answer: "14",
+		solution: "Benzene ring has 3 π-bonds (6e⁻), C≡C has 2 π-bonds (4e⁻), and —C≡N has 2 π-bonds (4e⁻) → 7 π-bonds × 2 = 14 π-electrons. Trap: Giving the number of π-BONDS (7) instead of π-ELECTRONS (14)!"
+	},
+	{
+		number: 75,
+		section: "B",
+		unit: "Unit 14",
+		typeTag: "Numerical · Structural Isomers",
+		stem: "Total number of structural isomers (alcohols + ethers combined) possible for the molecular formula C₄H₁₀O is:",
+		reaction: {
+			kind: "row",
+			items: [{
+				mol: "counting_isomers_c4h10o",
+				label: "C₄H₁₀O"
+			}]
+		},
+		answer: "7",
+		solution: "4 alcohols (butan-1-ol, butan-2-ol, 2-methylpropan-1-ol, 2-methylpropan-2-ol) + 3 ethers (diethyl ether, methyl n-propyl ether, methyl isopropyl ether) = 7 structural isomers. Trap: Counting only alcohols (4) or adding stereoisomers (which would give 8)."
+	},
+	{
+		number: 76,
+		section: "B",
+		unit: "Unit 14",
+		typeTag: "Numerical · Aromaticity",
+		stem: "Out of the 6 species — Benzene, Cyclopentadienyl anion, Tropylium cation, Cyclobutadiene, Pyrrole, Pyridine — how many are AROMATIC?",
+		reaction: {
+			kind: "row",
+			items: [{
+				mol: "counting_aromatic_set",
+				label: "Check all 6"
+			}]
+		},
+		answer: "5",
+		solution: "Benzene (6π), Cp⁻ (6π), Tropylium⁺ (6π), Pyrrole (6π), and Pyridine (6π) are all aromatic (5 species). Only Cyclobutadiene (4π) is anti-aromatic. Trap: Excluding pyrrole or pyridine by miscounting lone pairs."
+	},
+	{
+		number: 77,
+		section: "B",
+		unit: "Unit 18",
+		typeTag: "Numerical · α-Hydrogens",
+		stem: "Count the total number of acidic α-hydrogens present in the β-diketone pentane-2,4-dione shown:",
+		reaction: {
+			kind: "row",
+			items: [{
+				mol: "counting_enol_1",
+				label: "pentane-2,4-dione"
+			}]
+		},
+		answer: "8",
+		solution: "C1 methyl (3 α-H) + central active methylene C3 (2 α-H) + C5 methyl (3 α-H) = 8 total α-hydrogens. Trap: Counting only the 2 most acidic active-methylene H atoms (C3)."
+	},
+	{
+		number: 78,
+		section: "B",
+		unit: "Unit 18",
+		typeTag: "Numerical · Iodoform Count",
+		stem: "How many of the following compounds give a POSITIVE Iodoform test (I₂/NaOH): Ethanol, Methanol, Propan-2-ol, Propan-1-ol, Ethanal, Acetone, Pentan-3-one, Acetophenone?",
+		reaction: {
+			kind: "row",
+			items: [{
+				mol: "counting_haloform_set",
+				label: "8 compounds"
+			}]
+		},
+		answer: "5",
+		solution: "Positive (5): Ethanol, Propan-2-ol, Ethanal, Acetone, Acetophenone. Negative (3): Methanol, Propan-1-ol, Pentan-3-one. Trap: Forgetting ethanol or acetophenone (Ph—CO—CH₃)."
+	},
+	{
+		number: 79,
+		section: "B",
+		unit: "Unit 20",
+		typeTag: "Numerical · Tollens Count",
+		stem: "How many of the following give a POSITIVE Tollens’ silver mirror test: Glucose, Fructose, Sucrose, Maltose, Lactose, Benzaldehyde, Acetone?",
+		answer: "5",
+		solution: "Positive (5): Glucose, Fructose, Maltose, Lactose, and Benzaldehyde. Negative (2): Sucrose (both anomeric carbons locked in C1–O–C2 glycosidic bond) and Acetone (simple ketone). Trap: Either excluding fructose (which isomerizes to aldoses in alkaline Tollens) or counting sucrose."
+	},
+	{
+		number: 80,
+		section: "B",
+		unit: "Unit 17",
+		typeTag: "Numerical · NaHCO₃ Count",
+		stem: "How many of the following liberate CO₂ gas with aqueous NaHCO₃: Benzoic acid, Phenol, Picric acid, Ethanoic acid, Ethanol, p-Nitrophenol, Benzene sulphonic acid?",
+		answer: "4",
+		solution: "Stronger acids than H₂CO₃ (4): Benzoic acid, Picric acid, Ethanoic acid, Benzene sulphonic acid. Ordinary Phenol, p-Nitrophenol, and Ethanol are too weak to liberate CO₂. Trap: Counting p-nitrophenol (pKₐ ≈ 7.15 > carbonic acid pKₐ ≈ 6.35)."
+	}
+];
+// src/data/organic/index.ts
+var ORGANIC_QUESTIONS = [
+	...QUESTIONS_A1,
+	...QUESTIONS_A2,
+	...QUESTIONS_A3_B
+];
+// src/components/BondLineSvg.tsx
+var INK = "#0f172a";
+var MUTED = "#475569";
+var BLUE = "#1e3a8a";
+var RED = "#991b1b";
+var GREEN = "#166534";
+var AMBER = "#b45309";
+var FONT = "Plus Jakarta Sans, DejaVu Sans, sans-serif";
+/** Color atom labels subtly by heteroatom for effortless scanning */
+function atomColor(lbl) {
+	const s = lbl.replace(/[₀₁₂₃₄₅₆₇₈₉⁺⁻⊕⊖*δ·]/g, "");
+	if (s.includes("N") && !s.includes("Na")) return BLUE;
+	if (s.includes("O")) return RED;
+	if (s.includes("Cl") || s.includes("Br") || s.includes("I") || s.includes("F")) return GREEN;
+	if (s.includes("S")) return AMBER;
+	return INK;
+}
+/**
+* Draw a bond line between (x1,y1) and (x2,y2) supporting single, double, triple, wedge, dash.
+*/
+var Bond = ({ x1, y1, x2, y2, order = 1, offset = 3.1 }) => {
+	const dx = x2 - x1;
+	const dy = y2 - y1;
+	const len = Math.hypot(dx, dy) || 1;
+	const nx = -dy / len * offset;
+	const ny = dx / len * offset;
+	if (order === 2) return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+		x1,
+		y1,
+		x2,
+		y2,
+		stroke: INK,
+		strokeWidth: 1.5,
+		strokeLinecap: "round"
+	}), /* @__PURE__ */ import_jsx_runtime.jsx("line", {
+		x1: x1 + nx * 1.1,
+		y1: y1 + ny * 1.1,
+		x2: x2 + nx * 1.1,
+		y2: y2 + ny * 1.1,
+		stroke: INK,
+		strokeWidth: 1.5,
+		strokeLinecap: "round"
+	})] });
+	if (order === 3) return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+		/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+			x1,
+			y1,
+			x2,
+			y2,
+			stroke: INK,
+			strokeWidth: 1.4,
+			strokeLinecap: "round"
+		}),
+		/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+			x1: x1 + nx,
+			y1: y1 + ny,
+			x2: x2 + nx,
+			y2: y2 + ny,
+			stroke: INK,
+			strokeWidth: 1.4,
+			strokeLinecap: "round"
+		}),
+		/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+			x1: x1 - nx,
+			y1: y1 - ny,
+			x2: x2 - nx,
+			y2: y2 - ny,
+			stroke: INK,
+			strokeWidth: 1.4,
+			strokeLinecap: "round"
+		})
+	] });
+	if (order === "wedge") {
+		const wx = -dy / len * 3.4;
+		const wy = dx / len * 3.4;
+		return /* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+			points: `${x1},${y1} ${x2 + wx},${y2 + wy} ${x2 - wx},${y2 - wy}`,
+			fill: INK
+		});
+	}
+	if (order === "dash") {
+		const steps = 5;
+		return /* @__PURE__ */ import_jsx_runtime.jsx("g", { children: Array.from({ length: steps }).map((_, i) => {
+			const t = (i + 1) / steps;
+			const px = x1 + dx * t;
+			const py = y1 + dy * t;
+			const w = 3.2 * t;
+			const wx = -dy / len * w;
+			const wy = dx / len * w;
+			return /* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: px + wx,
+				y1: py + wy,
+				x2: px - wx,
+				y2: py - wy,
+				stroke: INK,
+				strokeWidth: 1.2
+			}, i);
+		}) });
+	}
+	return /* @__PURE__ */ import_jsx_runtime.jsx("line", {
+		x1,
+		y1,
+		x2,
+		y2,
+		stroke: INK,
+		strokeWidth: 1.55,
+		strokeLinecap: "round"
+	});
+};
+var AtomLabel = ({ x, y, text, anchor = "middle", size = 9.2, bg = true, color }) => {
+	const fill = color || atomColor(text);
+	const w = Math.max(10, text.length * size * .56);
+	const bx = anchor === "start" ? x - 1.5 : anchor === "end" ? x - w + 1.5 : x - w / 2;
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [bg && /* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+		x: bx,
+		y: y - size * .78,
+		width: w,
+		height: size * 1.05,
+		fill: "#ffffff",
+		rx: "1"
+	}), /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+		x,
+		y: y + size * .28,
+		textAnchor: anchor,
+		fontSize: size,
+		fontWeight: "600",
+		fill,
+		fontFamily: FONT,
+		children: text
+	})] });
+};
+/**
+* Vertex positions of a regular polygon (pointy-top hexagon by default for benzene).
+* Vertex 0 = top (12 o'clock), 1 = top-right (2 o'clock), 2 = bottom-right (4 o'clock),
+* 3 = bottom (6 o'clock), 4 = bottom-left (8 o'clock), 5 = top-left (10 o'clock).
+*/
+function polyPts(cx, cy, r, n = 6, startDeg = -90) {
+	return Array.from({ length: n }).map((_, i) => {
+		const a = (startDeg + 360 / n * i) * Math.PI / 180;
+		return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+	});
+}
+var Ring = ({ cx = 50, cy = 44, r = 18, n = 6, aromatic = "circle", subs = {}, bonds = {}, startDeg = -90, het = {} }) => {
+	const pts = polyPts(cx, cy, r, n, startDeg);
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+		pts.map(([x1, y1], i) => {
+			const [x2, y2] = pts[(i + 1) % n];
+			const ord = bonds[i] ?? (aromatic === "kekule" && n === 6 && i % 2 === 0 ? 2 : 1);
+			return /* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1,
+				y1,
+				x2,
+				y2,
+				order: ord,
+				offset: -2.8
+			}, i);
+		}),
+		aromatic === "circle" && n === 6 && /* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+			cx,
+			cy,
+			r: r * .6,
+			fill: "none",
+			stroke: INK,
+			strokeWidth: 1.25
+		}),
+		Object.entries(het).map(([idxStr, lbl]) => {
+			const idx = Number(idxStr);
+			if (!lbl) return null;
+			const [vx, vy] = pts[idx];
+			return /* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: vx,
+				y: vy,
+				text: lbl,
+				size: 8.8
+			}, `h-${idx}`);
+		}),
+		Object.entries(subs).map(([idxStr, lbl]) => {
+			const idx = Number(idxStr);
+			if (!lbl) return null;
+			const [vx, vy] = pts[idx];
+			const dx = vx - cx;
+			const dy = vy - cy;
+			const d = Math.hypot(dx, dy) || 1;
+			const ex = vx + dx / d * 12.5;
+			const ey = vy + dy / d * 12.5;
+			const lx = vx + dx / d * 16.5;
+			const ly = vy + dy / d * 16.5;
+			const anchor = dx > 5 ? "start" : dx < -5 ? "end" : "middle";
+			return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: vx,
+				y1: vy,
+				x2: ex,
+				y2: ey,
+				stroke: INK,
+				strokeWidth: 1.5
+			}), /* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: anchor === "start" ? ex + 2 : anchor === "end" ? ex - 2 : lx,
+				y: anchor === "middle" ? ly : ey,
+				text: lbl,
+				anchor,
+				size: 8.4,
+				bg: false
+			})] }, `s-${idx}`);
+		})
+	] });
+};
+/**
+* Renders a single bond-line molecule centered in a 100 × 86 local box.
+*/
+var MoleculeGlyph = ({ id }) => {
+	switch (id) {
+		case "methane": return /* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+			x: 50,
+			y: 44,
+			text: "CH₄",
+			size: 11,
+			bg: false
+		});
+		case "ethane": return /* @__PURE__ */ import_jsx_runtime.jsx("g", { children: /* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+			x1: 30,
+			y1: 44,
+			x2: 70,
+			y2: 44
+		}) });
+		case "propene": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+			x1: 22,
+			y1: 52,
+			x2: 48,
+			y2: 36,
+			order: 2
+		}), /* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+			x1: 48,
+			y1: 36,
+			x2: 74,
+			y2: 52
+		})] });
+		case "isobutene": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 24,
+				y1: 48,
+				x2: 52,
+				y2: 48,
+				order: 2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 52,
+				y1: 48,
+				x2: 72,
+				y2: 28
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 52,
+				y1: 48,
+				x2: 72,
+				y2: 68
+			})
+		] });
+		case "but_1_ene": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 14,
+				y1: 52,
+				x2: 36,
+				y2: 36,
+				order: 2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 36,
+				y1: 36,
+				x2: 60,
+				y2: 52
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 60,
+				y1: 52,
+				x2: 84,
+				y2: 36
+			})
+		] });
+		case "but_2_ene_trans": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 14,
+				y1: 34,
+				x2: 38,
+				y2: 50
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 38,
+				y1: 50,
+				x2: 64,
+				y2: 34,
+				order: 2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 64,
+				y1: 34,
+				x2: 86,
+				y2: 50
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 50,
+				y: 70,
+				textAnchor: "middle",
+				fontSize: "7.4",
+				fill: MUTED,
+				fontFamily: FONT,
+				children: "trans"
+			})
+		] });
+		case "but_2_ene_cis": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 18,
+				y1: 56,
+				x2: 34,
+				y2: 36
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 34,
+				y1: 36,
+				x2: 66,
+				y2: 36,
+				order: 2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 66,
+				y1: 36,
+				x2: 82,
+				y2: 56
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 50,
+				y: 70,
+				textAnchor: "middle",
+				fontSize: "7.4",
+				fill: MUTED,
+				fontFamily: FONT,
+				children: "cis"
+			})
+		] });
+		case "but_2_yne": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 14,
+				y1: 44,
+				x2: 36,
+				y2: 44
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 36,
+				y1: 44,
+				x2: 64,
+				y2: 44,
+				order: 3
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 64,
+				y1: 44,
+				x2: 86,
+				y2: 44
+			})
+		] });
+		case "but_1_yne": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 16,
+				y1: 44,
+				x2: 42,
+				y2: 44,
+				order: 3
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 42,
+				y1: 44,
+				x2: 64,
+				y2: 44
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 64,
+				y1: 44,
+				x2: 84,
+				y2: 58
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 11,
+				y: 44,
+				text: "H",
+				size: 8.4,
+				bg: false
+			})
+		] });
+		case "acetylene": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 30,
+				y1: 44,
+				x2: 70,
+				y2: 44,
+				order: 3
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 22,
+				y: 44,
+				text: "H",
+				size: 8.5,
+				bg: false
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 78,
+				y: 44,
+				text: "H",
+				size: 8.5,
+				bg: false
+			})
+		] });
+		case "propyne": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 22,
+				y1: 44,
+				x2: 52,
+				y2: 44,
+				order: 3
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 52,
+				y1: 44,
+				x2: 78,
+				y2: 44
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 14,
+				y: 44,
+				text: "H",
+				size: 8.4,
+				bg: false
+			})
+		] });
+		case "hex_1_ene": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 8,
+				y1: 52,
+				x2: 24,
+				y2: 38,
+				order: 2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 24,
+				y1: 38,
+				x2: 40,
+				y2: 52
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 40,
+				y1: 52,
+				x2: 56,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 56,
+				y1: 38,
+				x2: 72,
+				y2: 52
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 72,
+				y1: 52,
+				x2: 88,
+				y2: 38
+			})
+		] });
+		case "hex_2_ene": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 8,
+				y1: 52,
+				x2: 24,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 24,
+				y1: 38,
+				x2: 40,
+				y2: 52,
+				order: 2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 40,
+				y1: 52,
+				x2: 56,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 56,
+				y1: 38,
+				x2: 72,
+				y2: 52
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 72,
+				y1: 52,
+				x2: 88,
+				y2: 38
+			})
+		] });
+		case "dimethyl_but_2_ene": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 34,
+				y1: 44,
+				x2: 66,
+				y2: 44,
+				order: 2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 34,
+				y1: 44,
+				x2: 20,
+				y2: 28
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 34,
+				y1: 44,
+				x2: 20,
+				y2: 60
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 66,
+				y1: 44,
+				x2: 80,
+				y2: 28
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 66,
+				y1: 44,
+				x2: 80,
+				y2: 60
+			})
+		] });
+		case "buta_1_3_diene": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 14,
+				y1: 52,
+				x2: 38,
+				y2: 36,
+				order: 2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 38,
+				y1: 36,
+				x2: 62,
+				y2: 52
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 62,
+				y1: 52,
+				x2: 86,
+				y2: 36,
+				order: 2
+			})
+		] });
+		case "t_butyl_bromide": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 50,
+				y1: 46,
+				x2: 26,
+				y2: 58
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 50,
+				y1: 46,
+				x2: 74,
+				y2: 58
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 50,
+				y1: 46,
+				x2: 50,
+				y2: 24
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 50,
+				y1: 46,
+				x2: 50,
+				y2: 66
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 50,
+				y: 71,
+				text: "Br",
+				size: 9,
+				bg: false
+			})
+		] });
+		case "iso_propyl_bromide": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 22,
+				y1: 56,
+				x2: 50,
+				y2: 42
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 50,
+				y1: 42,
+				x2: 78,
+				y2: 56
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 50,
+				y1: 42,
+				x2: 50,
+				y2: 22
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 50,
+				y: 17,
+				text: "Br",
+				size: 9,
+				bg: false
+			})
+		] });
+		case "n_propyl_bromide": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 16,
+				y1: 54,
+				x2: 38,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 38,
+				y1: 38,
+				x2: 60,
+				y2: 54
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 60,
+				y1: 54,
+				x2: 76,
+				y2: 42
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 84,
+				y: 39,
+				text: "Br",
+				size: 9,
+				bg: false
+			})
+		] });
+		case "ethyl_benzene": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "CH₂CH₃" }
+		});
+		case "sec_butyl_bromide":
+		case "bromobutane_2_chiral": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 14,
+				y1: 56,
+				x2: 36,
+				y2: 40
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 36,
+				y1: 40,
+				x2: 60,
+				y2: 56
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 60,
+				y1: 56,
+				x2: 84,
+				y2: 40
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 36,
+				y1: 40,
+				x2: 36,
+				y2: 20,
+				order: "wedge"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 36,
+				y: 15,
+				text: "Br",
+				size: 9,
+				bg: false
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 44,
+				y: 44,
+				fontSize: "8",
+				fontWeight: "700",
+				fill: AMBER,
+				children: "*"
+			})
+		] });
+		case "bromo_butane_3_me_2": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 14,
+				y1: 52,
+				x2: 36,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 36,
+				y1: 38,
+				x2: 58,
+				y2: 52
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 58,
+				y1: 52,
+				x2: 80,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 36,
+				y1: 38,
+				x2: 36,
+				y2: 20
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 36,
+				y: 14,
+				text: "Br",
+				size: 8.6,
+				bg: false
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 58,
+				y1: 52,
+				x2: 58,
+				y2: 70
+			})
+		] });
+		case "bicyclo_bridgehead_br": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+				points: "28,46 44,30 68,36 72,56 48,62 28,46",
+				fill: "none",
+				stroke: INK,
+				strokeWidth: 1.5
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("polyline", {
+				points: "28,46 50,40 72,56",
+				fill: "none",
+				stroke: INK,
+				strokeWidth: 1.4
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 72,
+				y1: 56,
+				x2: 85,
+				y2: 56,
+				stroke: INK,
+				strokeWidth: 1.5
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 91,
+				y: 56,
+				text: "Br",
+				size: 8.5,
+				bg: false
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 50,
+				y: 76,
+				textAnchor: "middle",
+				fontSize: "6.9",
+				fill: RED,
+				fontWeight: "600",
+				fontFamily: FONT,
+				children: "bridgehead"
+			})
+		] });
+		case "neopentyl_alcohol": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 34,
+				y1: 46,
+				x2: 16,
+				y2: 32
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 34,
+				y1: 46,
+				x2: 16,
+				y2: 60
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 34,
+				y1: 46,
+				x2: 34,
+				y2: 24
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 34,
+				y1: 46,
+				x2: 56,
+				y2: 46
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 56,
+				y1: 46,
+				x2: 72,
+				y2: 36
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 82,
+				y: 34,
+				text: "OH",
+				size: 8.8,
+				bg: false
+			})
+		] });
+		case "neopentyl_bromide": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 34,
+				y1: 46,
+				x2: 16,
+				y2: 32
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 34,
+				y1: 46,
+				x2: 16,
+				y2: 60
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 34,
+				y1: 46,
+				x2: 34,
+				y2: 24
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 34,
+				y1: 46,
+				x2: 56,
+				y2: 46
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 56,
+				y1: 46,
+				x2: 72,
+				y2: 36
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 81,
+				y: 34,
+				text: "Br",
+				size: 8.8,
+				bg: false
+			})
+		] });
+		case "allyl_bromide": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 16,
+				y1: 54,
+				x2: 38,
+				y2: 38,
+				order: 2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 38,
+				y1: 38,
+				x2: 60,
+				y2: 54
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 60,
+				y1: 54,
+				x2: 76,
+				y2: 42
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 84,
+				y: 39,
+				text: "Br",
+				size: 8.8,
+				bg: false
+			})
+		] });
+		case "vinyl_chloride": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 22,
+				y1: 52,
+				x2: 50,
+				y2: 36,
+				order: 2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 50,
+				y1: 36,
+				x2: 70,
+				y2: 48
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 78,
+				y: 50,
+				text: "Cl",
+				size: 8.8,
+				bg: false
+			})
+		] });
+		case "methyl_iodide": return /* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+			x: 50,
+			y: 44,
+			text: "CH₃—I",
+			size: 10.5,
+			bg: false
+		});
+		case "ethyl_iodide": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 26,
+				y1: 50,
+				x2: 52,
+				y2: 36
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 52,
+				y1: 36,
+				x2: 70,
+				y2: 48
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 77,
+				y: 50,
+				text: "I",
+				size: 9.5,
+				bg: false
+			})
+		] });
+		case "iodoform": return /* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+			x: 50,
+			y: 44,
+			text: "CHI₃ ↓",
+			size: 10.2,
+			color: AMBER,
+			bg: false
+		});
+		case "chloroform": return /* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+			x: 50,
+			y: 44,
+			text: "CHCl₃",
+			size: 10,
+			color: GREEN,
+			bg: false
+		});
+		case "ccl4": return /* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+			x: 50,
+			y: 44,
+			text: "CCl₄",
+			size: 10,
+			color: GREEN,
+			bg: false
+		});
+		case "benzene": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, { aromatic: "circle" });
+		case "toluene": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "CH₃" }
+		});
+		case "bromobenzene": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "Br" }
+		});
+		case "chlorobenzene": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "Cl" }
+		});
+		case "fluorobenzene": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "F" }
+		});
+		case "iodobenzene": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "I" }
+		});
+		case "benzyl_chloride": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "CH₂Cl" }
+		});
+		case "benzyl_alcohol": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "CH₂OH" }
+		});
+		case "aniline": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "NH₂" }
+		});
+		case "acetanilide": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "NHCOCH₃" }
+		});
+		case "p_nitroacetanilide": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: {
+				0: "NHCOCH₃",
+				3: "NO₂"
+			}
+		});
+		case "p_nitroaniline": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: {
+				0: "NH₂",
+				3: "NO₂"
+			}
+		});
+		case "m_nitroaniline": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: {
+				0: "NH₂",
+				2: "NO₂"
+			}
+		});
+		case "phenol": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "OH" }
+		});
+		case "o_nitrophenol": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+				aromatic: "circle",
+				subs: {
+					0: "OH",
+					1: "NO₂"
+				}
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 63,
+				y1: 17,
+				x2: 75,
+				y2: 26,
+				stroke: AMBER,
+				strokeWidth: 1.2,
+				strokeDasharray: "2 2"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 50,
+				y: 81,
+				textAnchor: "middle",
+				fontSize: "6.7",
+				fill: AMBER,
+				fontFamily: FONT,
+				children: "intra H-bond"
+			})
+		] });
+		case "p_nitrophenol": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: {
+				0: "OH",
+				3: "NO₂"
+			}
+		});
+		case "picric_acid": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: {
+				0: "OH",
+				1: "NO₂",
+				3: "NO₂",
+				5: "NO₂"
+			}
+		});
+		case "salicylaldehyde": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: {
+				0: "OH",
+				1: "CHO"
+			}
+		});
+		case "salicylic_acid": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: {
+				0: "OH",
+				1: "COOH"
+			}
+		});
+		case "benzoic_acid": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "COOH" }
+		});
+		case "o_toluic_acid": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: {
+				0: "COOH",
+				1: "CH₃"
+			}
+		});
+		case "p_toluic_acid": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: {
+				0: "COOH",
+				3: "CH₃"
+			}
+		});
+		case "o_nitrobenzoic": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: {
+				0: "COOH",
+				1: "NO₂"
+			}
+		});
+		case "p_nitrobenzoic": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: {
+				0: "COOH",
+				3: "NO₂"
+			}
+		});
+		case "o_hydroxybenzoic": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: {
+				0: "COOH",
+				1: "OH"
+			}
+		});
+		case "p_hydroxybenzoic": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: {
+				0: "COOH",
+				3: "OH"
+			}
+		});
+		case "nitrobenzene": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "NO₂" }
+		});
+		case "acetophenone": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "COCH₃" }
+		});
+		case "benzaldehyde": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "CHO" }
+		});
+		case "benzoyl_chloride": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "COCl" }
+		});
+		case "benzonitrile": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "CN" }
+		});
+		case "phenyl_isocyanide": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "NC" }
+		});
+		case "anisole": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "OCH₃" }
+		});
+		case "phenetole": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "OC₂H₅" }
+		});
+		case "diazonium_cl": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "N₂⁺Cl⁻" }
+		});
+		case "p_cresol": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: {
+				0: "OH",
+				3: "CH₃"
+			}
+		});
+		case "tribromophenol": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: {
+				0: "OH",
+				1: "Br",
+				3: "Br",
+				5: "Br"
+			}
+		});
+		case "tribromoaniline": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: {
+				0: "NH₂",
+				1: "Br",
+				3: "Br",
+				5: "Br"
+			}
+		});
+		case "styrene": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "CH=CH₂" }
+		});
+		case "m_bromonitrobenzene": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: {
+				0: "NO₂",
+				2: "Br"
+			}
+		});
+		case "p_chlorotoluene": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: {
+				0: "CH₃",
+				3: "Cl"
+			}
+		});
+		case "p_bromotoluene": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: {
+				0: "CH₃",
+				3: "Br"
+			}
+		});
+		case "o_xylene": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: {
+				0: "CH₃",
+				1: "CH₃"
+			}
+		});
+		case "benzotrichloride": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "CCl₃" }
+		});
+		case "methyl_benzoate": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "COOCH₃" }
+		});
+		case "cumene":
+		case "isopropyl_benzene": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "CH(CH₃)₂" }
+		});
+		case "cumene_hydroperoxide": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "C(Me)₂OOH" }
+		});
+		case "n_propyl_benzene": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "CH₂CH₂CH₃" }
+		});
+		case "isobutyl_benzene": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			subs: { 0: "CH₂CHMe₂" }
+		});
+		case "benzophenone": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+				cx: 26,
+				cy: 48,
+				r: 14,
+				aromatic: "circle"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+				cx: 74,
+				cy: 48,
+				r: 14,
+				aromatic: "circle"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 38,
+				y1: 41,
+				x2: 50,
+				y2: 34
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 62,
+				y1: 41,
+				x2: 50,
+				y2: 34
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 50,
+				y1: 34,
+				x2: 50,
+				y2: 19,
+				order: 2,
+				offset: 2.4
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 50,
+				y: 14,
+				text: "O",
+				size: 8.6,
+				bg: false
+			})
+		] });
+		case "p_hydroxyazobenzene": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+				cx: 23,
+				cy: 44,
+				r: 13,
+				aromatic: "circle"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 36,
+				y1: 44,
+				x2: 44,
+				y2: 44,
+				stroke: INK,
+				strokeWidth: 1.4
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 50,
+				y: 44,
+				text: "N=N",
+				size: 7.8,
+				color: BLUE
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 56,
+				y1: 44,
+				x2: 64,
+				y2: 44,
+				stroke: INK,
+				strokeWidth: 1.4
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+				cx: 77,
+				cy: 44,
+				r: 13,
+				aromatic: "circle",
+				subs: {
+					1: "",
+					2: ""
+				}
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 90,
+				y1: 44,
+				x2: 96,
+				y2: 44,
+				stroke: INK,
+				strokeWidth: 1.4
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 96,
+				y: 35,
+				fontSize: "7.5",
+				fontWeight: "700",
+				fill: RED,
+				textAnchor: "end",
+				children: "OH"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 50,
+				y: 76,
+				textAnchor: "middle",
+				fontSize: "6.8",
+				fill: AMBER,
+				fontWeight: "700",
+				fontFamily: FONT,
+				children: "orange dye"
+			})
+		] });
+		case "p_aminoazobenzene": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+				cx: 23,
+				cy: 44,
+				r: 13,
+				aromatic: "circle"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 36,
+				y1: 44,
+				x2: 44,
+				y2: 44,
+				stroke: INK,
+				strokeWidth: 1.4
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 50,
+				y: 44,
+				text: "N=N",
+				size: 7.8,
+				color: BLUE
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 56,
+				y1: 44,
+				x2: 64,
+				y2: 44,
+				stroke: INK,
+				strokeWidth: 1.4
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+				cx: 77,
+				cy: 44,
+				r: 13,
+				aromatic: "circle"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 96,
+				y: 35,
+				fontSize: "7.5",
+				fontWeight: "700",
+				fill: BLUE,
+				textAnchor: "end",
+				children: "NH₂"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 50,
+				y: 76,
+				textAnchor: "middle",
+				fontSize: "6.8",
+				fill: AMBER,
+				fontWeight: "700",
+				fontFamily: FONT,
+				children: "yellow dye"
+			})
+		] });
+		case "naphthalene": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			cx: 37,
+			cy: 44,
+			r: 15,
+			aromatic: "kekule"
+		}), /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			cx: 63,
+			cy: 44,
+			r: 15,
+			aromatic: "circle"
+		})] });
+		case "cyclohexene": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "none",
+			bonds: { 1: 2 }
+		});
+		case "methylcyclohexene": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "none",
+			bonds: { 0: 2 },
+			subs: { 0: "CH₃" }
+		});
+		case "cyclohexanol": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "none",
+			subs: { 0: "OH" }
+		});
+		case "cyclohexanone": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Ring, { aromatic: "none" }),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 50,
+				y1: 26,
+				x2: 50,
+				y2: 13,
+				order: 2,
+				offset: 2.3
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 50,
+				y: 9,
+				text: "O",
+				size: 8.6,
+				bg: false
+			})
+		] });
+		case "methylcyclohexenone": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+				aromatic: "none",
+				bonds: { 1: 2 },
+				subs: { 1: "CH₃" }
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 50,
+				y1: 26,
+				x2: 50,
+				y2: 13,
+				order: 2,
+				offset: 2.3
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 50,
+				y: 9,
+				text: "O",
+				size: 8.6,
+				bg: false
+			})
+		] });
+		case "cyclohexane_1_2_diol": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "none",
+			subs: {
+				0: "OH",
+				1: "OH"
+			}
+		});
+		case "cyclohexadiene_1_4": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "none",
+			bonds: {
+				1: 2,
+				4: 2
+			}
+		});
+		case "cyclopentanol": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			n: 5,
+			aromatic: "none",
+			subs: { 0: "OH" }
+		});
+		case "cyclopentadienyl_anion": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+				n: 5,
+				aromatic: "none",
+				bonds: {
+					1: 2,
+					3: 2
+				}
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 50,
+				y: 48,
+				textAnchor: "middle",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: BLUE,
+				children: "⊖"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 50,
+				y: 76,
+				textAnchor: "middle",
+				fontSize: "7",
+				fill: GREEN,
+				fontWeight: "600",
+				fontFamily: FONT,
+				children: "6π aromatic"
+			})
+		] });
+		case "tropylium_cation": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+				n: 7,
+				r: 19,
+				aromatic: "none",
+				bonds: {
+					0: 2,
+					2: 2,
+					4: 2
+				}
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 50,
+				y: 48,
+				textAnchor: "middle",
+				fontSize: "11",
+				fontWeight: "700",
+				fill: RED,
+				children: "⊕"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 50,
+				y: 77,
+				textAnchor: "middle",
+				fontSize: "7",
+				fill: GREEN,
+				fontWeight: "600",
+				fontFamily: FONT,
+				children: "6π aromatic"
+			})
+		] });
+		case "cyclobutadiene": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			n: 4,
+			r: 17,
+			startDeg: 45,
+			aromatic: "none",
+			bonds: {
+				0: 2,
+				2: 2
+			}
+		}), /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+			x: 50,
+			y: 76,
+			textAnchor: "middle",
+			fontSize: "7",
+			fill: RED,
+			fontWeight: "600",
+			fontFamily: FONT,
+			children: "4π anti-arom."
+		})] });
+		case "cyclopropenyl_cation": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+				n: 3,
+				r: 17,
+				aromatic: "none",
+				bonds: { 1: 2 }
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 50,
+				y: 50,
+				textAnchor: "middle",
+				fontSize: "10",
+				fontWeight: "700",
+				fill: RED,
+				children: "⊕"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 50,
+				y: 76,
+				textAnchor: "middle",
+				fontSize: "7",
+				fill: GREEN,
+				fontWeight: "600",
+				fontFamily: FONT,
+				children: "2π aromatic"
+			})
+		] });
+		case "pyrrole": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			n: 5,
+			aromatic: "none",
+			bonds: {
+				1: 2,
+				3: 2
+			},
+			het: { 0: "NH" }
+		});
+		case "furan": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			n: 5,
+			aromatic: "none",
+			bonds: {
+				1: 2,
+				3: 2
+			},
+			het: { 0: "O" }
+		});
+		case "pyridine": return /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "circle",
+			het: { 3: "N" }
+		});
+		case "ethanol": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 22,
+				y1: 52,
+				x2: 46,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 46,
+				y1: 38,
+				x2: 68,
+				y2: 52
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 78,
+				y: 52,
+				text: "OH",
+				size: 9,
+				bg: false
+			})
+		] });
+		case "propan_2_ol": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 22,
+				y1: 56,
+				x2: 50,
+				y2: 42
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 50,
+				y1: 42,
+				x2: 78,
+				y2: 56
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 50,
+				y1: 42,
+				x2: 50,
+				y2: 22
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 50,
+				y: 16,
+				text: "OH",
+				size: 9,
+				bg: false
+			})
+		] });
+		case "t_butanol": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 50,
+				y1: 46,
+				x2: 26,
+				y2: 58
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 50,
+				y1: 46,
+				x2: 74,
+				y2: 58
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 50,
+				y1: 46,
+				x2: 50,
+				y2: 24
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 50,
+				y1: 46,
+				x2: 50,
+				y2: 66
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 50,
+				y: 72,
+				text: "OH",
+				size: 8.8,
+				bg: false
+			})
+		] });
+		case "butan_2_ol_S":
+		case "butan_2_ol_R":
+		case "but_2_ol_racemic": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 14,
+				y1: 56,
+				x2: 38,
+				y2: 40
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 38,
+				y1: 40,
+				x2: 62,
+				y2: 56
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 62,
+				y1: 56,
+				x2: 86,
+				y2: 40
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 38,
+				y1: 40,
+				x2: 38,
+				y2: 20,
+				order: id === "butan_2_ol_R" ? "dash" : "wedge"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 38,
+				y: 14,
+				text: "OH",
+				size: 8.8,
+				bg: false
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 50,
+				y: 74,
+				textAnchor: "middle",
+				fontSize: "6.8",
+				fill: MUTED,
+				fontFamily: FONT,
+				children: id === "butan_2_ol_S" ? "inversion (S)" : id === "butan_2_ol_R" ? "retention (R)" : "(±) racemic"
+			})
+		] });
+		case "t_butyl_methyl_ether": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 32,
+				y1: 46,
+				x2: 14,
+				y2: 32
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 32,
+				y1: 46,
+				x2: 14,
+				y2: 60
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 32,
+				y1: 46,
+				x2: 32,
+				y2: 24
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 32,
+				y1: 46,
+				x2: 54,
+				y2: 46
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 58,
+				y: 46,
+				text: "O",
+				size: 9
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 63,
+				y1: 46,
+				x2: 84,
+				y2: 46
+			})
+		] });
+		case "methanal": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 50,
+				y1: 42,
+				x2: 50,
+				y2: 22,
+				order: 2,
+				offset: 2.3
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 50,
+				y: 17,
+				text: "O",
+				size: 9,
+				bg: false
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 50,
+				y1: 42,
+				x2: 30,
+				y2: 54
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 50,
+				y1: 42,
+				x2: 70,
+				y2: 54
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 25,
+				y: 58,
+				text: "H",
+				size: 8.5,
+				bg: false
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 75,
+				y: 58,
+				text: "H",
+				size: 8.5,
+				bg: false
+			})
+		] });
+		case "ethanal": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 22,
+				y1: 52,
+				x2: 48,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 48,
+				y1: 38,
+				x2: 48,
+				y2: 19,
+				order: 2,
+				offset: 2.2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 48,
+				y: 14,
+				text: "O",
+				size: 9,
+				bg: false
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 48,
+				y1: 38,
+				x2: 70,
+				y2: 52
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 76,
+				y: 55,
+				text: "H",
+				size: 8.6,
+				bg: false
+			})
+		] });
+		case "propanal": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 12,
+				y1: 54,
+				x2: 34,
+				y2: 40
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 34,
+				y1: 40,
+				x2: 56,
+				y2: 54
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 56,
+				y1: 54,
+				x2: 76,
+				y2: 40
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 56,
+				y1: 54,
+				x2: 56,
+				y2: 71,
+				order: 2,
+				offset: 2.2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 56,
+				y: 76,
+				text: "O",
+				size: 8.6,
+				bg: false
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 82,
+				y: 38,
+				text: "H",
+				size: 8.4,
+				bg: false
+			})
+		] });
+		case "propanone": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 22,
+				y1: 56,
+				x2: 50,
+				y2: 40
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 50,
+				y1: 40,
+				x2: 78,
+				y2: 56
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 50,
+				y1: 40,
+				x2: 50,
+				y2: 20,
+				order: 2,
+				offset: 2.3
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 50,
+				y: 15,
+				text: "O",
+				size: 9,
+				bg: false
+			})
+		] });
+		case "butan_2_one": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 14,
+				y1: 56,
+				x2: 38,
+				y2: 40
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 38,
+				y1: 40,
+				x2: 62,
+				y2: 56
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 62,
+				y1: 56,
+				x2: 86,
+				y2: 40
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 38,
+				y1: 40,
+				x2: 38,
+				y2: 20,
+				order: 2,
+				offset: 2.3
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 38,
+				y: 15,
+				text: "O",
+				size: 8.8,
+				bg: false
+			})
+		] });
+		case "pent_2_one": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 8,
+				y1: 52,
+				x2: 26,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 26,
+				y1: 38,
+				x2: 46,
+				y2: 52
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 46,
+				y1: 52,
+				x2: 66,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 66,
+				y1: 38,
+				x2: 86,
+				y2: 52
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 26,
+				y1: 38,
+				x2: 26,
+				y2: 20,
+				order: 2,
+				offset: 2.2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 26,
+				y: 15,
+				text: "O",
+				size: 8.6,
+				bg: false
+			})
+		] });
+		case "pent_3_one": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 8,
+				y1: 52,
+				x2: 28,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 28,
+				y1: 38,
+				x2: 48,
+				y2: 52
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 48,
+				y1: 52,
+				x2: 68,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 68,
+				y1: 38,
+				x2: 88,
+				y2: 52
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 48,
+				y1: 52,
+				x2: 48,
+				y2: 70,
+				order: 2,
+				offset: 2.2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 48,
+				y: 76,
+				text: "O",
+				size: 8.6,
+				bg: false
+			})
+		] });
+		case "pent_3_en_2_one":
+		case "crotonaldehyde": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 10,
+				y1: 52,
+				x2: 30,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 30,
+				y1: 38,
+				x2: 50,
+				y2: 52
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 50,
+				y1: 52,
+				x2: 70,
+				y2: 38,
+				order: 2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 70,
+				y1: 38,
+				x2: 88,
+				y2: 52
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 30,
+				y1: 38,
+				x2: 30,
+				y2: 20,
+				order: 2,
+				offset: 2.2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 30,
+				y: 14,
+				text: "O",
+				size: 8.6,
+				bg: false
+			})
+		] });
+		case "aldol_beta_hydroxy": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 10,
+				y1: 54,
+				x2: 28,
+				y2: 42
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 28,
+				y1: 42,
+				x2: 48,
+				y2: 54
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 48,
+				y1: 54,
+				x2: 68,
+				y2: 42
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 28,
+				y1: 42,
+				x2: 28,
+				y2: 24
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 28,
+				y: 18,
+				text: "OH",
+				size: 8.2,
+				bg: false
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 68,
+				y1: 42,
+				x2: 68,
+				y2: 24,
+				order: 2,
+				offset: 2.1
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 68,
+				y: 18,
+				text: "O",
+				size: 8.2,
+				bg: false
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 68,
+				y1: 42,
+				x2: 84,
+				y2: 52
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 89,
+				y: 54,
+				text: "H",
+				size: 8,
+				bg: false
+			})
+		] });
+		case "heptanedione_2_6": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 8,
+				y1: 50,
+				x2: 22,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 22,
+				y1: 38,
+				x2: 36,
+				y2: 50
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 36,
+				y1: 50,
+				x2: 50,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 50,
+				y1: 38,
+				x2: 64,
+				y2: 50
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 64,
+				y1: 50,
+				x2: 78,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 78,
+				y1: 38,
+				x2: 92,
+				y2: 50
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 22,
+				y1: 38,
+				x2: 22,
+				y2: 22,
+				order: 2,
+				offset: 2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 78,
+				y1: 38,
+				x2: 78,
+				y2: 22,
+				order: 2,
+				offset: 2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 22,
+				y: 17,
+				text: "O",
+				size: 8,
+				bg: false
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 78,
+				y: 17,
+				text: "O",
+				size: 8,
+				bg: false
+			})
+		] });
+		case "dimethyl_propanal": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 32,
+				y1: 46,
+				x2: 14,
+				y2: 32
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 32,
+				y1: 46,
+				x2: 14,
+				y2: 60
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 32,
+				y1: 46,
+				x2: 32,
+				y2: 24
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 32,
+				y1: 46,
+				x2: 56,
+				y2: 46
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 56,
+				y1: 46,
+				x2: 56,
+				y2: 26,
+				order: 2,
+				offset: 2.2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 56,
+				y: 20,
+				text: "O",
+				size: 8.6,
+				bg: false
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 56,
+				y1: 46,
+				x2: 74,
+				y2: 58
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 80,
+				y: 60,
+				text: "H",
+				size: 8.4,
+				bg: false
+			})
+		] });
+		case "cinnamaldehyde": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+				cx: 26,
+				cy: 46,
+				r: 14,
+				aromatic: "circle"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 39,
+				y1: 40,
+				x2: 54,
+				y2: 50,
+				order: 2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 54,
+				y1: 50,
+				x2: 70,
+				y2: 40
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 70,
+				y1: 40,
+				x2: 70,
+				y2: 24,
+				order: 2,
+				offset: 2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 70,
+				y: 19,
+				text: "O",
+				size: 8.2,
+				bg: false
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 70,
+				y1: 40,
+				x2: 84,
+				y2: 50
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 89,
+				y: 52,
+				text: "H",
+				size: 8,
+				bg: false
+			})
+		] });
+		case "mesityl_oxide": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 16,
+				y1: 32,
+				x2: 30,
+				y2: 46
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 16,
+				y1: 60,
+				x2: 30,
+				y2: 46
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 30,
+				y1: 46,
+				x2: 52,
+				y2: 46,
+				order: 2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 52,
+				y1: 46,
+				x2: 68,
+				y2: 34
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 68,
+				y1: 34,
+				x2: 68,
+				y2: 18,
+				order: 2,
+				offset: 2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 68,
+				y: 13,
+				text: "O",
+				size: 8.2,
+				bg: false
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 68,
+				y1: 34,
+				x2: 86,
+				y2: 46
+			})
+		] });
+		case "ethanoic_acid": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 20,
+				y1: 52,
+				x2: 46,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 46,
+				y1: 38,
+				x2: 46,
+				y2: 19,
+				order: 2,
+				offset: 2.2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 46,
+				y: 14,
+				text: "O",
+				size: 8.8,
+				bg: false
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 46,
+				y1: 38,
+				x2: 66,
+				y2: 50
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 76,
+				y: 52,
+				text: "OH",
+				size: 8.8,
+				bg: false
+			})
+		] });
+		case "propanoic_acid": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 12,
+				y1: 52,
+				x2: 32,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 32,
+				y1: 38,
+				x2: 54,
+				y2: 52
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 54,
+				y1: 52,
+				x2: 54,
+				y2: 70,
+				order: 2,
+				offset: 2.2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 54,
+				y: 76,
+				text: "O",
+				size: 8.6,
+				bg: false
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 54,
+				y1: 52,
+				x2: 72,
+				y2: 40
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 82,
+				y: 38,
+				text: "OH",
+				size: 8.6,
+				bg: false
+			})
+		] });
+		case "alpha_bromo_propanoic": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 12,
+				y1: 52,
+				x2: 32,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 32,
+				y1: 38,
+				x2: 54,
+				y2: 52
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 32,
+				y1: 38,
+				x2: 32,
+				y2: 20
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 32,
+				y: 14,
+				text: "Br",
+				size: 8.4,
+				bg: false
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 54,
+				y1: 52,
+				x2: 54,
+				y2: 70,
+				order: 2,
+				offset: 2.2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 54,
+				y: 76,
+				text: "O",
+				size: 8.4,
+				bg: false
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 54,
+				y1: 52,
+				x2: 72,
+				y2: 40
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 82,
+				y: 38,
+				text: "OH",
+				size: 8.4,
+				bg: false
+			})
+		] });
+		case "ethyl_acetate": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 10,
+				y1: 50,
+				x2: 30,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 30,
+				y1: 38,
+				x2: 30,
+				y2: 20,
+				order: 2,
+				offset: 2.1
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 30,
+				y: 15,
+				text: "O",
+				size: 8.2,
+				bg: false
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 30,
+				y1: 38,
+				x2: 48,
+				y2: 50
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 53,
+				y: 52,
+				text: "O",
+				size: 8.4
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 58,
+				y1: 50,
+				x2: 74,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 74,
+				y1: 38,
+				x2: 90,
+				y2: 50
+			})
+		] });
+		case "but_2_ene_3_ol": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 14,
+				y1: 54,
+				x2: 38,
+				y2: 38,
+				order: 2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 38,
+				y1: 38,
+				x2: 60,
+				y2: 54
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 60,
+				y1: 54,
+				x2: 82,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 60,
+				y1: 54,
+				x2: 60,
+				y2: 70
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 60,
+				y: 76,
+				text: "OH",
+				size: 8.2,
+				bg: false
+			})
+		] });
+		case "ethyl_amine": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 18,
+				y1: 52,
+				x2: 42,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 42,
+				y1: 38,
+				x2: 66,
+				y2: 52
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 78,
+				y: 52,
+				text: "NH₂",
+				size: 8.8,
+				bg: false
+			})
+		] });
+		case "diethyl_amine": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 12,
+				y1: 48,
+				x2: 30,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 30,
+				y1: 38,
+				x2: 44,
+				y2: 48
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 50,
+				y: 50,
+				text: "NH",
+				size: 8.4
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 58,
+				y1: 48,
+				x2: 72,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 72,
+				y1: 38,
+				x2: 88,
+				y2: 48
+			})
+		] });
+		case "triethyl_amine": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 50,
+				y1: 46,
+				x2: 26,
+				y2: 58
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 50,
+				y1: 46,
+				x2: 74,
+				y2: 58
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 50,
+				y1: 46,
+				x2: 50,
+				y2: 22
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 50,
+				y: 46,
+				text: "N",
+				size: 9
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 50,
+				y: 17,
+				text: "Et",
+				size: 8,
+				bg: false,
+				color: MUTED
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 20,
+				y: 62,
+				text: "Et",
+				size: 8,
+				bg: false,
+				color: MUTED
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 80,
+				y: 62,
+				text: "Et",
+				size: 8,
+				bg: false,
+				color: MUTED
+			})
+		] });
+		case "methyl_amine": return /* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+			x: 50,
+			y: 44,
+			text: "CH₃—NH₂",
+			size: 9.8,
+			bg: false
+		});
+		case "dimethyl_amine": return /* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+			x: 50,
+			y: 44,
+			text: "(CH₃)₂NH",
+			size: 9.8,
+			bg: false
+		});
+		case "trimethyl_amine": return /* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+			x: 50,
+			y: 44,
+			text: "(CH₃)₃N",
+			size: 9.8,
+			bg: false
+		});
+		case "propionitrile": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 16,
+				y1: 50,
+				x2: 38,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 38,
+				y1: 38,
+				x2: 60,
+				y2: 48
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 74,
+				y: 48,
+				text: "C≡N",
+				size: 8.8,
+				bg: false,
+				color: BLUE
+			})
+		] });
+		case "ethyl_isocyanide": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 14,
+				y1: 50,
+				x2: 36,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 36,
+				y1: 38,
+				x2: 56,
+				y2: 48
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 73,
+				y: 48,
+				text: "N≡C",
+				size: 8.8,
+				bg: false,
+				color: BLUE
+			})
+		] });
+		case "nitroethane": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 16,
+				y1: 50,
+				x2: 40,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 40,
+				y1: 38,
+				x2: 62,
+				y2: 48
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 75,
+				y: 48,
+				text: "NO₂",
+				size: 8.8,
+				bg: false,
+				color: BLUE
+			})
+		] });
+		case "ethyl_nitrite": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 14,
+				y1: 50,
+				x2: 36,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 36,
+				y1: 38,
+				x2: 54,
+				y2: 48
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 73,
+				y: 48,
+				text: "O—N=O",
+				size: 8.2,
+				bg: false,
+				color: RED
+			})
+		] });
+		case "phthalimide": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+				cx: 34,
+				cy: 44,
+				r: 15,
+				aromatic: "circle"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 47,
+				y1: 36,
+				x2: 64,
+				y2: 36,
+				stroke: INK,
+				strokeWidth: 1.5
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 47,
+				y1: 52,
+				x2: 64,
+				y2: 52,
+				stroke: INK,
+				strokeWidth: 1.5
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 64,
+				y1: 36,
+				x2: 72,
+				y2: 44,
+				stroke: INK,
+				strokeWidth: 1.5
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 64,
+				y1: 52,
+				x2: 72,
+				y2: 44,
+				stroke: INK,
+				strokeWidth: 1.5
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 79,
+				y: 44,
+				text: "NH",
+				size: 8.4,
+				bg: false,
+				color: BLUE
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 60,
+				y: 28,
+				fontSize: "7.8",
+				fill: RED,
+				fontWeight: "700",
+				textAnchor: "middle",
+				children: "=O"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 60,
+				y: 64,
+				fontSize: "7.8",
+				fill: RED,
+				fontWeight: "700",
+				textAnchor: "middle",
+				children: "=O"
+			})
+		] });
+		case "chiral_propionic_amide": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 14,
+				y1: 54,
+				x2: 38,
+				y2: 40
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 38,
+				y1: 40,
+				x2: 38,
+				y2: 20,
+				order: "wedge"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 38,
+				y: 14,
+				text: "Me",
+				size: 8.2,
+				bg: false,
+				color: MUTED
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 38,
+				y1: 40,
+				x2: 60,
+				y2: 52
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 77,
+				y: 52,
+				text: "CONH₂",
+				size: 7.8,
+				bg: false,
+				color: BLUE
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 45,
+				y: 37,
+				fontSize: "8",
+				fontWeight: "700",
+				fill: AMBER,
+				children: "*"
+			})
+		] });
+		case "chiral_amine_retention": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 16,
+				y1: 54,
+				x2: 42,
+				y2: 40
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 42,
+				y1: 40,
+				x2: 42,
+				y2: 20,
+				order: "wedge"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 42,
+				y: 14,
+				text: "Me",
+				size: 8.2,
+				bg: false,
+				color: MUTED
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 42,
+				y1: 40,
+				x2: 64,
+				y2: 52
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 76,
+				y: 52,
+				text: "NH₂",
+				size: 8.4,
+				bg: false,
+				color: BLUE
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 50,
+				y: 72,
+				textAnchor: "middle",
+				fontSize: "6.7",
+				fill: GREEN,
+				fontWeight: "600",
+				fontFamily: FONT,
+				children: "retention"
+			})
+		] });
+		case "glycine_zwitterion": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 22,
+				y: 44,
+				text: "H₃N⁺",
+				size: 8.8,
+				bg: false,
+				color: BLUE
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 36,
+				y1: 44,
+				x2: 50,
+				y2: 36
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 50,
+				y1: 36,
+				x2: 64,
+				y2: 44
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 79,
+				y: 44,
+				text: "COO⁻",
+				size: 8.8,
+				bg: false,
+				color: RED
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 50,
+				y: 66,
+				textAnchor: "middle",
+				fontSize: "7",
+				fill: MUTED,
+				fontFamily: FONT,
+				children: "zwitterion (at pI)"
+			})
+		] });
+		case "alanine_chiral": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 20,
+				y: 46,
+				text: "H₂N",
+				size: 8.4,
+				bg: false,
+				color: BLUE
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 31,
+				y1: 46,
+				x2: 48,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 48,
+				y1: 38,
+				x2: 48,
+				y2: 20,
+				order: "wedge"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 48,
+				y: 14,
+				text: "CH₃",
+				size: 7.8,
+				bg: false,
+				color: MUTED
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 48,
+				y1: 38,
+				x2: 66,
+				y2: 46
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 82,
+				y: 46,
+				text: "COOH",
+				size: 8.2,
+				bg: false,
+				color: RED
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 48,
+				y: 56,
+				fontSize: "7.4",
+				fill: AMBER,
+				fontWeight: "700",
+				textAnchor: "middle",
+				children: "L-Ala (*)"
+			})
+		] });
+		case "lactic_acid": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 18,
+				y1: 52,
+				x2: 44,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 44,
+				y1: 38,
+				x2: 44,
+				y2: 20,
+				order: "wedge"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 44,
+				y: 14,
+				text: "OH",
+				size: 8.4,
+				bg: false
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 44,
+				y1: 38,
+				x2: 66,
+				y2: 52
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 82,
+				y: 52,
+				text: "COOH",
+				size: 8.2,
+				bg: false,
+				color: RED
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 44,
+				y: 56,
+				fontSize: "7.6",
+				fill: AMBER,
+				fontWeight: "700",
+				textAnchor: "middle",
+				children: "1 chiral C"
+			})
+		] });
+		case "tartaric_acid": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 16,
+				y: 44,
+				text: "HOOC",
+				size: 7.2,
+				bg: false,
+				color: RED
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 30,
+				y1: 44,
+				x2: 44,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 44,
+				y1: 38,
+				x2: 58,
+				y2: 46
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 58,
+				y1: 46,
+				x2: 72,
+				y2: 40
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 86,
+				y: 40,
+				text: "COOH",
+				size: 7.2,
+				bg: false,
+				color: RED
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 44,
+				y1: 38,
+				x2: 44,
+				y2: 22,
+				order: "wedge"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 58,
+				y1: 46,
+				x2: 58,
+				y2: 62,
+				order: "wedge"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 44,
+				y: 16,
+				text: "OH",
+				size: 7.4,
+				bg: false
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 58,
+				y: 68,
+				text: "OH",
+				size: 7.4,
+				bg: false
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 50,
+				y: 81,
+				textAnchor: "middle",
+				fontSize: "6.7",
+				fill: MUTED,
+				fontFamily: FONT,
+				children: "2 chiral C (meso/±)"
+			})
+		] });
+		case "glucose_open": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 50,
+				y1: 14,
+				x2: 50,
+				y2: 72,
+				stroke: INK,
+				strokeWidth: 1.5
+			}),
+			[
+				28,
+				40,
+				52,
+				64
+			].map((y) => /* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 36,
+				y1: y,
+				x2: 64,
+				y2: y,
+				stroke: INK,
+				strokeWidth: 1.2
+			}, y)),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 50,
+				y: 10,
+				text: "CHO",
+				size: 7.8,
+				bg: false,
+				color: RED
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 50,
+				y: 78,
+				text: "CH₂OH",
+				size: 7.2,
+				bg: false,
+				color: RED
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 68,
+				y: 30,
+				fontSize: "6.6",
+				fill: RED,
+				fontWeight: "600",
+				children: "OH"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 24,
+				y: 42,
+				fontSize: "6.6",
+				fill: RED,
+				fontWeight: "600",
+				children: "HO"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 68,
+				y: 54,
+				fontSize: "6.6",
+				fill: RED,
+				fontWeight: "600",
+				children: "OH"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 68,
+				y: 66,
+				fontSize: "6.6",
+				fill: RED,
+				fontWeight: "600",
+				children: "OH"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 82,
+				y: 14,
+				fontSize: "6.6",
+				fill: GREEN,
+				fontWeight: "700",
+				textAnchor: "end",
+				children: "reducing"
+			})
+		] });
+		case "fructose_open": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 50,
+				y1: 14,
+				x2: 50,
+				y2: 72,
+				stroke: INK,
+				strokeWidth: 1.5
+			}),
+			[
+				40,
+				52,
+				64
+			].map((y) => /* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 36,
+				y1: y,
+				x2: 64,
+				y2: y,
+				stroke: INK,
+				strokeWidth: 1.2
+			}, y)),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 50,
+				y: 10,
+				text: "CH₂OH",
+				size: 7.1,
+				bg: false,
+				color: RED
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 50,
+				y: 28,
+				text: "C=O",
+				size: 7.8,
+				color: RED
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 50,
+				y: 78,
+				text: "CH₂OH",
+				size: 7.1,
+				bg: false,
+				color: RED
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 24,
+				y: 42,
+				fontSize: "6.6",
+				fill: RED,
+				fontWeight: "600",
+				children: "HO"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 68,
+				y: 54,
+				fontSize: "6.6",
+				fill: RED,
+				fontWeight: "600",
+				children: "OH"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 68,
+				y: 66,
+				fontSize: "6.6",
+				fill: RED,
+				fontWeight: "600",
+				children: "OH"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 88,
+				y: 29,
+				fontSize: "6.2",
+				fill: AMBER,
+				fontWeight: "700",
+				textAnchor: "end",
+				children: "Tollens +"
+			})
+		] });
+		case "sucrose_glycosidic": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+				cx: 26,
+				cy: 44,
+				r: 14,
+				aromatic: "none",
+				het: { 1: "O" }
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+				n: 5,
+				cx: 74,
+				cy: 46,
+				r: 14,
+				aromatic: "none",
+				het: { 0: "O" }
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+				x1: 40,
+				y1: 44,
+				x2: 60,
+				y2: 44,
+				stroke: RED,
+				strokeWidth: 1.5
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 50,
+				y: 44,
+				text: "O",
+				size: 8,
+				color: RED
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 50,
+				y: 22,
+				textAnchor: "middle",
+				fontSize: "6.6",
+				fill: INK,
+				fontWeight: "600",
+				fontFamily: FONT,
+				children: "C1(α) — O — C2(β)"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 50,
+				y: 76,
+				textAnchor: "middle",
+				fontSize: "6.6",
+				fill: RED,
+				fontWeight: "700",
+				fontFamily: FONT,
+				children: "non-reducing"
+			})
+		] });
+		case "counting_chiral_1": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 10,
+				y1: 52,
+				x2: 26,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 26,
+				y1: 38,
+				x2: 44,
+				y2: 52
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 44,
+				y1: 52,
+				x2: 62,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 62,
+				y1: 38,
+				x2: 80,
+				y2: 52
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 26,
+				y1: 38,
+				x2: 26,
+				y2: 20
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 26,
+				y: 14,
+				text: "OH",
+				size: 8,
+				bg: false
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 44,
+				y1: 52,
+				x2: 44,
+				y2: 68
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 62,
+				y1: 38,
+				x2: 62,
+				y2: 20
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 62,
+				y: 14,
+				text: "Br",
+				size: 8,
+				bg: false
+			})
+		] });
+		case "counting_chiral_2": return /* @__PURE__ */ import_jsx_runtime.jsx("g", { children: /* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+			aromatic: "none",
+			subs: {
+				0: "OH",
+				1: "CH₃",
+				2: "Br"
+			}
+		}) });
+		case "counting_sp2_1": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+				cx: 28,
+				cy: 46,
+				r: 14,
+				aromatic: "circle"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 41,
+				y1: 40,
+				x2: 56,
+				y2: 50,
+				order: 2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 56,
+				y1: 50,
+				x2: 72,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 72,
+				y1: 38,
+				x2: 72,
+				y2: 22,
+				order: 2,
+				offset: 2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 72,
+				y: 17,
+				text: "O",
+				size: 8,
+				bg: false
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 72,
+				y1: 38,
+				x2: 88,
+				y2: 48
+			})
+		] });
+		case "counting_pi_1": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Ring, {
+				cx: 32,
+				cy: 46,
+				r: 15,
+				aromatic: "kekule"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 45,
+				y1: 38,
+				x2: 62,
+				y2: 38,
+				order: 3
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 62,
+				y1: 38,
+				x2: 78,
+				y2: 48
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 88,
+				y: 50,
+				text: "CN",
+				size: 8,
+				bg: false,
+				color: BLUE
+			})
+		] });
+		case "counting_enol_1": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 12,
+				y1: 50,
+				x2: 30,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 30,
+				y1: 38,
+				x2: 48,
+				y2: 50
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 48,
+				y1: 50,
+				x2: 66,
+				y2: 38
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 66,
+				y1: 38,
+				x2: 84,
+				y2: 50
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 30,
+				y1: 38,
+				x2: 30,
+				y2: 20,
+				order: 2,
+				offset: 2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(Bond, {
+				x1: 66,
+				y1: 38,
+				x2: 66,
+				y2: 20,
+				order: 2,
+				offset: 2
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 30,
+				y: 15,
+				text: "O",
+				size: 8,
+				bg: false
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+				x: 66,
+				y: 15,
+				text: "O",
+				size: 8,
+				bg: false
+			})
+		] });
+		case "counting_haloform_set":
+		case "counting_isomers_c4h10o":
+		case "counting_aromatic_set": return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+				x: 12,
+				y: 24,
+				width: 76,
+				height: 38,
+				rx: 4,
+				fill: "#f8fafc",
+				stroke: "#cbd5e1",
+				strokeWidth: 1
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 50,
+				y: 40,
+				textAnchor: "middle",
+				fontSize: "8",
+				fontWeight: "700",
+				fill: BLUE,
+				fontFamily: FONT,
+				children: id === "counting_isomers_c4h10o" ? "C₄H₁₀O" : id === "counting_haloform_set" ? "Test Set" : "Hückel Check"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 50,
+				y: 52,
+				textAnchor: "middle",
+				fontSize: "6.8",
+				fill: MUTED,
+				fontFamily: FONT,
+				children: id === "counting_isomers_c4h10o" ? "alcohols + ethers" : id === "counting_haloform_set" ? "I₂ / NaOH" : "4n + 2 πe⁻"
+			})
+		] });
+		default: return /* @__PURE__ */ import_jsx_runtime.jsx(AtomLabel, {
+			x: 50,
+			y: 44,
+			text: "R—H",
+			size: 10,
+			bg: false
+		});
+	}
+};
+/**
+* Full-width vector Reaction Scheme / Diazonium Wheel / Lassaigne Flowchart SVG.
+*/
+var ReactionDiagramSvg = ({ spec, className = "" }) => {
+	if (spec.kind === "diazonium_wheel") {
+		const cx = 190;
+		const cy = 112;
+		return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+			xmlns: "http://www.w3.org/2000/svg",
+			viewBox: "0 0 380 224",
+			className: `w-full h-auto block ${className}`,
+			style: { fontFamily: FONT },
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+					width: "380",
+					height: "224",
+					fill: "#ffffff",
+					rx: "4"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
+					cx,
+					cy,
+					r: 34,
+					fill: "#eff6ff",
+					stroke: BLUE,
+					strokeWidth: 1.6
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: cx,
+					y: 108,
+					textAnchor: "middle",
+					fontSize: "9.5",
+					fontWeight: "700",
+					fill: BLUE,
+					children: "Ph—N₂⁺Cl⁻"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: cx,
+					y: 121,
+					textAnchor: "middle",
+					fontSize: "7",
+					fill: MUTED,
+					children: "0–5 °C stable"
+				}),
+				[
+					{
+						ang: -90,
+						r: 86,
+						reagent: "CuCl / HCl",
+						prod: "Ph—Cl",
+						sub: "Sandmeyer"
+					},
+					{
+						ang: -45,
+						r: 92,
+						reagent: "CuBr / HBr",
+						prod: "Ph—Br",
+						sub: "Sandmeyer"
+					},
+					{
+						ang: 0,
+						r: 102,
+						reagent: "CuCN / KCN",
+						prod: "Ph—CN",
+						sub: "Sandmeyer"
+					},
+					{
+						ang: 45,
+						r: 92,
+						reagent: "KI, warm",
+						prod: "Ph—I",
+						sub: "No Cu salt!"
+					},
+					{
+						ang: 90,
+						r: 82,
+						reagent: "HBF₄, Δ",
+						prod: "Ph—F",
+						sub: "Balz–Schiemann"
+					},
+					{
+						ang: 135,
+						r: 94,
+						reagent: "H₃PO₂ / H₂O",
+						prod: "Ph—H",
+						sub: "or EtOH"
+					},
+					{
+						ang: 180,
+						r: 102,
+						reagent: "H₂O, Δ",
+						prod: "Ph—OH",
+						sub: "warm"
+					},
+					{
+						ang: -135,
+						r: 94,
+						reagent: "PhOH, pH 9–10",
+						prod: "Orange Dye",
+						sub: "Azo coupling"
+					}
+				].map((s) => {
+					const rad = s.ang * Math.PI / 180;
+					const x1 = cx + 36 * Math.cos(rad);
+					const y1 = cy + 36 * Math.sin(rad);
+					const x2 = cx + (s.r - 18) * Math.cos(rad);
+					const y2 = cy + (s.r - 18) * Math.sin(rad);
+					const tx = cx + s.r * Math.cos(rad);
+					const ty = cy + s.r * Math.sin(rad);
+					const mx = (x1 + x2) / 2;
+					const my = (y1 + y2) / 2;
+					return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+							x1,
+							y1,
+							x2,
+							y2,
+							stroke: INK,
+							strokeWidth: 1.2
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+							x: mx - 26,
+							y: my - 7,
+							width: 52,
+							height: 13,
+							fill: "#ffffff",
+							rx: "2"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: mx,
+							y: my + 2.5,
+							textAnchor: "middle",
+							fontSize: "6.7",
+							fontWeight: "600",
+							fill: RED,
+							children: s.reagent
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+							x: tx - 29,
+							y: ty - 12,
+							width: 58,
+							height: 24,
+							fill: "#f8fafc",
+							stroke: "#cbd5e1",
+							strokeWidth: .9,
+							rx: "3"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: tx,
+							y: ty - 1,
+							textAnchor: "middle",
+							fontSize: "7.8",
+							fontWeight: "700",
+							fill: INK,
+							children: s.prod
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: tx,
+							y: ty + 8.5,
+							textAnchor: "middle",
+							fontSize: "6",
+							fill: MUTED,
+							children: s.sub
+						})
+					] }, s.prod);
+				})
+			]
+		});
+	}
+	if (spec.kind === "lassaigne_flow") return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+		xmlns: "http://www.w3.org/2000/svg",
+		viewBox: "0 0 380 156",
+		className: `w-full h-auto block ${className}`,
+		style: { fontFamily: FONT },
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+				width: "380",
+				height: "156",
+				fill: "#ffffff",
+				rx: "4"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+				x: 8,
+				y: 54,
+				width: 78,
+				height: 46,
+				rx: "4",
+				fill: "#eff6ff",
+				stroke: BLUE,
+				strokeWidth: 1.3
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 47,
+				y: 73,
+				textAnchor: "middle",
+				fontSize: "8",
+				fontWeight: "700",
+				fill: BLUE,
+				children: "Sodium Fusion"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 47,
+				y: 85,
+				textAnchor: "middle",
+				fontSize: "7.2",
+				fill: INK,
+				children: "Extract (SFE)"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: 47,
+				y: 95,
+				textAnchor: "middle",
+				fontSize: "6.1",
+				fill: MUTED,
+				children: "NaCN · Na₂S · NaX"
+			}),
+			[
+				{
+					y: 22,
+					el: "N",
+					reag: "FeSO₄ + Δ, then FeCl₃ + HCl",
+					res: "Prussian Blue Fe₄[Fe(CN)₆]₃"
+				},
+				{
+					y: 58,
+					el: "S",
+					reag: "Na₂[Fe(CN)₅NO] (Nitroprusside)",
+					res: "Violet colour · Black PbS"
+				},
+				{
+					y: 94,
+					el: "N + S",
+					reag: "FeCl₃ (neutral/acidic)",
+					res: "Blood-red Fe(SCN)²⁺"
+				},
+				{
+					y: 130,
+					el: "X (Cl/Br/I)",
+					reag: "HNO₃ (boil) + AgNO₃",
+					res: "White / Pale-yellow / Yellow ppt"
+				}
+			].map((b) => /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 86,
+					y1: 77,
+					x2: 104,
+					y2: b.y,
+					stroke: INK,
+					strokeWidth: 1.1
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+					x: 104,
+					y: b.y - 12,
+					width: 44,
+					height: 24,
+					rx: "3",
+					fill: "#f8fafc",
+					stroke: "#cbd5e1",
+					strokeWidth: .9
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 126,
+					y: b.y + 3,
+					textAnchor: "middle",
+					fontSize: "7.8",
+					fontWeight: "700",
+					fill: INK,
+					children: b.el
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+					x1: 148,
+					y1: b.y,
+					x2: 252,
+					y2: b.y,
+					stroke: INK,
+					strokeWidth: 1.1
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+					x: 152,
+					y: b.y - 9,
+					width: 96,
+					height: 13,
+					fill: "#ffffff"
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 200,
+					y: b.y - .5,
+					textAnchor: "middle",
+					fontSize: "6.1",
+					fontWeight: "600",
+					fill: BLUE,
+					children: b.reag
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+					x: 252,
+					y: b.y - 12,
+					width: 120,
+					height: 24,
+					rx: "3",
+					fill: "#fefce8",
+					stroke: "#fde68a",
+					strokeWidth: .9
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+					x: 312,
+					y: b.y + 3,
+					textAnchor: "middle",
+					fontSize: "6.8",
+					fontWeight: "600",
+					fill: AMBER,
+					children: b.res
+				})
+			] }, b.el))
+		]
+	});
+	if (spec.kind === "row") {
+		const count = spec.items.length;
+		const itemW = 104;
+		const totalW = count * itemW + (count - 1) * 8 + 12;
+		const totalH = 108;
+		return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+			xmlns: "http://www.w3.org/2000/svg",
+			viewBox: `0 0 ${totalW} ${totalH}`,
+			className: `w-full h-auto block ${className}`,
+			style: { fontFamily: FONT },
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+				width: totalW,
+				height: totalH,
+				fill: "#ffffff",
+				rx: "4"
+			}), spec.items.map((it, idx) => {
+				const ox = 6 + idx * 112;
+				return /* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+					transform: `translate(${ox}, 2)`,
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+							x: 0,
+							y: 0,
+							width: itemW,
+							height: 88,
+							fill: "#ffffff",
+							stroke: "#e2e8f0",
+							strokeWidth: .9,
+							rx: "3"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("g", {
+							transform: "translate(2, 0)",
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(MoleculeGlyph, { id: it.mol })
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: itemW / 2,
+							y: 97,
+							textAnchor: "middle",
+							fontSize: "7.4",
+							fontWeight: "700",
+							fill: INK,
+							children: it.label
+						}),
+						it.tag && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+							x: itemW / 2,
+							y: 105,
+							textAnchor: "middle",
+							fontSize: "6.4",
+							fill: MUTED,
+							children: it.tag
+						})
+					]
+				}, idx);
+			})]
+		});
+	}
+	const molW = spec.compact ? 84 : 96;
+	const boxW = spec.compact ? 42 : 48;
+	const arrowW = spec.compact ? 64 : 78;
+	const padX = 8;
+	const nodeWidths = spec.nodes.map((n) => "box" in n ? boxW : molW);
+	const totalW = 16 + nodeWidths.reduce((a, b) => a + b, 0) + spec.arrows.length * arrowW;
+	const totalH = spec.caption ? 104 : 92;
+	let curX = padX;
+	const placements = [];
+	spec.nodes.forEach((node, i) => {
+		const w = nodeWidths[i];
+		placements.push({
+			x: curX,
+			w,
+			node
+		});
+		curX += w + (i < spec.arrows.length ? arrowW : 0);
+	});
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+		xmlns: "http://www.w3.org/2000/svg",
+		viewBox: `0 0 ${totalW} ${totalH}`,
+		className: `w-full h-auto block ${className}`,
+		style: { fontFamily: FONT },
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+				width: totalW,
+				height: totalH,
+				fill: "#ffffff",
+				rx: "4"
+			}),
+			placements.map((pl, idx) => {
+				const nextArrow = spec.arrows[idx];
+				return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: ["box" in pl.node ? /* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+					transform: `translate(${pl.x}, 24)`,
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("rect", {
+						x: 2,
+						y: 4,
+						width: pl.w - 4,
+						height: 32,
+						rx: "4",
+						fill: "#eff6ff",
+						stroke: BLUE,
+						strokeWidth: 1.3,
+						strokeDasharray: "3 2"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: pl.w / 2,
+						y: 24,
+						textAnchor: "middle",
+						fontSize: "10.5",
+						fontWeight: "700",
+						fill: BLUE,
+						children: pl.node.box
+					})]
+				}) : /* @__PURE__ */ import_jsx_runtime.jsxs("g", {
+					transform: `translate(${pl.x + (pl.w - 100) / 2}, 0)`,
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(MoleculeGlyph, { id: pl.node.mol }), pl.node.label && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: 50,
+						y: 87,
+						textAnchor: "middle",
+						fontSize: "7.4",
+						fontWeight: "600",
+						fill: pl.node.highlight ? RED : MUTED,
+						children: pl.node.label
+					})]
+				}), nextArrow && /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("line", {
+						x1: pl.x + pl.w + 4,
+						y1: 44,
+						x2: pl.x + pl.w + arrowW - 8,
+						y2: 44,
+						stroke: INK,
+						strokeWidth: 1.4
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("polygon", {
+						points: `${pl.x + pl.w + arrowW - 3},44 ${pl.x + pl.w + arrowW - 10},40.5 ${pl.x + pl.w + arrowW - 10},47.5`,
+						fill: INK
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: pl.x + pl.w + arrowW / 2,
+						y: 37,
+						textAnchor: "middle",
+						fontSize: "7.1",
+						fontWeight: "700",
+						fill: BLUE,
+						children: nextArrow.top
+					}),
+					nextArrow.bottom && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+						x: pl.x + pl.w + arrowW / 2,
+						y: 55,
+						textAnchor: "middle",
+						fontSize: "6.7",
+						fontWeight: "600",
+						fill: MUTED,
+						children: nextArrow.bottom
+					})
+				] })] }, idx);
+			}),
+			spec.caption && /* @__PURE__ */ import_jsx_runtime.jsx("text", {
+				x: totalW / 2,
+				y: 99,
+				textAnchor: "middle",
+				fontSize: "6.8",
+				fill: MUTED,
+				fontStyle: "italic",
+				children: spec.caption
+			})
+		]
+	});
+};
+// src/components/OrganicView.tsx
+var OPT_KEYS = [
+	"A",
+	"B",
+	"C",
+	"D"
+];
+var SECTION_FILTERS = [
+	{
+		id: "ALL",
+		label: "All (80)"
+	},
+	{
+		id: "A-1",
+		label: "A-1 · Q1–25"
+	},
+	{
+		id: "A-2",
+		label: "A-2 · Q26–55"
+	},
+	{
+		id: "A-3",
+		label: "A-3 · Q56–70"
+	},
+	{
+		id: "B",
+		label: "B · Numerical Q71–80"
+	}
+];
+function chunkPairs(items) {
+	const out = [];
+	for (let i = 0; i < items.length; i += 2) out.push(items.slice(i, i + 2));
+	return out;
+}
+function splitSolutionTrap(text) {
+	const idx = text.indexOf("Trap:");
+	if (idx === -1) return {
+		body: text,
+		trap: null
+	};
+	return {
+		body: text.slice(0, idx).trim(),
+		trap: text.slice(idx + 5).trim()
+	};
+}
+var AtlasCardBlock = ({ card, index }) => /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
+	className: "border border-slate-200 rounded-md bg-white overflow-hidden",
+	children: [
+		/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			className: "px-5 py-3.5 border-b border-slate-200 bg-slate-50/60 flex flex-wrap items-baseline justify-between gap-2",
+			children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "min-w-0",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "text-[11px] font-medium text-[#1E3A8A]",
+					children: [
+						"Card ",
+						String(index + 1).padStart(2, "0"),
+						" · ",
+						card.unit,
+						" — ",
+						card.unitTitle
+					]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+					className: "font-display text-lg font-semibold text-slate-900 leading-snug mt-0.5",
+					children: card.title
+				})]
+			})
+		}),
+		/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "px-4 py-4 border-b border-slate-100 bg-white",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "max-w-[680px] mx-auto",
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(ReactionDiagramSvg, { spec: card.reaction })
+			}), "caption" in card.reaction && card.reaction.caption && card.reaction.kind !== "scheme" && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+				className: "text-[11px] italic text-slate-500 text-center mt-2",
+				children: card.reaction.caption
+			})]
+		}),
+		/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			className: "p-5 grid grid-cols-1 md:grid-cols-[1fr_290px] gap-4",
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "text-[11px] font-semibold uppercase tracking-wide text-slate-500 mb-2",
+				children: "Mechanism Flow (Hinglish Recall)"
+			}), /* @__PURE__ */ import_jsx_runtime.jsx("ol", {
+				className: "space-y-1.5 text-xs text-slate-700 leading-relaxed",
+				children: card.mechanismFlow.map((step, i) => /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
+					className: "flex gap-2",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+						className: "font-mono-num font-semibold text-[#1E3A8A] shrink-0",
+						children: [i + 1, "."]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: step })]
+				}, i))
+			})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "border border-red-200 bg-red-50/70 rounded-md p-3.5",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center gap-1.5 text-[11px] font-semibold text-[#B91C1C] mb-1.5",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: "w-3.5 h-3.5 shrink-0" }), "NTA Trap Alert"]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+					className: "text-xs text-slate-800 leading-relaxed",
+					children: card.ntaTrap
+				})]
+			})]
+		})
+	]
+});
+var OrganicView = ({ activeSection, mode, selectedAnswers, integerAnswers, flaggedQuestions, onSelectAnswer, onChangeInteger, onToggleFlag, onResetBank, onNavigateSection, onDownloadPdf, isGeneratingPdf, showSolutionsInPractice, onToggleShowSolutions }) => {
+	const [bankFilter, setBankFilter] = import_react.useState("ALL");
+	const [atlasUnitFilter, setAtlasUnitFilter] = import_react.useState("ALL");
+	const showOverview = activeSection === "overview" || activeSection === "all";
+	const showAtlas = activeSection === "atlas" || activeSection === "all";
+	const showSheets = activeSection === "sheets" || activeSection === "all";
+	const showBank = activeSection === "bank" || activeSection === "all";
+	const showSolutions = activeSection === "solutions" || activeSection === "all";
+	const revealAnswers = mode === "study" || showSolutionsInPractice;
+	const atlasUnits = import_react.useMemo(() => Array.from(new Set(ATLAS_CARDS.map((c) => c.unit))), []);
+	const filteredAtlas = import_react.useMemo(() => {
+		if (activeSection === "all" || atlasUnitFilter === "ALL") return ATLAS_CARDS;
+		return ATLAS_CARDS.filter((c) => c.unit === atlasUnitFilter);
+	}, [activeSection, atlasUnitFilter]);
+	const atlasPairs = import_react.useMemo(() => chunkPairs(filteredAtlas), [filteredAtlas]);
+	const filteredQuestions = import_react.useMemo(() => {
+		if (activeSection === "all" || bankFilter === "ALL") return ORGANIC_QUESTIONS;
+		return ORGANIC_QUESTIONS.filter((q) => q.section === bankFilter);
+	}, [activeSection, bankFilter]);
+	const scoreSummary = import_react.useMemo(() => {
+		let attempted = 0;
+		let correct = 0;
+		let wrong = 0;
+		let marks = 0;
+		for (const q of ORGANIC_QUESTIONS) if (q.section === "B") {
+			const raw = (integerAnswers[q.number] ?? "").trim();
+			if (raw !== "") {
+				attempted++;
+				if (raw === q.answer) {
+					correct++;
+					marks += 4;
+				} else wrong++;
+			}
+		} else {
+			const pick = selectedAnswers[q.number];
+			if (pick) {
+				attempted++;
+				if (pick === q.answer) {
+					correct++;
+					marks += 4;
+				} else {
+					wrong++;
+					marks -= 1;
+				}
+			}
+		}
+		return {
+			attempted,
+			correct,
+			wrong,
+			marks
+		};
+	}, [selectedAnswers, integerAnswers]);
+	const renderQuestionCard = (q) => {
+		const isNum = q.section === "B";
+		const picked = selectedAnswers[q.number];
+		const intVal = integerAnswers[q.number] ?? "";
+		const isAttempted = isNum ? intVal.trim() !== "" : Boolean(picked);
+		const isCorrect = isNum ? intVal.trim() === q.answer : picked === q.answer;
+		const isFlagged = Boolean(flaggedQuestions[q.number]);
+		const showKey = revealAnswers || mode === "practice" && isAttempted && showSolutionsInPractice;
+		const { body, trap } = splitSolutionTrap(q.solution);
+		return /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
+			className: "border border-slate-200 rounded-md p-4 md:p-5 bg-white break-inside-avoid",
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex flex-wrap items-start justify-between gap-2 mb-2.5",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-baseline gap-2 flex-wrap",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "font-mono-num text-sm font-bold text-[#1E3A8A]",
+							children: [
+								"Q",
+								q.number,
+								"."
+							]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "text-[11px] font-medium text-slate-500",
+							children: [
+								q.unit,
+								" · ",
+								q.typeTag
+							]
+						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						onClick: () => onToggleFlag(q.number),
+						className: `no-print inline-flex items-center gap-1 text-[11px] font-medium px-2 py-1 rounded border transition-colors cursor-pointer ${isFlagged ? "border-amber-500 bg-amber-50 text-amber-800" : "border-slate-200 text-slate-500 hover:text-slate-800 hover:border-slate-300"}`,
+						children: isFlagged ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(BookmarkCheck, { className: "w-3 h-3" }), " Flagged"] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Bookmark, { className: "w-3 h-3" }), " Flag"] })
+					})]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+					className: "text-[13.5px] text-slate-900 leading-relaxed whitespace-pre-line mb-3",
+					children: q.stem
+				}),
+				q.matchLeft && q.matchRight && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3.5 text-xs",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "border border-slate-200 rounded bg-slate-50/50 p-3",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "font-semibold text-slate-700 mb-1.5",
+							children: "List I"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
+							className: "space-y-1 text-slate-800",
+							children: q.matchLeft.map((item, i) => /* @__PURE__ */ import_jsx_runtime.jsx("li", { children: item }, i))
+						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "border border-slate-200 rounded bg-slate-50/50 p-3",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "font-semibold text-slate-700 mb-1.5",
+							children: "List II"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
+							className: "space-y-1 text-slate-800",
+							children: q.matchRight.map((item, i) => /* @__PURE__ */ import_jsx_runtime.jsx("li", { children: item }, i))
+						})]
+					})]
+				}),
+				q.reaction && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "border border-slate-200 rounded bg-white p-3 mb-3.5 max-w-[640px]",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(ReactionDiagramSvg, { spec: q.reaction }), "caption" in q.reaction && q.reaction.caption && q.reaction.kind !== "scheme" && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "text-[11px] italic text-slate-500 text-center mt-1.5",
+						children: q.reaction.caption
+					})]
+				}),
+				!isNum && q.options && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "grid grid-cols-1 sm:grid-cols-2 gap-2",
+					children: OPT_KEYS.map((k) => {
+						const chosen = picked === k;
+						const rightOpt = q.answer === k;
+						let btnClass = "border-slate-200 bg-white text-slate-800 hover:bg-slate-50 hover:border-slate-300";
+						if (showKey && rightOpt) btnClass = "border-emerald-500 bg-emerald-50/80 text-emerald-950";
+						else if (showKey && chosen && !rightOpt) btnClass = "border-red-400 bg-red-50/80 text-red-950";
+						else if (chosen) btnClass = "border-[#1E3A8A] bg-blue-50/80 text-[#1E3A8A]";
+						return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => onSelectAnswer(q.number, k),
+							className: `text-left px-3 py-2 rounded border transition-colors text-xs leading-snug cursor-pointer flex items-start gap-2.5 ${btnClass}`,
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "font-mono-num font-bold shrink-0",
+									children: [
+										"(",
+										k,
+										")"
+									]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex-1 min-w-0",
+									children: [q.optionMols?.[k] && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										className: "w-[100px] mb-1",
+										children: /* @__PURE__ */ import_jsx_runtime.jsx("svg", {
+											viewBox: "0 0 100 84",
+											className: "w-full h-auto block",
+											xmlns: "http://www.w3.org/2000/svg",
+											children: /* @__PURE__ */ import_jsx_runtime.jsx(MoleculeGlyph, { id: q.optionMols[k] })
+										})
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: q.options[k] })]
+								}),
+								showKey && rightOpt && /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" }),
+								showKey && chosen && !rightOpt && /* @__PURE__ */ import_jsx_runtime.jsx(CircleX, { className: "w-3.5 h-3.5 text-red-600 shrink-0 mt-0.5" })
+							]
+						}, k);
+					})
+				}),
+				isNum && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex flex-wrap items-center gap-3 mt-1",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+							htmlFor: `org-int-${q.number}`,
+							className: "text-xs font-medium text-slate-600",
+							children: "Exact integer answer (+4 / 0):"
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+							id: `org-int-${q.number}`,
+							type: "text",
+							inputMode: "numeric",
+							value: intVal,
+							onChange: (e) => {
+								const cleaned = e.target.value.replace(/[^0-9-]/g, "");
+								onChangeInteger(q.number, cleaned);
+							},
+							placeholder: "e.g. 5",
+							className: "w-28 px-3 py-1.5 text-sm font-mono-num font-semibold border border-slate-300 rounded bg-white text-slate-900 focus:outline-none focus:border-[#1E3A8A]"
+						}),
+						showKey && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded",
+							children: ["Answer: ", q.answer]
+						}),
+						showKey && isAttempted && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: `text-xs font-medium ${isCorrect ? "text-emerald-700" : "text-[#B91C1C]"}`,
+							children: isCorrect ? "Correct (+4)" : "Incorrect (0)"
+						})
+					]
+				}),
+				showKey && mode === "study" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "mt-3.5 pt-3 border-t border-slate-100 text-xs text-slate-700 leading-relaxed",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "font-semibold text-[#1E3A8A]",
+							children: [
+								"Key (",
+								q.answer,
+								"):",
+								" "
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: body }),
+						trap && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "block mt-1 text-[#B91C1C] font-medium",
+							children: ["Trap: ", trap]
+						})
+					]
+				})
+			]
+		}, q.number);
+	};
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "space-y-6",
+		children: [
+			showOverview && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+				className: "paper-sheet rounded-lg overflow-hidden page-break-after",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-1.5 bg-[#1E3A8A]" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "p-7 md:p-12",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-xs font-medium text-[#1E3A8A] mb-3",
+							children: ORGANIC_META.edition
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
+							className: "font-display text-4xl md:text-5xl font-semibold text-slate-900 tracking-tight leading-[1.1] max-w-3xl",
+							style: { textWrap: "balance" },
+							children: ORGANIC_META.title
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "font-display text-xl md:text-2xl text-slate-700 mt-1.5",
+							children: ORGANIC_META.subtitle
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-sm text-slate-600 mt-4 max-w-2xl leading-relaxed",
+							children: "Crisp vector bond-line skeletal diagrams, 24 high-yield reaction cards with Hinglish mechanism flows, 3 consolidated master revision sheets, and 80 JEE Main-calibrated questions across Units 13–20."
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "grid grid-cols-2 sm:grid-cols-4 gap-6 border-y border-slate-200 py-5 my-8",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "font-display text-3xl font-semibold text-[#1E3A8A] tabular-nums",
+									children: "24"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "text-xs text-slate-500 mt-0.5",
+									children: "Bond-line Atlas cards"
+								})] }),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "font-display text-3xl font-semibold text-[#1E3A8A] tabular-nums",
+									children: "3"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "text-xs text-slate-500 mt-0.5",
+									children: "Master revision sheets"
+								})] }),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "font-display text-3xl font-semibold text-[#1E3A8A] tabular-nums",
+									children: "80"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "text-xs text-slate-500 mt-0.5",
+									children: "70 MCQ + 10 Numerical"
+								})] }),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "font-display text-3xl font-semibold text-[#1E3A8A] tabular-nums",
+									children: [scoreSummary.attempted, "/80"]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "text-xs text-slate-500 mt-0.5",
+									children: "Your practice progress"
+								})] })
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "mb-8",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+								className: "text-sm font-semibold text-slate-900 mb-3",
+								children: "2022–2026 NTA Trend Decoder (Units 13–20)"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "overflow-x-auto border border-slate-200 rounded-md",
+								children: /* @__PURE__ */ import_jsx_runtime.jsxs("table", {
+									className: "w-full text-left border-collapse text-xs",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("thead", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
+										className: "bg-slate-50 border-b border-slate-200 text-slate-700",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+												className: "py-2.5 px-3 font-semibold whitespace-nowrap",
+												children: "Unit"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+												className: "py-2.5 px-3 font-semibold",
+												children: "Chapter"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+												className: "py-2.5 px-3 font-semibold whitespace-nowrap",
+												children: "Qs / Shift"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+												className: "py-2.5 px-3 font-semibold",
+												children: "Typical Question Wrapper"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+												className: "py-2.5 px-3 font-semibold text-right whitespace-nowrap",
+												children: "Priority"
+											})
+										]
+									}) }), /* @__PURE__ */ import_jsx_runtime.jsx("tbody", {
+										className: "divide-y divide-slate-200",
+										children: TREND_TABLE.map((row) => /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
+											className: "bg-white",
+											children: [
+												/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+													className: "py-2.5 px-3 font-mono-num font-semibold text-[#1E3A8A] whitespace-nowrap",
+													children: row.unit
+												}),
+												/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+													className: "py-2.5 px-3 font-medium text-slate-900",
+													children: row.chapter
+												}),
+												/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+													className: "py-2.5 px-3 font-mono-num text-slate-700 whitespace-nowrap",
+													children: row.qsPerShift
+												}),
+												/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+													className: "py-2.5 px-3 text-slate-600",
+													children: row.wrapper
+												}),
+												/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+													className: `py-2.5 px-3 font-semibold text-right whitespace-nowrap ${row.priority === "Must-Do" ? "text-[#B91C1C]" : "text-slate-700"}`,
+													children: row.priority
+												})
+											]
+										}, row.unit))
+									})]
+								})
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "mb-8",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+								className: "text-sm font-semibold text-slate-900 mb-3",
+								children: "7-Session Execution Plan"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "overflow-x-auto border border-slate-200 rounded-md",
+								children: /* @__PURE__ */ import_jsx_runtime.jsxs("table", {
+									className: "w-full text-left border-collapse text-xs",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("thead", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
+										className: "bg-slate-50 border-b border-slate-200 text-slate-700",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+												className: "py-2 px-3 font-semibold whitespace-nowrap",
+												children: "Session"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+												className: "py-2 px-3 font-semibold",
+												children: "Focus Units"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+												className: "py-2 px-3 font-semibold",
+												children: "Study Target"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+												className: "py-2 px-3 font-semibold text-right whitespace-nowrap",
+												children: "Assigned Drill"
+											})
+										]
+									}) }), /* @__PURE__ */ import_jsx_runtime.jsx("tbody", {
+										className: "divide-y divide-slate-200",
+										children: SEVEN_SESSION_PLAN.map((s) => /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
+											className: "bg-white",
+											children: [
+												/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+													className: "py-2 px-3 font-semibold text-[#1E3A8A] whitespace-nowrap",
+													children: s.session
+												}),
+												/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+													className: "py-2 px-3 font-medium text-slate-900",
+													children: s.focus
+												}),
+												/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+													className: "py-2 px-3 text-slate-600",
+													children: s.target
+												}),
+												/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+													className: "py-2 px-3 font-mono-num text-slate-700 text-right whitespace-nowrap",
+													children: s.drill
+												})
+											]
+										}, s.session))
+									})]
+								})
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "mb-8",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+								className: "text-sm font-semibold text-slate-900 mb-3",
+								children: "4-Step Daily Workflow (120 Minutes)"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5",
+								children: ORGANIC_META.dailyWorkflow.map((wf) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "border border-slate-200 rounded-md p-4 bg-slate-50/60",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "flex items-baseline justify-between gap-2 mb-1",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+												className: "font-mono-num text-xs font-semibold text-[#1E3A8A]",
+												children: ["Step ", wf.step]
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "text-[11px] font-medium text-slate-500",
+												children: wf.time
+											})]
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "text-sm font-semibold text-slate-900 mb-1",
+											children: wf.title
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+											className: "text-xs text-slate-600 leading-relaxed",
+											children: wf.detail
+										})
+									]
+								}, wf.step))
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "grid grid-cols-1 md:grid-cols-2 gap-4",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "border border-slate-200 bg-slate-50/60 rounded-md p-4",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+									className: "text-xs font-semibold text-slate-900 mb-1.5",
+									children: "Strictly Excluded (Deleted by NTA)"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-xs text-slate-600 leading-relaxed",
+									children: ORGANIC_META.excludedNote
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "no-print border border-blue-200 bg-blue-50/50 rounded-md p-4 flex flex-wrap items-center justify-between gap-3",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "text-xs font-semibold text-[#1E3A8A]",
+									children: "Jump Straight In"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "text-xs text-slate-600 mt-0.5",
+									children: "Open the 24 bond-line cards or start the 80-question drill."
+								})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center gap-2",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => onNavigateSection("atlas"),
+										className: "px-3 py-1.5 text-xs font-medium text-[#1E3A8A] bg-white border border-blue-200 rounded hover:bg-blue-50 cursor-pointer",
+										children: "Open Atlas"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => onNavigateSection("bank"),
+										className: "px-3 py-1.5 text-xs font-medium text-white bg-[#1E3A8A] rounded hover:bg-[#1e3070] cursor-pointer",
+										children: "Start 80-Q Bank"
+									})]
+								})]
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "no-print mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-xs text-slate-500",
+								children: "Includes vector bond-line diagrams, Hinglish mechanism flows, NTA Trap alerts, 3 master sheets, and all 80 worked solutions."
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: onDownloadPdf,
+								disabled: isGeneratingPdf,
+								className: "inline-flex items-center gap-2 px-5 py-2.5 text-xs font-medium text-white bg-[#1E3A8A] rounded-md hover:bg-[#1e3070] disabled:opacity-60 transition-colors whitespace-nowrap shrink-0 cursor-pointer",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Download, { className: "w-4 h-4" }), isGeneratingPdf ? "Generating PDF…" : "Download Organic Atlas PDF"]
+							})]
+						})
+					]
+				})]
+			}),
+			showAtlas && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+				className: "space-y-5",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "no-print flex flex-wrap items-end justify-between gap-3",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+						className: "font-display text-2xl font-semibold text-slate-900",
+						children: "Visual Bond-Line Reaction Atlas"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "text-xs text-slate-500 mt-0.5",
+						children: "24 high-yield reaction cards · 2 cards per printed page · Hinglish Mechanism Flow + NTA Trap alerts"
+					})] }), activeSection !== "all" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex flex-wrap items-center gap-1.5",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: () => setAtlasUnitFilter("ALL"),
+							className: `px-2.5 py-1 text-xs font-medium rounded border cursor-pointer ${atlasUnitFilter === "ALL" ? "border-[#1E3A8A] bg-[#1E3A8A] text-white" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"}`,
+							children: "All Units"
+						}), atlasUnits.map((u) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: () => setAtlasUnitFilter(u),
+							className: `px-2.5 py-1 text-xs font-medium rounded border cursor-pointer ${atlasUnitFilter === u ? "border-[#1E3A8A] bg-[#1E3A8A] text-white" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"}`,
+							children: u
+						}, u))]
+					})]
+				}), atlasPairs.map((pair, pageIdx) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "paper-sheet rounded-lg p-6 md:p-8 space-y-6 page-break-after",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-center justify-between border-b border-slate-200 pb-2 text-[11px] text-slate-500",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "JEE Main Organic Chemistry · Visual Reaction Atlas" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "font-mono-num",
+							children: [
+								"Atlas Sheet ",
+								pageIdx + 1,
+								" of ",
+								atlasPairs.length
+							]
+						})]
+					}), pair.map((card) => {
+						const realIdx = ATLAS_CARDS.findIndex((c) => c.id === card.id);
+						return /* @__PURE__ */ import_jsx_runtime.jsx(AtlasCardBlock, {
+							card,
+							index: realIdx
+						}, card.id);
+					})]
+				}, pageIdx))]
+			}),
+			showSheets && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "space-y-6",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+						className: "paper-sheet rounded-lg p-6 md:p-9 page-break-after",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "border-b border-slate-200 pb-3 mb-5",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-[11px] font-medium text-[#1E3A8A]",
+								children: "One-Look Master Revision · Sheet A"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+								className: "font-display text-2xl font-semibold text-slate-900 mt-0.5",
+								children: "Complete Reagent & Condition Master Chart"
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "overflow-x-auto border border-slate-200 rounded-md",
+							children: /* @__PURE__ */ import_jsx_runtime.jsxs("table", {
+								className: "w-full text-left border-collapse text-xs",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("thead", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
+									className: "bg-slate-50 border-b border-slate-200 text-slate-700",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+											className: "py-2.5 px-3 font-semibold w-[22%]",
+											children: "Reagent / Condition"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+											className: "py-2.5 px-3 font-semibold w-[16%]",
+											children: "Reaction Family"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+											className: "py-2.5 px-3 font-semibold w-[31%]",
+											children: "Major Product"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+											className: "py-2.5 px-3 font-semibold w-[31%] text-[#B91C1C]",
+											children: "Exception / NTA Trap"
+										})
+									]
+								}) }), /* @__PURE__ */ import_jsx_runtime.jsx("tbody", {
+									className: "divide-y divide-slate-200",
+									children: REAGENT_MASTER_SHEET.map((row) => /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
+										className: "bg-white align-top",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+												className: "py-2 px-3 font-semibold text-[#1E3A8A]",
+												children: row.reagent
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+												className: "py-2 px-3 text-slate-600",
+												children: row.family
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+												className: "py-2 px-3 text-slate-900",
+												children: row.product
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+												className: "py-2 px-3 text-red-900 bg-red-50/35",
+												children: row.trap
+											})
+										]
+									}, row.reagent))
+								})]
+							})
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+						className: "paper-sheet rounded-lg p-6 md:p-9 page-break-after",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "border-b border-slate-200 pb-3 mb-5",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-[11px] font-medium text-[#1E3A8A]",
+								children: "One-Look Master Revision · Sheet B"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+								className: "font-display text-2xl font-semibold text-slate-900 mt-0.5",
+								children: "Official NTA Practical Organic Chemistry Preparations"
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "overflow-x-auto border border-slate-200 rounded-md",
+							children: /* @__PURE__ */ import_jsx_runtime.jsxs("table", {
+								className: "w-full text-left border-collapse text-xs",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("thead", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
+									className: "bg-slate-50 border-b border-slate-200 text-slate-700",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+											className: "py-2.5 px-3 font-semibold w-[18%]",
+											children: "Preparation"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+											className: "py-2.5 px-3 font-semibold w-[22%]",
+											children: "Reactants"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+											className: "py-2.5 px-3 font-semibold w-[20%]",
+											children: "Conditions"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+											className: "py-2.5 px-3 font-semibold w-[16%]",
+											children: "Colour / Crystals"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+											className: "py-2.5 px-3 font-semibold w-[24%] text-[#B91C1C]",
+											children: "Key Lab Precaution"
+										})
+									]
+								}) }), /* @__PURE__ */ import_jsx_runtime.jsx("tbody", {
+									className: "divide-y divide-slate-200",
+									children: OFFICIAL_PREPARATIONS.map((p) => /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
+										className: "bg-white align-top",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+												className: "py-3 px-3 font-semibold text-[#1E3A8A]",
+												children: p.name
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+												className: "py-3 px-3 text-slate-800",
+												children: p.reactants
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+												className: "py-3 px-3 text-slate-600",
+												children: p.conditions
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+												className: "py-3 px-3 text-slate-900 font-medium",
+												children: p.appearance
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+												className: "py-3 px-3 text-red-900 bg-red-50/35",
+												children: p.precaution
+											})
+										]
+									}, p.name))
+								})]
+							})
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+						className: "paper-sheet rounded-lg p-6 md:p-9 page-break-after space-y-7",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "border-b border-slate-200 pb-3 mb-5",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-[11px] font-medium text-[#1E3A8A]",
+								children: "One-Look Master Revision · Sheet C"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+								className: "font-display text-2xl font-semibold text-slate-900 mt-0.5",
+								children: "Functional Group Identification Tests & Lassaigne Table"
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "overflow-x-auto border border-slate-200 rounded-md",
+							children: /* @__PURE__ */ import_jsx_runtime.jsxs("table", {
+								className: "w-full text-left border-collapse text-xs",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("thead", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
+									className: "bg-slate-50 border-b border-slate-200 text-slate-700",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+											className: "py-2 px-3 font-semibold",
+											children: "Test"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+											className: "py-2 px-3 font-semibold",
+											children: "Reagent"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+											className: "py-2 px-3 font-semibold",
+											children: "Positive For"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+											className: "py-2 px-3 font-semibold",
+											children: "Observation"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+											className: "py-2 px-3 font-semibold text-[#B91C1C]",
+											children: "NTA Trap"
+										})
+									]
+								}) }), /* @__PURE__ */ import_jsx_runtime.jsx("tbody", {
+									className: "divide-y divide-slate-200",
+									children: FUNCTIONAL_GROUP_TESTS.map((t) => /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
+										className: "bg-white align-top",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+												className: "py-2 px-3 font-semibold text-[#1E3A8A] whitespace-nowrap",
+												children: t.test
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+												className: "py-2 px-3 text-slate-700",
+												children: t.reagent
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+												className: "py-2 px-3 text-slate-900",
+												children: t.positiveFor
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+												className: "py-2 px-3 text-slate-700",
+												children: t.observation
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+												className: "py-2 px-3 text-red-900 bg-red-50/35",
+												children: t.trap
+											})
+										]
+									}, t.test))
+								})]
+							})
+						})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+							className: "text-sm font-semibold text-slate-900 mb-2.5",
+							children: "Lassaigne’s Sodium Fusion Extract — Extra-Element Table"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "overflow-x-auto border border-slate-200 rounded-md",
+							children: /* @__PURE__ */ import_jsx_runtime.jsxs("table", {
+								className: "w-full text-left border-collapse text-xs",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("thead", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
+									className: "bg-slate-50 border-b border-slate-200 text-slate-700",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+											className: "py-2 px-3 font-semibold",
+											children: "Element"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+											className: "py-2 px-3 font-semibold",
+											children: "Reagent Added"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+											className: "py-2 px-3 font-semibold",
+											children: "Colour / ppt"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+											className: "py-2 px-3 font-semibold",
+											children: "Species"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("th", {
+											className: "py-2 px-3 font-semibold",
+											children: "Key Note"
+										})
+									]
+								}) }), /* @__PURE__ */ import_jsx_runtime.jsx("tbody", {
+									className: "divide-y divide-slate-200",
+									children: LASSAIGNE_TABLE.map((l) => /* @__PURE__ */ import_jsx_runtime.jsxs("tr", {
+										className: "bg-white align-top",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+												className: "py-2 px-3 font-semibold text-[#1E3A8A] whitespace-nowrap",
+												children: l.element
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+												className: "py-2 px-3 text-slate-700",
+												children: l.reagent
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+												className: "py-2 px-3 font-medium text-slate-900",
+												children: l.colour
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+												className: "py-2 px-3 font-mono-num text-slate-700",
+												children: l.species
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("td", {
+												className: "py-2 px-3 text-slate-600",
+												children: l.note
+											})
+										]
+									}, l.element))
+								})]
+							})
+						})] })]
+					})
+				]
+			}),
+			showBank && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+				className: "paper-sheet rounded-lg p-6 md:p-9 page-break-after",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "border-b border-slate-200 pb-4 mb-5 flex flex-wrap items-end justify-between gap-4",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-[11px] font-medium text-[#1E3A8A]",
+								children: "2022–2026 Exam Standard · Zero Product Leaks in Question Diagrams"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+								className: "font-display text-2xl font-semibold text-slate-900 mt-0.5",
+								children: "Organic Chemistry Practice Bank (80 Questions)"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-xs text-slate-500 mt-0.5",
+								children: "Section A-1, A-2, A-3: +4 / −1 MCQ · Section B (Q71–Q80): +4 / 0 Exact Integer"
+							})
+						] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "no-print flex flex-wrap items-center gap-2 text-xs",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "border border-slate-200 bg-slate-50 rounded px-3 py-1.5 font-mono-num text-slate-800",
+									children: [
+										"Score:",
+										" ",
+										/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
+											className: "text-[#1E3A8A]",
+											children: scoreSummary.marks
+										}),
+										" ·",
+										" ",
+										scoreSummary.correct,
+										"C / ",
+										scoreSummary.wrong,
+										"W (",
+										scoreSummary.attempted,
+										"/80)"
+									]
+								}),
+								mode === "practice" && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: onToggleShowSolutions,
+									className: "inline-flex items-center gap-1.5 px-3 py-1.5 font-medium rounded border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer",
+									children: showSolutionsInPractice ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(EyeOff, { className: "w-3.5 h-3.5" }), " Hide Keys"] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Eye, { className: "w-3.5 h-3.5" }), " Check Answers"] })
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: onResetBank,
+									className: "inline-flex items-center gap-1.5 px-3 py-1.5 font-medium rounded border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "w-3.5 h-3.5" }), " Reset"]
+								})
+							]
+						})]
+					}),
+					activeSection !== "all" && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "no-print flex flex-wrap items-center gap-1.5 mb-5",
+						children: SECTION_FILTERS.map((f) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: () => setBankFilter(f.id),
+							className: `px-3 py-1.5 text-xs font-medium rounded border cursor-pointer transition-colors ${bankFilter === f.id ? "border-[#1E3A8A] bg-[#1E3A8A] text-white" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"}`,
+							children: f.label
+						}, f.id))
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "space-y-4",
+						children: filteredQuestions.map((q) => renderQuestionCard(q))
+					})
+				]
+			}),
+			showSolutions && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+				className: "paper-sheet rounded-lg p-6 md:p-9 space-y-7",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "border-b border-slate-200 pb-3",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "text-[11px] font-medium text-[#1E3A8A]",
+							children: "Complete Diagnostic Reference · Q1–Q80"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+							className: "font-display text-2xl font-semibold text-slate-900 mt-0.5",
+							children: "Answer Key & Trap-Diagnostic Worked Solutions"
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+						className: "text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2.5",
+						children: "Compact Answer Grid (Q1–Q70 MCQ · Q71–Q80 Exact Integer)"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "grid grid-cols-5 sm:grid-cols-10 border-t border-l border-slate-200 text-xs font-mono-num",
+						children: ORGANIC_QUESTIONS.map((q) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "border-r border-b border-slate-200 px-2 py-1.5 flex items-center justify-between bg-white",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "text-slate-500 text-[11px]",
+								children: [q.number, "."]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "font-bold text-[#1E3A8A]",
+								children: q.answer
+							})]
+						}, q.number))
+					})] }),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+						className: "text-sm font-semibold text-slate-900 mb-3",
+						children: "Worked Solutions (with Explicit Trap Diagnostics)"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "divide-y divide-slate-200 border border-slate-200 rounded-md overflow-hidden",
+						children: ORGANIC_QUESTIONS.map((q) => {
+							const { body, trap } = splitSolutionTrap(q.solution);
+							return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "px-4 py-3 bg-white text-xs leading-relaxed grid grid-cols-[64px_1fr] gap-3 break-inside-avoid",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "font-mono-num font-bold text-[#1E3A8A]",
+									children: [
+										"Q",
+										q.number,
+										" (",
+										q.answer,
+										")"
+									]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "text-[10px] text-slate-400 mt-0.5",
+									children: q.section
+								})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "space-y-1",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: "text-slate-800",
+										children: body
+									}), trap && /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+										className: "text-[#B91C1C]",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "Trap:" }),
+											" ",
+											trap
+										]
+									})]
+								})]
+							}, q.number);
+						})
+					})] })
+				]
+			})
+		]
+	});
+};
 // \0vite/preload-helper.js
 var scriptRel = "modulepreload";
 var assetsURL = function(dep, importerUrl) {
@@ -43061,6 +51430,34 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 	});
 };
 // src/App.tsx
+var ORGANIC_NAV = [
+	{
+		id: "overview",
+		label: "Overview"
+	},
+	{
+		id: "atlas",
+		label: "Atlas"
+	},
+	{
+		id: "sheets",
+		label: "Sheets"
+	},
+	{
+		id: "bank",
+		label: "80-Q Bank"
+	},
+	{
+		id: "solutions",
+		label: "Solutions"
+	}
+];
+var ORG_OPT_KEYS = [
+	"A",
+	"B",
+	"C",
+	"D"
+];
 var ALL_DIAGRAM_IDS = [
 	"mp_map_photoelectric",
 	"mp_q3_stopping_graph",
@@ -43084,8 +51481,20 @@ var ALL_DIAGRAM_IDS = [
 ];
 var STORAGE_ANSWERS_KEY = "jee_handbook_answers_v1";
 var STORAGE_FLAGS_KEY = "jee_handbook_flags_v1";
+var STORAGE_ORG_ANSWERS_KEY = "jee_org_answers_v1";
+var STORAGE_ORG_INTEGERS_KEY = "jee_org_integers_v1";
+var STORAGE_ORG_FLAGS_KEY = "jee_org_flags_v1";
+var STORAGE_SUBJECT_KEY = "jee_active_subject_v1";
 function App() {
+	const [subject, setSubject] = import_react.useState(() => {
+		try {
+			return localStorage.getItem(STORAGE_SUBJECT_KEY) === "chemistry" ? "chemistry" : "physics";
+		} catch {
+			return "physics";
+		}
+	});
 	const [activeSection, setActiveSection] = import_react.useState("overview");
+	const [organicSection, setOrganicSection] = import_react.useState("overview");
 	const [mode, setMode] = import_react.useState("study");
 	const [showSolutionsInPractice, setShowSolutionsInPractice] = import_react.useState(false);
 	const [showErrorLog, setShowErrorLog] = import_react.useState(false);
@@ -43107,10 +51516,40 @@ function App() {
 			return {};
 		}
 	});
+	const [orgAnswers, setOrgAnswers] = import_react.useState(() => {
+		try {
+			const saved = localStorage.getItem(STORAGE_ORG_ANSWERS_KEY);
+			return saved ? JSON.parse(saved) : {};
+		} catch {
+			return {};
+		}
+	});
+	const [orgIntegers, setOrgIntegers] = import_react.useState(() => {
+		try {
+			const saved = localStorage.getItem(STORAGE_ORG_INTEGERS_KEY);
+			return saved ? JSON.parse(saved) : {};
+		} catch {
+			return {};
+		}
+	});
+	const [orgFlags, setOrgFlags] = import_react.useState(() => {
+		try {
+			const saved = localStorage.getItem(STORAGE_ORG_FLAGS_KEY);
+			return saved ? JSON.parse(saved) : {};
+		} catch {
+			return {};
+		}
+	});
 	const svgRefs = import_react.useRef(ALL_DIAGRAM_IDS.reduce((acc, id) => {
 		acc[id] = null;
 		return acc;
 	}, {}));
+	const orgSvgRefs = import_react.useRef({});
+	import_react.useEffect(() => {
+		try {
+			localStorage.setItem(STORAGE_SUBJECT_KEY, subject);
+		} catch {}
+	}, [subject]);
 	import_react.useEffect(() => {
 		try {
 			localStorage.setItem(STORAGE_ANSWERS_KEY, JSON.stringify(selectedAnswers));
@@ -43121,6 +51560,21 @@ function App() {
 			localStorage.setItem(STORAGE_FLAGS_KEY, JSON.stringify(flaggedQuestions));
 		} catch {}
 	}, [flaggedQuestions]);
+	import_react.useEffect(() => {
+		try {
+			localStorage.setItem(STORAGE_ORG_ANSWERS_KEY, JSON.stringify(orgAnswers));
+		} catch {}
+	}, [orgAnswers]);
+	import_react.useEffect(() => {
+		try {
+			localStorage.setItem(STORAGE_ORG_INTEGERS_KEY, JSON.stringify(orgIntegers));
+		} catch {}
+	}, [orgIntegers]);
+	import_react.useEffect(() => {
+		try {
+			localStorage.setItem(STORAGE_ORG_FLAGS_KEY, JSON.stringify(orgFlags));
+		} catch {}
+	}, [orgFlags]);
 	const handleSelectAnswer = (qKey, option) => {
 		setSelectedAnswers((prev) => ({
 			...prev,
@@ -43144,15 +51598,39 @@ function App() {
 			return next;
 		});
 	};
-	const handleDownloadPdf = async () => {
+	const handleSelectOrgAnswer = (qNum, option) => {
+		setOrgAnswers((prev) => ({
+			...prev,
+			[qNum]: option
+		}));
+	};
+	const handleChangeOrgInteger = (qNum, value) => {
+		setOrgIntegers((prev) => ({
+			...prev,
+			[qNum]: value
+		}));
+	};
+	const handleToggleOrgFlag = (qNum) => {
+		setOrgFlags((prev) => {
+			const next = { ...prev };
+			if (next[qNum]) delete next[qNum];
+			else next[qNum] = true;
+			return next;
+		});
+	};
+	const handleResetOrgBank = () => {
+		setOrgAnswers({});
+		setOrgIntegers({});
+	};
+	const handleDownloadPhysicsPdf = async () => {
 		if (isGeneratingPdf) return;
 		setIsGeneratingPdf(true);
-		setPdfStatus("Loading PDF engine…");
+		setPdfStatus("Loading Physics PDF engine…");
 		try {
 			const { generateHandbookPdf } = await __vitePreload(async () => {
-				const { generateHandbookPdf } = await import("./generatePdf-DcQNiXE8.js");
+				const { generateHandbookPdf } = await import("./generatePdf-Ctbto5tw.js");
 				return { generateHandbookPdf };
-			}, [], import.meta.url);
+			}, __vite__mapDeps([0,1]), import.meta.url);
 			await generateHandbookPdf(svgRefs.current, (msg) => setPdfStatus(msg));
 			setPdfStatus(null);
 		} catch {
@@ -43162,13 +51640,37 @@ function App() {
 			setIsGeneratingPdf(false);
 		}
 	};
+	const handleDownloadOrganicPdf = async () => {
+		if (isGeneratingPdf) return;
+		setIsGeneratingPdf(true);
+		setPdfStatus("Loading Organic Chemistry PDF engine…");
+		try {
+			const { generateOrganicPdf } = await __vitePreload(async () => {
+				const { generateOrganicPdf } = await import("./generateOrganicPdf-DotVkeTK.js");
+				return { generateOrganicPdf };
+			}, __vite__mapDeps([2,1]), import.meta.url);
+			await generateOrganicPdf(orgSvgRefs.current, (msg) => setPdfStatus(msg));
+			setPdfStatus(null);
+		} catch {
+			setPdfStatus("PDF generation failed. Use Print View to save a vector PDF.");
+			setTimeout(() => setPdfStatus(null), 3500);
+		} finally {
+			setIsGeneratingPdf(false);
+		}
+	};
+	const handleDownloadPdf = () => {
+		if (subject === "chemistry") handleDownloadOrganicPdf();
+		else handleDownloadPhysicsPdf();
+	};
 	const handlePrintPdf = () => {
-		const previousSection = activeSection;
-		if (activeSection !== "all" && activeSection !== "overview") {
-			window.print();
+		if (subject === "chemistry") {
+			if (organicSection === "overview") {
+				setOrganicSection("all");
+				setTimeout(() => window.print(), 180);
+			} else window.print();
 			return;
 		}
-		if (previousSection === "overview") {
+		if (activeSection === "overview") {
 			setActiveSection("all");
 			setTimeout(() => {
 				window.print();
@@ -43181,18 +51683,38 @@ function App() {
 			ch.questions.forEach((q) => {
 				const key = `${ch.id}-${q.number}`;
 				if (flaggedQuestions[key]) list.push({
-					key,
-					chapterTitle: ch.shortTitle,
+					subject: "physics",
+					key: `phy-${key}`,
+					label: `Physics · ${ch.shortTitle} · Q${q.number}`,
+					detail: q.subtopic,
 					chapterId: ch.id,
-					qNum: q.number,
-					subtopic: q.subtopic,
 					answer: q.answer,
 					picked: selectedAnswers[key]
 				});
 			});
 		});
+		ORGANIC_QUESTIONS.forEach((q) => {
+			if (orgFlags[q.number]) {
+				const rawPick = q.section === "B" ? (orgIntegers[q.number] ?? "").trim() : orgAnswers[q.number];
+				list.push({
+					subject: "chemistry",
+					key: `org-${q.number}`,
+					label: `Organic · ${q.unit} · Q${q.number}`,
+					detail: q.typeTag,
+					orgNum: q.number,
+					answer: q.answer,
+					picked: rawPick || void 0
+				});
+			}
+		});
 		return list;
-	}, [flaggedQuestions, selectedAnswers]);
+	}, [
+		flaggedQuestions,
+		selectedAnswers,
+		orgFlags,
+		orgAnswers,
+		orgIntegers
+	]);
 	const chaptersToRender = import_react.useMemo(() => {
 		if (activeSection === "all") return CHAPTERS;
 		if (activeSection === "overview") return [];
@@ -43212,18 +51734,19 @@ function App() {
 						/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "button",
 							onClick: () => {
-								setActiveSection("overview");
+								if (subject === "chemistry") setOrganicSection("overview");
+								else setActiveSection("overview");
 								window.scrollTo({
 									top: 0,
 									behavior: "smooth"
 								});
 							},
 							className: "font-display text-lg font-semibold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer",
-							children: "JEE Physics Handbook"
+							children: subject === "chemistry" ? "JEE Organic Atlas" : "JEE Physics Handbook"
 						}),
-						/* @__PURE__ */ import_jsx_runtime.jsxs("nav", {
+						/* @__PURE__ */ import_jsx_runtime.jsx("nav", {
 							className: "hidden md:flex items-center gap-6 text-sm font-medium text-slate-600",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							children: subject === "physics" ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: () => {
 									setActiveSection("overview");
@@ -43245,7 +51768,18 @@ function App() {
 								},
 								className: `whitespace-nowrap shrink-0 pb-0.5 transition-colors cursor-pointer ${activeSection === ch.id ? "text-[#1E3A8A] border-b border-[#1E3A8A]" : "hover:text-slate-900"}`,
 								children: ch.shortTitle
-							}, ch.id))]
+							}, ch.id))] }) : ORGANIC_NAV.map((item) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: () => {
+									setOrganicSection(item.id);
+									window.scrollTo({
+										top: 0,
+										behavior: "smooth"
+									});
+								},
+								className: `whitespace-nowrap shrink-0 pb-0.5 transition-colors cursor-pointer ${organicSection === item.id ? "text-[#1E3A8A] border-b border-[#1E3A8A]" : "hover:text-slate-900"}`,
+								children: item.label
+							}, item.id))
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
@@ -43263,26 +51797,57 @@ function App() {
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "no-print flex flex-wrap items-center justify-between gap-3",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-center gap-1 p-1 bg-slate-200/70 rounded-lg",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-								type: "button",
-								onClick: () => setMode("study"),
-								className: `inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${mode === "study" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(BookOpen, { className: "w-3.5 h-3.5" }), "Study Mode"]
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-								type: "button",
-								onClick: () => setMode("practice"),
-								className: `inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${mode === "practice" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(PenTool, { className: "w-3.5 h-3.5" }), "Practice Mode"]
+							className: "flex flex-wrap items-center gap-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-1 p-1 bg-slate-200/80 rounded-lg",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => {
+										setSubject("physics");
+										window.scrollTo({
+											top: 0,
+											behavior: "smooth"
+										});
+									},
+									className: `px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${subject === "physics" ? "bg-[#1E3A8A] text-white shadow-sm" : "text-slate-700 hover:text-slate-900"}`,
+									children: "Physics (60Q)"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => {
+										setSubject("chemistry");
+										window.scrollTo({
+											top: 0,
+											behavior: "smooth"
+										});
+									},
+									className: `px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${subject === "chemistry" ? "bg-[#1E3A8A] text-white shadow-sm" : "text-slate-700 hover:text-slate-900"}`,
+									children: "Organic Chemistry (80Q)"
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-1 p-1 bg-slate-200/70 rounded-lg",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => setMode("study"),
+									className: `inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${mode === "study" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(BookOpen, { className: "w-3.5 h-3.5" }), "Study Mode"]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => setMode("practice"),
+									className: `inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${mode === "practice" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`,
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(PenTool, { className: "w-3.5 h-3.5" }), "Practice Mode"]
+								})]
 							})]
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "flex flex-wrap items-center gap-2",
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 									type: "button",
-									onClick: () => setActiveSection("all"),
-									className: `px-3 py-1.5 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${activeSection === "all" ? "border-[#1E3A8A] bg-blue-50 text-[#1E3A8A]" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"}`,
-									children: "View All 4 Chapters"
+									onClick: () => {
+										if (subject === "chemistry") setOrganicSection("all");
+										else setActiveSection("all");
+									},
+									className: `px-3 py-1.5 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${(subject === "physics" ? activeSection === "all" : organicSection === "all") ? "border-[#1E3A8A] bg-blue-50 text-[#1E3A8A]" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"}`,
+									children: subject === "chemistry" ? "View All Sections" : "View All 4 Chapters"
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 									type: "button",
@@ -43299,15 +51864,15 @@ function App() {
 									type: "button",
 									onClick: handlePrintPdf,
 									className: "inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer",
-									title: "Open crisp KaTeX print-to-PDF layout",
+									title: "Open crisp print-to-PDF layout",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Printer, { className: "w-3.5 h-3.5" }), "Print View"]
 								})
 							]
 						})]
 					}),
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						className: "no-print flex md:hidden items-center gap-2 overflow-x-auto pb-1",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						children: subject === "physics" ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "button",
 							onClick: () => setActiveSection("overview"),
 							className: `px-3 py-1.5 text-xs font-medium rounded-md border whitespace-nowrap shrink-0 ${activeSection === "overview" ? "border-[#1E3A8A] bg-[#1E3A8A] text-white" : "border-slate-300 bg-white text-slate-700"}`,
@@ -43317,7 +51882,12 @@ function App() {
 							onClick: () => setActiveSection(ch.id),
 							className: `px-3 py-1.5 text-xs font-medium rounded-md border whitespace-nowrap shrink-0 ${activeSection === ch.id ? "border-[#1E3A8A] bg-[#1E3A8A] text-white" : "border-slate-300 bg-white text-slate-700"}`,
 							children: ch.shortTitle
-						}, ch.id))]
+						}, ch.id))] }) : ORGANIC_NAV.map((item) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: () => setOrganicSection(item.id),
+							className: `px-3 py-1.5 text-xs font-medium rounded-md border whitespace-nowrap shrink-0 ${organicSection === item.id ? "border-[#1E3A8A] bg-[#1E3A8A] text-white" : "border-slate-300 bg-white text-slate-700"}`,
+							children: item.label
+						}, item.id))
 					}),
 					pdfStatus && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						className: "no-print text-xs font-medium text-[#1E3A8A] bg-blue-50 border border-blue-200 rounded-md px-4 py-2.5",
@@ -43354,20 +51924,22 @@ function App() {
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 									type: "button",
 									onClick: () => {
-										setActiveSection(entry.chapterId);
+										if (entry.subject === "physics" && entry.chapterId) {
+											setSubject("physics");
+											setActiveSection(entry.chapterId);
+										} else if (entry.subject === "chemistry") {
+											setSubject("chemistry");
+											setOrganicSection("bank");
+										}
 										setShowErrorLog(false);
 									},
 									className: "text-left hover:underline cursor-pointer",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 										className: "font-semibold text-[#1E3A8A]",
-										children: [
-											entry.chapterTitle,
-											" · Q",
-											entry.qNum
-										]
+										children: entry.label
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 										className: "text-slate-600 ml-2",
-										children: entry.subtopic
+										children: entry.detail
 									})]
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "flex items-center gap-3 shrink-0 tabular-nums",
@@ -43390,7 +51962,10 @@ function App() {
 										}),
 										/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 											type: "button",
-											onClick: () => handleToggleFlag(entry.key),
+											onClick: () => {
+												if (entry.subject === "physics") handleToggleFlag(entry.key.replace(/^phy-/, ""));
+												else if (entry.orgNum !== void 0) handleToggleOrgFlag(entry.orgNum);
+											},
 											className: "text-slate-400 hover:text-red-600 cursor-pointer",
 											children: "Remove"
 										})
@@ -43399,7 +51974,29 @@ function App() {
 							}, entry.key))
 						})]
 					}),
-					(activeSection === "overview" || activeSection === "all") && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+					subject === "chemistry" && /* @__PURE__ */ import_jsx_runtime.jsx(OrganicView, {
+						activeSection: organicSection,
+						mode,
+						selectedAnswers: orgAnswers,
+						integerAnswers: orgIntegers,
+						flaggedQuestions: orgFlags,
+						onSelectAnswer: handleSelectOrgAnswer,
+						onChangeInteger: handleChangeOrgInteger,
+						onToggleFlag: handleToggleOrgFlag,
+						onResetBank: handleResetOrgBank,
+						onNavigateSection: (sec) => {
+							setOrganicSection(sec);
+							window.scrollTo({
+								top: 0,
+								behavior: "smooth"
+							});
+						},
+						onDownloadPdf: handleDownloadOrganicPdf,
+						isGeneratingPdf,
+						showSolutionsInPractice,
+						onToggleShowSolutions: () => setShowSolutionsInPractice((v) => !v)
+					}),
+					subject === "physics" && (activeSection === "overview" || activeSection === "all") && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 						className: "paper-sheet rounded-lg overflow-hidden page-break-after",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "h-1.5 bg-[#1E3A8A]" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "p-7 md:p-12",
@@ -43581,7 +52178,7 @@ function App() {
 							]
 						})]
 					}),
-					chaptersToRender.map((ch) => /* @__PURE__ */ import_jsx_runtime.jsx(ChapterView, {
+					subject === "physics" && chaptersToRender.map((ch) => /* @__PURE__ */ import_jsx_runtime.jsx(ChapterView, {
 						chapter: ch,
 						mode,
 						selectedAnswers,
@@ -43598,7 +52195,7 @@ function App() {
 				className: "no-print border-t border-slate-200 bg-white mt-12",
 				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "max-w-[960px] mx-auto px-5 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "JEE Main Physics Study & Practice Handbook · Latest NTA Syllabus" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: subject === "chemistry" ? "JEE Main Organic Chemistry · Bond-Line Reaction Atlas & 80-Q Bank (Units 13–20)" : "JEE Main Physics Study & Practice Handbook · Latest NTA Syllabus" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-center gap-4",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "button",
@@ -43614,7 +52211,7 @@ function App() {
 					})]
 				})
 			}),
-			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+			subject === "physics" && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				"aria-hidden": "true",
 				className: "no-print pointer-events-none fixed -left-[9999px] top-0 w-[300px] opacity-0",
 				children: ALL_DIAGRAM_IDS.map((id) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -43623,6 +52220,32 @@ function App() {
 					},
 					children: /* @__PURE__ */ import_jsx_runtime.jsx(PhysicsDiagram, { id })
 				}, id))
+			}),
+			subject === "chemistry" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				"aria-hidden": "true",
+				className: "no-print pointer-events-none fixed -left-[9999px] top-0 w-[640px] opacity-0",
+				children: [ATLAS_CARDS.map((card) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					ref: (node) => {
+						orgSvgRefs.current[`atlas:${card.id}`] = node ? node.querySelector("svg") : null;
+					},
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(ReactionDiagramSvg, { spec: card.reaction })
+				}, `atlas:${card.id}`)), ORGANIC_QUESTIONS.map((q) => /* @__PURE__ */ import_jsx_runtime.jsxs(import_react.Fragment, { children: [q.reaction && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					ref: (node) => {
+						orgSvgRefs.current[`q:${q.number}`] = node ? node.querySelector("svg") : null;
+					},
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(ReactionDiagramSvg, { spec: q.reaction })
+				}), q.optionMols && ORG_OPT_KEYS.map((k) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "w-[100px]",
+					ref: (node) => {
+						orgSvgRefs.current[`qopt:${q.number}:${k}`] = node ? node.querySelector("svg") : null;
+					},
+					children: /* @__PURE__ */ import_jsx_runtime.jsx("svg", {
+						viewBox: "0 0 100 84",
+						xmlns: "http://www.w3.org/2000/svg",
+						className: "w-full h-auto block",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(MoleculeGlyph, { id: q.optionMols[k] })
+					})
+				}, `qopt:${q.number}:${k}`))] }, `qpool:${q.number}`))]
 			})
 		]
 	});
@@ -43678,4 +52301,4 @@ var ErrorBoundary = class extends import_react.Component {
 // src/main.tsx
 var rootEl = document.getElementById("root");
 if (rootEl) import_client.createRoot(rootEl).render(/* @__PURE__ */ import_jsx_runtime.jsx(ErrorBoundary, { children: /* @__PURE__ */ import_jsx_runtime.jsx(App, {}) }));
-export { __commonJSMin as a, HANDBOOK_META as i, rasterizeSvgElement as n, __toESM as o, CHAPTERS as r, __vitePreload as t };
+export { OFFICIAL_PREPARATIONS as a, ORGANIC_META as c, rasterizeSvgElement as d, CHAPTERS as f, __toESM as h, LASSAIGNE_TABLE as i, SEVEN_SESSION_PLAN as l, __commonJSMin as m, ORGANIC_QUESTIONS as n, REAGENT_MASTER_SHEET as o, HANDBOOK_META as p, FUNCTIONAL_GROUP_TESTS as r, ATLAS_CARDS as s, __vitePreload as t, TREND_TABLE as u };

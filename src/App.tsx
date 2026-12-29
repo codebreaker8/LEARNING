@@ -5,8 +5,23 @@ import { ChapterId, DiagramId, OptionKey } from './types/handbook';
 import { ChapterView } from './components/ChapterView';
 import { PhysicsDiagram } from './components/Diagrams';
 import { MathText } from './components/MathText';
+import { OrganicView } from './components/OrganicView';
+import { MoleculeGlyph, ReactionDiagramSvg } from './components/BondLineSvg';
+import { ATLAS_CARDS, ORGANIC_QUESTIONS } from './data/organic';
+import { OrganicOptionKey, OrganicSection } from './types/organic';
 
+type Subject = 'physics' | 'chemistry';
 type ActiveSection = 'overview' | ChapterId | 'all';
+
+const ORGANIC_NAV: { id: OrganicSection; label: string }[] = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'atlas', label: 'Atlas' },
+  { id: 'sheets', label: 'Sheets' },
+  { id: 'bank', label: '80-Q Bank' },
+  { id: 'solutions', label: 'Solutions' },
+];
+
+const ORG_OPT_KEYS: OrganicOptionKey[] = ['A', 'B', 'C', 'D'];
 
 const ALL_DIAGRAM_IDS: DiagramId[] = [
   'mp_map_photoelectric',
@@ -32,9 +47,22 @@ const ALL_DIAGRAM_IDS: DiagramId[] = [
 
 const STORAGE_ANSWERS_KEY = 'jee_handbook_answers_v1';
 const STORAGE_FLAGS_KEY = 'jee_handbook_flags_v1';
+const STORAGE_ORG_ANSWERS_KEY = 'jee_org_answers_v1';
+const STORAGE_ORG_INTEGERS_KEY = 'jee_org_integers_v1';
+const STORAGE_ORG_FLAGS_KEY = 'jee_org_flags_v1';
+const STORAGE_SUBJECT_KEY = 'jee_active_subject_v1';
 
 export default function App() {
+  const [subject, setSubject] = useState<Subject>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_SUBJECT_KEY);
+      return saved === 'chemistry' ? 'chemistry' : 'physics';
+    } catch {
+      return 'physics';
+    }
+  });
   const [activeSection, setActiveSection] = useState<ActiveSection>('overview');
+  const [organicSection, setOrganicSection] = useState<OrganicSection>('overview');
   const [mode, setMode] = useState<'study' | 'practice'>('study');
   const [showSolutionsInPractice, setShowSolutionsInPractice] = useState(false);
   const [showErrorLog, setShowErrorLog] = useState(false);
@@ -59,12 +87,49 @@ export default function App() {
     }
   });
 
+  const [orgAnswers, setOrgAnswers] = useState<Record<number, OrganicOptionKey>>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_ORG_ANSWERS_KEY);
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  const [orgIntegers, setOrgIntegers] = useState<Record<number, string>>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_ORG_INTEGERS_KEY);
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  const [orgFlags, setOrgFlags] = useState<Record<number, boolean>>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_ORG_FLAGS_KEY);
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
+  });
+
   const svgRefs = useRef<Record<DiagramId, SVGSVGElement | null>>(
     ALL_DIAGRAM_IDS.reduce((acc, id) => {
       acc[id] = null;
       return acc;
     }, {} as Record<DiagramId, SVGSVGElement | null>)
   );
+
+  const orgSvgRefs = useRef<Record<string, SVGSVGElement | null>>({});
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_SUBJECT_KEY, subject);
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [subject]);
 
   useEffect(() => {
     try {
@@ -81,6 +146,30 @@ export default function App() {
       // Ignore storage quota errors
     }
   }, [flaggedQuestions]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_ORG_ANSWERS_KEY, JSON.stringify(orgAnswers));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [orgAnswers]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_ORG_INTEGERS_KEY, JSON.stringify(orgIntegers));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [orgIntegers]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_ORG_FLAGS_KEY, JSON.stringify(orgFlags));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [orgFlags]);
 
   const handleSelectAnswer = (qKey: string, option: OptionKey) => {
     setSelectedAnswers((prev) => ({ ...prev, [qKey]: option }));
@@ -105,10 +194,32 @@ export default function App() {
     });
   };
 
-  const handleDownloadPdf = async () => {
+  const handleSelectOrgAnswer = (qNum: number, option: OrganicOptionKey) => {
+    setOrgAnswers((prev) => ({ ...prev, [qNum]: option }));
+  };
+
+  const handleChangeOrgInteger = (qNum: number, value: string) => {
+    setOrgIntegers((prev) => ({ ...prev, [qNum]: value }));
+  };
+
+  const handleToggleOrgFlag = (qNum: number) => {
+    setOrgFlags((prev) => {
+      const next = { ...prev };
+      if (next[qNum]) delete next[qNum];
+      else next[qNum] = true;
+      return next;
+    });
+  };
+
+  const handleResetOrgBank = () => {
+    setOrgAnswers({});
+    setOrgIntegers({});
+  };
+
+  const handleDownloadPhysicsPdf = async () => {
     if (isGeneratingPdf) return;
     setIsGeneratingPdf(true);
-    setPdfStatus('Loading PDF engine…');
+    setPdfStatus('Loading Physics PDF engine…');
     try {
       const { generateHandbookPdf } = await import('./utils/generatePdf');
       await generateHandbookPdf(svgRefs.current, (msg) => setPdfStatus(msg));
@@ -121,15 +232,41 @@ export default function App() {
     }
   };
 
+  const handleDownloadOrganicPdf = async () => {
+    if (isGeneratingPdf) return;
+    setIsGeneratingPdf(true);
+    setPdfStatus('Loading Organic Chemistry PDF engine…');
+    try {
+      const { generateOrganicPdf } = await import('./utils/generateOrganicPdf');
+      await generateOrganicPdf(orgSvgRefs.current, (msg) => setPdfStatus(msg));
+      setPdfStatus(null);
+    } catch {
+      setPdfStatus('PDF generation failed. Use Print View to save a vector PDF.');
+      setTimeout(() => setPdfStatus(null), 3500);
+    } finally {
+      setIsGeneratingPdf(false);
+    }
+  };
+
+  const handleDownloadPdf = () => {
+    if (subject === 'chemistry') {
+      handleDownloadOrganicPdf();
+    } else {
+      handleDownloadPhysicsPdf();
+    }
+  };
+
   const handlePrintPdf = () => {
-    // Ensure all chapters render cleanly when printing via browser
-    const previousSection = activeSection;
-    if (activeSection !== 'all' && activeSection !== 'overview') {
-      // Print active chapter directly; if on overview, print whole handbook
-      window.print();
+    if (subject === 'chemistry') {
+      if (organicSection === 'overview') {
+        setOrganicSection('all');
+        setTimeout(() => window.print(), 180);
+      } else {
+        window.print();
+      }
       return;
     }
-    if (previousSection === 'overview') {
+    if (activeSection === 'overview') {
       setActiveSection('all');
       setTimeout(() => {
         window.print();
@@ -140,25 +277,51 @@ export default function App() {
   };
 
   const flaggedEntries = useMemo(() => {
-    const list: { key: string; chapterTitle: string; chapterId: ChapterId; qNum: number; subtopic: string; answer: OptionKey; picked?: OptionKey }[] = [];
+    const list: {
+      subject: Subject;
+      key: string;
+      label: string;
+      detail: string;
+      chapterId?: ChapterId;
+      orgNum?: number;
+      answer: string;
+      picked?: string;
+    }[] = [];
+
     CHAPTERS.forEach((ch) => {
       ch.questions.forEach((q) => {
         const key = `${ch.id}-${q.number}`;
         if (flaggedQuestions[key]) {
           list.push({
-            key,
-            chapterTitle: ch.shortTitle,
+            subject: 'physics',
+            key: `phy-${key}`,
+            label: `Physics · ${ch.shortTitle} · Q${q.number}`,
+            detail: q.subtopic,
             chapterId: ch.id,
-            qNum: q.number,
-            subtopic: q.subtopic,
             answer: q.answer,
             picked: selectedAnswers[key],
           });
         }
       });
     });
+
+    ORGANIC_QUESTIONS.forEach((q) => {
+      if (orgFlags[q.number]) {
+        const rawPick = q.section === 'B' ? (orgIntegers[q.number] ?? '').trim() : orgAnswers[q.number];
+        list.push({
+          subject: 'chemistry',
+          key: `org-${q.number}`,
+          label: `Organic · ${q.unit} · Q${q.number}`,
+          detail: q.typeTag,
+          orgNum: q.number,
+          answer: q.answer,
+          picked: rawPick || undefined,
+        });
+      }
+    });
+
     return list;
-  }, [flaggedQuestions, selectedAnswers]);
+  }, [flaggedQuestions, selectedAnswers, orgFlags, orgAnswers, orgIntegers]);
 
   const chaptersToRender = useMemo(() => {
     if (activeSection === 'all') return CHAPTERS;
@@ -178,46 +341,69 @@ export default function App() {
           <button
             type="button"
             onClick={() => {
-              setActiveSection('overview');
+              if (subject === 'chemistry') setOrganicSection('overview');
+              else setActiveSection('overview');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             className="font-display text-lg font-semibold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            JEE Physics Handbook
+            {subject === 'chemistry' ? 'JEE Organic Atlas' : 'JEE Physics Handbook'}
           </button>
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
-            <button
-              type="button"
-              onClick={() => {
-                setActiveSection('overview');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className={`whitespace-nowrap shrink-0 pb-0.5 transition-colors cursor-pointer ${
-                activeSection === 'overview'
-                  ? 'text-[#1E3A8A] border-b border-[#1E3A8A]'
-                  : 'hover:text-slate-900'
-              }`}
-            >
-              Overview
-            </button>
-            {CHAPTERS.map((ch) => (
-              <button
-                key={ch.id}
-                type="button"
-                onClick={() => {
-                  setActiveSection(ch.id);
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className={`whitespace-nowrap shrink-0 pb-0.5 transition-colors cursor-pointer ${
-                  activeSection === ch.id
-                    ? 'text-[#1E3A8A] border-b border-[#1E3A8A]'
-                    : 'hover:text-slate-900'
-                }`}
-              >
-                {ch.shortTitle}
-              </button>
-            ))}
+            {subject === 'physics' ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveSection('overview');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className={`whitespace-nowrap shrink-0 pb-0.5 transition-colors cursor-pointer ${
+                    activeSection === 'overview'
+                      ? 'text-[#1E3A8A] border-b border-[#1E3A8A]'
+                      : 'hover:text-slate-900'
+                  }`}
+                >
+                  Overview
+                </button>
+                {CHAPTERS.map((ch) => (
+                  <button
+                    key={ch.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveSection(ch.id);
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className={`whitespace-nowrap shrink-0 pb-0.5 transition-colors cursor-pointer ${
+                      activeSection === ch.id
+                        ? 'text-[#1E3A8A] border-b border-[#1E3A8A]'
+                        : 'hover:text-slate-900'
+                    }`}
+                  >
+                    {ch.shortTitle}
+                  </button>
+                ))}
+              </>
+            ) : (
+              ORGANIC_NAV.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    setOrganicSection(item.id);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className={`whitespace-nowrap shrink-0 pb-0.5 transition-colors cursor-pointer ${
+                    organicSection === item.id
+                      ? 'text-[#1E3A8A] border-b border-[#1E3A8A]'
+                      : 'hover:text-slate-900'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))
+            )}
           </nav>
 
           <button
@@ -236,44 +422,82 @@ export default function App() {
       <main className="print-container max-w-[960px] mx-auto px-4 md:px-6 py-7 space-y-6">
         {/* Workspace Utility Toolbar (below header, outside top bar contract) */}
         <div className="no-print flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-1 p-1 bg-slate-200/70 rounded-lg">
-            <button
-              type="button"
-              onClick={() => setMode('study')}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                mode === 'study'
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <BookOpen className="w-3.5 h-3.5" />
-              Study Mode
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode('practice')}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                mode === 'practice'
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <PenTool className="w-3.5 h-3.5" />
-              Practice Mode
-            </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Subject Switcher */}
+            <div className="flex items-center gap-1 p-1 bg-slate-200/80 rounded-lg">
+              <button
+                type="button"
+                onClick={() => {
+                  setSubject('physics');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  subject === 'physics'
+                    ? 'bg-[#1E3A8A] text-white shadow-sm'
+                    : 'text-slate-700 hover:text-slate-900'
+                }`}
+              >
+                Physics (60Q)
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setSubject('chemistry');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  subject === 'chemistry'
+                    ? 'bg-[#1E3A8A] text-white shadow-sm'
+                    : 'text-slate-700 hover:text-slate-900'
+                }`}
+              >
+                Organic Chemistry (80Q)
+              </button>
+            </div>
+
+            {/* Study / Practice Toggle */}
+            <div className="flex items-center gap-1 p-1 bg-slate-200/70 rounded-lg">
+              <button
+                type="button"
+                onClick={() => setMode('study')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  mode === 'study'
+                    ? 'bg-white text-slate-900 shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                Study Mode
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode('practice')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  mode === 'practice'
+                    ? 'bg-white text-slate-900 shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <PenTool className="w-3.5 h-3.5" />
+                Practice Mode
+              </button>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => setActiveSection('all')}
+              onClick={() => {
+                if (subject === 'chemistry') setOrganicSection('all');
+                else setActiveSection('all');
+              }}
               className={`px-3 py-1.5 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                activeSection === 'all'
+                (subject === 'physics' ? activeSection === 'all' : organicSection === 'all')
                   ? 'border-[#1E3A8A] bg-blue-50 text-[#1E3A8A]'
                   : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
               }`}
             >
-              View All 4 Chapters
+              {subject === 'chemistry' ? 'View All Sections' : 'View All 4 Chapters'}
             </button>
             <button
               type="button"
@@ -291,7 +515,7 @@ export default function App() {
               type="button"
               onClick={handlePrintPdf}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              title="Open crisp KaTeX print-to-PDF layout"
+              title="Open crisp print-to-PDF layout"
             >
               <Printer className="w-3.5 h-3.5" />
               Print View
@@ -299,33 +523,52 @@ export default function App() {
           </div>
         </div>
 
-        {/* Mobile chapter switcher */}
+        {/* Mobile section switcher */}
         <div className="no-print flex md:hidden items-center gap-2 overflow-x-auto pb-1">
-          <button
-            type="button"
-            onClick={() => setActiveSection('overview')}
-            className={`px-3 py-1.5 text-xs font-medium rounded-md border whitespace-nowrap shrink-0 ${
-              activeSection === 'overview'
-                ? 'border-[#1E3A8A] bg-[#1E3A8A] text-white'
-                : 'border-slate-300 bg-white text-slate-700'
-            }`}
-          >
-            Overview
-          </button>
-          {CHAPTERS.map((ch) => (
-            <button
-              key={ch.id}
-              type="button"
-              onClick={() => setActiveSection(ch.id)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md border whitespace-nowrap shrink-0 ${
-                activeSection === ch.id
-                  ? 'border-[#1E3A8A] bg-[#1E3A8A] text-white'
-                  : 'border-slate-300 bg-white text-slate-700'
-              }`}
-            >
-              {ch.shortTitle}
-            </button>
-          ))}
+          {subject === 'physics' ? (
+            <>
+              <button
+                type="button"
+                onClick={() => setActiveSection('overview')}
+                className={`px-3 py-1.5 text-xs font-medium rounded-md border whitespace-nowrap shrink-0 ${
+                  activeSection === 'overview'
+                    ? 'border-[#1E3A8A] bg-[#1E3A8A] text-white'
+                    : 'border-slate-300 bg-white text-slate-700'
+                }`}
+              >
+                Overview
+              </button>
+              {CHAPTERS.map((ch) => (
+                <button
+                  key={ch.id}
+                  type="button"
+                  onClick={() => setActiveSection(ch.id)}
+                  className={`px-3 py-1.5 text-xs font-medium rounded-md border whitespace-nowrap shrink-0 ${
+                    activeSection === ch.id
+                      ? 'border-[#1E3A8A] bg-[#1E3A8A] text-white'
+                      : 'border-slate-300 bg-white text-slate-700'
+                  }`}
+                >
+                  {ch.shortTitle}
+                </button>
+              ))}
+            </>
+          ) : (
+            ORGANIC_NAV.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setOrganicSection(item.id)}
+                className={`px-3 py-1.5 text-xs font-medium rounded-md border whitespace-nowrap shrink-0 ${
+                  organicSection === item.id
+                    ? 'border-[#1E3A8A] bg-[#1E3A8A] text-white'
+                    : 'border-slate-300 bg-white text-slate-700'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))
+          )}
         </div>
 
         {pdfStatus && (
@@ -366,15 +609,19 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => {
-                        setActiveSection(entry.chapterId);
+                        if (entry.subject === 'physics' && entry.chapterId) {
+                          setSubject('physics');
+                          setActiveSection(entry.chapterId);
+                        } else if (entry.subject === 'chemistry') {
+                          setSubject('chemistry');
+                          setOrganicSection('bank');
+                        }
                         setShowErrorLog(false);
                       }}
                       className="text-left hover:underline cursor-pointer"
                     >
-                      <span className="font-semibold text-[#1E3A8A]">
-                        {entry.chapterTitle} · Q{entry.qNum}
-                      </span>
-                      <span className="text-slate-600 ml-2">{entry.subtopic}</span>
+                      <span className="font-semibold text-[#1E3A8A]">{entry.label}</span>
+                      <span className="text-slate-600 ml-2">{entry.detail}</span>
                     </button>
                     <div className="flex items-center gap-3 shrink-0 tabular-nums">
                       {entry.picked && (
@@ -385,7 +632,13 @@ export default function App() {
                       <span className="font-semibold text-slate-800">Key ({entry.answer})</span>
                       <button
                         type="button"
-                        onClick={() => handleToggleFlag(entry.key)}
+                        onClick={() => {
+                          if (entry.subject === 'physics') {
+                            handleToggleFlag(entry.key.replace(/^phy-/, ''));
+                          } else if (entry.orgNum !== undefined) {
+                            handleToggleOrgFlag(entry.orgNum);
+                          }
+                        }}
                         className="text-slate-400 hover:text-red-600 cursor-pointer"
                       >
                         Remove
@@ -398,8 +651,31 @@ export default function App() {
           </section>
         )}
 
-        {/* COVER PAGE & EXECUTION PLAN */}
-        {(activeSection === 'overview' || activeSection === 'all') && (
+        {/* ORGANIC CHEMISTRY ATLAS & 80-Q BANK */}
+        {subject === 'chemistry' && (
+          <OrganicView
+            activeSection={organicSection}
+            mode={mode}
+            selectedAnswers={orgAnswers}
+            integerAnswers={orgIntegers}
+            flaggedQuestions={orgFlags}
+            onSelectAnswer={handleSelectOrgAnswer}
+            onChangeInteger={handleChangeOrgInteger}
+            onToggleFlag={handleToggleOrgFlag}
+            onResetBank={handleResetOrgBank}
+            onNavigateSection={(sec) => {
+              setOrganicSection(sec);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onDownloadPdf={handleDownloadOrganicPdf}
+            isGeneratingPdf={isGeneratingPdf}
+            showSolutionsInPractice={showSolutionsInPractice}
+            onToggleShowSolutions={() => setShowSolutionsInPractice((v) => !v)}
+          />
+        )}
+
+        {/* PHYSICS COVER PAGE & EXECUTION PLAN */}
+        {subject === 'physics' && (activeSection === 'overview' || activeSection === 'all') && (
           <section className="paper-sheet rounded-lg overflow-hidden page-break-after">
             <div className="h-1.5 bg-[#1E3A8A]" />
             <div className="p-7 md:p-12">
@@ -558,27 +834,32 @@ export default function App() {
           </section>
         )}
 
-        {/* CHAPTER CONTENT SHEETS */}
-        {chaptersToRender.map((ch) => (
-          <ChapterView
-            key={ch.id}
-            chapter={ch}
-            mode={mode}
-            selectedAnswers={selectedAnswers}
-            flaggedQuestions={flaggedQuestions}
-            onSelectAnswer={handleSelectAnswer}
-            onToggleFlag={handleToggleFlag}
-            onResetChapter={handleResetChapter}
-            showSolutionsInPractice={showSolutionsInPractice}
-            onToggleShowSolutions={() => setShowSolutionsInPractice((v) => !v)}
-          />
-        ))}
+        {/* PHYSICS CHAPTER CONTENT SHEETS */}
+        {subject === 'physics' &&
+          chaptersToRender.map((ch) => (
+            <ChapterView
+              key={ch.id}
+              chapter={ch}
+              mode={mode}
+              selectedAnswers={selectedAnswers}
+              flaggedQuestions={flaggedQuestions}
+              onSelectAnswer={handleSelectAnswer}
+              onToggleFlag={handleToggleFlag}
+              onResetChapter={handleResetChapter}
+              showSolutionsInPractice={showSolutionsInPractice}
+              onToggleShowSolutions={() => setShowSolutionsInPractice((v) => !v)}
+            />
+          ))}
       </main>
 
       {/* Quiet Footer */}
       <footer className="no-print border-t border-slate-200 bg-white mt-12">
         <div className="max-w-[960px] mx-auto px-5 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
-          <span>JEE Main Physics Study & Practice Handbook · Latest NTA Syllabus</span>
+          <span>
+            {subject === 'chemistry'
+              ? 'JEE Main Organic Chemistry · Bond-Line Reaction Atlas & 80-Q Bank (Units 13–20)'
+              : 'JEE Main Physics Study & Practice Handbook · Latest NTA Syllabus'}
+          </span>
           <div className="flex items-center gap-4">
             <button
               type="button"
@@ -598,22 +879,76 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Off-screen SVG render pool so Download PDF always embeds all 19 razor-sharp diagrams */}
-      <div
-        aria-hidden="true"
-        className="no-print pointer-events-none fixed -left-[9999px] top-0 w-[300px] opacity-0"
-      >
-        {ALL_DIAGRAM_IDS.map((id) => (
-          <div
-            key={id}
-            ref={(node) => {
-              svgRefs.current[id] = node ? node.querySelector('svg') : null;
-            }}
-          >
-            <PhysicsDiagram id={id} />
-          </div>
-        ))}
-      </div>
+      {/* Off-screen SVG render pool so Physics PDF always embeds all 19 razor-sharp diagrams */}
+      {subject === 'physics' && (
+        <div
+          aria-hidden="true"
+          className="no-print pointer-events-none fixed -left-[9999px] top-0 w-[300px] opacity-0"
+        >
+          {ALL_DIAGRAM_IDS.map((id) => (
+            <div
+              key={id}
+              ref={(node) => {
+                svgRefs.current[id] = node ? node.querySelector('svg') : null;
+              }}
+            >
+              <PhysicsDiagram id={id} />
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Off-screen SVG render pool for Organic Chemistry bond-line PDF embedding */}
+      {subject === 'chemistry' && (
+        <div
+          aria-hidden="true"
+          className="no-print pointer-events-none fixed -left-[9999px] top-0 w-[640px] opacity-0"
+        >
+          {ATLAS_CARDS.map((card) => (
+            <div
+              key={`atlas:${card.id}`}
+              ref={(node) => {
+                orgSvgRefs.current[`atlas:${card.id}`] = node ? node.querySelector('svg') : null;
+              }}
+            >
+              <ReactionDiagramSvg spec={card.reaction} />
+            </div>
+          ))}
+          {ORGANIC_QUESTIONS.map((q) => (
+            <React.Fragment key={`qpool:${q.number}`}>
+              {q.reaction && (
+                <div
+                  ref={(node) => {
+                    orgSvgRefs.current[`q:${q.number}`] = node ? node.querySelector('svg') : null;
+                  }}
+                >
+                  <ReactionDiagramSvg spec={q.reaction} />
+                </div>
+              )}
+              {q.optionMols &&
+                ORG_OPT_KEYS.map((k) => (
+                  <div
+                    key={`qopt:${q.number}:${k}`}
+                    className="w-[100px]"
+                    ref={(node) => {
+                      orgSvgRefs.current[`qopt:${q.number}:${k}`] = node
+                        ? node.querySelector('svg')
+                        : null;
+                    }}
+                  >
+                    <svg
+                      viewBox="0 0 100 84"
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="w-full h-auto block"
+                    >
+                      <MoleculeGlyph id={q.optionMols![k]} />
+                    </svg>
+                  </div>
+                ))}
+            </React.Fragment>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
