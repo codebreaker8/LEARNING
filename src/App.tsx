@@ -5,7 +5,6 @@ import { ChapterId, DiagramId, OptionKey } from './types/handbook';
 import { ChapterView } from './components/ChapterView';
 import { PhysicsDiagram } from './components/Diagrams';
 import { MathText } from './components/MathText';
-import { generateHandbookPdf } from './utils/generatePdf';
 
 type ActiveSection = 'overview' | ChapterId | 'all';
 
@@ -109,12 +108,13 @@ export default function App() {
   const handleDownloadPdf = async () => {
     if (isGeneratingPdf) return;
     setIsGeneratingPdf(true);
-    setPdfStatus('Preparing PDF…');
+    setPdfStatus('Loading PDF engine…');
     try {
+      const { generateHandbookPdf } = await import('./utils/generatePdf');
       await generateHandbookPdf(svgRefs.current, (msg) => setPdfStatus(msg));
       setPdfStatus(null);
     } catch {
-      setPdfStatus('PDF generation failed. Use Print PDF instead.');
+      setPdfStatus('PDF generation failed. Use Print View to save a vector PDF.');
       setTimeout(() => setPdfStatus(null), 3500);
     } finally {
       setIsGeneratingPdf(false);
